@@ -1,0 +1,3 @@
+wechat_sig_valid=true
+wechat_token=TEST_TOKEN|expires=7200
+wechat_query_name=access_token

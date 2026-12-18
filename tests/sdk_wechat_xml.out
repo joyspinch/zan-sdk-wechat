@@ -1,0 +1,6 @@
+=== WECHAT_XML ===
+canon=a_key=a]]>b]]>c&m_key=v_m&z_key=v_z&key=MK123
+xml=<xml><z_key><![CDATA[v_z]]></z_key><a_key><![CDATA[a]]]]><![CDATA[>b]]]]><![CDATA[>c]]></a_key><m_key><![CDATA[v_m]]></m_key><empty><![CDATA[]]></empty><sign><![CDATA[SKIP]]></sign></xml>
+parse=hello|val_b||NONE
+gt=hello|val_b|
+ct=<T><![CDATA[x]]]]><![CDATA[>y]]></T>|<T><![CDATA[ok]]></T>|<T>a&amp;b&lt;c</T>

@@ -1,0 +1,15 @@
+using System;
+using Zan.Sdk.Wechat;
+
+class Program {
+    static void Main() {
+        string sig = CheckSignature.GetSignature("1700000000", "nonce123", "token456");
+        bool sigValid = CheckSignature.Check(sig, "1700000000", "nonce123", "token456");
+        Console.WriteLine("wechat_sig_valid=" + sigValid);
+
+        string wxJson = "{\"errcode\":0,\"errmsg\":\"ok\",\"access_token\":\"TEST_TOKEN\",\"expires_in\":7200}";
+        WechatResponse wxResp = WechatResponse.Parse(wxJson);
+        Console.WriteLine("wechat_token=" + wxResp.Str("access_token", "") + "|expires=" + wxResp.Int("expires_in", 0));
+        Console.WriteLine("wechat_query_name=" + WechatCredential.QueryName(WechatCredentialKind.AccessToken));
+    }
+}
