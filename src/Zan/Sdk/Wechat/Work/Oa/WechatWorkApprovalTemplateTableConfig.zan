@@ -3,7 +3,21 @@ using Zan.Json;
 
 namespace Zan.Sdk.Wechat.Work.Oa;
 
+public class WechatWorkApprovalTemplateTableChildConfig {
+    public WechatWorkApprovalTemplateDateConfig date;
+    public WechatWorkGetTemplateDetailResultTemplateContentControlsConfigSelector selector;
+    public WechatWorkApprovalTemplateContactConfig contact;
+    public WechatWorkApprovalTemplateAttendanceConfig attendance;
+    public WechatWorkApprovalTemplateVacationList vacation_list;
+    public WechatWorkApprovalTemplateTipsConfig tips;
+}
+
+public class WechatWorkApprovalTemplateTableChildControl {
+    public WechatWorkGetTemplateDetailResultTemplateContentControlsProperty property;
+    public WechatWorkApprovalTemplateTableChildConfig config;
+}
+
 public class WechatWorkApprovalTemplateTableConfig {
-    public List<WechatWorkGetTemplateDetailResultTemplateContentControls> children;
+    public List<WechatWorkApprovalTemplateTableChildControl> children;
     public List<string> stat_field;
 }

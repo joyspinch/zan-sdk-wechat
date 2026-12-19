@@ -3,6 +3,31 @@ using Zan.Json;
 
 namespace Zan.Sdk.Wechat.Work.Oa;
 
+public class WechatWorkGetApprovalDetailResultTableChildValue {
+    public string text;
+    public List<string> tips;
+    public string new_number;
+    public string new_money;
+    public WechatWorkGetApprovalDetailResultDate date;
+    public WechatWorkGetApprovalDetailResultSelector selector;
+    public List<WechatWorkGetApprovalDetailResultMember> members;
+    public List<WechatWorkGetApprovalDetailResultDepartment> departments;
+    public List<WechatWorkGetApprovalDetailResultFile> files;
+    public WechatWorkGetApprovalDetailResultLocation location;
+    public List<WechatWorkGetApprovalDetailResultRelatedApproval> related_approval;
+    public WechatWorkGetApprovalDetailResultDateRange date_range;
+    public string formula;
+    public WechatWorkGetApprovalDetailResultVacation vacation;
+    public WechatWorkGetApprovalDetailResultAttendance attendance;
+}
+
+public class WechatWorkGetApprovalDetailResultTableChildContent {
+    public string control;
+    public string id;
+    public List<WechatWorkGetApprovalDetailResultTextLang> title;
+    public WechatWorkGetApprovalDetailResultTableChildValue value_;
+}
+
 public class WechatWorkGetApprovalDetailResultTableChildren {
-    public List<WechatWorkGetApprovalDetailResultInfoApplyDataContents> list;
+    public List<WechatWorkGetApprovalDetailResultTableChildContent> list;
 }
