@@ -9,12 +9,12 @@ public class XmlUtil {
         return c == 32 || c == 9 || c == 10 || c == 13 || c == 11 || c == 12;
     }
 
-    private static int FindOpenTag(string xml, nint xp, int n, string tag, int tlen, int termByte) {
+    private static int FindOpenTag(string xml, int n, string tag, int tlen, int termByte) {
         if (tlen < 0 || n < 2 || n - 2 < tlen) { return -1; }
         if (tlen == 0) {
             int pos = 0;
             while (n - pos >= 2) {
-                int lt = NativeMemory.Find(xp, pos, 60, n - pos);
+                int lt = Buffer.IndexOf(xml, pos, n - pos, (byte)60);
                 if (lt < 0 || n - lt < 2) { return -1; }
                 if ((xml[lt + 1] & 255) == termByte) { return lt; }
                 pos = lt + 1;
@@ -25,7 +25,7 @@ public class XmlUtil {
         int pos = 1;
         int maxHit = n - tlen;
         while (pos < maxHit) {
-            int hit = NativeMemory.Find(xp, pos, (byte)t0, maxHit - pos);
+            int hit = Buffer.IndexOf(xml, pos, maxHit - pos, (byte)t0);
             if (hit < 0) { return -1; }
             if ((xml[hit - 1] & 255) == 60 && (xml[hit + tlen] & 255) == termByte) {
                 bool eq = true;
@@ -52,11 +52,11 @@ public class XmlUtil {
             && (s[pos + 8] & 255) == 91;
     }
 
-    private static int FindCloseTag(string xml, nint xp, int start, int limit, string tag, int tlen) {
+    private static int FindCloseTag(string xml, int start, int limit, string tag, int tlen) {
         if (start < 0 || tlen < 0 || limit - start < 3 || limit - start - 3 < tlen) { return -1; }
         int pos = start;
         while (limit - pos >= 3 + tlen) {
-            int lt = NativeMemory.Find(xp, pos, 60, limit - pos);
+            int lt = Buffer.IndexOf(xml, pos, limit - pos, (byte)60);
             if (lt < 0 || limit - lt < 3 + tlen) { return -1; }
             if (XmlUtil.StartsWithCdataOpen(xml, lt, limit)) {
                 int cEnd = XmlUtil.FindCdataEnd(xml, lt + 9, limit);
@@ -76,11 +76,11 @@ public class XmlUtil {
         return -1;
     }
 
-    internal static int FindCloseTagSlice(string xml, nint xp, int start, int limit, int nameStart, int nameLen) {
+    internal static int FindCloseTagSlice(string xml, int start, int limit, int nameStart, int nameLen) {
         if (start < 0 || nameLen < 0 || limit - start < 3 || limit - start - 3 < nameLen) { return -1; }
         int pos = start;
         while (limit - pos >= 3 + nameLen) {
-            int lt = NativeMemory.Find(xp, pos, 60, limit - pos);
+            int lt = Buffer.IndexOf(xml, pos, limit - pos, (byte)60);
             if (lt < 0 || limit - lt < 3 + nameLen) { return -1; }
             if (XmlUtil.StartsWithCdataOpen(xml, lt, limit)) {
                 int cEnd = XmlUtil.FindCdataEnd(xml, lt + 9, limit);
@@ -152,18 +152,17 @@ public class XmlUtil {
         int n = xml.Length;
         int tlen = tag.Length;
         if (n == 0) { return ""; }
-        nint xp = (nint)xml;
-        int start = XmlUtil.FindOpenTag(xml, xp, n, tag, tlen, 62);
+        int start = XmlUtil.FindOpenTag(xml, n, tag, tlen, 62);
         if (start < 0) {
-            start = XmlUtil.FindOpenTag(xml, xp, n, tag, tlen, 32);
+            start = XmlUtil.FindOpenTag(xml, n, tag, tlen, 32);
             if (start < 0) { return ""; }
-            int gt = NativeMemory.Find(xp, start + tlen + 2, 62, n - (start + tlen + 2));
+            int gt = Buffer.IndexOf(xml, start + tlen + 2, n - (start + tlen + 2), (byte)62);
             if (gt < 0) { return ""; }
             start = gt + 1;
         } else {
             start = start + tlen + 2;
         }
-        int end = XmlUtil.FindCloseTag(xml, xp, start, n, tag, tlen);
+        int end = XmlUtil.FindCloseTag(xml, start, n, tag, tlen);
         if (end < 0) { return ""; }
         return XmlUtil.StripCdataSlice(xml, start, end);
     }
@@ -178,7 +177,6 @@ public class XmlUtil {
         string safe = text == null ? "" : text;
         int tlen = safeTag.Length;
         int slen = safe.Length;
-        nint sp = (nint)safe;
         int hit = XmlUtil.FindCdataEnd(safe, 0, slen);
         if (hit < 0) {
             long totalL = (long)tlen * 2L + (long)slen + 17L;
@@ -187,18 +185,17 @@ public class XmlUtil {
             }
             int total = (int)totalL;
             byte[] buf = new byte[total];
-            nint bp = (nint)buf;
-            nint tp = (nint)safeTag;
             int di = 0;
             buf[di] = 60; di = di + 1;
-            if (tlen > 0) { NativeMemory.Copy(bp + (nint)di, tp, tlen); di = di + tlen; }
-            NativeMemory.Copy(bp + (nint)di, (nint)"><![CDATA[", 10); di = di + 10;
-            if (slen > 0) { NativeMemory.Copy(bp + (nint)di, sp, slen); di = di + slen; }
-            NativeMemory.Copy(bp + (nint)di, (nint)"]]></", 5); di = di + 5;
-            if (tlen > 0) { NativeMemory.Copy(bp + (nint)di, tp, tlen); di = di + tlen; }
+            if (tlen > 0) { Buffer.CopyString(safeTag, 0, buf, di, tlen); di = di + tlen; }
+            Buffer.CopyString("><![CDATA[", 0, buf, di, 10); di = di + 10;
+            if (slen > 0) { Buffer.CopyString(safe, 0, buf, di, slen); di = di + slen; }
+            Buffer.CopyString("]]></", 0, buf, di, 5); di = di + 5;
+            if (tlen > 0) { Buffer.CopyString(safeTag, 0, buf, di, tlen); di = di + tlen; }
             buf[di] = 62;
-            return NativeMemory.GetString(bp, 0, total);
+            return Buffer.GetString(buf, 0, total);
         }
+        nint sp = (nint)safe;
         long initCapL = (long)tlen * 2L + (long)slen + 32L;
         if (initCapL > 65536L) { initCapL = 65536L; }
         StringBuilder sb = new StringBuilder((int)initCapL);
@@ -226,17 +223,15 @@ public class XmlUtil {
         }
         int total = (int)totalL;
         byte[] buf = new byte[total];
-        nint bp = (nint)buf;
-        nint tp = (nint)safeTag;
         int di = 0;
         buf[di] = 60; di = di + 1;
-        if (tlen > 0) { NativeMemory.Copy(bp + (nint)di, tp, tlen); di = di + tlen; }
+        if (tlen > 0) { Buffer.CopyString(safeTag, 0, buf, di, tlen); di = di + tlen; }
         buf[di] = 62; di = di + 1;
-        if (elen > 0) { NativeMemory.Copy(bp + (nint)di, (nint)esc, elen); di = di + elen; }
+        if (elen > 0) { Buffer.CopyString(esc, 0, buf, di, elen); di = di + elen; }
         buf[di] = 60; buf[di + 1] = 47; di = di + 2;
-        if (tlen > 0) { NativeMemory.Copy(bp + (nint)di, tp, tlen); di = di + tlen; }
+        if (tlen > 0) { Buffer.CopyString(safeTag, 0, buf, di, tlen); di = di + tlen; }
         buf[di] = 62;
-        return NativeMemory.GetString(bp, 0, total);
+        return Buffer.GetString(buf, 0, total);
     }
 
     public static int IndexOf(string hay, string needle, int from) {

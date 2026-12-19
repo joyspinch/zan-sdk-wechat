@@ -109,7 +109,6 @@ public class WechatPayV2Request {
         }
         int totalLen = (int)totalLenL;
         byte[] buf = new byte[totalLen];
-        nint bp = (nint)buf;
         int di = 0;
         for (int i = 0; i < cnt; i = i + 1) {
             if (i > 0) { buf[di] = 38; di = di + 1; }
@@ -117,12 +116,12 @@ public class WechatPayV2Request {
             int klen = field.name.Length;
             int vlen = field.value.Length;
             if (klen > 0) {
-                NativeMemory.Copy(bp + (nint)di, (nint)field.name, klen);
+                Buffer.CopyString(field.name, 0, buf, di, klen);
                 di = di + klen;
             }
             buf[di] = 61; di = di + 1;
             if (vlen > 0) {
-                NativeMemory.Copy(bp + (nint)di, (nint)field.value, vlen);
+                Buffer.CopyString(field.value, 0, buf, di, vlen);
                 di = di + vlen;
             }
         }
@@ -130,9 +129,9 @@ public class WechatPayV2Request {
         buf[di] = 107; buf[di + 1] = 101; buf[di + 2] = 121; buf[di + 3] = 61;
         di = di + 4;
         if (mkLen > 0) {
-            NativeMemory.Copy(bp + (nint)di, (nint)merchantKey, mkLen);
+            Buffer.CopyString(merchantKey, 0, buf, di, mkLen);
         }
-        return NativeMemory.GetString(bp, 0, totalLen);
+        return Buffer.GetString(buf, 0, totalLen);
     }
 
     public string Sign(string merchantKey, string signType) {
@@ -229,8 +228,7 @@ public class WechatPayV2Request {
         }
         int totalLen = (int)totalLenL;
         byte[] buf = new byte[totalLen];
-        nint bp = (nint)buf;
-        NativeMemory.Copy(bp, (nint)"<xml>", 5);
+        Buffer.CopyString("<xml>", 0, buf, 0, 5);
         int di = 5;
         for (int i = 0; i < n; i = i + 1) {
             WechatPayV2Field f = this.fields[i];
@@ -238,52 +236,49 @@ public class WechatPayV2Request {
             string v = f.value == null ? "" : f.value;
             int klen = fname.Length;
             int vlen = v.Length;
-            nint kp = (nint)fname;
             buf[di] = 60; di = di + 1;
-            if (klen > 0) { NativeMemory.Copy(bp + (nint)di, kp, klen); di = di + klen; }
-            NativeMemory.Copy(bp + (nint)di, (nint)"><![CDATA[", 10); di = di + 10;
+            if (klen > 0) { Buffer.CopyString(fname, 0, buf, di, klen); di = di + klen; }
+            Buffer.CopyString("><![CDATA[", 0, buf, di, 10); di = di + 10;
             if (vlen > 0) {
                 if (firstCdataField < 0 || i < firstCdataField || vlen < 3) {
-                    NativeMemory.Copy(bp + (nint)di, (nint)v, vlen);
+                    Buffer.CopyString(v, 0, buf, di, vlen);
                     di = di + vlen;
                 } else {
-                    nint vp = (nint)v;
                     int from = 0;
                     int hit = XmlUtil.FindCdataEnd(v, 0, vlen);
                     while (hit >= 0) {
                         int seg = hit + 2 - from;
-                        if (seg > 0) { NativeMemory.Copy(bp + (nint)di, vp + (nint)from, seg); di = di + seg; }
-                        NativeMemory.Copy(bp + (nint)di, (nint)"]]><![CDATA[>", 13);
+                        if (seg > 0) { Buffer.CopyString(v, from, buf, di, seg); di = di + seg; }
+                        Buffer.CopyString("]]><![CDATA[>", 0, buf, di, 13);
                         di = di + 13;
                         from = hit + 3;
                         hit = XmlUtil.FindCdataEnd(v, from, vlen);
                     }
                     int tail = vlen - from;
-                    if (tail > 0) { NativeMemory.Copy(bp + (nint)di, vp + (nint)from, tail); di = di + tail; }
+                    if (tail > 0) { Buffer.CopyString(v, from, buf, di, tail); di = di + tail; }
                 }
             }
-            NativeMemory.Copy(bp + (nint)di, (nint)"]]></", 5); di = di + 5;
-            if (klen > 0) { NativeMemory.Copy(bp + (nint)di, kp, klen); di = di + klen; }
+            Buffer.CopyString("]]></", 0, buf, di, 5); di = di + 5;
+            if (klen > 0) { Buffer.CopyString(fname, 0, buf, di, klen); di = di + klen; }
             buf[di] = 62; di = di + 1;
         }
-        NativeMemory.Copy(bp + (nint)di, (nint)"</xml>", 6);
-        return NativeMemory.GetString(bp, 0, totalLen);
+        Buffer.CopyString("</xml>", 0, buf, di, 6);
+        return Buffer.GetString(buf, 0, totalLen);
     }
 
     public static WechatPayV2Request ParseXml(string xml) {
         WechatPayV2Request result = new WechatPayV2Request();
         if (xml == null || xml.Length == 0) { return result; }
         int xlen = xml.Length;
-        nint xp = (nint)xml;
         int pos = xml.IndexOf("<xml", 0);
         if (pos < 0) { return result; }
-        int rootGt = NativeMemory.Find(xp, pos + 4, 62, xlen - (pos + 4));
+        int rootGt = Buffer.IndexOf(xml, pos + 4, xlen - (pos + 4), (byte)62);
         if (rootGt < 0) { return result; }
         pos = rootGt + 1;
         int xmlEnd = xml.LastIndexOf("</xml>");
         if (xmlEnd < pos) { xmlEnd = xlen; }
         while (pos < xmlEnd) {
-            int open = NativeMemory.Find(xp, pos, 60, xmlEnd - pos);
+            int open = Buffer.IndexOf(xml, pos, xmlEnd - pos, (byte)60);
             if (open < 0 || open + 1 >= xmlEnd) { break; }
             int nextC = xml[open + 1] & 255;
             if (nextC == 47) { break; } // '</'
@@ -294,7 +289,7 @@ public class WechatPayV2Request {
                     pos = cEnd + 3;
                     continue;
                 }
-                int dEnd = NativeMemory.Find(xp, open + 2, 62, xmlEnd - (open + 2));
+                int dEnd = Buffer.IndexOf(xml, open + 2, xmlEnd - (open + 2), (byte)62);
                 if (dEnd < 0 || dEnd >= xmlEnd) { break; }
                 pos = dEnd + 1;
                 continue;
@@ -305,7 +300,7 @@ public class WechatPayV2Request {
                 pos = pEnd + 2;
                 continue;
             }
-            int gt = NativeMemory.Find(xp, open + 1, 62, xmlEnd - (open + 1));
+            int gt = Buffer.IndexOf(xml, open + 1, xmlEnd - (open + 1), (byte)62);
             if (gt < 0 || gt > xmlEnd) { break; }
             bool selfClosing = gt > open + 1 && (xml[gt - 1] & 255) == 47;
             int nameLimit = selfClosing ? gt - 1 : gt;
@@ -345,7 +340,7 @@ public class WechatPayV2Request {
                 pos = gt + 1;
                 continue;
             }
-            int end = XmlUtil.FindCloseTagSlice(xml, xp, gt + 1, xmlEnd, nameStart, nameLen);
+            int end = XmlUtil.FindCloseTagSlice(xml, gt + 1, xmlEnd, nameStart, nameLen);
             if (end < 0 || end > xmlEnd) {
                 pos = gt + 1;
                 continue;
