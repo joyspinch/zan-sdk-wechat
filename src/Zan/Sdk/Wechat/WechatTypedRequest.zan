@@ -6,6 +6,7 @@ namespace Zan.Sdk.Wechat;
 
 // 内部 JSON/query 累加器（按需延迟分配，供生成的类型化请求使用）。
 public class WechatTypedRequest {
+    private const int MaxJsonFragmentBytes = 2097152;
     JsonValue body;
     JsonValue query;
     JsonValue path;
@@ -84,7 +85,15 @@ public class WechatTypedRequest {
         return this;
     }
     public WechatTypedRequest BodyJson(string key, string json) {
-        if (json.Length > 0) { this.EnsureBody().Set(key, JsonValue.Parse(json)); }
+        if (json == null || json.Length == 0) { return this; }
+        if (json.Length > MaxJsonFragmentBytes) { throw new ArgumentException("WechatTypedRequest.BodyJson payload exceeds 2 MiB limit"); }
+        JsonValue parsed = null;
+        try {
+            parsed = JsonValue.Parse(json);
+        } catch (Exception _ex) {
+            throw new ArgumentException("WechatTypedRequest.BodyJson invalid JSON");
+        }
+        if (parsed != null) { this.EnsureBody().Set(key, parsed); }
         return this;
     }
 
@@ -127,7 +136,15 @@ public class WechatTypedRequest {
         return this;
     }
     public WechatTypedRequest QueryJson(string key, string json) {
-        if (json.Length > 0) { this.EnsureQuery().Set(key, JsonValue.Parse(json)); }
+        if (json == null || json.Length == 0) { return this; }
+        if (json.Length > MaxJsonFragmentBytes) { throw new ArgumentException("WechatTypedRequest.QueryJson payload exceeds 2 MiB limit"); }
+        JsonValue parsed = null;
+        try {
+            parsed = JsonValue.Parse(json);
+        } catch (Exception _ex) {
+            throw new ArgumentException("WechatTypedRequest.QueryJson invalid JSON");
+        }
+        if (parsed != null) { this.EnsureQuery().Set(key, parsed); }
         return this;
     }
 
