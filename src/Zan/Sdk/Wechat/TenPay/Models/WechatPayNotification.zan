@@ -29,7 +29,15 @@ public class WechatPayNotification {
     }
 
     public static WechatPayNotification Parse(string body) {
-        JsonValue root = JsonValue.Parse(body);
+        if (body == null || body.Length == 0 || body.Length > 1048576) {
+            throw new ArgumentException("微信支付通知为空或超过大小限制");
+        }
+        JsonValue root = null;
+        try {
+            root = JsonValue.Parse(body);
+        } catch (Exception _ex) {
+            throw new ArgumentException("微信支付通知 JSON 格式无效");
+        }
         if (root == null || !root.IsObject()) {
             throw new ArgumentException("微信支付通知不是 JSON 对象");
         }

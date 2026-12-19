@@ -383,7 +383,13 @@ public class WechatPayV3Client {
 
     // 装载 /v3/certificates 的 JSON 响应并返回新增/更新数量。
     public int LoadCertificatesResponse(string json) {
-        JsonValue root = JsonValue.Parse(json);
+        if (json == null || json.Length == 0 || json.Length > 2097152) { return 0; }
+        JsonValue root = null;
+        try {
+            root = JsonValue.Parse(json);
+        } catch (Exception _ex) {
+            return 0;
+        }
         if (root == null || !root.IsObject()) { return 0; }
         JsonValue data = root.Get("data");
         if (data == null || !data.IsArray()) { return 0; }
