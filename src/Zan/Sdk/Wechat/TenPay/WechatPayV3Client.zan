@@ -418,7 +418,13 @@ public class WechatPayV3Client {
 
     // 装载直接返回 public_key/public_key_id 的平台公钥 JSON。
     public int LoadPublicKeysResponse(string json) {
-        JsonValue root = JsonValue.Parse(json);
+        if (json == null || json.Length == 0 || json.Length > 2097152) { return 0; }
+        JsonValue root = null;
+        try {
+            root = JsonValue.Parse(json);
+        } catch (Exception _ex) {
+            return 0;
+        }
         if (root == null || !root.IsObject()) { return 0; }
         JsonValue data = root.Get("data");
         if (data == null) { return 0; }
