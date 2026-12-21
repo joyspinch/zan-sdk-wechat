@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.Operation;
 
 public class WechatWxOpenGetVersionListJsonResult {
     public List<WechatWxOpenClientVersionGroup> cvlist;
+    public string Raw;
 }

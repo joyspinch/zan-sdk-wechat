@@ -9,4 +9,5 @@ public class WechatOpenGetShowWxaItemJsonResult {
     public string appid;
     public string nickname;
     public string headimg;
+    public string Raw;
 }

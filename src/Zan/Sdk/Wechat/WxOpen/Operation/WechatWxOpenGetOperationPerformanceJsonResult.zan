@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.WxOpen.Operation;
 public class WechatWxOpenGetOperationPerformanceJsonResult {
     public string default_time_data;
     public string compare_time_data;
+    public string Raw;
 }

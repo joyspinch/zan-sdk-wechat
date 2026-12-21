@@ -7,4 +7,5 @@ public class WechatWxOpenJsCode2JsonResult {
     public string openid;
     public string session_key;
     public string unionid;
+    public string Raw;
 }

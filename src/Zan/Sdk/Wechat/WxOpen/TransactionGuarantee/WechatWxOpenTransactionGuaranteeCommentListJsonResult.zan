@@ -7,4 +7,5 @@ public class WechatWxOpenTransactionGuaranteeCommentListJsonResult {
     public int offset;
     public int total;
     public List<WechatWxOpenTransactionGuaranteeCommentItem> commentList;
+    public string Raw;
 }

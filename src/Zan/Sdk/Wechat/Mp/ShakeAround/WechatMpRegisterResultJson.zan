@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Mp.ShakeAround;
 
 public class WechatMpRegisterResultJson {
     public JsonValue data;
+    public string Raw;
 }

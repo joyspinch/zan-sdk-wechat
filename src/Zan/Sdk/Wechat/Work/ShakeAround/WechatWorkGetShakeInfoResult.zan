@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Work.ShakeAround;
 
 public class WechatWorkGetShakeInfoResult {
     public WechatWorkShakeInfoData data;
+    public string Raw;
 }

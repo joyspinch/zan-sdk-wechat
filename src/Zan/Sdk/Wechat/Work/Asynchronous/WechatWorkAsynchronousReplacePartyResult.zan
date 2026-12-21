@@ -10,4 +10,5 @@ public class WechatWorkAsynchronousReplacePartyResult {
     public int total;
     public int percentage;
     public int remaintime;
+    public string Raw;
 }

@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Work.CustomerAcquisition;
 
 public class WechatWorkCreateCustomerAcquisitionLinkResult {
     public WechatWorkCustomerAcquisitionLinkResult link;
+    public string Raw;
 }

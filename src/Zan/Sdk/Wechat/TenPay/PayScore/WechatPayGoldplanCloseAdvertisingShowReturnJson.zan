@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.TenPay.PayScore;
 public class WechatPayGoldplanCloseAdvertisingShowReturnJson {
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

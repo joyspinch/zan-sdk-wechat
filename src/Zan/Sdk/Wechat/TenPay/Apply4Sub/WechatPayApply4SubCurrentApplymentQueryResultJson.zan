@@ -13,4 +13,5 @@ public class WechatPayApply4SubCurrentApplymentQueryResultJson {
     public List<WechatPayApply4SubCurrentAuditDetail> audit_detail;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

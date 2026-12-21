@@ -7,4 +7,5 @@ public class WechatMpOpenIdResultJson {
     public int count;
     public WechatMpOpenIdResultJsonData data;
     public string next_openid;
+    public string Raw;
 }

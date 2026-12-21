@@ -1,6 +1,7 @@
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
+using Zan.Sdk.Wechat.Models.Open;
 using Zan.Sdk.Wechat.Open;
 
 namespace Zan.Sdk.Wechat.Open.Sec;
@@ -12,10 +13,10 @@ public class WechatOpenSecApi {
         this.client = client;
     }
 
-    public async WechatOpenSecApiWxaAuthResponse WxaAuthAsync(WechatOpenSecApiWxaAuthRequest request) {
-        if (request == null) { request = new WechatOpenSecApiWxaAuthRequest(); }
+    public async WechatOpenWxaAuthJsonResult WxaAuthAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/wxaauth", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenSecApiWxaAuthResponse result = Json.Deserialize<WechatOpenSecApiWxaAuthResponse>(raw.Data);
+        WechatOpenWxaAuthJsonResult result = Json.Deserialize<WechatOpenWxaAuthJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -24,22 +25,28 @@ public class WechatOpenSecApi {
         return await this.client.RequestAsync("POST", "/wxa/sec/wxaauth", query, jsonBody, WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenSecApiQueryAuthResponse QueryAuthAsync(WechatOpenSecApiQueryAuthRequest request) {
-        if (request == null) { request = new WechatOpenSecApiQueryAuthRequest(); }
+    public async WechatOpenQueryAuthJsonResult QueryAuthAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/queryauth", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenSecApiQueryAuthResponse result = Json.Deserialize<WechatOpenSecApiQueryAuthResponse>(raw.Data);
+        WechatOpenQueryAuthJsonResult result = Json.Deserialize<WechatOpenQueryAuthJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatOpenQueryAuthJsonResult QueryAuthAsync(string taskid) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("taskid", taskid);
+        return await this.QueryAuthAsync(req);
     }
 
     public async WechatResponse QueryAuthRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/sec/queryauth", query, jsonBody, WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenSecApiReauthResponse ReauthAsync(WechatOpenSecApiReauthRequest request) {
-        if (request == null) { request = new WechatOpenSecApiReauthRequest(); }
+    public async WechatOpenReauthJsonResult ReauthAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/reauth", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenSecApiReauthResponse result = Json.Deserialize<WechatOpenSecApiReauthResponse>(raw.Data);
+        WechatOpenReauthJsonResult result = Json.Deserialize<WechatOpenReauthJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -48,9 +55,9 @@ public class WechatOpenSecApi {
         return await this.client.RequestAsync("POST", "/wxa/sec/reauth", query, jsonBody, WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenSecApiAuthIdentityTreeResponse AuthIdentityTreeAsync() {
+    public async WechatOpenAuthIdentityTreeJsonResult AuthIdentityTreeAsync() {
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/authidentitytree", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenSecApiAuthIdentityTreeResponse result = Json.Deserialize<WechatOpenSecApiAuthIdentityTreeResponse>(raw.Data);
+        WechatOpenAuthIdentityTreeJsonResult result = Json.Deserialize<WechatOpenAuthIdentityTreeJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }

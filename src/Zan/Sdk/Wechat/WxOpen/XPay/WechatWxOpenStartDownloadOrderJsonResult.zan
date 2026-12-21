@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.XPay;
 
 public class WechatWxOpenStartDownloadOrderJsonResult {
     public string task_id;
+    public string Raw;
 }

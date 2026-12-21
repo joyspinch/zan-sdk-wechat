@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Mp.WiFi;
 
 public class WechatMpGetHomePageResult {
     public WechatMpGetHomePageData date;
+    public string Raw;
 }

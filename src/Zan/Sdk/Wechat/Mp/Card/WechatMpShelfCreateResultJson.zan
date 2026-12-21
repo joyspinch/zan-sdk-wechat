@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Mp.Card;
 public class WechatMpShelfCreateResultJson {
     public string url;
     public int page_id;
+    public string Raw;
 }

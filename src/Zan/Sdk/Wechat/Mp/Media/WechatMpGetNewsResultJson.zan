@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Mp.Media;
 
 public class WechatMpGetNewsResultJson {
     public List<WechatMpForeverNewsItem> news_item;
+    public string Raw;
 }

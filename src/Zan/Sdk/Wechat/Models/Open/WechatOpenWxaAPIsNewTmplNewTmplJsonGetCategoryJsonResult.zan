@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Models.Open;
 
 public class WechatOpenWxaAPIsNewTmplNewTmplJsonGetCategoryJsonResult {
     public List<WechatOpenGetCategoryJsonResulttData> data;
+    public string Raw;
 }

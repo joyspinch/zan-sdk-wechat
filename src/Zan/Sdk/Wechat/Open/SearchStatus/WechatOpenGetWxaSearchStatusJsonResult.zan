@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Open.SearchStatus;
 
 public class WechatOpenGetWxaSearchStatusJsonResult {
     public int status;
+    public string Raw;
 }

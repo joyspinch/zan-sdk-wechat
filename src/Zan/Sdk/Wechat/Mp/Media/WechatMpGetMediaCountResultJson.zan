@@ -7,4 +7,5 @@ public class WechatMpGetMediaCountResultJson {
     public int video_count;
     public int image_count;
     public int news_count;
+    public string Raw;
 }

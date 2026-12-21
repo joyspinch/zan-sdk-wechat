@@ -10,4 +10,5 @@ public class WechatOpenOAuthAccessTokenResult {
     public string scope;
     public string unionid;
     public int is_snapshotuser;
+    public string Raw;
 }

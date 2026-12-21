@@ -15,4 +15,5 @@ public class WechatMpDrivingLicenseJsonResult {
     public string valid_from;
     public string valid_to;
     public string official_seal;
+    public string Raw;
 }

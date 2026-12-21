@@ -7,4 +7,5 @@ public class WechatMpUploadTemporaryMediaResult {
     public string media_id;
     public string thumb_media_id;
     public long created_at;
+    public string Raw;
 }

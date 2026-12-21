@@ -12,12 +12,19 @@ public class WechatWxOpenStudentApi {
         this.client = client;
     }
 
-    public async WechatWxOpenStudentApiQuickCheckStudentIdentityResponse QuickCheckStudentIdentityAsync(WechatWxOpenStudentApiQuickCheckStudentIdentityRequest request) {
-        if (request == null) { request = new WechatWxOpenStudentApiQuickCheckStudentIdentityRequest(); }
+    public async WechatWxOpenQuickCheckStudentIdentityJsonResult QuickCheckStudentIdentityAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/intp/quickcheckstudentidentity", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenStudentApiQuickCheckStudentIdentityResponse result = Json.Deserialize<WechatWxOpenStudentApiQuickCheckStudentIdentityResponse>(raw.Data);
+        WechatWxOpenQuickCheckStudentIdentityJsonResult result = Json.Deserialize<WechatWxOpenQuickCheckStudentIdentityJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenQuickCheckStudentIdentityJsonResult QuickCheckStudentIdentityAsync(string openid, string wxStudentcheckCode) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("openid", openid);
+        req.BodyString("wx_studentcheck_code", wxStudentcheckCode);
+        return await this.QuickCheckStudentIdentityAsync(req);
     }
 
     public async WechatResponse QuickCheckStudentIdentityRawAsync(string query, string jsonBody) {

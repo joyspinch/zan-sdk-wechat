@@ -11,4 +11,5 @@ public class WechatWorkGetWorkBenchTemplateJsonResult {
     public WechatWorkWorkBenchListModel list;
     public WechatWorkWorkBenchWebViewModel webview;
     public bool replace_useer_data;
+    public string Raw;
 }

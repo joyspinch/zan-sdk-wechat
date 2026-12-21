@@ -20,4 +20,5 @@ public class WechatPayEcommerceRefundResultJson {
     public string funds_account;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

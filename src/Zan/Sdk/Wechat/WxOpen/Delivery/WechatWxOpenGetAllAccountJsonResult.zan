@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.WxOpen.Delivery;
 public class WechatWxOpenGetAllAccountJsonResult {
     public int count;
     public List<WechatWxOpenGetAllAccountList> list;
+    public string Raw;
 }

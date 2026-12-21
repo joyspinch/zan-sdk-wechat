@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Work.MailList;
 
 public class WechatWorkGetDepartmentListResult {
     public List<WechatWorkDepartmentList> department;
+    public string Raw;
 }

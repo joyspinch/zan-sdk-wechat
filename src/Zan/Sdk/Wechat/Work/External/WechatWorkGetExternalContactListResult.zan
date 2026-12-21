@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Work.External;
 
 public class WechatWorkGetExternalContactListResult {
     public List<string> external_userid;
+    public string Raw;
 }

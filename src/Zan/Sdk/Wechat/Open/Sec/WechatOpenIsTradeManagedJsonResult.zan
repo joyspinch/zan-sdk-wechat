@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Open.Sec;
 
 public class WechatOpenIsTradeManagedJsonResult {
     public bool is_trade_managed;
+    public string Raw;
 }

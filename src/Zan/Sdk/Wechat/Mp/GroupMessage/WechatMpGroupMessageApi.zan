@@ -11,10 +11,10 @@ public class WechatMpGroupMessageApi {
         this.client = client;
     }
 
-    public async WechatMpGroupMessageApiSendGroupMessageByGroupIdResponse SendGroupMessageByGroupIdAsync(WechatMpGroupMessageApiSendGroupMessageByGroupIdRequest request) {
-        if (request == null) { request = new WechatMpGroupMessageApiSendGroupMessageByGroupIdRequest(); }
+    public async WechatMpSendResult SendGroupMessageByGroupIdAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/mass/sendall", request.QueryText(), request.JsonBody());
-        WechatMpGroupMessageApiSendGroupMessageByGroupIdResponse result = Json.Deserialize<WechatMpGroupMessageApiSendGroupMessageByGroupIdResponse>(raw.Data);
+        WechatMpSendResult result = Json.Deserialize<WechatMpSendResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -23,10 +23,10 @@ public class WechatMpGroupMessageApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/message/mass/sendall", query, jsonBody);
     }
 
-    public async WechatMpGroupMessageApiSendGroupMessageByTagIdResponse SendGroupMessageByTagIdAsync(WechatMpGroupMessageApiSendGroupMessageByTagIdRequest request) {
-        if (request == null) { request = new WechatMpGroupMessageApiSendGroupMessageByTagIdRequest(); }
+    public async WechatMpSendResult SendGroupMessageByTagIdAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/mass/sendall", request.QueryText(), request.JsonBody());
-        WechatMpGroupMessageApiSendGroupMessageByTagIdResponse result = Json.Deserialize<WechatMpGroupMessageApiSendGroupMessageByTagIdResponse>(raw.Data);
+        WechatMpSendResult result = Json.Deserialize<WechatMpSendResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -35,22 +35,31 @@ public class WechatMpGroupMessageApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/message/mass/sendall", query, jsonBody);
     }
 
-    public async WechatMpGroupMessageApiSendGroupMessageByOpenIdResponse SendGroupMessageByOpenIdAsync(WechatMpGroupMessageApiSendGroupMessageByOpenIdRequest request) {
-        if (request == null) { request = new WechatMpGroupMessageApiSendGroupMessageByOpenIdRequest(); }
+    public async WechatMpSendResult SendGroupMessageByOpenIdAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/mass/send", request.QueryText(), request.JsonBody());
-        WechatMpGroupMessageApiSendGroupMessageByOpenIdResponse result = Json.Deserialize<WechatMpGroupMessageApiSendGroupMessageByOpenIdResponse>(raw.Data);
+        WechatMpSendResult result = Json.Deserialize<WechatMpSendResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpSendResult SendGroupMessageByOpenIdAsync(int type, string valueVal, string clientmsgid, List<string> openIds) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyInt("type", type);
+        req.BodyString("value", valueVal);
+        req.BodyString("clientmsgid", clientmsgid);
+        req.BodyStrings("openIds", openIds);
+        return await this.SendGroupMessageByOpenIdAsync(req);
     }
 
     public async WechatResponse SendGroupMessageByOpenIdRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/message/mass/send", query, jsonBody);
     }
 
-    public async WechatMpGroupMessageApiSendVideoGroupMessageByOpenIdResponse SendVideoGroupMessageByOpenIdAsync(WechatMpGroupMessageApiSendVideoGroupMessageByOpenIdRequest request) {
-        if (request == null) { request = new WechatMpGroupMessageApiSendVideoGroupMessageByOpenIdRequest(); }
+    public async WechatMpSendResult SendVideoGroupMessageByOpenIdAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/mass/send", request.QueryText(), request.JsonBody());
-        WechatMpGroupMessageApiSendVideoGroupMessageByOpenIdResponse result = Json.Deserialize<WechatMpGroupMessageApiSendVideoGroupMessageByOpenIdResponse>(raw.Data);
+        WechatMpSendResult result = Json.Deserialize<WechatMpSendResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -59,34 +68,48 @@ public class WechatMpGroupMessageApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/message/mass/send", query, jsonBody);
     }
 
-    public async WechatMpGroupMessageApiDeleteSendMessageResponse DeleteSendMessageAsync(WechatMpGroupMessageApiDeleteSendMessageRequest request) {
-        if (request == null) { request = new WechatMpGroupMessageApiDeleteSendMessageRequest(); }
+    public async WechatResponse DeleteSendMessageAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/mass/delete", request.QueryText(), request.JsonBody());
-        WechatMpGroupMessageApiDeleteSendMessageResponse result = Json.Deserialize<WechatMpGroupMessageApiDeleteSendMessageResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse DeleteSendMessageAsync(string msgId, int articleIdx) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("msg_id", msgId);
+        req.BodyInt("article_idx", articleIdx);
+        return await this.DeleteSendMessageAsync(req);
     }
 
     public async WechatResponse DeleteSendMessageRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/message/mass/delete", query, jsonBody);
     }
 
-    public async WechatMpGroupMessageApiSendGroupMessagePreviewResponse SendGroupMessagePreviewAsync(WechatMpGroupMessageApiSendGroupMessagePreviewRequest request) {
-        if (request == null) { request = new WechatMpGroupMessageApiSendGroupMessagePreviewRequest(); }
+    public async WechatMpSendResult SendGroupMessagePreviewAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/mass/preview", request.QueryText(), request.JsonBody());
-        WechatMpGroupMessageApiSendGroupMessagePreviewResponse result = Json.Deserialize<WechatMpGroupMessageApiSendGroupMessagePreviewResponse>(raw.Data);
+        WechatMpSendResult result = Json.Deserialize<WechatMpSendResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpSendResult SendGroupMessagePreviewAsync(int type, string valueVal, string openId, string wxName) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyInt("type", type);
+        req.BodyString("value", valueVal);
+        req.BodyString("openId", openId);
+        req.BodyString("wxName", wxName);
+        return await this.SendGroupMessagePreviewAsync(req);
     }
 
     public async WechatResponse SendGroupMessagePreviewRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/message/mass/preview", query, jsonBody);
     }
 
-    public async WechatMpGroupMessageApiWxCardGroupMessagePreviewResponse WxCardGroupMessagePreviewAsync(WechatMpGroupMessageApiWxCardGroupMessagePreviewRequest request) {
-        if (request == null) { request = new WechatMpGroupMessageApiWxCardGroupMessagePreviewRequest(); }
+    public async WechatMpSendResult WxCardGroupMessagePreviewAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/mass/preview", request.QueryText(), request.JsonBody());
-        WechatMpGroupMessageApiWxCardGroupMessagePreviewResponse result = Json.Deserialize<WechatMpGroupMessageApiWxCardGroupMessagePreviewResponse>(raw.Data);
+        WechatMpSendResult result = Json.Deserialize<WechatMpSendResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -95,33 +118,47 @@ public class WechatMpGroupMessageApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/message/mass/preview", query, jsonBody);
     }
 
-    public async WechatMpGroupMessageApiGetGroupMessageResultResponse GetGroupMessageResultAsync(WechatMpGroupMessageApiGetGroupMessageResultRequest request) {
-        if (request == null) { request = new WechatMpGroupMessageApiGetGroupMessageResultRequest(); }
+    public async WechatMpGetSendResult GetGroupMessageResultAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/mass/get", request.QueryText(), request.JsonBody());
-        WechatMpGroupMessageApiGetGroupMessageResultResponse result = Json.Deserialize<WechatMpGroupMessageApiGetGroupMessageResultResponse>(raw.Data);
+        WechatMpGetSendResult result = Json.Deserialize<WechatMpGetSendResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpGetSendResult GetGroupMessageResultAsync(string msgId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("msg_id", msgId);
+        return await this.GetGroupMessageResultAsync(req);
     }
 
     public async WechatResponse GetGroupMessageResultRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/message/mass/get", query, jsonBody);
     }
 
-    public async WechatMpGroupMessageApiGetVideoMediaIdResultResponse GetVideoMediaIdResultAsync(WechatMpGroupMessageApiGetVideoMediaIdResultRequest request) {
-        if (request == null) { request = new WechatMpGroupMessageApiGetVideoMediaIdResultRequest(); }
+    public async WechatMpVideoMediaIdResult GetVideoMediaIdResultAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/media/uploadvideo", request.QueryText(), request.JsonBody());
-        WechatMpGroupMessageApiGetVideoMediaIdResultResponse result = Json.Deserialize<WechatMpGroupMessageApiGetVideoMediaIdResultResponse>(raw.Data);
+        WechatMpVideoMediaIdResult result = Json.Deserialize<WechatMpVideoMediaIdResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpVideoMediaIdResult GetVideoMediaIdResultAsync(string mediaId, string title, string description) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("media_id", mediaId);
+        req.BodyString("title", title);
+        req.BodyString("description", description);
+        return await this.GetVideoMediaIdResultAsync(req);
     }
 
     public async WechatResponse GetVideoMediaIdResultRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/media/uploadvideo", query, jsonBody);
     }
 
-    public async WechatMpGroupMessageApiGetSendSpeedResponse GetSendSpeedAsync() {
+    public async WechatMpGetSpeedResult GetSendSpeedAsync() {
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/mass/speed/get", "", "");
-        WechatMpGroupMessageApiGetSendSpeedResponse result = Json.Deserialize<WechatMpGroupMessageApiGetSendSpeedResponse>(raw.Data);
+        WechatMpGetSpeedResult result = Json.Deserialize<WechatMpGetSpeedResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -130,12 +167,16 @@ public class WechatMpGroupMessageApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/message/mass/speed/get", query, jsonBody);
     }
 
-    public async WechatMpGroupMessageApiSetSendSpeedResponse SetSendSpeedAsync(WechatMpGroupMessageApiSetSendSpeedRequest request) {
-        if (request == null) { request = new WechatMpGroupMessageApiSetSendSpeedRequest(); }
+    public async WechatResponse SetSendSpeedAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/mass/speed/set", request.QueryText(), request.JsonBody());
-        WechatMpGroupMessageApiSetSendSpeedResponse result = Json.Deserialize<WechatMpGroupMessageApiSetSendSpeedResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse SetSendSpeedAsync(int speed) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyInt("speed", speed);
+        return await this.SetSendSpeedAsync(req);
     }
 
     public async WechatResponse SetSendSpeedRawAsync(string query, string jsonBody) {

@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Mp.ShakeAround;
 
 public class WechatMpSetPrizeBucketResultJson {
     public List<WechatMpSetPrizeBucketRepeatTicketList> repeat_ticket_list;
+    public string Raw;
 }

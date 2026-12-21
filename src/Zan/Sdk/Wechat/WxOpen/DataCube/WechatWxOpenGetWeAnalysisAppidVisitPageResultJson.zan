@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.DataCube;
 public class WechatWxOpenGetWeAnalysisAppidVisitPageResultJson {
     public string ref_date;
     public List<WechatWxOpenGetWeAnalysisAppidVisitPageResultJsonList> list;
+    public string Raw;
 }

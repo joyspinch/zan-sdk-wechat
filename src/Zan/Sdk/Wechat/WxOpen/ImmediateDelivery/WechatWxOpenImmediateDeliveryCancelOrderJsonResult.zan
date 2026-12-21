@@ -8,4 +8,5 @@ public class WechatWxOpenImmediateDeliveryCancelOrderJsonResult {
     public string desc;
     public int resultcode;
     public string resultmsg;
+    public string Raw;
 }

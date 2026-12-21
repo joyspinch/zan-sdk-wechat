@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.WxOpen.Template;
 public class WechatWxOpenLibraryListJsonResult {
     public List<WechatWxOpenLibraryListJsonResultList> list;
     public int total_count;
+    public string Raw;
 }

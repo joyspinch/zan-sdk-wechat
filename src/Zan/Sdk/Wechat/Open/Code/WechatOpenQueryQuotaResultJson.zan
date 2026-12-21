@@ -8,4 +8,5 @@ public class WechatOpenQueryQuotaResultJson {
     public int limit;
     public int speedup_rest;
     public int speedup_limit;
+    public string Raw;
 }

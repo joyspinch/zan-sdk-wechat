@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Work.ThirdPartyAuth;
 public class WechatWorkGetSuiteTokenResult {
     public string suite_access_token;
     public int expires_in;
+    public string Raw;
 }

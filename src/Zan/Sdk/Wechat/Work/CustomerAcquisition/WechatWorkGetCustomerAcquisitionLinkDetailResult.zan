@@ -6,4 +6,5 @@ public class WechatWorkGetCustomerAcquisitionLinkDetailResult {
     public WechatWorkCustomerAcquisitionLinkInfo link;
     public WechatWorkCustomerAcquisitionRange range;
     public WechatWorkCustomerAcquisitionPriority priority_option;
+    public string Raw;
 }

@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Open.Wxa;
 public class WechatOpenGetWxaMpLinkForShowJsonRsult {
     public int total_num;
     public List<WechatOpenBizInfo> biz_info_list;
+    public string Raw;
 }

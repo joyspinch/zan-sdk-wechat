@@ -6,4 +6,5 @@ public class WechatWxOpenTransactionGuaranteeComplaintDetailJsonResult {
     public WechatWxOpenTransactionGuaranteeComplaintOrder complaintOrder;
     public List<WechatWxOpenTransactionGuaranteeComplaintProgressItem> item;
     public WechatWxOpenTransactionGuaranteeReturnBill returnBill;
+    public string Raw;
 }

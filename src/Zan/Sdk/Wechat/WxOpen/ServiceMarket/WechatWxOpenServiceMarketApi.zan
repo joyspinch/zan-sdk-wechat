@@ -12,24 +12,36 @@ public class WechatWxOpenServiceMarketApi {
         this.client = client;
     }
 
-    public async WechatWxOpenServiceMarketApiInvokeServiceResponse InvokeServiceAsync(WechatWxOpenServiceMarketApiInvokeServiceRequest request) {
-        if (request == null) { request = new WechatWxOpenServiceMarketApiInvokeServiceRequest(); }
+    public async WechatWxOpenServiceMarketInvokeJsonResult InvokeServiceAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/servicemarket", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenServiceMarketApiInvokeServiceResponse result = Json.Deserialize<WechatWxOpenServiceMarketApiInvokeServiceResponse>(raw.Data);
+        WechatWxOpenServiceMarketInvokeJsonResult result = Json.Deserialize<WechatWxOpenServiceMarketInvokeJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenServiceMarketInvokeJsonResult InvokeServiceAsync(JsonValue requestVal) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyValue("request", requestVal);
+        return await this.InvokeServiceAsync(req);
     }
 
     public async WechatResponse InvokeServiceRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/servicemarket", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenServiceMarketApiRetrieveResultResponse RetrieveResultAsync(WechatWxOpenServiceMarketApiRetrieveResultRequest request) {
-        if (request == null) { request = new WechatWxOpenServiceMarketApiRetrieveResultRequest(); }
+    public async WechatWxOpenServiceMarketInvokeJsonResult RetrieveResultAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/servicemarketretrieve", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenServiceMarketApiRetrieveResultResponse result = Json.Deserialize<WechatWxOpenServiceMarketApiRetrieveResultResponse>(raw.Data);
+        WechatWxOpenServiceMarketInvokeJsonResult result = Json.Deserialize<WechatWxOpenServiceMarketInvokeJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenServiceMarketInvokeJsonResult RetrieveResultAsync(string requestId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("request_id", requestId);
+        return await this.RetrieveResultAsync(req);
     }
 
     public async WechatResponse RetrieveResultRawAsync(string query, string jsonBody) {

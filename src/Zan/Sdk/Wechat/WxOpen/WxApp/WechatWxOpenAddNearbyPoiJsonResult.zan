@@ -7,4 +7,5 @@ public class WechatWxOpenAddNearbyPoiJsonResult {
     public string audit_id;
     public string poi_id;
     public string related_credential;
+    public string Raw;
 }

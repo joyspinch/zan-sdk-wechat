@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Mp.Invoice;
 
 public class WechatMpGetContactResultJson {
     public WechatMpContact contact;
+    public string Raw;
 }

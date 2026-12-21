@@ -7,4 +7,5 @@ public class WechatWorkListAppShareInfoResult {
     public int ending;
     public string next_cursor;
     public List<WechatWorkListAppShareInfoResultCorpList> corp_list;
+    public string Raw;
 }

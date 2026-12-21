@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.XPay;
 
 public class WechatWxOpenCreateFundsBillJsonResult {
     public string bill_id;
+    public string Raw;
 }

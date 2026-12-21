@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Work.MailList;
 public class WechatWorkGetTagMemberResult {
     public List<WechatWorkTagUserList> userlist;
     public List<long> partylist;
+    public string Raw;
 }

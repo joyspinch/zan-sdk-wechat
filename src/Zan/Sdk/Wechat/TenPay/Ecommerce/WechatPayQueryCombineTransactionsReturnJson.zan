@@ -13,4 +13,5 @@ public class WechatPayQueryCombineTransactionsReturnJson {
     public JsonValue combine_payer_info;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

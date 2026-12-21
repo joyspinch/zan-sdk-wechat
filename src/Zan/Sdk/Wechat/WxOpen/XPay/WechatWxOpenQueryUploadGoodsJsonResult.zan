@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.WxOpen.XPay;
 public class WechatWxOpenQueryUploadGoodsJsonResult {
     public List<WechatWxOpenQueryUploadGoodsItem> upload_item;
     public int status;
+    public string Raw;
 }

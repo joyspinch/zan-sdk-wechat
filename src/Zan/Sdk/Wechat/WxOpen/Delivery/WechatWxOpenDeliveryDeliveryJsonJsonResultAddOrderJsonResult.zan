@@ -9,4 +9,5 @@ public class WechatWxOpenDeliveryDeliveryJsonJsonResultAddOrderJsonResult {
     public int delivery_sesultcode;
     public string delivery_resultmsg;
     public List<WechatWxOpenWayBillDataModel> waybill_data;
+    public string Raw;
 }

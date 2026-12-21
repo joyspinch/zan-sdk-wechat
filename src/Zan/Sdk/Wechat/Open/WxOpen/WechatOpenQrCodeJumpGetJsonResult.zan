@@ -9,4 +9,5 @@ public class WechatOpenQrCodeJumpGetJsonResult {
     public int list_size;
     public int qrcodejump_pub_quota;
     public int total_count;
+    public string Raw;
 }

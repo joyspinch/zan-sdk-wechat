@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.Delivery;
 
 public class WechatWxOpenGetQuotaJsonResult {
     public int quota_num;
+    public string Raw;
 }

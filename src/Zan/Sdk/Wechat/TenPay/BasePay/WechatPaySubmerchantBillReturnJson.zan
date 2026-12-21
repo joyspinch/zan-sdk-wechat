@@ -9,4 +9,5 @@ public class WechatPaySubmerchantBillReturnJson {
     public List<WechatPaySubmerchantBillDownloadItem> download_bill_list;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

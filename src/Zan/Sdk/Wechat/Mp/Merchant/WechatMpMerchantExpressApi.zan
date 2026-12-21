@@ -11,57 +11,78 @@ public class WechatMpMerchantExpressApi {
         this.client = client;
     }
 
-    public async WechatMpMerchantExpressApiAddExpressResponse AddExpressAsync(WechatMpMerchantExpressApiAddExpressRequest request) {
-        if (request == null) { request = new WechatMpMerchantExpressApiAddExpressRequest(); }
+    public async WechatMpAddExpressResult AddExpressAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/express/add", request.QueryText(), request.JsonBody());
-        WechatMpMerchantExpressApiAddExpressResponse result = Json.Deserialize<WechatMpMerchantExpressApiAddExpressResponse>(raw.Data);
+        WechatMpAddExpressResult result = Json.Deserialize<WechatMpAddExpressResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpAddExpressResult AddExpressAsync(string deliveryTemplate) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("delivery_template", deliveryTemplate);
+        return await this.AddExpressAsync(req);
     }
 
     public async WechatResponse AddExpressRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/merchant/express/add", query, jsonBody);
     }
 
-    public async WechatMpMerchantExpressApiDeleteExpressResponse DeleteExpressAsync(WechatMpMerchantExpressApiDeleteExpressRequest request) {
-        if (request == null) { request = new WechatMpMerchantExpressApiDeleteExpressRequest(); }
+    public async WechatResponse DeleteExpressAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/express/del", request.QueryText(), request.JsonBody());
-        WechatMpMerchantExpressApiDeleteExpressResponse result = Json.Deserialize<WechatMpMerchantExpressApiDeleteExpressResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse DeleteExpressAsync(int templateId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyInt("template_id", templateId);
+        return await this.DeleteExpressAsync(req);
     }
 
     public async WechatResponse DeleteExpressRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/merchant/express/del", query, jsonBody);
     }
 
-    public async WechatMpMerchantExpressApiUpDateExpressResponse UpDateExpressAsync(WechatMpMerchantExpressApiUpDateExpressRequest request) {
-        if (request == null) { request = new WechatMpMerchantExpressApiUpDateExpressRequest(); }
+    public async WechatResponse UpDateExpressAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/express/update", request.QueryText(), request.JsonBody());
-        WechatMpMerchantExpressApiUpDateExpressResponse result = Json.Deserialize<WechatMpMerchantExpressApiUpDateExpressResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse UpDateExpressAsync(int templateId, string deliveryTemplate) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyInt("template_id", templateId);
+        req.BodyString("delivery_template", deliveryTemplate);
+        return await this.UpDateExpressAsync(req);
     }
 
     public async WechatResponse UpDateExpressRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/merchant/express/update", query, jsonBody);
     }
 
-    public async WechatMpMerchantExpressApiGetByIdExpressResponse GetByIdExpressAsync(WechatMpMerchantExpressApiGetByIdExpressRequest request) {
-        if (request == null) { request = new WechatMpMerchantExpressApiGetByIdExpressRequest(); }
+    public async WechatMpGetByIdExpressResult GetByIdExpressAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/express/getbyid", request.QueryText(), request.JsonBody());
-        WechatMpMerchantExpressApiGetByIdExpressResponse result = Json.Deserialize<WechatMpMerchantExpressApiGetByIdExpressResponse>(raw.Data);
+        WechatMpGetByIdExpressResult result = Json.Deserialize<WechatMpGetByIdExpressResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpGetByIdExpressResult GetByIdExpressAsync(int templateId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyInt("template_id", templateId);
+        return await this.GetByIdExpressAsync(req);
     }
 
     public async WechatResponse GetByIdExpressRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/merchant/express/getbyid", query, jsonBody);
     }
 
-    public async WechatMpMerchantExpressApiGetAllExpressResponse GetAllExpressAsync() {
+    public async WechatMpGetAllExpressResult GetAllExpressAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/merchant/express/getall", "", "");
-        WechatMpMerchantExpressApiGetAllExpressResponse result = Json.Deserialize<WechatMpMerchantExpressApiGetAllExpressResponse>(raw.Data);
+        WechatMpGetAllExpressResult result = Json.Deserialize<WechatMpGetAllExpressResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }

@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.Novel;
 
 public class WechatWxOpenNovelGetBookJsonResult {
     public WechatWxOpenNovelBookInfo book;
+    public string Raw;
 }

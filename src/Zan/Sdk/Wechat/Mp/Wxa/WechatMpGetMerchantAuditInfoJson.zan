@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Mp.Wxa;
 
 public class WechatMpGetMerchantAuditInfoJson {
     public WechatMpMerchantAuditInfo data;
+    public string Raw;
 }

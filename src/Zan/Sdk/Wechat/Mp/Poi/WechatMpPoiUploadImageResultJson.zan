@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Mp.Poi;
 
 public class WechatMpPoiUploadImageResultJson {
     public string url;
+    public string Raw;
 }

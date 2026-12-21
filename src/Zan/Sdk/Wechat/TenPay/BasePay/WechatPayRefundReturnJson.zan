@@ -19,4 +19,5 @@ public class WechatPayRefundReturnJson {
     public List<WechatPayBasePayReturnJsonRefundReturnJsonPromotionDetail> promotion_detail;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

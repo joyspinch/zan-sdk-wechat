@@ -12,36 +12,47 @@ public class WechatWxOpenMessageUpdatableMessageApi {
         this.client = client;
     }
 
-    public async WechatWxOpenMessageUpdatableMessageApiCreateActivityIdResponse CreateActivityIdAsync(WechatWxOpenMessageUpdatableMessageApiCreateActivityIdRequest request) {
-        if (request == null) { request = new WechatWxOpenMessageUpdatableMessageApiCreateActivityIdRequest(); }
+    public async WechatWxOpenCreateActivityIdJsonResult CreateActivityIdAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/message/wxopen/activityid/create", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWxOpenMessageUpdatableMessageApiCreateActivityIdResponse result = Json.Deserialize<WechatWxOpenMessageUpdatableMessageApiCreateActivityIdResponse>(raw.Data);
+        WechatWxOpenCreateActivityIdJsonResult result = Json.Deserialize<WechatWxOpenCreateActivityIdJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenCreateActivityIdJsonResult CreateActivityIdAsync(string unionId, string openId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("unionId", unionId);
+        req.QueryString("openId", openId);
+        return await this.CreateActivityIdAsync(req);
     }
 
     public async WechatResponse CreateActivityIdRawAsync(string query) {
         return await this.client.RequestAsync("GET", "/cgi-bin/message/wxopen/activityid/create", query, "", WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenMessageUpdatableMessageApiSetUpdatableMessageResponse SetUpdatableMessageAsync(WechatWxOpenMessageUpdatableMessageApiSetUpdatableMessageRequest request) {
-        if (request == null) { request = new WechatWxOpenMessageUpdatableMessageApiSetUpdatableMessageRequest(); }
+    public async WechatResponse SetUpdatableMessageAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/wxopen/updatablemsg/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenMessageUpdatableMessageApiSetUpdatableMessageResponse result = Json.Deserialize<WechatWxOpenMessageUpdatableMessageApiSetUpdatableMessageResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse SetUpdatableMessageAsync(List<WechatWxOpenUpdatableMessageParameter> parameterList, string activityId, int targetState) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyJson("parameter_list", Json.Serialize<List<WechatWxOpenUpdatableMessageParameter>>(parameterList));
+        req.BodyString("activityId", activityId);
+        req.BodyInt("targetState", targetState);
+        return await this.SetUpdatableMessageAsync(req);
     }
 
     public async WechatResponse SetUpdatableMessageRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/message/wxopen/updatablemsg/send", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenMessageUpdatableMessageApiSetChatToolMessageResponse SetChatToolMessageAsync(WechatWxOpenMessageUpdatableMessageApiSetChatToolMessageRequest request) {
-        if (request == null) { request = new WechatWxOpenMessageUpdatableMessageApiSetChatToolMessageRequest(); }
+    public async WechatResponse SetChatToolMessageAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/wxopen/chattoolmsg/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenMessageUpdatableMessageApiSetChatToolMessageResponse result = Json.Deserialize<WechatWxOpenMessageUpdatableMessageApiSetChatToolMessageResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
     }
 
     public async WechatResponse SetChatToolMessageRawAsync(string query, string jsonBody) {

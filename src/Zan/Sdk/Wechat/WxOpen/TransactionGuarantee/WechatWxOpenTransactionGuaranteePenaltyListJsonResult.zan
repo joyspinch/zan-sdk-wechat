@@ -6,4 +6,5 @@ public class WechatWxOpenTransactionGuaranteePenaltyListJsonResult {
     public List<WechatWxOpenTransactionGuaranteePenaltyRecord> appealList;
     public int currentScore;
     public int totalNum;
+    public string Raw;
 }

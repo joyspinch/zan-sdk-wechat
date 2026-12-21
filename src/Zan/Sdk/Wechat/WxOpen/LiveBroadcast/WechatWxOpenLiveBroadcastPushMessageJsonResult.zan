@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.LiveBroadcast;
 
 public class WechatWxOpenLiveBroadcastPushMessageJsonResult {
     public string message_id;
+    public string Raw;
 }

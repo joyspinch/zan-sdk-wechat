@@ -12,21 +12,28 @@ public class WechatWxOpenTransactionGuaranteeApi {
         this.client = client;
     }
 
-    public async WechatWxOpenTransactionGuaranteeApiGetPenaltyListResponse GetPenaltyListAsync(WechatWxOpenTransactionGuaranteeApiGetPenaltyListRequest request) {
-        if (request == null) { request = new WechatWxOpenTransactionGuaranteeApiGetPenaltyListRequest(); }
+    public async WechatWxOpenTransactionGuaranteePenaltyListJsonResult GetPenaltyListAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxaapi/wxamptrade/get_penalty_list", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWxOpenTransactionGuaranteeApiGetPenaltyListResponse result = Json.Deserialize<WechatWxOpenTransactionGuaranteeApiGetPenaltyListResponse>(raw.Data);
+        WechatWxOpenTransactionGuaranteePenaltyListJsonResult result = Json.Deserialize<WechatWxOpenTransactionGuaranteePenaltyListJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenTransactionGuaranteePenaltyListJsonResult GetPenaltyListAsync(int offset, int limit) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryInt("offset", offset);
+        req.QueryInt("limit", limit);
+        return await this.GetPenaltyListAsync(req);
     }
 
     public async WechatResponse GetPenaltyListRawAsync(string query) {
         return await this.client.RequestAsync("GET", "/wxaapi/wxamptrade/get_penalty_list", query, "", WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenTransactionGuaranteeApiGetGuaranteeStatusResponse GetGuaranteeStatusAsync() {
+    public async WechatWxOpenTransactionGuaranteeStatusJsonResult GetGuaranteeStatusAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxaapi/wxamptrade/get_guarantee_status", "", "", WechatCredentialKind.AccessToken);
-        WechatWxOpenTransactionGuaranteeApiGetGuaranteeStatusResponse result = Json.Deserialize<WechatWxOpenTransactionGuaranteeApiGetGuaranteeStatusResponse>(raw.Data);
+        WechatWxOpenTransactionGuaranteeStatusJsonResult result = Json.Deserialize<WechatWxOpenTransactionGuaranteeStatusJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -35,10 +42,10 @@ public class WechatWxOpenTransactionGuaranteeApi {
         return await this.client.RequestAsync("GET", "/wxaapi/wxamptrade/get_guarantee_status", query, "", WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenTransactionGuaranteeApiGetCommentListResponse GetCommentListAsync(WechatWxOpenTransactionGuaranteeApiGetCommentListRequest request) {
-        if (request == null) { request = new WechatWxOpenTransactionGuaranteeApiGetCommentListRequest(); }
+    public async WechatWxOpenTransactionGuaranteeCommentListJsonResult GetCommentListAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxaapi/comment/mpcommentlist/get", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWxOpenTransactionGuaranteeApiGetCommentListResponse result = Json.Deserialize<WechatWxOpenTransactionGuaranteeApiGetCommentListResponse>(raw.Data);
+        WechatWxOpenTransactionGuaranteeCommentListJsonResult result = Json.Deserialize<WechatWxOpenTransactionGuaranteeCommentListJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -47,156 +54,235 @@ public class WechatWxOpenTransactionGuaranteeApi {
         return await this.client.RequestAsync("GET", "/wxaapi/comment/mpcommentlist/get", query, "", WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenTransactionGuaranteeApiGetCommentReplyListResponse GetCommentReplyListAsync(WechatWxOpenTransactionGuaranteeApiGetCommentReplyListRequest request) {
-        if (request == null) { request = new WechatWxOpenTransactionGuaranteeApiGetCommentReplyListRequest(); }
+    public async WechatWxOpenTransactionGuaranteeReplyListJsonResult GetCommentReplyListAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxaapi/comment/replyandcommentreplylist/get", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWxOpenTransactionGuaranteeApiGetCommentReplyListResponse result = Json.Deserialize<WechatWxOpenTransactionGuaranteeApiGetCommentReplyListResponse>(raw.Data);
+        WechatWxOpenTransactionGuaranteeReplyListJsonResult result = Json.Deserialize<WechatWxOpenTransactionGuaranteeReplyListJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenTransactionGuaranteeReplyListJsonResult GetCommentReplyListAsync(string commentId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("commentId", commentId);
+        return await this.GetCommentReplyListAsync(req);
     }
 
     public async WechatResponse GetCommentReplyListRawAsync(string query) {
         return await this.client.RequestAsync("GET", "/wxaapi/comment/replyandcommentreplylist/get", query, "", WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenTransactionGuaranteeApiGetCommentInfoResponse GetCommentInfoAsync(WechatWxOpenTransactionGuaranteeApiGetCommentInfoRequest request) {
-        if (request == null) { request = new WechatWxOpenTransactionGuaranteeApiGetCommentInfoRequest(); }
+    public async WechatWxOpenTransactionGuaranteeCommentInfoJsonResult GetCommentInfoAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxaapi/comment/commentinfo/get", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWxOpenTransactionGuaranteeApiGetCommentInfoResponse result = Json.Deserialize<WechatWxOpenTransactionGuaranteeApiGetCommentInfoResponse>(raw.Data);
+        WechatWxOpenTransactionGuaranteeCommentInfoJsonResult result = Json.Deserialize<WechatWxOpenTransactionGuaranteeCommentInfoJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenTransactionGuaranteeCommentInfoJsonResult GetCommentInfoAsync(string commentId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("commentId", commentId);
+        return await this.GetCommentInfoAsync(req);
     }
 
     public async WechatResponse GetCommentInfoRawAsync(string query) {
         return await this.client.RequestAsync("GET", "/wxaapi/comment/commentinfo/get", query, "", WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenTransactionGuaranteeApiAddReplyResponse AddReplyAsync(WechatWxOpenTransactionGuaranteeApiAddReplyRequest request) {
-        if (request == null) { request = new WechatWxOpenTransactionGuaranteeApiAddReplyRequest(); }
+    public async WechatWxOpenTransactionGuaranteeActionJsonResult AddReplyAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxaapi/comment/reply/add", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenTransactionGuaranteeApiAddReplyResponse result = Json.Deserialize<WechatWxOpenTransactionGuaranteeApiAddReplyResponse>(raw.Data);
+        WechatWxOpenTransactionGuaranteeActionJsonResult result = Json.Deserialize<WechatWxOpenTransactionGuaranteeActionJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenTransactionGuaranteeActionJsonResult AddReplyAsync(string content, string commentId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("content", content);
+        req.BodyString("commentId", commentId);
+        return await this.AddReplyAsync(req);
     }
 
     public async WechatResponse AddReplyRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxaapi/comment/reply/add", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenTransactionGuaranteeApiDeleteReplyResponse DeleteReplyAsync(WechatWxOpenTransactionGuaranteeApiDeleteReplyRequest request) {
-        if (request == null) { request = new WechatWxOpenTransactionGuaranteeApiDeleteReplyRequest(); }
+    public async WechatWxOpenTransactionGuaranteeActionJsonResult DeleteReplyAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxaapi/comment/reply/delete", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenTransactionGuaranteeApiDeleteReplyResponse result = Json.Deserialize<WechatWxOpenTransactionGuaranteeApiDeleteReplyResponse>(raw.Data);
+        WechatWxOpenTransactionGuaranteeActionJsonResult result = Json.Deserialize<WechatWxOpenTransactionGuaranteeActionJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenTransactionGuaranteeActionJsonResult DeleteReplyAsync(string replyId, string commentId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("replyId", replyId);
+        req.BodyString("commentId", commentId);
+        return await this.DeleteReplyAsync(req);
     }
 
     public async WechatResponse DeleteReplyRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxaapi/comment/reply/delete", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenTransactionGuaranteeApiAddCommentReplyResponse AddCommentReplyAsync(WechatWxOpenTransactionGuaranteeApiAddCommentReplyRequest request) {
-        if (request == null) { request = new WechatWxOpenTransactionGuaranteeApiAddCommentReplyRequest(); }
+    public async WechatWxOpenTransactionGuaranteeActionJsonResult AddCommentReplyAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxaapi/comment/commentreply/add", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenTransactionGuaranteeApiAddCommentReplyResponse result = Json.Deserialize<WechatWxOpenTransactionGuaranteeApiAddCommentReplyResponse>(raw.Data);
+        WechatWxOpenTransactionGuaranteeActionJsonResult result = Json.Deserialize<WechatWxOpenTransactionGuaranteeActionJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenTransactionGuaranteeActionJsonResult AddCommentReplyAsync(string content, string replyId, string commentId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("content", content);
+        req.BodyString("replyId", replyId);
+        req.BodyString("commentId", commentId);
+        return await this.AddCommentReplyAsync(req);
     }
 
     public async WechatResponse AddCommentReplyRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxaapi/comment/commentreply/add", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenTransactionGuaranteeApiDeleteCommentReplyResponse DeleteCommentReplyAsync(WechatWxOpenTransactionGuaranteeApiDeleteCommentReplyRequest request) {
-        if (request == null) { request = new WechatWxOpenTransactionGuaranteeApiDeleteCommentReplyRequest(); }
+    public async WechatWxOpenTransactionGuaranteeActionJsonResult DeleteCommentReplyAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxaapi/comment/commentreply/delete", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenTransactionGuaranteeApiDeleteCommentReplyResponse result = Json.Deserialize<WechatWxOpenTransactionGuaranteeApiDeleteCommentReplyResponse>(raw.Data);
+        WechatWxOpenTransactionGuaranteeActionJsonResult result = Json.Deserialize<WechatWxOpenTransactionGuaranteeActionJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenTransactionGuaranteeActionJsonResult DeleteCommentReplyAsync(string commentReplyId, string replyId, string commentId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("commentReplyId", commentReplyId);
+        req.BodyString("replyId", replyId);
+        req.BodyString("commentId", commentId);
+        return await this.DeleteCommentReplyAsync(req);
     }
 
     public async WechatResponse DeleteCommentReplyRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxaapi/comment/commentreply/delete", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenTransactionGuaranteeApiResetApiCustomerServiceQuotaResponse ResetApiCustomerServiceQuotaAsync(WechatWxOpenTransactionGuaranteeApiResetApiCustomerServiceQuotaRequest request) {
-        if (request == null) { request = new WechatWxOpenTransactionGuaranteeApiResetApiCustomerServiceQuotaRequest(); }
+    public async WechatWxOpenTransactionGuaranteeActionJsonResult ResetApiCustomerServiceQuotaAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxaapi/comment/apikfquota/reset", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenTransactionGuaranteeApiResetApiCustomerServiceQuotaResponse result = Json.Deserialize<WechatWxOpenTransactionGuaranteeApiResetApiCustomerServiceQuotaResponse>(raw.Data);
+        WechatWxOpenTransactionGuaranteeActionJsonResult result = Json.Deserialize<WechatWxOpenTransactionGuaranteeActionJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenTransactionGuaranteeActionJsonResult ResetApiCustomerServiceQuotaAsync(string commentId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("commentId", commentId);
+        return await this.ResetApiCustomerServiceQuotaAsync(req);
     }
 
     public async WechatResponse ResetApiCustomerServiceQuotaRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxaapi/comment/apikfquota/reset", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenTransactionGuaranteeApiConfirmCompromiseResponse ConfirmCompromiseAsync(WechatWxOpenTransactionGuaranteeApiConfirmCompromiseRequest request) {
-        if (request == null) { request = new WechatWxOpenTransactionGuaranteeApiConfirmCompromiseRequest(); }
+    public async WechatWxOpenTransactionGuaranteeActionJsonResult ConfirmCompromiseAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxaapi/comment/confirmcompromise", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenTransactionGuaranteeApiConfirmCompromiseResponse result = Json.Deserialize<WechatWxOpenTransactionGuaranteeApiConfirmCompromiseResponse>(raw.Data);
+        WechatWxOpenTransactionGuaranteeActionJsonResult result = Json.Deserialize<WechatWxOpenTransactionGuaranteeActionJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenTransactionGuaranteeActionJsonResult ConfirmCompromiseAsync(List<string> picList, string content, string commentId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyStrings("picList", picList);
+        req.BodyString("content", content);
+        req.BodyString("commentId", commentId);
+        return await this.ConfirmCompromiseAsync(req);
     }
 
     public async WechatResponse ConfirmCompromiseRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxaapi/comment/confirmcompromise", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenTransactionGuaranteeApiRespondComplaintResponse RespondComplaintAsync(WechatWxOpenTransactionGuaranteeApiRespondComplaintRequest request) {
-        if (request == null) { request = new WechatWxOpenTransactionGuaranteeApiRespondComplaintRequest(); }
+    public async WechatResponse RespondComplaintAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxaapi/minishop/bussiRespondComplaint", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenTransactionGuaranteeApiRespondComplaintResponse result = Json.Deserialize<WechatWxOpenTransactionGuaranteeApiRespondComplaintResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse RespondComplaintAsync(string content, long complaintOrderId, List<string> mediaIdList, int bussiHandle) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("content", content);
+        req.BodyLong("complaintOrderId", complaintOrderId);
+        req.BodyStrings("mediaIdList", mediaIdList);
+        req.BodyInt("bussiHandle", bussiHandle);
+        return await this.RespondComplaintAsync(req);
     }
 
     public async WechatResponse RespondComplaintRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxaapi/minishop/bussiRespondComplaint", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenTransactionGuaranteeApiSupplyComplaintProofResponse SupplyComplaintProofAsync(WechatWxOpenTransactionGuaranteeApiSupplyComplaintProofRequest request) {
-        if (request == null) { request = new WechatWxOpenTransactionGuaranteeApiSupplyComplaintProofRequest(); }
+    public async WechatResponse SupplyComplaintProofAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxaapi/minishop/bussiSupplyProof", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenTransactionGuaranteeApiSupplyComplaintProofResponse result = Json.Deserialize<WechatWxOpenTransactionGuaranteeApiSupplyComplaintProofResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse SupplyComplaintProofAsync(string content, long complaintOrderId, List<string> mediaIdList) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("content", content);
+        req.BodyLong("complaintOrderId", complaintOrderId);
+        req.BodyStrings("mediaIdList", mediaIdList);
+        return await this.SupplyComplaintProofAsync(req);
     }
 
     public async WechatResponse SupplyComplaintProofRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxaapi/minishop/bussiSupplyProof", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenTransactionGuaranteeApiSubmitComplaintRefundResponse SubmitComplaintRefundAsync(WechatWxOpenTransactionGuaranteeApiSubmitComplaintRefundRequest request) {
-        if (request == null) { request = new WechatWxOpenTransactionGuaranteeApiSubmitComplaintRefundRequest(); }
+    public async WechatResponse SubmitComplaintRefundAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxaapi/minishop/bussiSupplyRefund", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenTransactionGuaranteeApiSubmitComplaintRefundResponse result = Json.Deserialize<WechatWxOpenTransactionGuaranteeApiSubmitComplaintRefundResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
     }
 
     public async WechatResponse SubmitComplaintRefundRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxaapi/minishop/bussiSupplyRefund", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenTransactionGuaranteeApiGetComplaintOrderDetailResponse GetComplaintOrderDetailAsync(WechatWxOpenTransactionGuaranteeApiGetComplaintOrderDetailRequest request) {
-        if (request == null) { request = new WechatWxOpenTransactionGuaranteeApiGetComplaintOrderDetailRequest(); }
+    public async WechatWxOpenTransactionGuaranteeComplaintDetailJsonResult GetComplaintOrderDetailAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxaapi/minishop/complaintOrderDetail", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWxOpenTransactionGuaranteeApiGetComplaintOrderDetailResponse result = Json.Deserialize<WechatWxOpenTransactionGuaranteeApiGetComplaintOrderDetailResponse>(raw.Data);
+        WechatWxOpenTransactionGuaranteeComplaintDetailJsonResult result = Json.Deserialize<WechatWxOpenTransactionGuaranteeComplaintDetailJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenTransactionGuaranteeComplaintDetailJsonResult GetComplaintOrderDetailAsync(string complaintOrderId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("complaintOrderId", complaintOrderId);
+        return await this.GetComplaintOrderDetailAsync(req);
     }
 
     public async WechatResponse GetComplaintOrderDetailRawAsync(string query) {
         return await this.client.RequestAsync("GET", "/wxaapi/minishop/complaintOrderDetail", query, "", WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenTransactionGuaranteeApiSubmitComplaintAppealResponse SubmitComplaintAppealAsync(WechatWxOpenTransactionGuaranteeApiSubmitComplaintAppealRequest request) {
-        if (request == null) { request = new WechatWxOpenTransactionGuaranteeApiSubmitComplaintAppealRequest(); }
+    public async WechatResponse SubmitComplaintAppealAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxaapi/minishop/busiAppeal", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenTransactionGuaranteeApiSubmitComplaintAppealResponse result = Json.Deserialize<WechatWxOpenTransactionGuaranteeApiSubmitComplaintAppealResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse SubmitComplaintAppealAsync(string content, long complaintOrderId, List<string> mediaIdList) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("content", content);
+        req.BodyLong("complaintOrderId", complaintOrderId);
+        req.BodyStrings("mediaIdList", mediaIdList);
+        return await this.SubmitComplaintAppealAsync(req);
     }
 
     public async WechatResponse SubmitComplaintAppealRawAsync(string query, string jsonBody) {

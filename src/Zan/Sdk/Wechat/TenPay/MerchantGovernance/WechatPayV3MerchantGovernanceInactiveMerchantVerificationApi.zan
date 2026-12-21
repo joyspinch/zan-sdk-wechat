@@ -1,0 +1,63 @@
+using System;
+using System.Text;
+using Zan.Json;
+using Zan.Sdk.Wechat;
+using Zan.Sdk.Wechat.TenPay;
+
+namespace Zan.Sdk.Wechat.TenPay.MerchantGovernance;
+
+public class WechatPayV3MerchantGovernanceInactiveMerchantVerificationApi {
+    WechatPayV3Client client;
+
+    public WechatPayV3MerchantGovernanceInactiveMerchantVerificationApi(WechatPayV3Client client) { this.client = client; }
+
+    // POST /v3/compliance/inactive-merchant-identity-verification/merchants; C# 参数：InactiveMerchantVerificationRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayInactiveMerchantVerificationSubmitResultJson StartVerificationAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/compliance/inactive-merchant-identity-verification/merchants";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayInactiveMerchantVerificationSubmitResultJson result = Json.Deserialize<WechatPayInactiveMerchantVerificationSubmitResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayInactiveMerchantVerificationSubmitResultJson StartVerificationAsync(string subMchid) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("sub_mchid", subMchid);
+        return await this.StartVerificationAsync(req);
+    }
+
+    public async WechatRawResponse StartVerificationRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // GET /v3/compliance/inactive-merchant-identity-verification/merchants/{Escape(subMchId)}/verifications/{Escape(verificationId)}; C# 参数：string subMchId, string verificationId, int timeOut = Config.TIME_OUT
+    public async WechatPayInactiveMerchantVerificationResultJson QueryVerificationAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/compliance/inactive-merchant-identity-verification/merchants/{Escape(subMchId)}/verifications/{Escape(verificationId)}";
+            reqPath = reqPath.Replace("{Escape(subMchId)}", Encoding.UrlEncode(request.ValueText("subMchId")));
+            reqPath = reqPath.Replace("{Escape(verificationId)}", Encoding.UrlEncode(request.ValueText("verificationId")));
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayInactiveMerchantVerificationResultJson result = Json.Deserialize<WechatPayInactiveMerchantVerificationResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayInactiveMerchantVerificationResultJson QueryVerificationAsync(string subMchId, string verificationId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.PathString("subMchId", subMchId);
+        req.PathString("verificationId", verificationId);
+        return await this.QueryVerificationAsync(req);
+    }
+
+    public async WechatRawResponse QueryVerificationRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+}

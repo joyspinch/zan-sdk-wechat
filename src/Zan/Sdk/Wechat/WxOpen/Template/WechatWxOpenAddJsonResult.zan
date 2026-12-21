@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.Template;
 
 public class WechatWxOpenAddJsonResult {
     public string template_id;
+    public string Raw;
 }

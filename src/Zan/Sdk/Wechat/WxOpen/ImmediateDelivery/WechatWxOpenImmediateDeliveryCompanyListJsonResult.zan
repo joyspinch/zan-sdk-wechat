@@ -7,4 +7,5 @@ public class WechatWxOpenImmediateDeliveryCompanyListJsonResult {
     public List<WechatWxOpenImmediateDeliveryCompany> list;
     public int resultcode;
     public string resultmsg;
+    public string Raw;
 }

@@ -10,4 +10,5 @@ public class WechatOpenQueryAuthJsonResult {
     public string appid;
     public string refill_reason;
     public string fail_reason;
+    public string Raw;
 }

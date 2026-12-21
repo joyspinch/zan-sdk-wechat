@@ -9,4 +9,5 @@ public class WechatMpApplyCodeQueryJsonResult {
     public List<WechatMpOneCodeRange> code_generate_list;
     public long create_time;
     public long update_time;
+    public string Raw;
 }

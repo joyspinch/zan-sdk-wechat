@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Mp.ShakeAround;
 
 public class WechatMpQueryLotteryJsonResult {
     public WechatMpQueryLotteryResult result;
+    public string Raw;
 }

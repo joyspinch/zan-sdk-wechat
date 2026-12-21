@@ -13,4 +13,5 @@ public class WechatWorkGetInvoiceInfoResultJson {
     public string payee;
     public string detail;
     public WechatWorkInvoiceUserData user_info;
+    public string Raw;
 }

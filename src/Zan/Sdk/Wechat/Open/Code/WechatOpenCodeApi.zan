@@ -1,6 +1,7 @@
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
+using Zan.Sdk.Wechat.Models.Open;
 using Zan.Sdk.Wechat.Open;
 
 namespace Zan.Sdk.Wechat.Open.Code;
@@ -12,21 +13,30 @@ public class WechatOpenCodeApi {
         this.client = client;
     }
 
-    public async WechatOpenCodeApiCommitResponse CommitAsync(WechatOpenCodeApiCommitRequest request) {
-        if (request == null) { request = new WechatOpenCodeApiCommitRequest(); }
+    public async WechatOpenCodeResultJson CommitAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/commit", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenCodeApiCommitResponse result = Json.Deserialize<WechatOpenCodeApiCommitResponse>(raw.Data);
+        WechatOpenCodeResultJson result = Json.Deserialize<WechatOpenCodeResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatOpenCodeResultJson CommitAsync(int templateId, string extJson, string userVersion, string userDesc) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyInt("template_id", templateId);
+        req.BodyString("ext_json", extJson);
+        req.BodyString("user_version", userVersion);
+        req.BodyString("user_desc", userDesc);
+        return await this.CommitAsync(req);
     }
 
     public async WechatResponse CommitRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/commit", query, jsonBody, WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenCodeApiGetCategoryResponse GetCategoryAsync() {
+    public async WechatOpenGetCategoryResultJson GetCategoryAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/get_category", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenCodeApiGetCategoryResponse result = Json.Deserialize<WechatOpenCodeApiGetCategoryResponse>(raw.Data);
+        WechatOpenGetCategoryResultJson result = Json.Deserialize<WechatOpenGetCategoryResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -35,9 +45,9 @@ public class WechatOpenCodeApi {
         return await this.client.RequestAsync("GET", "/wxa/get_category", query, "", WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenCodeApiGetPageResponse GetPageAsync() {
+    public async WechatOpenGetPageResultJson GetPageAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/get_page", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenCodeApiGetPageResponse result = Json.Deserialize<WechatOpenCodeApiGetPageResponse>(raw.Data);
+        WechatOpenGetPageResultJson result = Json.Deserialize<WechatOpenGetPageResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -46,10 +56,10 @@ public class WechatOpenCodeApi {
         return await this.client.RequestAsync("GET", "/wxa/get_page", query, "", WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenCodeApiSubmitAuditResponse SubmitAuditAsync(WechatOpenCodeApiSubmitAuditRequest request) {
-        if (request == null) { request = new WechatOpenCodeApiSubmitAuditRequest(); }
+    public async WechatOpenGetAuditResultJson SubmitAuditAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/submit_audit", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenCodeApiSubmitAuditResponse result = Json.Deserialize<WechatOpenCodeApiSubmitAuditResponse>(raw.Data);
+        WechatOpenGetAuditResultJson result = Json.Deserialize<WechatOpenGetAuditResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -58,21 +68,27 @@ public class WechatOpenCodeApi {
         return await this.client.RequestAsync("POST", "/wxa/submit_audit", query, jsonBody, WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenCodeApiGetAuditStatusResponse GetAuditStatusAsync(WechatOpenCodeApiGetAuditStatusRequest request) {
-        if (request == null) { request = new WechatOpenCodeApiGetAuditStatusRequest(); }
+    public async WechatOpenGetAuditResultJson GetAuditStatusAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/get_auditstatus", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenCodeApiGetAuditStatusResponse result = Json.Deserialize<WechatOpenCodeApiGetAuditStatusResponse>(raw.Data);
+        WechatOpenGetAuditResultJson result = Json.Deserialize<WechatOpenGetAuditResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatOpenGetAuditResultJson GetAuditStatusAsync(long auditid) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyLong("auditid", auditid);
+        return await this.GetAuditStatusAsync(req);
     }
 
     public async WechatResponse GetAuditStatusRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/get_auditstatus", query, jsonBody, WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenCodeApiGetLatestAuditStatusResponse GetLatestAuditStatusAsync() {
+    public async WechatOpenGetAuditResultJson GetLatestAuditStatusAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/get_latest_auditstatus", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenCodeApiGetLatestAuditStatusResponse result = Json.Deserialize<WechatOpenCodeApiGetLatestAuditStatusResponse>(raw.Data);
+        WechatOpenGetAuditResultJson result = Json.Deserialize<WechatOpenGetAuditResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -81,9 +97,9 @@ public class WechatOpenCodeApi {
         return await this.client.RequestAsync("GET", "/wxa/get_latest_auditstatus", query, "", WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenCodeApiUndoCodeAuditResponse UndoCodeAuditAsync() {
+    public async WechatOpenCodeResultJson UndoCodeAuditAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/undocodeaudit", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenCodeApiUndoCodeAuditResponse result = Json.Deserialize<WechatOpenCodeApiUndoCodeAuditResponse>(raw.Data);
+        WechatOpenCodeResultJson result = Json.Deserialize<WechatOpenCodeResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -92,9 +108,9 @@ public class WechatOpenCodeApi {
         return await this.client.RequestAsync("GET", "/wxa/undocodeaudit", query, "", WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenCodeApiReleaseResponse ReleaseAsync() {
+    public async WechatOpenCodeResultJson ReleaseAsync() {
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/release", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenCodeApiReleaseResponse result = Json.Deserialize<WechatOpenCodeApiReleaseResponse>(raw.Data);
+        WechatOpenCodeResultJson result = Json.Deserialize<WechatOpenCodeResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -103,33 +119,45 @@ public class WechatOpenCodeApi {
         return await this.client.RequestAsync("POST", "/wxa/release", query, jsonBody, WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenCodeApiChangeVisitStatusResponse ChangeVisitStatusAsync(WechatOpenCodeApiChangeVisitStatusRequest request) {
-        if (request == null) { request = new WechatOpenCodeApiChangeVisitStatusRequest(); }
+    public async WechatOpenCodeResultJson ChangeVisitStatusAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/change_visitstatus", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenCodeApiChangeVisitStatusResponse result = Json.Deserialize<WechatOpenCodeApiChangeVisitStatusResponse>(raw.Data);
+        WechatOpenCodeResultJson result = Json.Deserialize<WechatOpenCodeResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatOpenCodeResultJson ChangeVisitStatusAsync(int action) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyInt("action", action);
+        return await this.ChangeVisitStatusAsync(req);
     }
 
     public async WechatResponse ChangeVisitStatusRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/change_visitstatus", query, jsonBody, WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenCodeApiRevertCodeReleaseResponse RevertCodeReleaseAsync(WechatOpenCodeApiRevertCodeReleaseRequest request) {
-        if (request == null) { request = new WechatOpenCodeApiRevertCodeReleaseRequest(); }
+    public async WechatOpenCodeResultJson RevertCodeReleaseAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/revertcoderelease", request.QueryText(), "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenCodeApiRevertCodeReleaseResponse result = Json.Deserialize<WechatOpenCodeApiRevertCodeReleaseResponse>(raw.Data);
+        WechatOpenCodeResultJson result = Json.Deserialize<WechatOpenCodeResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatOpenCodeResultJson RevertCodeReleaseAsync(string appVersion) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("app_version", appVersion);
+        return await this.RevertCodeReleaseAsync(req);
     }
 
     public async WechatResponse RevertCodeReleaseRawAsync(string query) {
         return await this.client.RequestAsync("GET", "/wxa/revertcoderelease", query, "", WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenCodeApiGetWeappSupportVersionResponse GetWeappSupportVersionAsync() {
+    public async WechatOpenGetWeappSupportVersionResultJson GetWeappSupportVersionAsync() {
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/wxopen/getweappsupportversion", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenCodeApiGetWeappSupportVersionResponse result = Json.Deserialize<WechatOpenCodeApiGetWeappSupportVersionResponse>(raw.Data);
+        WechatOpenGetWeappSupportVersionResultJson result = Json.Deserialize<WechatOpenGetWeappSupportVersionResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -138,33 +166,45 @@ public class WechatOpenCodeApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/wxopen/getweappsupportversion", query, jsonBody, WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenCodeApiSetWeappSupportVersionResponse SetWeappSupportVersionAsync(WechatOpenCodeApiSetWeappSupportVersionRequest request) {
-        if (request == null) { request = new WechatOpenCodeApiSetWeappSupportVersionRequest(); }
+    public async WechatOpenCodeResultJson SetWeappSupportVersionAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/wxopen/setweappsupportversion", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenCodeApiSetWeappSupportVersionResponse result = Json.Deserialize<WechatOpenCodeApiSetWeappSupportVersionResponse>(raw.Data);
+        WechatOpenCodeResultJson result = Json.Deserialize<WechatOpenCodeResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatOpenCodeResultJson SetWeappSupportVersionAsync(string version) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("version", version);
+        return await this.SetWeappSupportVersionAsync(req);
     }
 
     public async WechatResponse SetWeappSupportVersionRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/wxopen/setweappsupportversion", query, jsonBody, WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenCodeApiGrayReleaseResponse GrayReleaseAsync(WechatOpenCodeApiGrayReleaseRequest request) {
-        if (request == null) { request = new WechatOpenCodeApiGrayReleaseRequest(); }
+    public async WechatOpenCodeResultJson GrayReleaseAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/grayrelease", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenCodeApiGrayReleaseResponse result = Json.Deserialize<WechatOpenCodeApiGrayReleaseResponse>(raw.Data);
+        WechatOpenCodeResultJson result = Json.Deserialize<WechatOpenCodeResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatOpenCodeResultJson GrayReleaseAsync(int grayPercentage) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyInt("gray_percentage", grayPercentage);
+        return await this.GrayReleaseAsync(req);
     }
 
     public async WechatResponse GrayReleaseRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/grayrelease", query, jsonBody, WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenCodeApiRevertGrayReleaseResponse RevertGrayReleaseAsync() {
+    public async WechatOpenCodeResultJson RevertGrayReleaseAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/revertgrayrelease", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenCodeApiRevertGrayReleaseResponse result = Json.Deserialize<WechatOpenCodeApiRevertGrayReleaseResponse>(raw.Data);
+        WechatOpenCodeResultJson result = Json.Deserialize<WechatOpenCodeResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -173,9 +213,9 @@ public class WechatOpenCodeApi {
         return await this.client.RequestAsync("GET", "/wxa/revertgrayrelease", query, "", WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenCodeApiGetGrayReleasePlanResponse GetGrayReleasePlanAsync() {
+    public async WechatOpenGetGrayReleasePlanResultJson GetGrayReleasePlanAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/getgrayreleaseplan", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenCodeApiGetGrayReleasePlanResponse result = Json.Deserialize<WechatOpenCodeApiGetGrayReleasePlanResponse>(raw.Data);
+        WechatOpenGetGrayReleasePlanResultJson result = Json.Deserialize<WechatOpenGetGrayReleasePlanResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -184,9 +224,9 @@ public class WechatOpenCodeApi {
         return await this.client.RequestAsync("GET", "/wxa/getgrayreleaseplan", query, "", WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenCodeApiQueryQuotaResponse QueryQuotaAsync() {
+    public async WechatOpenQueryQuotaResultJson QueryQuotaAsync() {
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/queryquota", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenCodeApiQueryQuotaResponse result = Json.Deserialize<WechatOpenCodeApiQueryQuotaResponse>(raw.Data);
+        WechatOpenQueryQuotaResultJson result = Json.Deserialize<WechatOpenQueryQuotaResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -195,12 +235,16 @@ public class WechatOpenCodeApi {
         return await this.client.RequestAsync("POST", "/wxa/queryquota", query, jsonBody, WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenCodeApiSpeedupAuditResponse SpeedupAuditAsync(WechatOpenCodeApiSpeedupAuditRequest request) {
-        if (request == null) { request = new WechatOpenCodeApiSpeedupAuditRequest(); }
+    public async WechatResponse SpeedupAuditAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/speedupaudit", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenCodeApiSpeedupAuditResponse result = Json.Deserialize<WechatOpenCodeApiSpeedupAuditResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse SpeedupAuditAsync(int auditid) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyInt("auditid", auditid);
+        return await this.SpeedupAuditAsync(req);
     }
 
     public async WechatResponse SpeedupAuditRawAsync(string query, string jsonBody) {

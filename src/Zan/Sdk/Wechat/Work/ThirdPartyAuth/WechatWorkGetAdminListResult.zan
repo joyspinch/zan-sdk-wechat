@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Work.ThirdPartyAuth;
 
 public class WechatWorkGetAdminListResult {
     public List<WechatWorkAdminItem> admin;
+    public string Raw;
 }

@@ -8,4 +8,5 @@ public class WechatMpGetpayPriceResultJson {
     public string price;
     public string free_coin;
     public string pay_coin;
+    public string Raw;
 }

@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.MiniDrama;
 public class WechatWxOpenMiniDramaCopyrightAuthorizationListJsonResult {
     public int total_count;
     public List<WechatWxOpenMiniDramaCopyrightAuthorizationInfo> list;
+    public string Raw;
 }

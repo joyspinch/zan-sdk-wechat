@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.WxOpen.MiniDrama;
 
 public class WechatWxOpenMiniDramaGetMediaJsonResult {
     public WechatWxOpenMiniDramaMediaInfo media_info;
+    public string Raw;
 }

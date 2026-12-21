@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Models.Mp;
 
 public class WechatMpAddTemplateJsonResult {
     public string template_id;
+    public string Raw;
 }

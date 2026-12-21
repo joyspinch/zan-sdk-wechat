@@ -15,4 +15,5 @@ public class WechatPayChainBrandProfitsharingOrderResultJson {
     public string finish_description;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

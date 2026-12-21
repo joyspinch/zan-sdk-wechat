@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.WxOpen.WxApp;
 public class WechatWxOpenCheckEncryptedDataJsonResult {
     public bool vaild;
     public long create_time;
+    public string Raw;
 }

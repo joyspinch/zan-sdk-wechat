@@ -7,4 +7,5 @@ public class WechatWxOpenDeliveryProviderGetContactJsonResult {
     public string waybill_id;
     public WechatWxOpenDeliveryProviderContact sender;
     public WechatWxOpenDeliveryProviderContact receiver;
+    public string Raw;
 }

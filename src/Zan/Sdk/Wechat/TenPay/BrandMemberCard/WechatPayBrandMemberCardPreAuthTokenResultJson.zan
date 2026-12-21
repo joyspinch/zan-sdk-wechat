@@ -8,4 +8,5 @@ public class WechatPayBrandMemberCardPreAuthTokenResultJson {
     public string expire_time;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

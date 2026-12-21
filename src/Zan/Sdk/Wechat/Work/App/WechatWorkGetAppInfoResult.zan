@@ -16,4 +16,5 @@ public class WechatWorkGetAppInfoResult {
     public int report_location_flag;
     public int isreportuser;
     public string home_url;
+    public string Raw;
 }

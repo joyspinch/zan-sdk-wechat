@@ -8,4 +8,5 @@ public class WechatWorkGetRegisterInfoResult {
     public WechatWorkContactSync contact_sync;
     public WechatWorkAuthUserInfo auth_user_info;
     public string state;
+    public string Raw;
 }

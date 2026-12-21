@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Work.External;
 public class WechatWorkGetExternalContactInfoBatchResult {
     public List<WechatWorkExternalContactList> external_contact_list;
     public string next_cursor;
+    public string Raw;
 }

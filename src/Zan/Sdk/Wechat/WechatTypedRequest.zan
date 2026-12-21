@@ -10,11 +10,32 @@ public class WechatTypedRequest {
     JsonValue body;
     JsonValue query;
     JsonValue path;
+    string overridePath;
 
     public WechatTypedRequest() {
         this.body = null;
         this.query = null;
         this.path = null;
+        this.overridePath = "";
+    }
+
+    public WechatTypedRequest RequestPath(string requestPath) {
+        this.overridePath = requestPath == null ? "" : requestPath;
+        return this;
+    }
+
+    public string OverridePath() {
+        return this.overridePath == null ? "" : this.overridePath;
+    }
+
+    public WechatTypedRequest BodyModel<T>(string key, T model) {
+        if (model != null) { this.BodyJson(key, Json.Serialize<T>(model)); }
+        return this;
+    }
+
+    public WechatTypedRequest BodyModels<T>(string key, List<T> items) {
+        if (items != null) { this.BodyJson(key, Json.Serialize<List<T>>(items)); }
+        return this;
     }
 
     private JsonValue EnsureBody() {

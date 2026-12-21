@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkGetHardwareCheckinDataJsonResult {
     public List<WechatWorkHardwareCheckinData> checkindata;
+    public string Raw;
 }

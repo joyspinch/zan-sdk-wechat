@@ -8,4 +8,5 @@ public class WechatWxOpenGetJsErrListJsonResult {
     public string openid;
     public List<WechatWxOpenJsErrListItem> data;
     public long totalCount;
+    public string Raw;
 }

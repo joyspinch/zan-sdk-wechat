@@ -6,4 +6,5 @@ public class WechatMpMediaListOthersResult {
     public List<WechatMpMediaListOthersItem> item;
     public int total_count;
     public int item_count;
+    public string Raw;
 }

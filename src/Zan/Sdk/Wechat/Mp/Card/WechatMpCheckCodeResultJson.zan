@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Mp.Card;
 public class WechatMpCheckCodeResultJson {
     public List<string> exist_code;
     public List<string> not_exist_code;
+    public string Raw;
 }

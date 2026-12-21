@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Mp.Groups;
 
 public class WechatMpCreateGroupResult {
     public WechatMpGroupsJsonGroup group;
+    public string Raw;
 }

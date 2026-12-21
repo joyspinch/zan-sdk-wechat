@@ -7,4 +7,5 @@ public class WechatPayDeliveryPlanResultJson {
     public WechatPayDeliveryPlanInfo plan;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

@@ -12,36 +12,49 @@ public class WechatWxOpenMessageServiceCardApi {
         this.client = client;
     }
 
-    public async WechatWxOpenMessageServiceCardApiSetUserNotifyResponse SetUserNotifyAsync(WechatWxOpenMessageServiceCardApiSetUserNotifyRequest request) {
-        if (request == null) { request = new WechatWxOpenMessageServiceCardApiSetUserNotifyRequest(); }
+    public async WechatResponse SetUserNotifyAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/set_user_notify", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenMessageServiceCardApiSetUserNotifyResponse result = Json.Deserialize<WechatWxOpenMessageServiceCardApiSetUserNotifyResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
     }
 
     public async WechatResponse SetUserNotifyRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/set_user_notify", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenMessageServiceCardApiSetUserNotifyExtResponse SetUserNotifyExtAsync(WechatWxOpenMessageServiceCardApiSetUserNotifyExtRequest request) {
-        if (request == null) { request = new WechatWxOpenMessageServiceCardApiSetUserNotifyExtRequest(); }
+    public async WechatResponse SetUserNotifyExtAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/set_user_notifyext", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenMessageServiceCardApiSetUserNotifyExtResponse result = Json.Deserialize<WechatWxOpenMessageServiceCardApiSetUserNotifyExtResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse SetUserNotifyExtAsync(string openId, int notifyType, string notifyCode, string extJson) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("openid", openId);
+        req.BodyInt("notify_type", notifyType);
+        req.BodyString("notify_code", notifyCode);
+        req.BodyString("ext_json", extJson);
+        return await this.SetUserNotifyExtAsync(req);
     }
 
     public async WechatResponse SetUserNotifyExtRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/set_user_notifyext", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenMessageServiceCardApiGetUserNotifyResponse GetUserNotifyAsync(WechatWxOpenMessageServiceCardApiGetUserNotifyRequest request) {
-        if (request == null) { request = new WechatWxOpenMessageServiceCardApiGetUserNotifyRequest(); }
+    public async WechatWxOpenGetUserNotifyJsonResult GetUserNotifyAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/get_user_notify", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenMessageServiceCardApiGetUserNotifyResponse result = Json.Deserialize<WechatWxOpenMessageServiceCardApiGetUserNotifyResponse>(raw.Data);
+        WechatWxOpenGetUserNotifyJsonResult result = Json.Deserialize<WechatWxOpenGetUserNotifyJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenGetUserNotifyJsonResult GetUserNotifyAsync(string openId, int notifyType, string notifyCode) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("openid", openId);
+        req.BodyInt("notify_type", notifyType);
+        req.BodyString("notify_code", notifyCode);
+        return await this.GetUserNotifyAsync(req);
     }
 
     public async WechatResponse GetUserNotifyRawAsync(string query, string jsonBody) {

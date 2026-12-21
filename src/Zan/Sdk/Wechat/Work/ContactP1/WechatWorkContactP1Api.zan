@@ -12,12 +12,18 @@ public class WechatWorkContactP1Api {
         this.client = client;
     }
 
-    public async WechatWorkContactP1ApiGetExportResultResponse GetExportResultAsync(WechatWorkContactP1ApiGetExportResultRequest request) {
-        if (request == null) { request = new WechatWorkContactP1ApiGetExportResultRequest(); }
+    public async WechatWorkGetExportContactResult GetExportResultAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/export/get_result", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWorkContactP1ApiGetExportResultResponse result = Json.Deserialize<WechatWorkContactP1ApiGetExportResultResponse>(raw.Data);
+        WechatWorkGetExportContactResult result = Json.Deserialize<WechatWorkGetExportContactResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWorkGetExportContactResult GetExportResultAsync(string jobId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("jobid", jobId);
+        return await this.GetExportResultAsync(req);
     }
 
     public async WechatResponse GetExportResultRawAsync(string query) {

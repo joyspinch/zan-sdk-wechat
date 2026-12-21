@@ -7,4 +7,5 @@ public class WechatOpenFastRegisterEnterpriseWeAppResult {
     public string taskid;
     public string authorize_url;
     public int status;
+    public string Raw;
 }

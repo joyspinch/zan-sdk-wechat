@@ -9,4 +9,5 @@ public class WechatWorkGetLoginInfoResult {
     public WechatWorkLoginInfoCorpInfo corp_info;
     public List<WechatWorkLoginInfoAgentItem> agent;
     public WechatWorkLoginInfoAuthInfo auth_info;
+    public string Raw;
 }

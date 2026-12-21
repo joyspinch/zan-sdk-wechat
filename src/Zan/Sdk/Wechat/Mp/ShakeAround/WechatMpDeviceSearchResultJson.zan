@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Mp.ShakeAround;
 
 public class WechatMpDeviceSearchResultJson {
     public WechatMpDeviceSearchData data;
+    public string Raw;
 }

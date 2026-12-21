@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.WxApp;
 
 public class WechatWxOpenGetUserPhoneNumberJsonResult {
     public WechatWxOpenPhoneInfo phone_info;
+    public string Raw;
 }

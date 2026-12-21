@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Mp.Merchant;
 
 public class WechatMpGetByIdOrderResult {
     public WechatMpOrder order;
+    public string Raw;
 }

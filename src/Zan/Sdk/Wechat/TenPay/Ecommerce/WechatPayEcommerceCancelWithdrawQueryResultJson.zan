@@ -19,4 +19,5 @@ public class WechatPayEcommerceCancelWithdrawQueryResultJson {
     public WechatPayEcommerceCancellationConfirmInfo confirm_cancel;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

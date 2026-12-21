@@ -12,12 +12,10 @@ public class WechatWxOpenHardwareDeviceApi {
         this.client = client;
     }
 
-    public async WechatWxOpenHardwareDeviceApiSendDeviceMessageResponse SendDeviceMessageAsync(WechatWxOpenHardwareDeviceApiSendDeviceMessageRequest request) {
-        if (request == null) { request = new WechatWxOpenHardwareDeviceApiSendDeviceMessageRequest(); }
+    public async WechatResponse SendDeviceMessageAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/device/subscribe/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenHardwareDeviceApiSendDeviceMessageResponse result = Json.Deserialize<WechatWxOpenHardwareDeviceApiSendDeviceMessageResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
     }
 
     public async WechatResponse SendDeviceMessageRawAsync(string query, string jsonBody) {

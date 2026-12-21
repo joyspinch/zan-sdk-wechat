@@ -19,4 +19,5 @@ public class WechatWxOpenImmediateDeliveryAddOrderJsonResult {
     public int dispatch_duration;
     public int resultcode;
     public string resultmsg;
+    public string Raw;
 }

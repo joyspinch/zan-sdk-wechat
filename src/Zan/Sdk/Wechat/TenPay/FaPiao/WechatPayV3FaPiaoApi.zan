@@ -1,0 +1,227 @@
+using System;
+using System.Text;
+using Zan.Json;
+using Zan.Sdk.Wechat;
+using Zan.Sdk.Wechat.TenPay;
+
+namespace Zan.Sdk.Wechat.TenPay.FaPiao;
+
+public class WechatPayV3FaPiaoApi {
+    WechatPayV3Client client;
+
+    public WechatPayV3FaPiaoApi(WechatPayV3Client client) { this.client = client; }
+
+    // GET /v3/new-tax-控件-fapiao/merchant/{数据.sub_mchid}/检查; C# 参数：CheckFapiaoStatusRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayCheckFapiaoStatusReturnJson CheckSubMerchantFapiaoStatusAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/new-tax-control-fapiao/merchant/{data.sub_mchid}/check";
+            reqPath = reqPath.Replace("{data.sub_mchid}", Encoding.UrlEncode(request.ValueText("sub_mchid")));
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayCheckFapiaoStatusReturnJson result = Json.Deserialize<WechatPayCheckFapiaoStatusReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayCheckFapiaoStatusReturnJson CheckSubMerchantFapiaoStatusAsync(string subMchid) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.PathString("sub_mchid", subMchid);
+        return await this.CheckSubMerchantFapiaoStatusAsync(req);
+    }
+
+    public async WechatRawResponse CheckSubMerchantFapiaoStatusRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // POST /v3/new-tax-控件-fapiao/card-template; C# 参数：CreateFapiaoCardTemplateRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayCreateFapiaoCardTemplateReturnJson CreateFapiaoCardTemplateAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/new-tax-control-fapiao/card-template";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayCreateFapiaoCardTemplateReturnJson result = Json.Deserialize<WechatPayCreateFapiaoCardTemplateReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayCreateFapiaoCardTemplateReturnJson CreateFapiaoCardTemplateAsync(string mchid, string templateName, string templateDescription, string invoiceType) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("mchid", mchid);
+        req.BodyString("template_name", templateName);
+        req.BodyString("template_description", templateDescription);
+        req.BodyString("invoice_type", invoiceType);
+        return await this.CreateFapiaoCardTemplateAsync(req);
+    }
+
+    public async WechatRawResponse CreateFapiaoCardTemplateRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // GET /v3/new-tax-控件-fapiao/fapiao-applications/{数据.fapiao_apply_id}; C# 参数：QueryFapiaoRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayQueryFapiaoReturnJson QueryFapiaoAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/new-tax-control-fapiao/fapiao-applications/{data.fapiao_apply_id}";
+            reqPath = reqPath.Replace("{data.fapiao_apply_id}", Encoding.UrlEncode(request.ValueText("fapiao_apply_id")));
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayQueryFapiaoReturnJson result = Json.Deserialize<WechatPayQueryFapiaoReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayQueryFapiaoReturnJson QueryFapiaoAsync(string fapiaoApplyId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.PathString("fapiao_apply_id", fapiaoApplyId);
+        return await this.QueryFapiaoAsync(req);
+    }
+
+    public async WechatRawResponse QueryFapiaoRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // POST /v3/new-tax-控件-fapiao/user-title/title-url; C# 参数：GetTitleUrlRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayGetTitleUrlReturnJson GetTitleUrlAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/new-tax-control-fapiao/user-title/title-url";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayGetTitleUrlReturnJson result = Json.Deserialize<WechatPayGetTitleUrlReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayGetTitleUrlReturnJson GetTitleUrlAsync(string mchid, string openid, string redirectUrl) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("mchid", mchid);
+        req.BodyString("openid", openid);
+        req.BodyString("redirect_url", redirectUrl);
+        return await this.GetTitleUrlAsync(req);
+    }
+
+    public async WechatRawResponse GetTitleUrlRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/new-tax-控件-fapiao/user-title; C# 参数：GetUserTitleRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayGetUserTitleReturnJson GetUserTitleAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/new-tax-control-fapiao/user-title";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayGetUserTitleReturnJson result = Json.Deserialize<WechatPayGetUserTitleReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayGetUserTitleReturnJson GetUserTitleAsync(string openid, string scene) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("openid", openid);
+        req.BodyString("scene", scene);
+        return await this.GetUserTitleAsync(req);
+    }
+
+    public async WechatRawResponse GetUserTitleRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // GET /v3/new-tax-控件-fapiao/merchant/{数据.sub_mchid}; C# 参数：GetMerchantInfoRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayGetMerchantInfoReturnJson GetMerchantInfoAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/new-tax-control-fapiao/merchant/{data.sub_mchid}";
+            reqPath = reqPath.Replace("{data.sub_mchid}", Encoding.UrlEncode(request.ValueText("sub_mchid")));
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayGetMerchantInfoReturnJson result = Json.Deserialize<WechatPayGetMerchantInfoReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayGetMerchantInfoReturnJson GetMerchantInfoAsync(string subMchid) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.PathString("sub_mchid", subMchid);
+        return await this.GetMerchantInfoAsync(req);
+    }
+
+    public async WechatRawResponse GetMerchantInfoRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // POST /v3/new-tax-控件-fapiao/fapiao-applications; C# 参数：CreateFapiaoRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayCreateFapiaoReturnJson CreateFapiaoAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/new-tax-control-fapiao/fapiao-applications";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayCreateFapiaoReturnJson result = Json.Deserialize<WechatPayCreateFapiaoReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse CreateFapiaoRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/new-tax-控件-fapiao/fapiao-applications/{数据.fapiao_apply_id}/reverse; C# 参数：ReverseFapiaoRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayReverseFapiaoReturnJson ReverseFapiaoAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/new-tax-control-fapiao/fapiao-applications/{data.fapiao_apply_id}/reverse";
+            reqPath = reqPath.Replace("{data.fapiao_apply_id}", Encoding.UrlEncode(request.ValueText("fapiao_apply_id")));
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayReverseFapiaoReturnJson result = Json.Deserialize<WechatPayReverseFapiaoReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayReverseFapiaoReturnJson ReverseFapiaoAsync(string fapiaoApplyId, string reverseReason) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.PathString("fapiao_apply_id", fapiaoApplyId);
+        req.BodyString("reverse_reason", reverseReason);
+        return await this.ReverseFapiaoAsync(req);
+    }
+
+    public async WechatRawResponse ReverseFapiaoRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // GET /v3/new-tax-控件-fapiao/fapiao-applications/{数据.fapiao_apply_id}/fapiao-文件; C# 参数：GetFapiaoFileRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayGetFapiaoFileReturnJson GetFapiaoFileAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/new-tax-control-fapiao/fapiao-applications/{data.fapiao_apply_id}/fapiao-files";
+            reqPath = reqPath.Replace("{data.fapiao_apply_id}", Encoding.UrlEncode(request.ValueText("fapiao_apply_id")));
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayGetFapiaoFileReturnJson result = Json.Deserialize<WechatPayGetFapiaoFileReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayGetFapiaoFileReturnJson GetFapiaoFileAsync(string fapiaoApplyId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.PathString("fapiao_apply_id", fapiaoApplyId);
+        return await this.GetFapiaoFileAsync(req);
+    }
+
+    public async WechatRawResponse GetFapiaoFileRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+}

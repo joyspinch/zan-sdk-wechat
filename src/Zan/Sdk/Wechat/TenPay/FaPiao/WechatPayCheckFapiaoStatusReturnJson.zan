@@ -8,4 +8,5 @@ public class WechatPayCheckFapiaoStatusReturnJson {
     public string fapiao_status;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

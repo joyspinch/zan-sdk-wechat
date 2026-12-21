@@ -15,4 +15,5 @@ public class WechatMpTicketToCodeJsonResult {
     public int wxa_type;
     public long code_start;
     public long code_end;
+    public string Raw;
 }

@@ -11,4 +11,5 @@ public class WechatPayQueryItemsReturnJson {
     public int stock_id;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

@@ -6,4 +6,5 @@ public class WechatWxOpenWeixinExpressIntracityQueryStoreJsonResult {
     public List<WechatWxOpenWeixinExpressIntracityStoreInfo> store_list;
     public int total;
     public string appid;
+    public string Raw;
 }

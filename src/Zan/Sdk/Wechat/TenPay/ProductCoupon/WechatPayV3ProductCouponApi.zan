@@ -1,0 +1,770 @@
+using System;
+using System.Text;
+using Zan.Json;
+using Zan.Sdk.Wechat;
+using Zan.Sdk.Wechat.TenPay;
+
+namespace Zan.Sdk.Wechat.TenPay.ProductCoupon;
+
+public class WechatPayV3ProductCouponApi {
+    WechatPayV3Client client;
+
+    public WechatPayV3ProductCouponApi(WechatPayV3Client client) { this.client = client; }
+
+    // POST /v3/marketing/partner/product-coupon/product-coupons; C# 参数：ProductCouponCreateRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponResultJson CreateProductCouponAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/product-coupons";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayProductCouponResultJson result = Json.Deserialize<WechatPayProductCouponResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse CreateProductCouponRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // PATCH /v3/marketing/partner/product-coupon/product-coupons/; C# 参数：string productCouponId, ProductCouponModifyRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponResultJson UpdateProductCouponAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/product-coupons/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("PATCH", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayProductCouponResultJson result = Json.Deserialize<WechatPayProductCouponResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayProductCouponResultJson UpdateProductCouponAsync(string outRequestNo, WechatPayProductCouponDisplayInfo displayInfo, string brandId, string productCouponId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("out_request_no", outRequestNo);
+        req.BodyJson("display_info", Json.Serialize<WechatPayProductCouponDisplayInfo>(displayInfo));
+        req.BodyString("brand_id", brandId);
+        req.BodyString("productCouponId", productCouponId);
+        return await this.UpdateProductCouponAsync(req);
+    }
+
+    public async WechatRawResponse UpdateProductCouponRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("PATCH", path, query, jsonBody);
+    }
+
+    // PATCH /v3/marketing/partner/product-coupon/product-coupons/; C# 参数：string productCouponId, ProductCouponModifyRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponResultJson ModifyProductCouponAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/product-coupons/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("PATCH", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayProductCouponResultJson result = Json.Deserialize<WechatPayProductCouponResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayProductCouponResultJson ModifyProductCouponAsync(string outRequestNo, WechatPayProductCouponDisplayInfo displayInfo, string brandId, string productCouponId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("out_request_no", outRequestNo);
+        req.BodyJson("display_info", Json.Serialize<WechatPayProductCouponDisplayInfo>(displayInfo));
+        req.BodyString("brand_id", brandId);
+        req.BodyString("productCouponId", productCouponId);
+        return await this.ModifyProductCouponAsync(req);
+    }
+
+    public async WechatRawResponse ModifyProductCouponRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("PATCH", path, query, jsonBody);
+    }
+
+    // GET /v3/marketing/partner/product-coupon/product-coupons/; C# 参数：string productCouponId, string brandId, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponResultJson QueryProductCouponAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/product-coupons/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayProductCouponResultJson result = Json.Deserialize<WechatPayProductCouponResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayProductCouponResultJson QueryProductCouponAsync(string productCouponId, string brandId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("productCouponId", productCouponId);
+        req.QueryString("brandId", brandId);
+        return await this.QueryProductCouponAsync(req);
+    }
+
+    public async WechatRawResponse QueryProductCouponRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // POST /v3/marketing/partner/product-coupon/product-coupons/; C# 参数：string productCouponId, ProductCouponDeactivateRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponResultJson DeactivateProductCouponAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/product-coupons/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayProductCouponResultJson result = Json.Deserialize<WechatPayProductCouponResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayProductCouponResultJson DeactivateProductCouponAsync(string outRequestNo, string deactivateReason, string brandId, string productCouponId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("out_request_no", outRequestNo);
+        req.BodyString("deactivate_reason", deactivateReason);
+        req.BodyString("brand_id", brandId);
+        req.BodyString("productCouponId", productCouponId);
+        return await this.DeactivateProductCouponAsync(req);
+    }
+
+    public async WechatRawResponse DeactivateProductCouponRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/marketing/partner/product-coupon/product-coupons/; C# 参数：string productCouponId, ProductCouponStockCreateRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponStockResultJson CreateStockAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/product-coupons/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayProductCouponStockResultJson result = Json.Deserialize<WechatPayProductCouponStockResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayProductCouponStockResultJson CreateStockAsync(string outRequestNo, WechatPayProductCouponStockRequestData stock, string brandId, string productCouponId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("out_request_no", outRequestNo);
+        req.BodyJson("stock", Json.Serialize<WechatPayProductCouponStockRequestData>(stock));
+        req.BodyString("brand_id", brandId);
+        req.BodyString("productCouponId", productCouponId);
+        return await this.CreateStockAsync(req);
+    }
+
+    public async WechatRawResponse CreateStockRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/marketing/partner/product-coupon/product-coupons/; C# 参数：string productCouponId, ProductCouponStockBundleCreateRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponStockBundleResultJson CreateStockBundleAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/product-coupons/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayProductCouponStockBundleResultJson result = Json.Deserialize<WechatPayProductCouponStockBundleResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayProductCouponStockBundleResultJson CreateStockBundleAsync(string outRequestNo, WechatPayProductCouponStockBundleCreateInfo stockBundle, string brandId, string productCouponId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("out_request_no", outRequestNo);
+        req.BodyJson("stock_bundle", Json.Serialize<WechatPayProductCouponStockBundleCreateInfo>(stockBundle));
+        req.BodyString("brand_id", brandId);
+        req.BodyString("productCouponId", productCouponId);
+        return await this.CreateStockBundleAsync(req);
+    }
+
+    public async WechatRawResponse CreateStockBundleRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // GET /v3/marketing/partner/product-coupon/product-coupons/; C# 参数：string productCouponId, ProductCouponStockListQueryRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponStockListResultJson QueryStocksAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/product-coupons/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayProductCouponStockListResultJson result = Json.Deserialize<WechatPayProductCouponStockListResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse QueryStocksRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // GET /v3/marketing/partner/product-coupon/product-coupons/; C# 参数：string productCouponId, string stockId, string brandId, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponStockResultJson QueryStockAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/product-coupons/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayProductCouponStockResultJson result = Json.Deserialize<WechatPayProductCouponStockResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayProductCouponStockResultJson QueryStockAsync(string productCouponId, string stockId, string brandId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("productCouponId", productCouponId);
+        req.QueryString("stockId", stockId);
+        req.QueryString("brandId", brandId);
+        return await this.QueryStockAsync(req);
+    }
+
+    public async WechatRawResponse QueryStockRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // PATCH /v3/marketing/partner/product-coupon/product-coupons/; C# 参数：string productCouponId, string stockId, ProductCouponStockModifyRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponStockResultJson UpdateStockAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/product-coupons/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("PATCH", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayProductCouponStockResultJson result = Json.Deserialize<WechatPayProductCouponStockResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse UpdateStockRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("PATCH", path, query, jsonBody);
+    }
+
+    // PATCH /v3/marketing/partner/product-coupon/product-coupons/; C# 参数：string productCouponId, string stockId, ProductCouponStockModifyRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponStockResultJson ModifyStockAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/product-coupons/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("PATCH", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayProductCouponStockResultJson result = Json.Deserialize<WechatPayProductCouponStockResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse ModifyStockRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("PATCH", path, query, jsonBody);
+    }
+
+    // PATCH /v3/marketing/partner/product-coupon/product-coupons/; C# 参数：string productCouponId, string stockBundleId, ProductCouponStockModifyRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponStockBundleResultJson ModifyStockBundleAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/product-coupons/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("PATCH", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayProductCouponStockBundleResultJson result = Json.Deserialize<WechatPayProductCouponStockBundleResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse ModifyStockBundleRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("PATCH", path, query, jsonBody);
+    }
+
+    // POST /v3/marketing/partner/product-coupon/product-coupons/; C# 参数：string productCouponId, string stockId, ProductCouponStockBudgetRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponStockResultJson UpdateStockBudgetAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/product-coupons/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayProductCouponStockResultJson result = Json.Deserialize<WechatPayProductCouponStockResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse UpdateStockBudgetRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/marketing/partner/product-coupon/product-coupons/; C# 参数：string productCouponId, string stockBundleId, ProductCouponStockBudgetRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponStockBundleResultJson UpdateStockBundleBudgetAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/product-coupons/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayProductCouponStockBundleResultJson result = Json.Deserialize<WechatPayProductCouponStockBundleResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse UpdateStockBundleBudgetRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/marketing/partner/product-coupon/product-coupons/; C# 参数：string productCouponId, string stockId, ProductCouponDeactivateRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponStockResultJson DeactivateStockAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/product-coupons/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayProductCouponStockResultJson result = Json.Deserialize<WechatPayProductCouponStockResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse DeactivateStockRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/marketing/partner/product-coupon/product-coupons/; C# 参数：string productCouponId, string stockId, ProductCouponStoresRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponStoreOperationResultJson AssociateStoresAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/product-coupons/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayProductCouponStoreOperationResultJson result = Json.Deserialize<WechatPayProductCouponStoreOperationResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayProductCouponStoreOperationResultJson AssociateStoresAsync(List<WechatPayProductCouponStoreInfo> storeList, string brandId, string productCouponId, string stockId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyJson("store_list", Json.Serialize<List<WechatPayProductCouponStoreInfo>>(storeList));
+        req.BodyString("brand_id", brandId);
+        req.BodyString("productCouponId", productCouponId);
+        req.BodyString("stockId", stockId);
+        return await this.AssociateStoresAsync(req);
+    }
+
+    public async WechatRawResponse AssociateStoresRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/marketing/partner/product-coupon/product-coupons/; C# 参数：string productCouponId, string stockBundleId, ProductCouponStoresRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponStoreOperationResultJson AssociateStockBundleStoresAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/product-coupons/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayProductCouponStoreOperationResultJson result = Json.Deserialize<WechatPayProductCouponStoreOperationResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayProductCouponStoreOperationResultJson AssociateStockBundleStoresAsync(List<WechatPayProductCouponStoreInfo> storeList, string brandId, string productCouponId, string stockBundleId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyJson("store_list", Json.Serialize<List<WechatPayProductCouponStoreInfo>>(storeList));
+        req.BodyString("brand_id", brandId);
+        req.BodyString("productCouponId", productCouponId);
+        req.BodyString("stockBundleId", stockBundleId);
+        return await this.AssociateStockBundleStoresAsync(req);
+    }
+
+    public async WechatRawResponse AssociateStockBundleStoresRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // GET /v3/marketing/partner/product-coupon/product-coupons/; C# 参数：string productCouponId, string stockId, ProductCouponStoreListQueryRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponStoreListResultJson QueryAssociatedStoresAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/product-coupons/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayProductCouponStoreListResultJson result = Json.Deserialize<WechatPayProductCouponStoreListResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse QueryAssociatedStoresRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // POST /v3/marketing/partner/product-coupon/product-coupons/; C# 参数：string productCouponId, string stockId, ProductCouponStoresRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponStoreOperationResultJson DisassociateStoresAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/product-coupons/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayProductCouponStoreOperationResultJson result = Json.Deserialize<WechatPayProductCouponStoreOperationResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayProductCouponStoreOperationResultJson DisassociateStoresAsync(List<WechatPayProductCouponStoreInfo> storeList, string brandId, string productCouponId, string stockId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyJson("store_list", Json.Serialize<List<WechatPayProductCouponStoreInfo>>(storeList));
+        req.BodyString("brand_id", brandId);
+        req.BodyString("productCouponId", productCouponId);
+        req.BodyString("stockId", stockId);
+        return await this.DisassociateStoresAsync(req);
+    }
+
+    public async WechatRawResponse DisassociateStoresRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/marketing/partner/product-coupon/product-coupons/; C# 参数：string productCouponId, string stockBundleId, ProductCouponStoresRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponStoreOperationResultJson DisassociateStockBundleStoresAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/product-coupons/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayProductCouponStoreOperationResultJson result = Json.Deserialize<WechatPayProductCouponStoreOperationResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayProductCouponStoreOperationResultJson DisassociateStockBundleStoresAsync(List<WechatPayProductCouponStoreInfo> storeList, string brandId, string productCouponId, string stockBundleId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyJson("store_list", Json.Serialize<List<WechatPayProductCouponStoreInfo>>(storeList));
+        req.BodyString("brand_id", brandId);
+        req.BodyString("productCouponId", productCouponId);
+        req.BodyString("stockBundleId", stockBundleId);
+        return await this.DisassociateStockBundleStoresAsync(req);
+    }
+
+    public async WechatRawResponse DisassociateStockBundleStoresRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/marketing/partner/product-coupon/product-coupons/; C# 参数：string productCouponId, string stockId, ProductCouponCodeUploadRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponCodeUploadResultJson UploadCouponCodesAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/product-coupons/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayProductCouponCodeUploadResultJson result = Json.Deserialize<WechatPayProductCouponCodeUploadResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse UploadCouponCodesRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/marketing/partner/product-coupon/users/; C# 参数：string openid, ProductCouponSendRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponUserCouponResultJson SendCouponAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/users/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayProductCouponUserCouponResultJson result = Json.Deserialize<WechatPayProductCouponUserCouponResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse SendCouponRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/marketing/partner/product-coupon/users/; C# 参数：string openid, ProductCouponSendBundleRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponUserCouponBundleResultJson SendCouponBundleAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/users/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayProductCouponUserCouponBundleResultJson result = Json.Deserialize<WechatPayProductCouponUserCouponBundleResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse SendCouponBundleRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/marketing/partner/product-coupon/users/; C# 参数：string openid, string couponCode, ProductCouponConfirmRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponUserCouponResultJson ConfirmCouponAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/users/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayProductCouponUserCouponResultJson result = Json.Deserialize<WechatPayProductCouponUserCouponResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse ConfirmCouponRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/marketing/partner/product-coupon/users/; C# 参数：string openid, ProductCouponPreSendRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponPreSendResultJson PreSendCouponAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/users/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayProductCouponPreSendResultJson result = Json.Deserialize<WechatPayProductCouponPreSendResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse PreSendCouponRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/marketing/partner/product-coupon/users/; C# 参数：string openid, ProductCouponPreSendBundleRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponPreSendResultJson PreSendCouponBundleAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/users/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayProductCouponPreSendResultJson result = Json.Deserialize<WechatPayProductCouponPreSendResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse PreSendCouponBundleRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/marketing/partner/product-coupon/users/; C# 参数：string openid, string couponCode, ProductCouponUseRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponUserCouponResultJson UseCouponAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/users/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayProductCouponUserCouponResultJson result = Json.Deserialize<WechatPayProductCouponUserCouponResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse UseCouponRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // GET /v3/marketing/partner/product-coupon/users/; C# 参数：string openid, string couponCode, ProductCouponUserCouponQueryRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponUserCouponResultJson QueryUserCouponAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/users/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayProductCouponUserCouponResultJson result = Json.Deserialize<WechatPayProductCouponUserCouponResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse QueryUserCouponRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // GET /v3/marketing/partner/product-coupon/users/; C# 参数：string openid, ProductCouponUserCouponListQueryRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponUserCouponListResultJson QueryUserCouponsAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/users/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayProductCouponUserCouponListResultJson result = Json.Deserialize<WechatPayProductCouponUserCouponListResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse QueryUserCouponsRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // POST /v3/marketing/partner/product-coupon/users/; C# 参数：string openid, string couponCode, ProductCouponUserCouponDeactivateRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponUserCouponResultJson DeactivateUserCouponAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/users/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayProductCouponUserCouponResultJson result = Json.Deserialize<WechatPayProductCouponUserCouponResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse DeactivateUserCouponRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/marketing/partner/product-coupon/users/; C# 参数：string openid, string userCouponBundleId, ProductCouponUserCouponBundleDeactivateRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponUserCouponBundleResultJson DeactivateUserCouponBundleAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/users/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayProductCouponUserCouponBundleResultJson result = Json.Deserialize<WechatPayProductCouponUserCouponBundleResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse DeactivateUserCouponBundleRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/marketing/partner/product-coupon/users/; C# 参数：string openid, string couponCode, ProductCouponUserCouponReturnRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponUserCouponResultJson ReturnCouponAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/users/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayProductCouponUserCouponResultJson result = Json.Deserialize<WechatPayProductCouponUserCouponResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse ReturnCouponRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/marketing/partner/product-coupon/users/; C# 参数：string openid, string couponCode, ProductCouponUserCouponReturnRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponUserCouponResultJson ReturnUserCouponAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/users/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayProductCouponUserCouponResultJson result = Json.Deserialize<WechatPayProductCouponUserCouponResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse ReturnUserCouponRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // GET /v3/marketing/partner/product-coupon/notify-configs; C# 参数：int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponNotifyConfigResultJson QueryNotifyConfigAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/notify-configs";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayProductCouponNotifyConfigResultJson result = Json.Deserialize<WechatPayProductCouponNotifyConfigResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse QueryNotifyConfigRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // POST /v3/marketing/partner/product-coupon/notify-configs; C# 参数：ProductCouponNotifyConfigRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponNotifyConfigResultJson SetNotifyConfigAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/notify-configs";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayProductCouponNotifyConfigResultJson result = Json.Deserialize<WechatPayProductCouponNotifyConfigResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayProductCouponNotifyConfigResultJson SetNotifyConfigAsync(string notifyUrl) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("notify_url", notifyUrl);
+        return await this.SetNotifyConfigAsync(req);
+    }
+
+    public async WechatRawResponse SetNotifyConfigRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/marketing/partner/product-coupon/图片-generation-tasks; C# 参数：ProductCouponImageGenerationTaskRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponImageGenerationTaskResultJson CreateImageGenerationTaskAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/image-generation-tasks";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayProductCouponImageGenerationTaskResultJson result = Json.Deserialize<WechatPayProductCouponImageGenerationTaskResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse CreateImageGenerationTaskRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // GET /v3/marketing/partner/product-coupon/; C# 参数：string taskId, string brandId, string imageGenerationType, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponImageGenerationTaskResultJson QueryImageGenerationTaskAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayProductCouponImageGenerationTaskResultJson result = Json.Deserialize<WechatPayProductCouponImageGenerationTaskResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayProductCouponImageGenerationTaskResultJson QueryImageGenerationTaskAsync(string taskId, string brandId, string imageGenerationType) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("taskId", taskId);
+        req.QueryString("brandId", brandId);
+        req.QueryString("imageGenerationType", imageGenerationType);
+        return await this.QueryImageGenerationTaskAsync(req);
+    }
+
+    public async WechatRawResponse QueryImageGenerationTaskRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // POST /v3/marketing/partner/product-coupon/media/upload-图片; C# 参数：string fileName, Stream fileStream, int timeOut = Config.TIME_OUT
+    public async WechatPayProductCouponImageUploadResultJson UploadImageAsync(WechatTypedRequest request, WechatMultipart multipart) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/partner/product-coupon/media/upload-image";
+        }
+        WechatRawResponse raw = await this.client.RequestMultipartAsync("POST", reqPath, request.QueryText(), multipart);
+        WechatPayProductCouponImageUploadResultJson result = Json.Deserialize<WechatPayProductCouponImageUploadResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse UploadImageRawAsync(string path, string query, WechatMultipart multipart) {
+        return await this.client.RequestMultipartAsync("POST", path, query, multipart);
+    }
+
+}

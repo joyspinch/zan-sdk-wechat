@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Work.ThirdPartyAuth;
 public class WechatWorkGetRegisterCodeResult {
     public string register_code;
     public int expires_in;
+    public string Raw;
 }

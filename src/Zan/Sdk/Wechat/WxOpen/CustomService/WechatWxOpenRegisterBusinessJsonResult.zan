@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.CustomService;
 
 public class WechatWxOpenRegisterBusinessJsonResult {
     public JsonValue business_id;
+    public string Raw;
 }

@@ -7,4 +7,5 @@ public class WechatWxOpenLiveBroadcastSharedCodeJsonResult {
     public string cdnUrl;
     public string pagePath;
     public string posterUrl;
+    public string Raw;
 }

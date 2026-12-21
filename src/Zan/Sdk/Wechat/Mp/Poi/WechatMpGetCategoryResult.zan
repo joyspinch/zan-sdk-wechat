@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Mp.Poi;
 
 public class WechatMpGetCategoryResult {
     public List<string> category_list;
+    public string Raw;
 }

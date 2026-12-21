@@ -7,4 +7,5 @@ public class WechatWxOpenLiveBroadcastAssistantListJsonResult {
     public List<WechatWxOpenLiveBroadcastAssistantInfo> list;
     public int count;
     public int maxCount;
+    public string Raw;
 }

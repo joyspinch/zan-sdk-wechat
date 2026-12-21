@@ -9,4 +9,5 @@ public class WechatPayQueryBankReturnJson {
     public string account_type;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

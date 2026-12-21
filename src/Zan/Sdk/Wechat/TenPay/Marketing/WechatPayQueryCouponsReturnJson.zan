@@ -10,4 +10,5 @@ public class WechatPayQueryCouponsReturnJson {
     public int offset;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

@@ -6,4 +6,5 @@ public class WechatMpCreateQrCodeResult {
     public string ticket;
     public int expire_seconds;
     public string url;
+    public string Raw;
 }

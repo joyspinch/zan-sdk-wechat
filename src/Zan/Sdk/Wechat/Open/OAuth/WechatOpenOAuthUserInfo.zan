@@ -12,4 +12,5 @@ public class WechatOpenOAuthUserInfo {
     public string headimgurl;
     public List<string> privilege;
     public string unionid;
+    public string Raw;
 }

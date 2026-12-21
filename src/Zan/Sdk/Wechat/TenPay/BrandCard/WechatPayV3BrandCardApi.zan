@@ -1,0 +1,231 @@
+using System;
+using System.Text;
+using Zan.Json;
+using Zan.Sdk.Wechat;
+using Zan.Sdk.Wechat.TenPay;
+
+namespace Zan.Sdk.Wechat.TenPay.BrandCard;
+
+public class WechatPayV3BrandCardApi {
+    WechatPayV3Client client;
+
+    public WechatPayV3BrandCardApi(WechatPayV3Client client) { this.client = client; }
+
+    // POST /v3/brand/card/card-configs; C# 参数：BrandCardConfigRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayBrandCardConfigSubmitResultJson SubmitCardConfigAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/brand/card/card-configs";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayBrandCardConfigSubmitResultJson result = Json.Deserialize<WechatPayBrandCardConfigSubmitResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse SubmitCardConfigRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/brand/card/card-configs/publish; C# 参数：BrandCardConfigPublishRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayBrandCardConfigPublishResultJson PublishCardConfigAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/brand/card/card-configs/publish";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayBrandCardConfigPublishResultJson result = Json.Deserialize<WechatPayBrandCardConfigPublishResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse PublishCardConfigRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/brand/card/card-configs/cancel-applyment; C# 参数：BrandCardConfigApplymentRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayBrandCardConfigApplymentResultJson CancelCardConfigApplymentAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/brand/card/card-configs/cancel-applyment";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayBrandCardConfigApplymentResultJson result = Json.Deserialize<WechatPayBrandCardConfigApplymentResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayBrandCardConfigApplymentResultJson CancelCardConfigApplymentAsync(string businessCode, string applymentId, string brandId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("business_code", businessCode);
+        req.BodyString("applyment_id", applymentId);
+        req.BodyString("brand_id", brandId);
+        return await this.CancelCardConfigApplymentAsync(req);
+    }
+
+    public async WechatRawResponse CancelCardConfigApplymentRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // GET /v3/brand/card/card-configs; C# 参数：BrandCardConfigApplymentRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayBrandCardConfigApplymentResultJson QueryCardConfigApplymentAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/brand/card/card-configs";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayBrandCardConfigApplymentResultJson result = Json.Deserialize<WechatPayBrandCardConfigApplymentResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayBrandCardConfigApplymentResultJson QueryCardConfigApplymentAsync(string businessCode, string applymentId, string brandId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("business_code", businessCode);
+        req.QueryString("applyment_id", applymentId);
+        req.QueryString("brand_id", brandId);
+        return await this.QueryCardConfigApplymentAsync(req);
+    }
+
+    public async WechatRawResponse QueryCardConfigApplymentRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // GET /v3/brand/card/card-configs/preview-url; C# 参数：BrandCardConfigApplymentRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayBrandCardConfigPreviewResultJson GetCardPreviewUrlAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/brand/card/card-configs/preview-url";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayBrandCardConfigPreviewResultJson result = Json.Deserialize<WechatPayBrandCardConfigPreviewResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayBrandCardConfigPreviewResultJson GetCardPreviewUrlAsync(string businessCode, string applymentId, string brandId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("business_code", businessCode);
+        req.QueryString("applyment_id", applymentId);
+        req.QueryString("brand_id", brandId);
+        return await this.GetCardPreviewUrlAsync(req);
+    }
+
+    public async WechatRawResponse GetCardPreviewUrlRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // POST /v3/brand/card/card-links; C# 参数：BrandCardLinkRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayBrandCardLinkResultJson AddCardLinkAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/brand/card/card-links";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayBrandCardLinkResultJson result = Json.Deserialize<WechatPayBrandCardLinkResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse AddCardLinkRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/brand/card/card-links/unbind-card-link; C# 参数：BrandCardLinkUnbindRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayBrandCardLinkResultJson UnbindCardLinkAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/brand/card/card-links/unbind-card-link";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayBrandCardLinkResultJson result = Json.Deserialize<WechatPayBrandCardLinkResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse UnbindCardLinkRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/brand/card/card-links/cancel-applyment; C# 参数：BrandCardLinkCancelRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayBrandCardLinkCancelResultJson CancelCardLinkApplymentAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/brand/card/card-links/cancel-applyment";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayBrandCardLinkCancelResultJson result = Json.Deserialize<WechatPayBrandCardLinkCancelResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayBrandCardLinkCancelResultJson CancelCardLinkApplymentAsync(string businessCode, string brandId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("business_code", businessCode);
+        req.BodyString("brand_id", brandId);
+        return await this.CancelCardLinkApplymentAsync(req);
+    }
+
+    public async WechatRawResponse CancelCardLinkApplymentRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // GET /v3/brand/card/card-links; C# 参数：BrandCardActiveLinksQueryRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayBrandCardActiveLinksResultJson QueryActiveCardLinksAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/brand/card/card-links";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayBrandCardActiveLinksResultJson result = Json.Deserialize<WechatPayBrandCardActiveLinksResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayBrandCardActiveLinksResultJson QueryActiveCardLinksAsync(string brandId, string paymentScene, int pageIndex, int pageSize) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("brand_id", brandId);
+        req.QueryString("payment_scene", paymentScene);
+        req.QueryInt("page_index", pageIndex);
+        req.QueryInt("page_size", pageSize);
+        return await this.QueryActiveCardLinksAsync(req);
+    }
+
+    public async WechatRawResponse QueryActiveCardLinksRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // GET /v3/brand/card/card-links/business-code/{EscapeBrandCardValue(businessCode)}; C# 参数：string businessCode, string brandId, int timeOut = Config.TIME_OUT
+    public async WechatPayBrandCardLinkApplymentResultJson QueryCardLinkApplymentByBusinessCodeAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/brand/card/card-links/business-code/{EscapeBrandCardValue(businessCode)}";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayBrandCardLinkApplymentResultJson result = Json.Deserialize<WechatPayBrandCardLinkApplymentResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayBrandCardLinkApplymentResultJson QueryCardLinkApplymentByBusinessCodeAsync(string businessCode, string brandId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("businessCode", businessCode);
+        req.QueryString("brandId", brandId);
+        return await this.QueryCardLinkApplymentByBusinessCodeAsync(req);
+    }
+
+    public async WechatRawResponse QueryCardLinkApplymentByBusinessCodeRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+}

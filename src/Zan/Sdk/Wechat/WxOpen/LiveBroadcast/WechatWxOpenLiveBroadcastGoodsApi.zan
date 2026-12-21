@@ -2,6 +2,7 @@ using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
 using Zan.Sdk.Wechat.WxOpen;
+using Zan.Security.Cryptography;
 
 namespace Zan.Sdk.Wechat.WxOpen.LiveBroadcast;
 
@@ -12,84 +13,123 @@ public class WechatWxOpenLiveBroadcastGoodsApi {
         this.client = client;
     }
 
-    public async WechatWxOpenLiveBroadcastGoodsApiAddGoodsResponse AddGoodsAsync(WechatWxOpenLiveBroadcastGoodsApiAddGoodsRequest request) {
-        if (request == null) { request = new WechatWxOpenLiveBroadcastGoodsApiAddGoodsRequest(); }
+    public async WechatWxOpenLiveBroadcastAddGoodsJsonResult AddGoodsAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxaapi/broadcast/goods/add", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenLiveBroadcastGoodsApiAddGoodsResponse result = Json.Deserialize<WechatWxOpenLiveBroadcastGoodsApiAddGoodsResponse>(raw.Data);
+        WechatWxOpenLiveBroadcastAddGoodsJsonResult result = Json.Deserialize<WechatWxOpenLiveBroadcastAddGoodsJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenLiveBroadcastAddGoodsJsonResult AddGoodsAsync(WechatWxOpenLiveBroadcastGoodsInfoRequest goodsInfo) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyJson("goodsInfo", Json.Serialize<WechatWxOpenLiveBroadcastGoodsInfoRequest>(goodsInfo));
+        return await this.AddGoodsAsync(req);
     }
 
     public async WechatResponse AddGoodsRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxaapi/broadcast/goods/add", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenLiveBroadcastGoodsApiResubmitGoodsAuditResponse ResubmitGoodsAuditAsync(WechatWxOpenLiveBroadcastGoodsApiResubmitGoodsAuditRequest request) {
-        if (request == null) { request = new WechatWxOpenLiveBroadcastGoodsApiResubmitGoodsAuditRequest(); }
+    public async WechatWxOpenLiveBroadcastAuditIdJsonResult ResubmitGoodsAuditAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxaapi/broadcast/goods/audit", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenLiveBroadcastGoodsApiResubmitGoodsAuditResponse result = Json.Deserialize<WechatWxOpenLiveBroadcastGoodsApiResubmitGoodsAuditResponse>(raw.Data);
+        WechatWxOpenLiveBroadcastAuditIdJsonResult result = Json.Deserialize<WechatWxOpenLiveBroadcastAuditIdJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenLiveBroadcastAuditIdJsonResult ResubmitGoodsAuditAsync(long goodsId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyLong("goodsId", goodsId);
+        return await this.ResubmitGoodsAuditAsync(req);
     }
 
     public async WechatResponse ResubmitGoodsAuditRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxaapi/broadcast/goods/audit", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenLiveBroadcastGoodsApiGetGoodsWarehouseResponse GetGoodsWarehouseAsync(WechatWxOpenLiveBroadcastGoodsApiGetGoodsWarehouseRequest request) {
-        if (request == null) { request = new WechatWxOpenLiveBroadcastGoodsApiGetGoodsWarehouseRequest(); }
+    public async WechatWxOpenLiveBroadcastGoodsListJsonResult GetGoodsWarehouseAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/business/getgoodswarehouse", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenLiveBroadcastGoodsApiGetGoodsWarehouseResponse result = Json.Deserialize<WechatWxOpenLiveBroadcastGoodsApiGetGoodsWarehouseResponse>(raw.Data);
+        WechatWxOpenLiveBroadcastGoodsListJsonResult result = Json.Deserialize<WechatWxOpenLiveBroadcastGoodsListJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenLiveBroadcastGoodsListJsonResult GetGoodsWarehouseAsync(List<long> goodsIds) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyLongs("goods_ids", goodsIds);
+        return await this.GetGoodsWarehouseAsync(req);
     }
 
     public async WechatResponse GetGoodsWarehouseRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/business/getgoodswarehouse", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenLiveBroadcastGoodsApiResetGoodsAuditResponse ResetGoodsAuditAsync(WechatWxOpenLiveBroadcastGoodsApiResetGoodsAuditRequest request) {
-        if (request == null) { request = new WechatWxOpenLiveBroadcastGoodsApiResetGoodsAuditRequest(); }
+    public async WechatResponse ResetGoodsAuditAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxaapi/broadcast/goods/resetaudit", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenLiveBroadcastGoodsApiResetGoodsAuditResponse result = Json.Deserialize<WechatWxOpenLiveBroadcastGoodsApiResetGoodsAuditResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse ResetGoodsAuditAsync(long goodsId, long auditId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyLong("goodsId", goodsId);
+        req.BodyLong("auditId", auditId);
+        return await this.ResetGoodsAuditAsync(req);
     }
 
     public async WechatResponse ResetGoodsAuditRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxaapi/broadcast/goods/resetaudit", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenLiveBroadcastGoodsApiUpdateGoodsResponse UpdateGoodsAsync(WechatWxOpenLiveBroadcastGoodsApiUpdateGoodsRequest request) {
-        if (request == null) { request = new WechatWxOpenLiveBroadcastGoodsApiUpdateGoodsRequest(); }
+    public async WechatResponse UpdateGoodsAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxaapi/broadcast/goods/update", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenLiveBroadcastGoodsApiUpdateGoodsResponse result = Json.Deserialize<WechatWxOpenLiveBroadcastGoodsApiUpdateGoodsResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse UpdateGoodsAsync(WechatWxOpenLiveBroadcastGoodsInfoRequest goodsInfo) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyJson("goodsInfo", Json.Serialize<WechatWxOpenLiveBroadcastGoodsInfoRequest>(goodsInfo));
+        return await this.UpdateGoodsAsync(req);
     }
 
     public async WechatResponse UpdateGoodsRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxaapi/broadcast/goods/update", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenLiveBroadcastGoodsApiGetApprovedGoodsResponse GetApprovedGoodsAsync(WechatWxOpenLiveBroadcastGoodsApiGetApprovedGoodsRequest request) {
-        if (request == null) { request = new WechatWxOpenLiveBroadcastGoodsApiGetApprovedGoodsRequest(); }
+    public async WechatWxOpenLiveBroadcastGoodsListJsonResult GetApprovedGoodsAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxaapi/broadcast/goods/getapproved", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWxOpenLiveBroadcastGoodsApiGetApprovedGoodsResponse result = Json.Deserialize<WechatWxOpenLiveBroadcastGoodsApiGetApprovedGoodsResponse>(raw.Data);
+        WechatWxOpenLiveBroadcastGoodsListJsonResult result = Json.Deserialize<WechatWxOpenLiveBroadcastGoodsListJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenLiveBroadcastGoodsListJsonResult GetApprovedGoodsAsync(int status, int offset, int limit) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryInt("status", status);
+        req.QueryInt("offset", offset);
+        req.QueryInt("limit", limit);
+        return await this.GetApprovedGoodsAsync(req);
     }
 
     public async WechatResponse GetApprovedGoodsRawAsync(string query) {
         return await this.client.RequestAsync("GET", "/wxaapi/broadcast/goods/getapproved", query, "", WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenLiveBroadcastGoodsApiDeleteGoodsResponse DeleteGoodsAsync(WechatWxOpenLiveBroadcastGoodsApiDeleteGoodsRequest request) {
-        if (request == null) { request = new WechatWxOpenLiveBroadcastGoodsApiDeleteGoodsRequest(); }
+    public async WechatResponse DeleteGoodsAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxaapi/broadcast/goods/delete", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenLiveBroadcastGoodsApiDeleteGoodsResponse result = Json.Deserialize<WechatWxOpenLiveBroadcastGoodsApiDeleteGoodsResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse DeleteGoodsAsync(long goodsId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyLong("goodsId", goodsId);
+        return await this.DeleteGoodsAsync(req);
     }
 
     public async WechatResponse DeleteGoodsRawAsync(string query, string jsonBody) {

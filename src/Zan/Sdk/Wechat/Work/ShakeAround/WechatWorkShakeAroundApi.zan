@@ -2,6 +2,7 @@ using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
 using Zan.Sdk.Wechat.Work;
+using Zan.Security.Cryptography;
 
 namespace Zan.Sdk.Wechat.Work.ShakeAround;
 
@@ -12,12 +13,18 @@ public class WechatWorkShakeAroundApi {
         this.client = client;
     }
 
-    public async WechatWorkShakeAroundApiGetSuiteTokenResponse GetSuiteTokenAsync(WechatWorkShakeAroundApiGetSuiteTokenRequest request) {
-        if (request == null) { request = new WechatWorkShakeAroundApiGetSuiteTokenRequest(); }
+    public async WechatWorkGetShakeInfoResult GetSuiteTokenAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/shakearound/getshakeinfo", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkShakeAroundApiGetSuiteTokenResponse result = Json.Deserialize<WechatWorkShakeAroundApiGetSuiteTokenResponse>(raw.Data);
+        WechatWorkGetShakeInfoResult result = Json.Deserialize<WechatWorkGetShakeInfoResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWorkGetShakeInfoResult GetSuiteTokenAsync(string ticket) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("ticket", ticket);
+        return await this.GetSuiteTokenAsync(req);
     }
 
     public async WechatResponse GetSuiteTokenRawAsync(string query, string jsonBody) {

@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Mp.User;
 
 public class WechatMpCreateTagResult {
     public WechatMpTagJsonTag tag;
+    public string Raw;
 }

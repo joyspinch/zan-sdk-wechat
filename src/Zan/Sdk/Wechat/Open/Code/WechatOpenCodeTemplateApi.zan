@@ -12,9 +12,9 @@ public class WechatOpenCodeTemplateApi {
         this.client = client;
     }
 
-    public async WechatOpenCodeTemplateApiGetTemplateDraftListResponse GetTemplateDraftListAsync() {
+    public async WechatOpenGetTemplateDraftListResultJson GetTemplateDraftListAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/gettemplatedraftlist", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenCodeTemplateApiGetTemplateDraftListResponse result = Json.Deserialize<WechatOpenCodeTemplateApiGetTemplateDraftListResponse>(raw.Data);
+        WechatOpenGetTemplateDraftListResultJson result = Json.Deserialize<WechatOpenGetTemplateDraftListResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -23,9 +23,9 @@ public class WechatOpenCodeTemplateApi {
         return await this.client.RequestAsync("GET", "/wxa/gettemplatedraftlist", query, "", WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenCodeTemplateApiGetTemplateListResponse GetTemplateListAsync() {
+    public async WechatOpenGetTemplateListResultJson GetTemplateListAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/gettemplatelist", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenCodeTemplateApiGetTemplateListResponse result = Json.Deserialize<WechatOpenCodeTemplateApiGetTemplateListResponse>(raw.Data);
+        WechatOpenGetTemplateListResultJson result = Json.Deserialize<WechatOpenGetTemplateListResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -34,24 +34,32 @@ public class WechatOpenCodeTemplateApi {
         return await this.client.RequestAsync("GET", "/wxa/gettemplatelist", query, "", WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenCodeTemplateApiAddToTemplateResponse AddToTemplateAsync(WechatOpenCodeTemplateApiAddToTemplateRequest request) {
-        if (request == null) { request = new WechatOpenCodeTemplateApiAddToTemplateRequest(); }
+    public async WechatResponse AddToTemplateAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/addtotemplate", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenCodeTemplateApiAddToTemplateResponse result = Json.Deserialize<WechatOpenCodeTemplateApiAddToTemplateResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse AddToTemplateAsync(int draftId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyInt("draft_id", draftId);
+        return await this.AddToTemplateAsync(req);
     }
 
     public async WechatResponse AddToTemplateRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/addtotemplate", query, jsonBody, WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenCodeTemplateApiDeleteTemplateResponse DeleteTemplateAsync(WechatOpenCodeTemplateApiDeleteTemplateRequest request) {
-        if (request == null) { request = new WechatOpenCodeTemplateApiDeleteTemplateRequest(); }
+    public async WechatResponse DeleteTemplateAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/deletetemplate", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenCodeTemplateApiDeleteTemplateResponse result = Json.Deserialize<WechatOpenCodeTemplateApiDeleteTemplateResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse DeleteTemplateAsync(int templateId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyInt("template_id", templateId);
+        return await this.DeleteTemplateAsync(req);
     }
 
     public async WechatResponse DeleteTemplateRawAsync(string query, string jsonBody) {

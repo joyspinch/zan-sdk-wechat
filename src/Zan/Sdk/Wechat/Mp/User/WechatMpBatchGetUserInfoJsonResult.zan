@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Mp.User;
 
 public class WechatMpBatchGetUserInfoJsonResult {
     public List<WechatMpUserInfoJson> user_info_list;
+    public string Raw;
 }

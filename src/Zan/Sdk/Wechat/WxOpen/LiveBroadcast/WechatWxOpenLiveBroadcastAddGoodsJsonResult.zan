@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.WxOpen.LiveBroadcast;
 public class WechatWxOpenLiveBroadcastAddGoodsJsonResult {
     public long goodsId;
     public long auditId;
+    public string Raw;
 }

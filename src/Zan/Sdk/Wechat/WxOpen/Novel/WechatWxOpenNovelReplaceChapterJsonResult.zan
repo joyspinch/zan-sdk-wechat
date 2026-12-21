@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.Novel;
 
 public class WechatWxOpenNovelReplaceChapterJsonResult {
     public string new_chapter_id;
+    public string Raw;
 }

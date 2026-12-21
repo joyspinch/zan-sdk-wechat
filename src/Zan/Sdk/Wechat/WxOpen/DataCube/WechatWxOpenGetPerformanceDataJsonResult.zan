@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.WxOpen.DataCube;
 
 public class WechatWxOpenGetPerformanceDataJsonResult {
     public WechatWxOpenPerformanceData data;
+    public string Raw;
 }

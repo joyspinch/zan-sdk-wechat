@@ -10,4 +10,5 @@ public class WechatMpScanTitleResultJson {
     public string addr;
     public string bank_type;
     public string bank_no;
+    public string Raw;
 }

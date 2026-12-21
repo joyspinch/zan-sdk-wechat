@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.WxOpen.LiveBroadcast;
 public class WechatWxOpenLiveBroadcastRoleListJsonResult {
     public int total;
     public List<WechatWxOpenLiveBroadcastRoleInfo> list;
+    public string Raw;
 }

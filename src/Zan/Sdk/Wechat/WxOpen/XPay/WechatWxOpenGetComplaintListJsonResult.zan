@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.WxOpen.XPay;
 public class WechatWxOpenGetComplaintListJsonResult {
     public List<WechatWxOpenComplaintItem> complaints;
     public int total;
+    public string Raw;
 }

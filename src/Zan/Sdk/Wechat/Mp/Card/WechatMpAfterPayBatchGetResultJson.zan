@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Mp.Card;
 public class WechatMpAfterPayBatchGetResultJson {
     public int total_count;
     public List<WechatMpRuleInfo> rule_list;
+    public string Raw;
 }

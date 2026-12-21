@@ -23,4 +23,5 @@ public class WechatPayQueryParkingReturnJson {
     public List<WechatPayVehicleParkingReturnJsonQueryParkingReturnJsonPromotionDetail> promotion_detail;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

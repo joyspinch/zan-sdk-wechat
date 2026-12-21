@@ -10,4 +10,5 @@ public class WechatMpGetCardMerchantJsonResult {
     public int secondary_category_id;
     public string submit_time;
     public int result;
+    public string Raw;
 }

@@ -7,4 +7,5 @@ public class WechatPayProductCouponImageUploadResultJson {
     public string image_url;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

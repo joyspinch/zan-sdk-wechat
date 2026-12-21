@@ -19,4 +19,5 @@ public class WechatPayQueryBusifavorPayReceiptsReturnJson {
     public string create_time;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

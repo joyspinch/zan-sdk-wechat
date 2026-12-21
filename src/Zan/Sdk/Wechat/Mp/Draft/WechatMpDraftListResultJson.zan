@@ -6,4 +6,5 @@ public class WechatMpDraftListResultJson {
     public List<WechatMpDraftListItem> item;
     public int total_count;
     public int item_count;
+    public string Raw;
 }

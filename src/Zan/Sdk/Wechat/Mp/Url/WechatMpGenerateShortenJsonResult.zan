@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Mp.Url;
 
 public class WechatMpGenerateShortenJsonResult {
     public string short_key;
+    public string Raw;
 }

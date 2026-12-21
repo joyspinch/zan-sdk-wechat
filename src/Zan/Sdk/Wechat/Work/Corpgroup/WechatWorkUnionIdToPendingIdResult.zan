@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Work.Corpgroup;
 
 public class WechatWorkUnionIdToPendingIdResult {
     public string pending_id;
+    public string Raw;
 }

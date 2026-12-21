@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Work.MailList;
 
 public class WechatWorkCreateTagResult {
     public int tagid;
+    public string Raw;
 }

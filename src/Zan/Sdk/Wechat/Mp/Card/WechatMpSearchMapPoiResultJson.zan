@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpSearchMapPoiResultJson {
     public WechatMpSearchMapPoidata data;
+    public string Raw;
 }

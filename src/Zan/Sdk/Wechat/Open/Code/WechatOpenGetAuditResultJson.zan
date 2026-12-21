@@ -8,4 +8,5 @@ public class WechatOpenGetAuditResultJson {
     public int status;
     public string reason;
     public string screenshot;
+    public string Raw;
 }

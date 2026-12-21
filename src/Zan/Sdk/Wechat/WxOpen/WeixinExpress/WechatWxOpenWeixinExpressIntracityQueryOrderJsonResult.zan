@@ -27,4 +27,5 @@ public class WechatWxOpenWeixinExpressIntracityQueryOrderJsonResult {
     public WechatWxOpenWeixinExpressIntracityStoreSnapshot store_info;
     public WechatWxOpenWeixinExpressIntracityReceiverInfo receiver_info;
     public WechatWxOpenWeixinExpressIntracityCargoInfo cargo_info;
+    public string Raw;
 }

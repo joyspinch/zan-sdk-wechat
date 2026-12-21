@@ -12,10 +12,10 @@ public class WechatOpenNickNameApi {
         this.client = client;
     }
 
-    public async WechatOpenNickNameApiSetNickNameResponse SetNickNameAsync(WechatOpenNickNameApiSetNickNameRequest request) {
-        if (request == null) { request = new WechatOpenNickNameApiSetNickNameRequest(); }
+    public async WechatOpenSetNickNameJsonResult SetNickNameAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/setnickname", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenNickNameApiSetNickNameResponse result = Json.Deserialize<WechatOpenNickNameApiSetNickNameResponse>(raw.Data);
+        WechatOpenSetNickNameJsonResult result = Json.Deserialize<WechatOpenSetNickNameJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -24,24 +24,36 @@ public class WechatOpenNickNameApi {
         return await this.client.RequestAsync("POST", "/wxa/setnickname", query, jsonBody, WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenNickNameApiQueryNickNameResponse QueryNickNameAsync(WechatOpenNickNameApiQueryNickNameRequest request) {
-        if (request == null) { request = new WechatOpenNickNameApiQueryNickNameRequest(); }
+    public async WechatOpenQueryNickNameJsonResult QueryNickNameAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/api_wxa_querynickname", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenNickNameApiQueryNickNameResponse result = Json.Deserialize<WechatOpenNickNameApiQueryNickNameResponse>(raw.Data);
+        WechatOpenQueryNickNameJsonResult result = Json.Deserialize<WechatOpenQueryNickNameJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatOpenQueryNickNameJsonResult QueryNickNameAsync(int auditId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyInt("audit_id", auditId);
+        return await this.QueryNickNameAsync(req);
     }
 
     public async WechatResponse QueryNickNameRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/api_wxa_querynickname", query, jsonBody, WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenNickNameApiCheckWxVerifyNickNameResponse CheckWxVerifyNickNameAsync(WechatOpenNickNameApiCheckWxVerifyNickNameRequest request) {
-        if (request == null) { request = new WechatOpenNickNameApiCheckWxVerifyNickNameRequest(); }
+    public async WechatOpenCheckWxVerifyNickNameJsonResult CheckWxVerifyNickNameAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/wxverify/checkwxverifynickname", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenNickNameApiCheckWxVerifyNickNameResponse result = Json.Deserialize<WechatOpenNickNameApiCheckWxVerifyNickNameResponse>(raw.Data);
+        WechatOpenCheckWxVerifyNickNameJsonResult result = Json.Deserialize<WechatOpenCheckWxVerifyNickNameJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatOpenCheckWxVerifyNickNameJsonResult CheckWxVerifyNickNameAsync(string nickName) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("nick_name", nickName);
+        return await this.CheckWxVerifyNickNameAsync(req);
     }
 
     public async WechatResponse CheckWxVerifyNickNameRawAsync(string query, string jsonBody) {

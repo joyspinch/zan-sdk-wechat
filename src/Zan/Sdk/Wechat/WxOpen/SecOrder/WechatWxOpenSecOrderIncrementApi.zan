@@ -12,33 +12,43 @@ public class WechatWxOpenSecOrderIncrementApi {
         this.client = client;
     }
 
-    public async WechatWxOpenSecOrderIncrementApiReportSpecialOrderResponse ReportSpecialOrderAsync(WechatWxOpenSecOrderIncrementApiReportSpecialOrderRequest request) {
-        if (request == null) { request = new WechatWxOpenSecOrderIncrementApiReportSpecialOrderRequest(); }
+    public async WechatResponse ReportSpecialOrderAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/order/opspecialorder", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenSecOrderIncrementApiReportSpecialOrderResponse result = Json.Deserialize<WechatWxOpenSecOrderIncrementApiReportSpecialOrderResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse ReportSpecialOrderAsync(string orderId, int type, long delayTo) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("order_id", orderId);
+        req.BodyInt("type", type);
+        req.BodyLong("delay_to", delayTo);
+        return await this.ReportSpecialOrderAsync(req);
     }
 
     public async WechatResponse ReportSpecialOrderRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/sec/order/opspecialorder", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenSecOrderIncrementApiApplyFamousBrandResponse ApplyFamousBrandAsync(WechatWxOpenSecOrderIncrementApiApplyFamousBrandRequest request) {
-        if (request == null) { request = new WechatWxOpenSecOrderIncrementApiApplyFamousBrandRequest(); }
+    public async WechatResponse ApplyFamousBrandAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/famousbrand/apply", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenSecOrderIncrementApiApplyFamousBrandResponse result = Json.Deserialize<WechatWxOpenSecOrderIncrementApiApplyFamousBrandResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse ApplyFamousBrandAsync(WechatWxOpenFamousBrandApplication application) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyJson("Application", Json.Serialize<WechatWxOpenFamousBrandApplication>(application));
+        return await this.ApplyFamousBrandAsync(req);
     }
 
     public async WechatResponse ApplyFamousBrandRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/sec/famousbrand/apply", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenSecOrderIncrementApiGetFamousBrandApplyStatusResponse GetFamousBrandApplyStatusAsync() {
+    public async WechatWxOpenFamousBrandStatusJsonResult GetFamousBrandApplyStatusAsync() {
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/famousbrand/get_status", "", "", WechatCredentialKind.AccessToken);
-        WechatWxOpenSecOrderIncrementApiGetFamousBrandApplyStatusResponse result = Json.Deserialize<WechatWxOpenSecOrderIncrementApiGetFamousBrandApplyStatusResponse>(raw.Data);
+        WechatWxOpenFamousBrandStatusJsonResult result = Json.Deserialize<WechatWxOpenFamousBrandStatusJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -47,12 +57,18 @@ public class WechatWxOpenSecOrderIncrementApi {
         return await this.client.RequestAsync("POST", "/wxa/sec/famousbrand/get_status", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenSecOrderIncrementApiApplyTradeTypeChangeResponse ApplyTradeTypeChangeAsync(WechatWxOpenSecOrderIncrementApiApplyTradeTypeChangeRequest request) {
-        if (request == null) { request = new WechatWxOpenSecOrderIncrementApiApplyTradeTypeChangeRequest(); }
+    public async WechatResponse ApplyTradeTypeChangeAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/order/setwxatradetypecgi", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenSecOrderIncrementApiApplyTradeTypeChangeResponse result = Json.Deserialize<WechatWxOpenSecOrderIncrementApiApplyTradeTypeChangeResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse ApplyTradeTypeChangeAsync(int tradeType, List<WechatWxOpenTradeTypeMaterial> materialList, string reason) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyInt("trade_type", tradeType);
+        req.BodyJson("material_list", Json.Serialize<List<WechatWxOpenTradeTypeMaterial>>(materialList));
+        req.BodyString("reason", reason);
+        return await this.ApplyTradeTypeChangeAsync(req);
     }
 
     public async WechatResponse ApplyTradeTypeChangeRawAsync(string query, string jsonBody) {

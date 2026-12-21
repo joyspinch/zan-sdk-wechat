@@ -7,4 +7,5 @@ public class WechatPayParkingLotApplicationListResultJson {
     public List<WechatPayParkingLotApplication> application_list;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

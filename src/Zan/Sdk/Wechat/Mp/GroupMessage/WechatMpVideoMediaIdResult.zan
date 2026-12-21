@@ -6,4 +6,5 @@ public class WechatMpVideoMediaIdResult {
     public string media_id;
     public string type;
     public long created_at;
+    public string Raw;
 }

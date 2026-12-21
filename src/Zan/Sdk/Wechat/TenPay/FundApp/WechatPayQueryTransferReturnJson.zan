@@ -18,4 +18,5 @@ public class WechatPayQueryTransferReturnJson {
     public string update_time;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

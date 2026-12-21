@@ -10,4 +10,5 @@ public class WechatWorkGetPermanentCodeResult {
     public WechatWorkThirdPartyAuthCorpInfo auth_corp_info;
     public WechatWorkThirdPartyAuthInfo auth_info;
     public WechatWorkGetPermanentCodeResultAuthUserInfo auth_user_info;
+    public string Raw;
 }

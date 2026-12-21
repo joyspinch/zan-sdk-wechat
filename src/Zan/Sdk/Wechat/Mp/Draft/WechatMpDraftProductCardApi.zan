@@ -11,12 +11,20 @@ public class WechatMpDraftProductCardApi {
         this.client = client;
     }
 
-    public async WechatMpDraftProductCardApiGetProductCardInfoResponse GetProductCardInfoAsync(WechatMpDraftProductCardApiGetProductCardInfoRequest request) {
-        if (request == null) { request = new WechatMpDraftProductCardApiGetProductCardInfoRequest(); }
+    public async WechatMpProductCardInfoJsonResult GetProductCardInfoAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/channels/ec/service/product/getcardinfo", request.QueryText(), request.JsonBody());
-        WechatMpDraftProductCardApiGetProductCardInfoResponse result = Json.Deserialize<WechatMpDraftProductCardApiGetProductCardInfoResponse>(raw.Data);
+        WechatMpProductCardInfoJsonResult result = Json.Deserialize<WechatMpProductCardInfoJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpProductCardInfoJsonResult GetProductCardInfoAsync(string productId, int articleType, int cardType) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("product_id", productId);
+        req.BodyInt("article_type", articleType);
+        req.BodyInt("card_type", cardType);
+        return await this.GetProductCardInfoAsync(req);
     }
 
     public async WechatResponse GetProductCardInfoRawAsync(string query, string jsonBody) {

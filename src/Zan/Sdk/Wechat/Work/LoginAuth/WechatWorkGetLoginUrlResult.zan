@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Work.LoginAuth;
 public class WechatWorkGetLoginUrlResult {
     public string login_url;
     public int expires_in;
+    public string Raw;
 }

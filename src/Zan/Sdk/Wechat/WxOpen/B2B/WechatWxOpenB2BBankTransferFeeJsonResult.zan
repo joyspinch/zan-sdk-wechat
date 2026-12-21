@@ -9,4 +9,5 @@ public class WechatWxOpenB2BBankTransferFeeJsonResult {
     public int uncertified_charge_fee_numerator;
     public string effect_time;
     public string expire_time;
+    public string Raw;
 }

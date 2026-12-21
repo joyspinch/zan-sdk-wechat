@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkGetCorpCheckinOptionJsonResult {
     public List<WechatWorkGroup> group;
+    public string Raw;
 }

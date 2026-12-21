@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Mp.NewTmpl;
 public class WechatMpGetPubTemplateKeyWordsByIdJsonResult {
     public string count;
     public List<WechatMpGetPubTemplateKeyWordsByIdJsonResultData> data;
+    public string Raw;
 }

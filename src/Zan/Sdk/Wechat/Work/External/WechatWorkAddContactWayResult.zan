@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Work.External;
 public class WechatWorkAddContactWayResult {
     public string config_id;
     public string qr_code;
+    public string Raw;
 }

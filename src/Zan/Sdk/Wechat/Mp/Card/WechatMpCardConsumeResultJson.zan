@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Mp.Card;
 public class WechatMpCardConsumeResultJson {
     public WechatMpCardId card;
     public string openid;
+    public string Raw;
 }

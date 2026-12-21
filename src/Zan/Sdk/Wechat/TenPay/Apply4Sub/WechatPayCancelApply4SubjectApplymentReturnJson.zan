@@ -7,4 +7,5 @@ public class WechatPayCancelApply4SubjectApplymentReturnJson {
     public string applyment_id;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

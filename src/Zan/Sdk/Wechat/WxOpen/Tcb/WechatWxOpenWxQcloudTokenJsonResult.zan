@@ -8,4 +8,5 @@ public class WechatWxOpenWxQcloudTokenJsonResult {
     public string secretkey;
     public string token;
     public int expired_time;
+    public string Raw;
 }

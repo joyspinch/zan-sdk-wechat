@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpCardDecryptResultJson {
     public string code;
+    public string Raw;
 }

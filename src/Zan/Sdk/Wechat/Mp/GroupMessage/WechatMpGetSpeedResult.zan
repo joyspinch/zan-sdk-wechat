@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Mp.GroupMessage;
 public class WechatMpGetSpeedResult {
     public int speed;
     public int realspeed;
+    public string Raw;
 }

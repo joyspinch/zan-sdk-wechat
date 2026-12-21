@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Open.Component;
 public class WechatOpenGetDomainConfirmFileResult {
     public string file_name;
     public string file_content;
+    public string Raw;
 }

@@ -7,4 +7,5 @@ namespace Zan.Sdk.Wechat.Work.Living;
 public class WechatWorkGetUserLivingResponse {
     public string next_cursor;
     public List<string> livingid_list;
+    public string Raw;
 }

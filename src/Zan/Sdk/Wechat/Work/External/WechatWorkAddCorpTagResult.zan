@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Work.External;
 
 public class WechatWorkAddCorpTagResult {
     public WechatWorkAddCorpTagResultTagGroup tag_group;
+    public string Raw;
 }

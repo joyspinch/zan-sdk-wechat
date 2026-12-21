@@ -22,13 +22,11 @@ public class WechatPayLegacyProfitSharingApi {
         return await this.client.RequestAsync("/secapi/pay/profitsharingfinish",
                                               request, true);
     }
-    public async WechatRawResponse ProfitSharingAddReceiverAsync(
-                                              WechatPayV2Request request) {
+    public async WechatRawResponse ProfitSharingAddReceiverAsync(WechatPayV2Request request) {
         return await this.client.RequestAsync("/pay/profitsharingaddreceiver",
                                               request, false);
     }
-    public async WechatRawResponse ProfitSharingRemoveReceiverAsync(
-                                              WechatPayV2Request request) {
+    public async WechatRawResponse ProfitSharingRemoveReceiverAsync(WechatPayV2Request request) {
         return await this.client.RequestAsync("/pay/profitsharingremovereceiver",
                                               request, false);
     }

@@ -12,10 +12,10 @@ public class WechatWorkMassLinkerCorpApi {
         this.client = client;
     }
 
-    public async WechatWorkMassLinkerCorpApiSendTextResponse SendTextAsync(WechatWorkMassLinkerCorpApiSendTextRequest request) {
-        if (request == null) { request = new WechatWorkMassLinkerCorpApiSendTextRequest(); }
+    public async WechatWorkLinkedCorpMassResult SendTextAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/linkedcorp/message/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkMassLinkerCorpApiSendTextResponse result = Json.Deserialize<WechatWorkMassLinkerCorpApiSendTextResponse>(raw.Data);
+        WechatWorkLinkedCorpMassResult result = Json.Deserialize<WechatWorkLinkedCorpMassResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -24,10 +24,10 @@ public class WechatWorkMassLinkerCorpApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/linkedcorp/message/send", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkMassLinkerCorpApiSendImageResponse SendImageAsync(WechatWorkMassLinkerCorpApiSendImageRequest request) {
-        if (request == null) { request = new WechatWorkMassLinkerCorpApiSendImageRequest(); }
+    public async WechatWorkLinkedCorpMassResult SendImageAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/linkedcorp/message/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkMassLinkerCorpApiSendImageResponse result = Json.Deserialize<WechatWorkMassLinkerCorpApiSendImageResponse>(raw.Data);
+        WechatWorkLinkedCorpMassResult result = Json.Deserialize<WechatWorkLinkedCorpMassResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -36,10 +36,10 @@ public class WechatWorkMassLinkerCorpApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/linkedcorp/message/send", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkMassLinkerCorpApiSendVoiceResponse SendVoiceAsync(WechatWorkMassLinkerCorpApiSendVoiceRequest request) {
-        if (request == null) { request = new WechatWorkMassLinkerCorpApiSendVoiceRequest(); }
+    public async WechatWorkLinkedCorpMassResult SendVoiceAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/linkedcorp/message/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkMassLinkerCorpApiSendVoiceResponse result = Json.Deserialize<WechatWorkMassLinkerCorpApiSendVoiceResponse>(raw.Data);
+        WechatWorkLinkedCorpMassResult result = Json.Deserialize<WechatWorkLinkedCorpMassResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -48,10 +48,10 @@ public class WechatWorkMassLinkerCorpApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/linkedcorp/message/send", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkMassLinkerCorpApiSendVideoResponse SendVideoAsync(WechatWorkMassLinkerCorpApiSendVideoRequest request) {
-        if (request == null) { request = new WechatWorkMassLinkerCorpApiSendVideoRequest(); }
+    public async WechatWorkLinkedCorpMassResult SendVideoAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/linkedcorp/message/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkMassLinkerCorpApiSendVideoResponse result = Json.Deserialize<WechatWorkMassLinkerCorpApiSendVideoResponse>(raw.Data);
+        WechatWorkLinkedCorpMassResult result = Json.Deserialize<WechatWorkLinkedCorpMassResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -60,10 +60,10 @@ public class WechatWorkMassLinkerCorpApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/linkedcorp/message/send", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkMassLinkerCorpApiSendFileResponse SendFileAsync(WechatWorkMassLinkerCorpApiSendFileRequest request) {
-        if (request == null) { request = new WechatWorkMassLinkerCorpApiSendFileRequest(); }
+    public async WechatWorkLinkedCorpMassResult SendFileAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/linkedcorp/message/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkMassLinkerCorpApiSendFileResponse result = Json.Deserialize<WechatWorkMassLinkerCorpApiSendFileResponse>(raw.Data);
+        WechatWorkLinkedCorpMassResult result = Json.Deserialize<WechatWorkLinkedCorpMassResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -72,10 +72,10 @@ public class WechatWorkMassLinkerCorpApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/linkedcorp/message/send", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkMassLinkerCorpApiSendNewsResponse SendNewsAsync(WechatWorkMassLinkerCorpApiSendNewsRequest request) {
-        if (request == null) { request = new WechatWorkMassLinkerCorpApiSendNewsRequest(); }
+    public async WechatWorkLinkedCorpMassResult SendNewsAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/linkedcorp/message/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkMassLinkerCorpApiSendNewsResponse result = Json.Deserialize<WechatWorkMassLinkerCorpApiSendNewsResponse>(raw.Data);
+        WechatWorkLinkedCorpMassResult result = Json.Deserialize<WechatWorkLinkedCorpMassResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -84,10 +84,10 @@ public class WechatWorkMassLinkerCorpApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/linkedcorp/message/send", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkMassLinkerCorpApiSendMpNewsResponse SendMpNewsAsync(WechatWorkMassLinkerCorpApiSendMpNewsRequest request) {
-        if (request == null) { request = new WechatWorkMassLinkerCorpApiSendMpNewsRequest(); }
+    public async WechatWorkLinkedCorpMassResult SendMpNewsAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/linkedcorp/message/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkMassLinkerCorpApiSendMpNewsResponse result = Json.Deserialize<WechatWorkMassLinkerCorpApiSendMpNewsResponse>(raw.Data);
+        WechatWorkLinkedCorpMassResult result = Json.Deserialize<WechatWorkLinkedCorpMassResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -96,10 +96,10 @@ public class WechatWorkMassLinkerCorpApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/linkedcorp/message/send", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkMassLinkerCorpApiSendTextCardResponse SendTextCardAsync(WechatWorkMassLinkerCorpApiSendTextCardRequest request) {
-        if (request == null) { request = new WechatWorkMassLinkerCorpApiSendTextCardRequest(); }
+    public async WechatWorkLinkedCorpMassResult SendTextCardAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/linkedcorp/message/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkMassLinkerCorpApiSendTextCardResponse result = Json.Deserialize<WechatWorkMassLinkerCorpApiSendTextCardResponse>(raw.Data);
+        WechatWorkLinkedCorpMassResult result = Json.Deserialize<WechatWorkLinkedCorpMassResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -108,10 +108,10 @@ public class WechatWorkMassLinkerCorpApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/linkedcorp/message/send", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkMassLinkerCorpApiSendMiniNoticeCardResponse SendMiniNoticeCardAsync(WechatWorkMassLinkerCorpApiSendMiniNoticeCardRequest request) {
-        if (request == null) { request = new WechatWorkMassLinkerCorpApiSendMiniNoticeCardRequest(); }
+    public async WechatWorkLinkedCorpMassResult SendMiniNoticeCardAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/linkedcorp/message/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkMassLinkerCorpApiSendMiniNoticeCardResponse result = Json.Deserialize<WechatWorkMassLinkerCorpApiSendMiniNoticeCardResponse>(raw.Data);
+        WechatWorkLinkedCorpMassResult result = Json.Deserialize<WechatWorkLinkedCorpMassResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }

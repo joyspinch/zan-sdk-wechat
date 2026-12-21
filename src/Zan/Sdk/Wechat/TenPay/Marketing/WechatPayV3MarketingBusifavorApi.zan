@@ -1,0 +1,372 @@
+using System;
+using System.Text;
+using Zan.Json;
+using Zan.Sdk.Wechat;
+using Zan.Sdk.Wechat.Models.TenPay;
+using Zan.Sdk.Wechat.TenPay;
+
+namespace Zan.Sdk.Wechat.TenPay.Marketing;
+
+public class WechatPayV3MarketingBusifavorApi {
+    WechatPayV3Client client;
+
+    public WechatPayV3MarketingBusifavorApi(WechatPayV3Client client) { this.client = client; }
+
+    // POST /v3/marketing/busifavor/stocks; C# 参数：CreateBusifavorStockRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayCreateBusifavorStockReturnJson CreateBusifavorStockRequestDataAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/busifavor/stocks";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayCreateBusifavorStockReturnJson result = Json.Deserialize<WechatPayCreateBusifavorStockReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse CreateBusifavorStockRequestDataRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // GET /v3/marketing/busifavor/stocks/{stock_id}; C# 参数：string stock_id, int timeOut = Config.TIME_OUT
+    public async WechatPayQueryBusifavorStockReturnJson QueryBusifavorStockAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/busifavor/stocks/{stock_id}";
+            reqPath = reqPath.Replace("{stock_id}", Encoding.UrlEncode(request.ValueText("stock_id")));
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayQueryBusifavorStockReturnJson result = Json.Deserialize<WechatPayQueryBusifavorStockReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayQueryBusifavorStockReturnJson QueryBusifavorStockAsync(string stockId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.PathString("stock_id", stockId);
+        return await this.QueryBusifavorStockAsync(req);
+    }
+
+    public async WechatRawResponse QueryBusifavorStockRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // POST /v3/marketing/busifavor/coupons/use; C# 参数：UseBusifavorCouponRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayUseBusifavorCouponReturnJson UseBusifavorCouponAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/busifavor/coupons/use";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayUseBusifavorCouponReturnJson result = Json.Deserialize<WechatPayUseBusifavorCouponReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse UseBusifavorCouponRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // GET /v3/marketing/busifavor/users/{openid}/coupons?appid={appid}&偏移={偏移}&limit={limit}; C# 参数：string openid, string appid, string stock_id, string coupon_state, string creator_merchant, string belong_merchant, string sender_merchant, int 偏移 = 0, int limit = 20, int timeOut = Config.TIME_OUT
+    public async WechatPayQueryBusifavorCouponsReturnJson QueryBusifavorCouponsAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/busifavor/users/{openid}/coupons";
+            reqPath = reqPath.Replace("{openid}", Encoding.UrlEncode(request.ValueText("openid")));
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayQueryBusifavorCouponsReturnJson result = Json.Deserialize<WechatPayQueryBusifavorCouponsReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse QueryBusifavorCouponsRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // GET /v3/marketing/busifavor/users/{openid}/coupons/{coupon_code}/appids/{appid}; C# 参数：string coupon_code, string appid, string openid, int timeOut = Config.TIME_OUT
+    public async WechatPayQueryBusifavorCouponReturnJson QueryBusifavorCouponAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/busifavor/users/{openid}/coupons/{coupon_code}/appids/{appid}";
+            reqPath = reqPath.Replace("{openid}", Encoding.UrlEncode(request.ValueText("openid")));
+            reqPath = reqPath.Replace("{coupon_code}", Encoding.UrlEncode(request.ValueText("coupon_code")));
+            reqPath = reqPath.Replace("{appid}", Encoding.UrlEncode(request.ValueText("appid")));
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayQueryBusifavorCouponReturnJson result = Json.Deserialize<WechatPayQueryBusifavorCouponReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayQueryBusifavorCouponReturnJson QueryBusifavorCouponAsync(string couponCode, string appid, string openid) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.PathString("coupon_code", couponCode);
+        req.PathString("appid", appid);
+        req.PathString("openid", openid);
+        return await this.QueryBusifavorCouponAsync(req);
+    }
+
+    public async WechatRawResponse QueryBusifavorCouponRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // POST /v3/marketing/busifavor/stocks/{数据.stock_id}/couponcodes; C# 参数：SetBusifavorCouponCodesRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPaySetBusifavorCouponCodesReturnJson SetBusifavorCouponCodesAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/busifavor/stocks/{data.stock_id}/couponcodes";
+            reqPath = reqPath.Replace("{data.stock_id}", Encoding.UrlEncode(request.ValueText("stock_id")));
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPaySetBusifavorCouponCodesReturnJson result = Json.Deserialize<WechatPaySetBusifavorCouponCodesReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPaySetBusifavorCouponCodesReturnJson SetBusifavorCouponCodesAsync(string stockId, List<string> couponCodeList, string uploadRequestNo) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.PathString("stock_id", stockId);
+        req.BodyStrings("coupon_code_list", couponCodeList);
+        req.BodyString("upload_request_no", uploadRequestNo);
+        return await this.SetBusifavorCouponCodesAsync(req);
+    }
+
+    public async WechatRawResponse SetBusifavorCouponCodesRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/marketing/busifavor/callbacks; C# 参数：SetBusifavorSetNotifyUrlRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPaySetBusifavorSetNotifyUrlReturnJson SetBusifavorSetNotifyUrlAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/busifavor/callbacks";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPaySetBusifavorSetNotifyUrlReturnJson result = Json.Deserialize<WechatPaySetBusifavorSetNotifyUrlReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPaySetBusifavorSetNotifyUrlReturnJson SetBusifavorSetNotifyUrlAsync(string mchid, string notifyUrl) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("mchid", mchid);
+        req.BodyString("notify_url", notifyUrl);
+        return await this.SetBusifavorSetNotifyUrlAsync(req);
+    }
+
+    public async WechatRawResponse SetBusifavorSetNotifyUrlRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // GET /v3/marketing/busifavor/callbacks?mchid={mchid}; C# 参数：string mchid, int timeOut = Config.TIME_OUT
+    public async WechatPayQueryBusifavorNotifyUrlReturnJson QueryBusifavorNotifyUrlAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/busifavor/callbacks";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayQueryBusifavorNotifyUrlReturnJson result = Json.Deserialize<WechatPayQueryBusifavorNotifyUrlReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayQueryBusifavorNotifyUrlReturnJson QueryBusifavorNotifyUrlAsync(string mchid) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("mchid", mchid);
+        return await this.QueryBusifavorNotifyUrlAsync(req);
+    }
+
+    public async WechatRawResponse QueryBusifavorNotifyUrlRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // POST /v3/marketing/busifavor/coupons/associate; C# 参数：AssociateBusifavorRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayAssociateBusifavorReturnJson AssociateBusifavorAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/busifavor/coupons/associate";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayAssociateBusifavorReturnJson result = Json.Deserialize<WechatPayAssociateBusifavorReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayAssociateBusifavorReturnJson AssociateBusifavorAsync(string stockId, string couponCode, string outTradeNo, string outRequestNo) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("stock_id", stockId);
+        req.BodyString("coupon_code", couponCode);
+        req.BodyString("out_trade_no", outTradeNo);
+        req.BodyString("out_request_no", outRequestNo);
+        return await this.AssociateBusifavorAsync(req);
+    }
+
+    public async WechatRawResponse AssociateBusifavorRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/marketing/busifavor/coupons/disassociate; C# 参数：DisassociateBusifavorRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayDisassociateBusifavorReturnJson DisassociateBusifavorAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/busifavor/coupons/disassociate";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayDisassociateBusifavorReturnJson result = Json.Deserialize<WechatPayDisassociateBusifavorReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayDisassociateBusifavorReturnJson DisassociateBusifavorAsync(string stockId, string couponCode, string outTradeNo, string outRequestNo) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("stock_id", stockId);
+        req.BodyString("coupon_code", couponCode);
+        req.BodyString("out_trade_no", outTradeNo);
+        req.BodyString("out_request_no", outRequestNo);
+        return await this.DisassociateBusifavorAsync(req);
+    }
+
+    public async WechatRawResponse DisassociateBusifavorRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // PATCH /v3/marketing/busifavor/stocks/{stock_id}/budget; C# 参数：string stock_id, ModifyBusifavorStockBudgetRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayModifyBusifavorStockBudgetReturnJson ModifyBusifavorStockBudgetAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/busifavor/stocks/{stock_id}/budget";
+            reqPath = reqPath.Replace("{stock_id}", Encoding.UrlEncode(request.ValueText("stock_id")));
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("PATCH", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayModifyBusifavorStockBudgetReturnJson result = Json.Deserialize<WechatPayModifyBusifavorStockBudgetReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse ModifyBusifavorStockBudgetRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("PATCH", path, query, jsonBody);
+    }
+
+    // PATCH /v3/marketing/busifavor/stocks/{stock_id}; C# 参数：string stock_id, ModifyBusifavorStockInformationRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayReturnJsonBase ModifyBusifavorStockInformationAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/busifavor/stocks/{stock_id}";
+            reqPath = reqPath.Replace("{stock_id}", Encoding.UrlEncode(request.ValueText("stock_id")));
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("PATCH", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayReturnJsonBase result = Json.Deserialize<WechatPayReturnJsonBase>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse ModifyBusifavorStockInformationRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("PATCH", path, query, jsonBody);
+    }
+
+    // POST /v3/marketing/busifavor/coupons/return; C# 参数：ReturnBusifavorCouponRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayReturnBusifavorCouponReturnJson ReturnBusifavorCouponAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/busifavor/coupons/return";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayReturnBusifavorCouponReturnJson result = Json.Deserialize<WechatPayReturnBusifavorCouponReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayReturnBusifavorCouponReturnJson ReturnBusifavorCouponAsync(string couponCode, string stockId, string returnRequestNo) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("coupon_code", couponCode);
+        req.BodyString("stock_id", stockId);
+        req.BodyString("return_request_no", returnRequestNo);
+        return await this.ReturnBusifavorCouponAsync(req);
+    }
+
+    public async WechatRawResponse ReturnBusifavorCouponRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/marketing/busifavor/coupons/deactivate; C# 参数：DeactivateBusifavorCouponRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayDeactivateBusifavorCouponReturnJson DeactivateBusifavorCouponAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/busifavor/coupons/deactivate";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayDeactivateBusifavorCouponReturnJson result = Json.Deserialize<WechatPayDeactivateBusifavorCouponReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayDeactivateBusifavorCouponReturnJson DeactivateBusifavorCouponAsync(string couponCode, string stockId, string deactivateRequestNo, string deactivateReason) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("coupon_code", couponCode);
+        req.BodyString("stock_id", stockId);
+        req.BodyString("deactivate_request_no", deactivateRequestNo);
+        req.BodyString("deactivate_reason", deactivateReason);
+        return await this.DeactivateBusifavorCouponAsync(req);
+    }
+
+    public async WechatRawResponse DeactivateBusifavorCouponRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/marketing/busifavor/subsidy/pay-receipts; C# 参数：PayBusifavorReceiptsRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayPayBusifavorReceiptsReturnJson PayBusifavorReceiptsAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/busifavor/subsidy/pay-receipts";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayPayBusifavorReceiptsReturnJson result = Json.Deserialize<WechatPayPayBusifavorReceiptsReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse PayBusifavorReceiptsRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // GET /v3/marketing/busifavor/subsidy/pay-receipts/{subsidy_receipt_id}; C# 参数：string subsidy_receipt_id, int timeOut = Config.TIME_OUT
+    public async WechatPayQueryBusifavorPayReceiptsReturnJson QueryBusifavorPayReceiptsAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/busifavor/subsidy/pay-receipts/{subsidy_receipt_id}";
+            reqPath = reqPath.Replace("{subsidy_receipt_id}", Encoding.UrlEncode(request.ValueText("subsidy_receipt_id")));
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayQueryBusifavorPayReceiptsReturnJson result = Json.Deserialize<WechatPayQueryBusifavorPayReceiptsReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayQueryBusifavorPayReceiptsReturnJson QueryBusifavorPayReceiptsAsync(string subsidyReceiptId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.PathString("subsidy_receipt_id", subsidyReceiptId);
+        return await this.QueryBusifavorPayReceiptsAsync(req);
+    }
+
+    public async WechatRawResponse QueryBusifavorPayReceiptsRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+}

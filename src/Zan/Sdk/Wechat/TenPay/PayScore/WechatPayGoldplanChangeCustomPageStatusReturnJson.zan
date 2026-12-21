@@ -7,4 +7,5 @@ public class WechatPayGoldplanChangeCustomPageStatusReturnJson {
     public string sub_mchid;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

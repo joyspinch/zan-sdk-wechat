@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.WxOpen.WeixinExpress;
 
 public class WechatWxOpenWeixinExpressUserBindingJsonResult {
     public int exist;
+    public string Raw;
 }

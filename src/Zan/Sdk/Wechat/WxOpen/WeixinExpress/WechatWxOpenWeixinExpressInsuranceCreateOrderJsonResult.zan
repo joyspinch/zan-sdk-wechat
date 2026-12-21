@@ -7,4 +7,5 @@ public class WechatWxOpenWeixinExpressInsuranceCreateOrderJsonResult {
     public string insurance_end_date;
     public long estimate_amount;
     public long premium;
+    public string Raw;
 }

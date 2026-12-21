@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Work.Mobile;
 public class WechatWorkGetTicketResultJson {
     public string ticket;
     public int expires_in;
+    public string Raw;
 }

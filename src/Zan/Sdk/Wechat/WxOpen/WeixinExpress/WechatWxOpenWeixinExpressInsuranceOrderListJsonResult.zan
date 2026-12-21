@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.WeixinExpress;
 public class WechatWxOpenWeixinExpressInsuranceOrderListJsonResult {
     public int total;
     public List<WechatWxOpenWeixinExpressInsuranceOrder> list;
+    public string Raw;
 }

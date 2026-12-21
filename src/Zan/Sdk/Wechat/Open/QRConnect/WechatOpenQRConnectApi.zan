@@ -12,48 +12,75 @@ public class WechatOpenQRConnectApi {
         this.client = client;
     }
 
-    public async WechatOpenQRConnectApiGetAccessTokenResponse GetAccessTokenAsync(WechatOpenQRConnectApiGetAccessTokenRequest request) {
-        if (request == null) { request = new WechatOpenQRConnectApiGetAccessTokenRequest(); }
+    public async WechatOpenQRConnectAccessTokenResult GetAccessTokenAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/sns/oauth2/access_token", request.QueryText(), "", WechatCredentialKind.None);
-        WechatOpenQRConnectApiGetAccessTokenResponse result = Json.Deserialize<WechatOpenQRConnectApiGetAccessTokenResponse>(raw.Data);
+        WechatOpenQRConnectAccessTokenResult result = Json.Deserialize<WechatOpenQRConnectAccessTokenResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatOpenQRConnectAccessTokenResult GetAccessTokenAsync(string appId, string appSecret, string code, string grantType) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("appid", appId);
+        req.QueryString("appSecret", appSecret);
+        req.QueryString("code", code);
+        req.QueryString("grant_type", grantType);
+        return await this.GetAccessTokenAsync(req);
     }
 
     public async WechatResponse GetAccessTokenRawAsync(string query) {
         return await this.client.RequestAsync("GET", "/sns/oauth2/access_token", query, "", WechatCredentialKind.None);
     }
 
-    public async WechatOpenQRConnectApiRefreshTokenResponse RefreshTokenAsync(WechatOpenQRConnectApiRefreshTokenRequest request) {
-        if (request == null) { request = new WechatOpenQRConnectApiRefreshTokenRequest(); }
+    public async WechatOpenRefreshAccessTokenResult RefreshTokenAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/sns/oauth2/refresh_token", request.QueryText(), "", WechatCredentialKind.None);
-        WechatOpenQRConnectApiRefreshTokenResponse result = Json.Deserialize<WechatOpenQRConnectApiRefreshTokenResponse>(raw.Data);
+        WechatOpenRefreshAccessTokenResult result = Json.Deserialize<WechatOpenRefreshAccessTokenResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatOpenRefreshAccessTokenResult RefreshTokenAsync(string appId, string refreshToken, string grantType) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("appid", appId);
+        req.QueryString("refresh_token", refreshToken);
+        req.QueryString("grant_type", grantType);
+        return await this.RefreshTokenAsync(req);
     }
 
     public async WechatResponse RefreshTokenRawAsync(string query) {
         return await this.client.RequestAsync("GET", "/sns/oauth2/refresh_token", query, "", WechatCredentialKind.None);
     }
 
-    public async WechatOpenQRConnectApiGetUserInfoResponse GetUserInfoAsync(WechatOpenQRConnectApiGetUserInfoRequest request) {
-        if (request == null) { request = new WechatOpenQRConnectApiGetUserInfoRequest(); }
+    public async WechatOpenQRConnectUserInfo GetUserInfoAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/sns/userinfo", request.QueryText(), "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenQRConnectApiGetUserInfoResponse result = Json.Deserialize<WechatOpenQRConnectApiGetUserInfoResponse>(raw.Data);
+        WechatOpenQRConnectUserInfo result = Json.Deserialize<WechatOpenQRConnectUserInfo>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatOpenQRConnectUserInfo GetUserInfoAsync(string openId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("openid", openId);
+        return await this.GetUserInfoAsync(req);
     }
 
     public async WechatResponse GetUserInfoRawAsync(string query) {
         return await this.client.RequestAsync("GET", "/sns/userinfo", query, "", WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenQRConnectApiAuthResponse AuthAsync(WechatOpenQRConnectApiAuthRequest request) {
-        if (request == null) { request = new WechatOpenQRConnectApiAuthRequest(); }
+    public async WechatResponse AuthAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/sns/auth", request.QueryText(), "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenQRConnectApiAuthResponse result = Json.Deserialize<WechatOpenQRConnectApiAuthResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse AuthAsync(string openId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("openid", openId);
+        return await this.AuthAsync(req);
     }
 
     public async WechatResponse AuthRawAsync(string query) {

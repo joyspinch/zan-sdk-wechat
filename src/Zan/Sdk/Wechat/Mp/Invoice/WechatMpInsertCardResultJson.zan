@@ -6,4 +6,5 @@ public class WechatMpInsertCardResultJson {
     public string code;
     public string openid;
     public string unionid;
+    public string Raw;
 }

@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Open.Component;
 public class WechatOpenAuthorizerOptionInfoJsonResult {
     public string option_name;
     public string option_value;
+    public string Raw;
 }

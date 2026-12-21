@@ -12,9 +12,9 @@ public class WechatWxOpenDeliveryApi {
         this.client = client;
     }
 
-    public async WechatWxOpenDeliveryApiGetAllDeliveryResponse GetAllDeliveryAsync() {
+    public async WechatWxOpenGetAllDeliveryJsonResult GetAllDeliveryAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/express/business/delivery/getall", "", "", WechatCredentialKind.AccessToken);
-        WechatWxOpenDeliveryApiGetAllDeliveryResponse result = Json.Deserialize<WechatWxOpenDeliveryApiGetAllDeliveryResponse>(raw.Data);
+        WechatWxOpenGetAllDeliveryJsonResult result = Json.Deserialize<WechatWxOpenGetAllDeliveryJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -23,10 +23,10 @@ public class WechatWxOpenDeliveryApi {
         return await this.client.RequestAsync("GET", "/cgi-bin/express/business/delivery/getall", query, "", WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenDeliveryApiBindAccountResponse BindAccountAsync(WechatWxOpenDeliveryApiBindAccountRequest request) {
-        if (request == null) { request = new WechatWxOpenDeliveryApiBindAccountRequest(); }
+    public async WechatWxOpenBindAccountJsonResult BindAccountAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/business/account/bind", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenDeliveryApiBindAccountResponse result = Json.Deserialize<WechatWxOpenDeliveryApiBindAccountResponse>(raw.Data);
+        WechatWxOpenBindAccountJsonResult result = Json.Deserialize<WechatWxOpenBindAccountJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -35,9 +35,9 @@ public class WechatWxOpenDeliveryApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/express/business/account/bind", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenDeliveryApiGetAllAccountResponse GetAllAccountAsync() {
+    public async WechatWxOpenGetAllAccountJsonResult GetAllAccountAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/express/business/account/getall", "", "", WechatCredentialKind.AccessToken);
-        WechatWxOpenDeliveryApiGetAllAccountResponse result = Json.Deserialize<WechatWxOpenDeliveryApiGetAllAccountResponse>(raw.Data);
+        WechatWxOpenGetAllAccountJsonResult result = Json.Deserialize<WechatWxOpenGetAllAccountJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -46,9 +46,9 @@ public class WechatWxOpenDeliveryApi {
         return await this.client.RequestAsync("GET", "/cgi-bin/express/business/account/getall", query, "", WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenDeliveryApiGetPrinterResponse GetPrinterAsync() {
+    public async WechatWxOpenGetPrinterJsonResult GetPrinterAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/express/business/printer/getall", "", "", WechatCredentialKind.AccessToken);
-        WechatWxOpenDeliveryApiGetPrinterResponse result = Json.Deserialize<WechatWxOpenDeliveryApiGetPrinterResponse>(raw.Data);
+        WechatWxOpenGetPrinterJsonResult result = Json.Deserialize<WechatWxOpenGetPrinterJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -57,34 +57,49 @@ public class WechatWxOpenDeliveryApi {
         return await this.client.RequestAsync("GET", "/cgi-bin/express/business/printer/getall", query, "", WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenDeliveryApiUpdatePrinterResponse UpdatePrinterAsync(WechatWxOpenDeliveryApiUpdatePrinterRequest request) {
-        if (request == null) { request = new WechatWxOpenDeliveryApiUpdatePrinterRequest(); }
+    public async WechatWxOpenUpdatePrinterJsonResult UpdatePrinterAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/business/printer/update", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenDeliveryApiUpdatePrinterResponse result = Json.Deserialize<WechatWxOpenDeliveryApiUpdatePrinterResponse>(raw.Data);
+        WechatWxOpenUpdatePrinterJsonResult result = Json.Deserialize<WechatWxOpenUpdatePrinterJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenUpdatePrinterJsonResult UpdatePrinterAsync(string openid, string updateType, string tagidList) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("openid", openid);
+        req.BodyString("update_type", updateType);
+        req.BodyString("tagid_list", tagidList);
+        return await this.UpdatePrinterAsync(req);
     }
 
     public async WechatResponse UpdatePrinterRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/express/business/printer/update", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenDeliveryApiGetQuotaResponse GetQuotaAsync(WechatWxOpenDeliveryApiGetQuotaRequest request) {
-        if (request == null) { request = new WechatWxOpenDeliveryApiGetQuotaRequest(); }
+    public async WechatWxOpenGetQuotaJsonResult GetQuotaAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/business/quota/get", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenDeliveryApiGetQuotaResponse result = Json.Deserialize<WechatWxOpenDeliveryApiGetQuotaResponse>(raw.Data);
+        WechatWxOpenGetQuotaJsonResult result = Json.Deserialize<WechatWxOpenGetQuotaJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenGetQuotaJsonResult GetQuotaAsync(string deliveryId, string bizId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("delivery_id", deliveryId);
+        req.BodyString("biz_id", bizId);
+        return await this.GetQuotaAsync(req);
     }
 
     public async WechatResponse GetQuotaRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/express/business/quota/get", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenDeliveryApiAddOrderResponse AddOrderAsync(WechatWxOpenDeliveryApiAddOrderRequest request) {
-        if (request == null) { request = new WechatWxOpenDeliveryApiAddOrderRequest(); }
+    public async WechatWxOpenDeliveryDeliveryJsonJsonResultAddOrderJsonResult AddOrderAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/business/order/add", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenDeliveryApiAddOrderResponse result = Json.Deserialize<WechatWxOpenDeliveryApiAddOrderResponse>(raw.Data);
+        WechatWxOpenDeliveryDeliveryJsonJsonResultAddOrderJsonResult result = Json.Deserialize<WechatWxOpenDeliveryDeliveryJsonJsonResultAddOrderJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -93,22 +108,31 @@ public class WechatWxOpenDeliveryApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/express/business/order/add", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenDeliveryApiCancelOrderResponse CancelOrderAsync(WechatWxOpenDeliveryApiCancelOrderRequest request) {
-        if (request == null) { request = new WechatWxOpenDeliveryApiCancelOrderRequest(); }
+    public async WechatWxOpenDeliveryDeliveryJsonJsonResultCancelOrderJsonResult CancelOrderAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/business/order/cancel", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenDeliveryApiCancelOrderResponse result = Json.Deserialize<WechatWxOpenDeliveryApiCancelOrderResponse>(raw.Data);
+        WechatWxOpenDeliveryDeliveryJsonJsonResultCancelOrderJsonResult result = Json.Deserialize<WechatWxOpenDeliveryDeliveryJsonJsonResultCancelOrderJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenDeliveryDeliveryJsonJsonResultCancelOrderJsonResult CancelOrderAsync(string openid, string deliveryId, string waybillId, string orderId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("openid", openid);
+        req.BodyString("delivery_id", deliveryId);
+        req.BodyString("waybill_id", waybillId);
+        req.BodyString("order_id", orderId);
+        return await this.CancelOrderAsync(req);
     }
 
     public async WechatResponse CancelOrderRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/express/business/order/cancel", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenDeliveryApiGetOrderResponse GetOrderAsync(WechatWxOpenDeliveryApiGetOrderRequest request) {
-        if (request == null) { request = new WechatWxOpenDeliveryApiGetOrderRequest(); }
+    public async WechatWxOpenDeliveryDeliveryJsonJsonResultGetOrderJsonResult GetOrderAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/business/order/get", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenDeliveryApiGetOrderResponse result = Json.Deserialize<WechatWxOpenDeliveryApiGetOrderResponse>(raw.Data);
+        WechatWxOpenDeliveryDeliveryJsonJsonResultGetOrderJsonResult result = Json.Deserialize<WechatWxOpenDeliveryDeliveryJsonJsonResultGetOrderJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -117,34 +141,48 @@ public class WechatWxOpenDeliveryApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/express/business/order/get", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenDeliveryApiBatchGetOrderResponse BatchGetOrderAsync(WechatWxOpenDeliveryApiBatchGetOrderRequest request) {
-        if (request == null) { request = new WechatWxOpenDeliveryApiBatchGetOrderRequest(); }
+    public async WechatWxOpenBatchGetOrderJsonResult BatchGetOrderAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/business/order/batchget", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenDeliveryApiBatchGetOrderResponse result = Json.Deserialize<WechatWxOpenDeliveryApiBatchGetOrderResponse>(raw.Data);
+        WechatWxOpenBatchGetOrderJsonResult result = Json.Deserialize<WechatWxOpenBatchGetOrderJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenBatchGetOrderJsonResult BatchGetOrderAsync(List<WechatWxOpenDeliveryDeliveryJsonGetOrderModel> data) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyJson("data", Json.Serialize<List<WechatWxOpenDeliveryDeliveryJsonGetOrderModel>>(data));
+        return await this.BatchGetOrderAsync(req);
     }
 
     public async WechatResponse BatchGetOrderRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/express/business/order/batchget", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenDeliveryApiGetPathResponse GetPathAsync(WechatWxOpenDeliveryApiGetPathRequest request) {
-        if (request == null) { request = new WechatWxOpenDeliveryApiGetPathRequest(); }
+    public async WechatWxOpenGetPathJsonResult GetPathAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/business/path/get", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenDeliveryApiGetPathResponse result = Json.Deserialize<WechatWxOpenDeliveryApiGetPathResponse>(raw.Data);
+        WechatWxOpenGetPathJsonResult result = Json.Deserialize<WechatWxOpenGetPathJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenGetPathJsonResult GetPathAsync(string openid, string deliveryId, string waybillId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("openid", openid);
+        req.BodyString("delivery_id", deliveryId);
+        req.BodyString("waybill_id", waybillId);
+        return await this.GetPathAsync(req);
     }
 
     public async WechatResponse GetPathRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/express/business/path/get", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenDeliveryApiTestUpdateOrderResponse TestUpdateOrderAsync(WechatWxOpenDeliveryApiTestUpdateOrderRequest request) {
-        if (request == null) { request = new WechatWxOpenDeliveryApiTestUpdateOrderRequest(); }
+    public async WechatWxOpenTestUpdateOrderJsonResult TestUpdateOrderAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/business/test_update_order", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenDeliveryApiTestUpdateOrderResponse result = Json.Deserialize<WechatWxOpenDeliveryApiTestUpdateOrderResponse>(raw.Data);
+        WechatWxOpenTestUpdateOrderJsonResult result = Json.Deserialize<WechatWxOpenTestUpdateOrderJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }

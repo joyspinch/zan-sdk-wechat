@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpGetGiftCardPageListResultJson {
     public List<string> page_id_list;
+    public string Raw;
 }

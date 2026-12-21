@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Mp.Card;
 public class WechatMpSubmerChantBatchGetJsonResult {
     public List<WechatMpSubmerChantBatchGetInfoList> info_list;
     public WechatMpSubmerChantSubmitInfo info;
+    public string Raw;
 }

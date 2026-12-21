@@ -12,12 +12,18 @@ public class WechatWorkIdConvertApi {
         this.client = client;
     }
 
-    public async WechatWorkIdConvertApiUpgradeChatIdForNewCorpResponse UpgradeChatIdForNewCorpAsync(WechatWorkIdConvertApiUpgradeChatIdForNewCorpRequest request) {
-        if (request == null) { request = new WechatWorkIdConvertApiUpgradeChatIdForNewCorpRequest(); }
+    public async WechatWorkUpgradeChatIdForNewCorpResult UpgradeChatIdForNewCorpAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/idconvert/upgrade_chatid_for_new_corp", request.QueryText(), request.JsonBody(), WechatCredentialKind.SuiteAccessToken);
-        WechatWorkIdConvertApiUpgradeChatIdForNewCorpResponse result = Json.Deserialize<WechatWorkIdConvertApiUpgradeChatIdForNewCorpResponse>(raw.Data);
+        WechatWorkUpgradeChatIdForNewCorpResult result = Json.Deserialize<WechatWorkUpgradeChatIdForNewCorpResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWorkUpgradeChatIdForNewCorpResult UpgradeChatIdForNewCorpAsync(WechatWorkUpgradeChatIdForNewCorpRequest requestVal) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyJson("request", Json.Serialize<WechatWorkUpgradeChatIdForNewCorpRequest>(requestVal));
+        return await this.UpgradeChatIdForNewCorpAsync(req);
     }
 
     public async WechatResponse UpgradeChatIdForNewCorpRawAsync(string query, string jsonBody) {

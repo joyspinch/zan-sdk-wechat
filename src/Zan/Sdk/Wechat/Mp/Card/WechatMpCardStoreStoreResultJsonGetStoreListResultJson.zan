@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpCardStoreStoreResultJsonGetStoreListResultJson {
     public List<WechatMpBusiness> business_list;
+    public string Raw;
 }

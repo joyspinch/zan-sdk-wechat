@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.WxApp;
 
 public class WechatWxOpenGetUserEncryptKeyJsonResult {
     public List<WechatWxOpenUserEncryptKeyInfo> key_info_list;
+    public string Raw;
 }

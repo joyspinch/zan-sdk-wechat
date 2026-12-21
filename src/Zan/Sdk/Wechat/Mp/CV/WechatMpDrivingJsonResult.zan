@@ -23,4 +23,5 @@ public class WechatMpDrivingJsonResult {
     public WechatMpPosition card_position_front;
     public WechatMpPosition card_position_back;
     public WechatMpImgSize img_size;
+    public string Raw;
 }

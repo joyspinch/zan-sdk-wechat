@@ -12,4 +12,5 @@ public class WechatWorkGetUserInfoByTicketResult {
     public string email;
     public string avatar;
     public string qr_code;
+    public string Raw;
 }

@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.WxOpen.WxApp;
 public class WechatWxOpenQuerySchemeJsonResult {
     public WechatWxOpenQuerySchemeInfo scheme_info;
     public WechatWxOpenQuerySchemeQuotaInfo quota_info;
+    public string Raw;
 }

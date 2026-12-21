@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Mp.Media;
 
 public class WechatMpUploadImgResult {
     public string url;
+    public string Raw;
 }

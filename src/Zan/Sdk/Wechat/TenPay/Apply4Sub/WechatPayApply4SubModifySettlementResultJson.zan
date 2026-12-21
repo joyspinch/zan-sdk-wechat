@@ -7,4 +7,5 @@ public class WechatPayApply4SubModifySettlementResultJson {
     public string application_no;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

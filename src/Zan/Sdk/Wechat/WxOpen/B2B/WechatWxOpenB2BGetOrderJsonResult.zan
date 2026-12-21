@@ -20,4 +20,5 @@ public class WechatWxOpenB2BGetOrderJsonResult {
     public int platform_profit_percent;
     public long platform_profit_fee;
     public string bank_type;
+    public string Raw;
 }

@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.Charge;
 
 public class WechatWxOpenGetRecentAverageResultJson {
     public int averageData;
+    public string Raw;
 }

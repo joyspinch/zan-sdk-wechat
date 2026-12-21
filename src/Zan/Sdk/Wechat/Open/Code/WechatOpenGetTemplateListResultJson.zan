@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Open.Code;
 
 public class WechatOpenGetTemplateListResultJson {
     public List<WechatOpenTemplateInfo> template_list;
+    public string Raw;
 }

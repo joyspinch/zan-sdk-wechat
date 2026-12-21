@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Work.MiniProgram;
 public class WechatWorkTransferSessionResultJson {
     public string userid;
     public string session_key;
+    public string Raw;
 }

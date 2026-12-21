@@ -8,4 +8,5 @@ public class WechatWorkGetUserLivingWatchStateResponse {
     public int ending;
     public string next_key;
     public WechatWorkGetLivingStateInfo stat_info;
+    public string Raw;
 }

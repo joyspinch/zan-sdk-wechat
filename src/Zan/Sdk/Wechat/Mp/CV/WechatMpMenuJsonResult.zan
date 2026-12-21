@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Mp.CV;
 
 public class WechatMpMenuJsonResult {
     public string content;
+    public string Raw;
 }

@@ -8,4 +8,5 @@ public class WechatOpenGetEffectiveWebViewDomainResultJson {
     public List<string> third_webviewdomain;
     public List<string> direct_webviewdomain;
     public List<string> effective_webviewdomain;
+    public string Raw;
 }

@@ -1,0 +1,98 @@
+using System;
+using System.Text;
+using Zan.Json;
+using Zan.Sdk.Wechat;
+using Zan.Sdk.Wechat.Models.TenPay;
+using Zan.Sdk.Wechat.TenPay;
+
+namespace Zan.Sdk.Wechat.TenPay.Complaint;
+
+public class WechatPayV3ComplaintP1Api {
+    WechatPayV3Client client;
+
+    public WechatPayV3ComplaintP1Api(WechatPayV3Client client) { this.client = client; }
+
+    // POST /v3/merchant-service/complaints-v2/{escapedComplaintId}/更新-refund-progress; C# 参数：string complaintId, UpdateRefundProgressRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayReturnJsonBase UpdateRefundProgressAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/merchant-service/complaints-v2/{escapedComplaintId}/update-refund-progress";
+            reqPath = reqPath.Replace("{escapedComplaintId}", Encoding.UrlEncode(request.ValueText("complaintId")));
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayReturnJsonBase result = Json.Deserialize<WechatPayReturnJsonBase>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse UpdateRefundProgressRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/merchant-service/complaints-v2/{escapedComplaintId}/响应-immediate-service; C# 参数：string complaintId, ImmediateServiceRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayReturnJsonBase ResponseImmediateServiceAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/merchant-service/complaints-v2/{escapedComplaintId}/response-immediate-service";
+            reqPath = reqPath.Replace("{escapedComplaintId}", Encoding.UrlEncode(request.ValueText("complaintId")));
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayReturnJsonBase result = Json.Deserialize<WechatPayReturnJsonBase>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayReturnJsonBase ResponseImmediateServiceAsync(string complaintedMchid, WechatPayImmediateServiceMessage message, string idempotentId, string complaintId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("complainted_mchid", complaintedMchid);
+        req.BodyJson("message", Json.Serialize<WechatPayImmediateServiceMessage>(message));
+        req.BodyString("idempotent_id", idempotentId);
+        req.PathString("complaintId", complaintId);
+        return await this.ResponseImmediateServiceAsync(req);
+    }
+
+    public async WechatRawResponse ResponseImmediateServiceRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/merchant-service/图片/upload; C# 参数：string fileName, Stream fileStream, int timeOut = Config.TIME_OUT
+    public async WechatPayComplaintReturnJsonUploadImageReturnJson UploadImageAsync(WechatTypedRequest request, WechatMultipart multipart) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/merchant-service/images/upload";
+        }
+        WechatRawResponse raw = await this.client.RequestMultipartAsync("POST", reqPath, request.QueryText(), multipart);
+        WechatPayComplaintReturnJsonUploadImageReturnJson result = Json.Deserialize<WechatPayComplaintReturnJsonUploadImageReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse UploadImageRawAsync(string path, string query, WechatMultipart multipart) {
+        return await this.client.RequestMultipartAsync("POST", path, query, multipart);
+    }
+
+    // POST /v3/merchant-service/图片/{escapedMediaId}; C# 参数：string mediaId, Stream destination, int timeOut = Config.TIME_OUT
+    public async WechatRawResponse DownloadImageAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/merchant-service/images/{escapedMediaId}";
+            reqPath = reqPath.Replace("{escapedMediaId}", Encoding.UrlEncode(request.ValueText("mediaId")));
+        }
+        return await this.client.DownloadAsync(reqPath);
+    }
+
+    public async WechatRawResponse DownloadImageAsync(string mediaId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.PathString("mediaId", mediaId);
+        return await this.DownloadImageAsync(req);
+    }
+
+    public async WechatRawResponse DownloadImageRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+}

@@ -11,132 +11,183 @@ public class WechatMpCustomApi {
         this.client = client;
     }
 
-    public async WechatMpCustomApiSendTextResponse SendTextAsync(WechatMpCustomApiSendTextRequest request) {
-        if (request == null) { request = new WechatMpCustomApiSendTextRequest(); }
+    public async WechatResponse SendTextAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/custom/send", request.QueryText(), request.JsonBody());
-        WechatMpCustomApiSendTextResponse result = Json.Deserialize<WechatMpCustomApiSendTextResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse SendTextAsync(string openId, string content, string kfAccount) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("touser", openId);
+        req.BodyString("text", content);
+        req.BodyString("customservice", kfAccount);
+        return await this.SendTextAsync(req);
     }
 
     public async WechatResponse SendTextRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/message/custom/send", query, jsonBody);
     }
 
-    public async WechatMpCustomApiSendImageResponse SendImageAsync(WechatMpCustomApiSendImageRequest request) {
-        if (request == null) { request = new WechatMpCustomApiSendImageRequest(); }
+    public async WechatResponse SendImageAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/custom/send", request.QueryText(), request.JsonBody());
-        WechatMpCustomApiSendImageResponse result = Json.Deserialize<WechatMpCustomApiSendImageResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse SendImageAsync(string openId, string mediaId, string kfAccount) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("touser", openId);
+        req.BodyString("image", mediaId);
+        req.BodyString("CustomService", kfAccount);
+        return await this.SendImageAsync(req);
     }
 
     public async WechatResponse SendImageRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/message/custom/send", query, jsonBody);
     }
 
-    public async WechatMpCustomApiSendVoiceResponse SendVoiceAsync(WechatMpCustomApiSendVoiceRequest request) {
-        if (request == null) { request = new WechatMpCustomApiSendVoiceRequest(); }
+    public async WechatResponse SendVoiceAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/custom/send", request.QueryText(), request.JsonBody());
-        WechatMpCustomApiSendVoiceResponse result = Json.Deserialize<WechatMpCustomApiSendVoiceResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse SendVoiceAsync(string openId, string mediaId, string kfAccount) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("touser", openId);
+        req.BodyString("voice", mediaId);
+        req.BodyString("CustomService", kfAccount);
+        return await this.SendVoiceAsync(req);
     }
 
     public async WechatResponse SendVoiceRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/message/custom/send", query, jsonBody);
     }
 
-    public async WechatMpCustomApiSendVideoResponse SendVideoAsync(WechatMpCustomApiSendVideoRequest request) {
-        if (request == null) { request = new WechatMpCustomApiSendVideoRequest(); }
+    public async WechatResponse SendVideoAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/custom/send", request.QueryText(), request.JsonBody());
-        WechatMpCustomApiSendVideoResponse result = Json.Deserialize<WechatMpCustomApiSendVideoResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse SendVideoAsync(string mediaId, string thumbMediaId, string title, string description) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("media_id", mediaId);
+        req.BodyString("thumb_media_id", thumbMediaId);
+        req.BodyString("title", title);
+        req.BodyString("description", description);
+        return await this.SendVideoAsync(req);
     }
 
     public async WechatResponse SendVideoRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/message/custom/send", query, jsonBody);
     }
 
-    public async WechatMpCustomApiSendMusicResponse SendMusicAsync(WechatMpCustomApiSendMusicRequest request) {
-        if (request == null) { request = new WechatMpCustomApiSendMusicRequest(); }
+    public async WechatResponse SendMusicAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/custom/send", request.QueryText(), request.JsonBody());
-        WechatMpCustomApiSendMusicResponse result = Json.Deserialize<WechatMpCustomApiSendMusicResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
     }
 
     public async WechatResponse SendMusicRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/message/custom/send", query, jsonBody);
     }
 
-    public async WechatMpCustomApiSendNewsResponse SendNewsAsync(WechatMpCustomApiSendNewsRequest request) {
-        if (request == null) { request = new WechatMpCustomApiSendNewsRequest(); }
+    public async WechatResponse SendNewsAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/custom/send", request.QueryText(), request.JsonBody());
-        WechatMpCustomApiSendNewsResponse result = Json.Deserialize<WechatMpCustomApiSendNewsResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse SendNewsAsync(string openId, JsonValue articles, string kfAccount) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("touser", openId);
+        req.BodyValue("news", articles);
+        req.BodyString("CustomService", kfAccount);
+        return await this.SendNewsAsync(req);
     }
 
     public async WechatResponse SendNewsRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/message/custom/send", query, jsonBody);
     }
 
-    public async WechatMpCustomApiSendMpNewsResponse SendMpNewsAsync(WechatMpCustomApiSendMpNewsRequest request) {
-        if (request == null) { request = new WechatMpCustomApiSendMpNewsRequest(); }
+    public async WechatResponse SendMpNewsAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/custom/send", request.QueryText(), request.JsonBody());
-        WechatMpCustomApiSendMpNewsResponse result = Json.Deserialize<WechatMpCustomApiSendMpNewsResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse SendMpNewsAsync(string openId, string mediaId, string kfAccount) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("touser", openId);
+        req.BodyString("mpnews", mediaId);
+        req.BodyString("CustomService", kfAccount);
+        return await this.SendMpNewsAsync(req);
     }
 
     public async WechatResponse SendMpNewsRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/message/custom/send", query, jsonBody);
     }
 
-    public async WechatMpCustomApiSendCardResponse SendCardAsync(WechatMpCustomApiSendCardRequest request) {
-        if (request == null) { request = new WechatMpCustomApiSendCardRequest(); }
+    public async WechatResponse SendCardAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/custom/send", request.QueryText(), request.JsonBody());
-        WechatMpCustomApiSendCardResponse result = Json.Deserialize<WechatMpCustomApiSendCardResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
     }
 
     public async WechatResponse SendCardRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/message/custom/send", query, jsonBody);
     }
 
-    public async WechatMpCustomApiSendMiniProgramPageResponse SendMiniProgramPageAsync(WechatMpCustomApiSendMiniProgramPageRequest request) {
-        if (request == null) { request = new WechatMpCustomApiSendMiniProgramPageRequest(); }
+    public async WechatResponse SendMiniProgramPageAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/custom/send", request.QueryText(), request.JsonBody());
-        WechatMpCustomApiSendMiniProgramPageResponse result = Json.Deserialize<WechatMpCustomApiSendMiniProgramPageResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse SendMiniProgramPageAsync(string title, string appid, string pagepath, string thumbMediaId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("title", title);
+        req.BodyString("appid", appid);
+        req.BodyString("pagepath", pagepath);
+        req.BodyString("thumb_media_id", thumbMediaId);
+        return await this.SendMiniProgramPageAsync(req);
     }
 
     public async WechatResponse SendMiniProgramPageRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/message/custom/send", query, jsonBody);
     }
 
-    public async WechatMpCustomApiGetTypingStatusResponse GetTypingStatusAsync(WechatMpCustomApiGetTypingStatusRequest request) {
-        if (request == null) { request = new WechatMpCustomApiGetTypingStatusRequest(); }
+    public async WechatResponse GetTypingStatusAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/custom/typing", request.QueryText(), request.JsonBody());
-        WechatMpCustomApiGetTypingStatusResponse result = Json.Deserialize<WechatMpCustomApiGetTypingStatusResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse GetTypingStatusAsync(string touser, string typingStatus) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("touser", touser);
+        req.BodyString("command", typingStatus);
+        return await this.GetTypingStatusAsync(req);
     }
 
     public async WechatResponse GetTypingStatusRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/message/custom/typing", query, jsonBody);
     }
 
-    public async WechatMpCustomApiSendMenuResponse SendMenuAsync(WechatMpCustomApiSendMenuRequest request) {
-        if (request == null) { request = new WechatMpCustomApiSendMenuRequest(); }
+    public async WechatResponse SendMenuAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/custom/send", request.QueryText(), request.JsonBody());
-        WechatMpCustomApiSendMenuResponse result = Json.Deserialize<WechatMpCustomApiSendMenuResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse SendMenuAsync(string head, List<WechatMpSendMenuContent> menuList, string tail) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("head_content", head);
+        req.BodyJson("list", Json.Serialize<List<WechatMpSendMenuContent>>(menuList));
+        req.BodyString("tail_content", tail);
+        return await this.SendMenuAsync(req);
     }
 
     public async WechatResponse SendMenuRawAsync(string query, string jsonBody) {

@@ -7,4 +7,5 @@ public class WechatWorkSetScopeResult {
     public List<string> invaliduser;
     public List<int> invalidparty;
     public List<int> invalidtag;
+    public string Raw;
 }

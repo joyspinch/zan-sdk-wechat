@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Mp.Invoice;
 
 public class WechatMpCreateCardResultJson {
     public string card_id;
+    public string Raw;
 }

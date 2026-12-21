@@ -2,6 +2,7 @@ using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
 using Zan.Sdk.Wechat.Work;
+using Zan.Security.Cryptography;
 
 namespace Zan.Sdk.Wechat.Work.Sso;
 
@@ -12,24 +13,35 @@ public class WechatWorkSsoApi {
         this.client = client;
     }
 
-    public async WechatWorkSsoApiGetLoginInfoResponse GetLoginInfoAsync(WechatWorkSsoApiGetLoginInfoRequest request) {
-        if (request == null) { request = new WechatWorkSsoApiGetLoginInfoRequest(); }
+    public async WechatWorkGetLoginInfoResult GetLoginInfoAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/service/get_login_info", request.QueryText(), request.JsonBody(), WechatCredentialKind.ProviderAccessToken);
-        WechatWorkSsoApiGetLoginInfoResponse result = Json.Deserialize<WechatWorkSsoApiGetLoginInfoResponse>(raw.Data);
+        WechatWorkGetLoginInfoResult result = Json.Deserialize<WechatWorkGetLoginInfoResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWorkGetLoginInfoResult GetLoginInfoAsync(string authCode) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("auth_code", authCode);
+        return await this.GetLoginInfoAsync(req);
     }
 
     public async WechatResponse GetLoginInfoRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/service/get_login_info", query, jsonBody, WechatCredentialKind.ProviderAccessToken);
     }
 
-    public async WechatWorkSsoApiGetProviderTokenResponse GetProviderTokenAsync(WechatWorkSsoApiGetProviderTokenRequest request) {
-        if (request == null) { request = new WechatWorkSsoApiGetProviderTokenRequest(); }
+    public async WechatResponse GetProviderTokenAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/service/get_provider_token", request.QueryText(), request.JsonBody(), WechatCredentialKind.None);
-        WechatWorkSsoApiGetProviderTokenResponse result = Json.Deserialize<WechatWorkSsoApiGetProviderTokenResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse GetProviderTokenAsync(string corpId, string providerSecret) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("corpid", corpId);
+        req.BodyString("provider_secret", providerSecret);
+        return await this.GetProviderTokenAsync(req);
     }
 
     public async WechatResponse GetProviderTokenRawAsync(string query, string jsonBody) {

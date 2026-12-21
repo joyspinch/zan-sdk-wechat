@@ -11,4 +11,5 @@ public class WechatWxOpenQueryUserBalanceJsonResult {
     public int sum_balance;
     public int sum_cost;
     public bool first_save_flag;
+    public string Raw;
 }

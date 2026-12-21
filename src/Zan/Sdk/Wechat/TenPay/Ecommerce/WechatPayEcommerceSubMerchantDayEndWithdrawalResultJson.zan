@@ -24,4 +24,5 @@ public class WechatPayEcommerceSubMerchantDayEndWithdrawalResultJson {
     public string bank_name;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

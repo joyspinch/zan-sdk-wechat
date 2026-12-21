@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Mp.Groups;
 
 public class WechatMpGetGroupIdResult {
     public int groupid;
+    public string Raw;
 }

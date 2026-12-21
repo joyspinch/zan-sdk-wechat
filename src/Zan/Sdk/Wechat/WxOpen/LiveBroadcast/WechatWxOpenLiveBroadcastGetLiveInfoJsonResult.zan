@@ -7,4 +7,5 @@ public class WechatWxOpenLiveBroadcastGetLiveInfoJsonResult {
     public List<WechatWxOpenLiveBroadcastRoomInfo> room_info;
     public int total;
     public List<WechatWxOpenLiveBroadcastReplayInfo> live_replay;
+    public string Raw;
 }

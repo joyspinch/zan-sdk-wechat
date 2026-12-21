@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Open.NewTmpl;
 
 public class WechatOpenAddTemplateJsonResult {
     public string priTmplId;
+    public string Raw;
 }

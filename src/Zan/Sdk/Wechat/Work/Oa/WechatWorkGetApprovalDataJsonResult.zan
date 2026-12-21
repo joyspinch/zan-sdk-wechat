@@ -8,4 +8,5 @@ public class WechatWorkGetApprovalDataJsonResult {
     public int total;
     public long next_spnum;
     public List<WechatWorkGetApprovalDataJsonResultData> data;
+    public string Raw;
 }

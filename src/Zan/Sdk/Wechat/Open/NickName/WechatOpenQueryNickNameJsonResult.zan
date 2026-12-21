@@ -9,4 +9,5 @@ public class WechatOpenQueryNickNameJsonResult {
     public string fail_reason;
     public long create_time;
     public long audit_time;
+    public string Raw;
 }

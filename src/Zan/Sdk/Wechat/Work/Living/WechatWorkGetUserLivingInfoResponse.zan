@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Work.Living;
 
 public class WechatWorkGetUserLivingInfoResponse {
     public WechatWorkGetUserLivingInfoResult living_info;
+    public string Raw;
 }

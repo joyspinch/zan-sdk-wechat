@@ -12,9 +12,9 @@ public class WechatWxOpenQrCodeJumpApi {
         this.client = client;
     }
 
-    public async WechatWxOpenQrCodeJumpApiGetResponse GetAsync() {
+    public async WechatWxOpenGetJsonResult GetAsync() {
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/wxopen/qrcodejumpget", "", "", WechatCredentialKind.AccessToken);
-        WechatWxOpenQrCodeJumpApiGetResponse result = Json.Deserialize<WechatWxOpenQrCodeJumpApiGetResponse>(raw.Data);
+        WechatWxOpenGetJsonResult result = Json.Deserialize<WechatWxOpenGetJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -23,9 +23,9 @@ public class WechatWxOpenQrCodeJumpApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/wxopen/qrcodejumpget", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenQrCodeJumpApiDownloadResponse DownloadAsync() {
+    public async WechatWxOpenDownloadJsonResult DownloadAsync() {
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/wxopen/qrcodejumpdownload", "", "", WechatCredentialKind.AccessToken);
-        WechatWxOpenQrCodeJumpApiDownloadResponse result = Json.Deserialize<WechatWxOpenQrCodeJumpApiDownloadResponse>(raw.Data);
+        WechatWxOpenDownloadJsonResult result = Json.Deserialize<WechatWxOpenDownloadJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -34,36 +34,42 @@ public class WechatWxOpenQrCodeJumpApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/wxopen/qrcodejumpdownload", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenQrCodeJumpApiAddResponse AddAsync(WechatWxOpenQrCodeJumpApiAddRequest request) {
-        if (request == null) { request = new WechatWxOpenQrCodeJumpApiAddRequest(); }
+    public async WechatResponse AddAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/wxopen/qrcodejumpadd", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenQrCodeJumpApiAddResponse result = Json.Deserialize<WechatWxOpenQrCodeJumpApiAddResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
     }
 
     public async WechatResponse AddRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/wxopen/qrcodejumpadd", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenQrCodeJumpApiPublishResponse PublishAsync(WechatWxOpenQrCodeJumpApiPublishRequest request) {
-        if (request == null) { request = new WechatWxOpenQrCodeJumpApiPublishRequest(); }
+    public async WechatResponse PublishAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/wxopen/qrcodejumppublish", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenQrCodeJumpApiPublishResponse result = Json.Deserialize<WechatWxOpenQrCodeJumpApiPublishResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse PublishAsync(string prefix) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("prefix", prefix);
+        return await this.PublishAsync(req);
     }
 
     public async WechatResponse PublishRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/wxopen/qrcodejumppublish", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenQrCodeJumpApiDeleteResponse DeleteAsync(WechatWxOpenQrCodeJumpApiDeleteRequest request) {
-        if (request == null) { request = new WechatWxOpenQrCodeJumpApiDeleteRequest(); }
+    public async WechatResponse DeleteAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/wxopen/qrcodejumpdelete", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenQrCodeJumpApiDeleteResponse result = Json.Deserialize<WechatWxOpenQrCodeJumpApiDeleteResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse DeleteAsync(string prefix) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("prefix", prefix);
+        return await this.DeleteAsync(req);
     }
 
     public async WechatResponse DeleteRawAsync(string query, string jsonBody) {

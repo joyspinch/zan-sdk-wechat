@@ -7,4 +7,5 @@ public class WechatPayDistributeStockReturnJson {
     public string coupon_id;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

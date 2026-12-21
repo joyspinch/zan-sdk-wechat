@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.WxOpen.Face;
 public class WechatWxOpenFaceGetVerifyIdJsonResult {
     public string verify_id;
     public int expires_in;
+    public string Raw;
 }

@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Work.Calendar;
 
 public class WechatWorkGetCalendarJsonResult {
     public List<WechatWorkCalendarResult> calendar_list;
+    public string Raw;
 }

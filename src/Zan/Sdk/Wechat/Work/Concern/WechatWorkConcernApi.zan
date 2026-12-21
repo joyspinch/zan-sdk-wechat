@@ -2,6 +2,7 @@ using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
 using Zan.Sdk.Wechat.Work;
+using Zan.Security.Cryptography;
 
 namespace Zan.Sdk.Wechat.Work.Concern;
 
@@ -12,12 +13,16 @@ public class WechatWorkConcernApi {
         this.client = client;
     }
 
-    public async WechatWorkConcernApiTwoVerificationResponse TwoVerificationAsync(WechatWorkConcernApiTwoVerificationRequest request) {
-        if (request == null) { request = new WechatWorkConcernApiTwoVerificationRequest(); }
+    public async WechatResponse TwoVerificationAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/user/authsucc", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWorkConcernApiTwoVerificationResponse result = Json.Deserialize<WechatWorkConcernApiTwoVerificationResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse TwoVerificationAsync(string userId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("userid", userId);
+        return await this.TwoVerificationAsync(req);
     }
 
     public async WechatResponse TwoVerificationRawAsync(string query) {

@@ -6,4 +6,5 @@ public class WechatMpGetForeverMediaVideoResultJson {
     public string title;
     public string description;
     public string down_url;
+    public string Raw;
 }

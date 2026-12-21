@@ -7,4 +7,5 @@ public class WechatWxOpenNovelListBooksJsonResult {
     public List<WechatWxOpenNovelBookInfo> book_list;
     public int total_cnt;
     public long last_id;
+    public string Raw;
 }

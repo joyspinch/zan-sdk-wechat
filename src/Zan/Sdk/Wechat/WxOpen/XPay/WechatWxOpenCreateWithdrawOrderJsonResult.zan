@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.WxOpen.XPay;
 public class WechatWxOpenCreateWithdrawOrderJsonResult {
     public string withdraw_no;
     public string wx_withdraw_no;
+    public string Raw;
 }

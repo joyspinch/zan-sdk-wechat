@@ -8,4 +8,5 @@ public class WechatPayDownloadStockUseFlowReturnJson {
     public string hash_type;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

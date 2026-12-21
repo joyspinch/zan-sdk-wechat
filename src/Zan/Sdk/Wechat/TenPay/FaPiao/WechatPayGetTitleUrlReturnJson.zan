@@ -8,4 +8,5 @@ public class WechatPayGetTitleUrlReturnJson {
     public int expires_in;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

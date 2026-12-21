@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Mp.CV;
 
 public class WechatMpPlateNumJsonResult {
     public string number;
+    public string Raw;
 }

@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.B2B;
 
 public class WechatWxOpenB2BGetRetailInfoJsonResult {
     public List<WechatWxOpenB2BRetailInfo> info;
+    public string Raw;
 }

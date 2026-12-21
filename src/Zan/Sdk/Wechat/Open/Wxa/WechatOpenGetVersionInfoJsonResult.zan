@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Open.Wxa;
 public class WechatOpenGetVersionInfoJsonResult {
     public WechatOpenExpInfo exp_info;
     public WechatOpenReleaseInfo release_info;
+    public string Raw;
 }

@@ -7,4 +7,5 @@ public class WechatWorkDelTagMemberResult {
     public int tagid;
     public List<string> userlist;
     public List<long> partylist;
+    public string Raw;
 }

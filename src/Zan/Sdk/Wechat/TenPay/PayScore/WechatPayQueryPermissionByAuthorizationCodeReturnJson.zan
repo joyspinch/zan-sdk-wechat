@@ -15,4 +15,5 @@ public class WechatPayQueryPermissionByAuthorizationCodeReturnJson {
     public string authorization_success_time;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

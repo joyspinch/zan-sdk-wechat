@@ -7,4 +7,5 @@ public class WechatPayGivePermissionReturnJson {
     public string apply_permissions_token;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

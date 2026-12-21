@@ -21,4 +21,5 @@ public class WechatPayQueryBusifavorStockReturnJson {
     public WechatPaySendCountInformation send_count_information;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Work.ThirdPartyAuth;
 public class WechatWorkGetAuthInfoResult {
     public WechatWorkThirdPartyAuthCorpInfo auth_corp_info;
     public WechatWorkThirdPartyAuthInfo auth_info;
+    public string Raw;
 }

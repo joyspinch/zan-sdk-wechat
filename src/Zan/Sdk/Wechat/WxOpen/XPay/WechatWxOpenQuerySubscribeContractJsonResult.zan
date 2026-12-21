@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.XPay;
 
 public class WechatWxOpenQuerySubscribeContractJsonResult {
     public string authorization_state;
+    public string Raw;
 }

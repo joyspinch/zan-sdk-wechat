@@ -2,6 +2,7 @@ using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
 using Zan.Sdk.Wechat.WxOpen;
+using Zan.Security.Cryptography;
 
 namespace Zan.Sdk.Wechat.WxOpen.B2B;
 
@@ -12,34 +13,50 @@ public class WechatWxOpenB2BOrderApi {
         this.client = client;
     }
 
-    public async WechatWxOpenB2BOrderApiGetOrderResponse GetOrderAsync(WechatWxOpenB2BOrderApiGetOrderRequest request) {
-        if (request == null) { request = new WechatWxOpenB2BOrderApiGetOrderRequest(); }
+    public async WechatWxOpenB2BGetOrderJsonResult GetOrderAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/retail/B2b/getorder", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenB2BOrderApiGetOrderResponse result = Json.Deserialize<WechatWxOpenB2BOrderApiGetOrderResponse>(raw.Data);
+        WechatWxOpenB2BGetOrderJsonResult result = Json.Deserialize<WechatWxOpenB2BGetOrderJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenB2BGetOrderJsonResult GetOrderAsync(string mchid, string outTradeNo, string orderId, string paySig) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("mchid", mchid);
+        req.BodyString("out_trade_no", outTradeNo);
+        req.BodyString("order_id", orderId);
+        req.BodyString("paySig", paySig);
+        return await this.GetOrderAsync(req);
     }
 
     public async WechatResponse GetOrderRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/retail/B2b/getorder", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenB2BOrderApiCloseOrderResponse CloseOrderAsync(WechatWxOpenB2BOrderApiCloseOrderRequest request) {
-        if (request == null) { request = new WechatWxOpenB2BOrderApiCloseOrderRequest(); }
+    public async WechatResponse CloseOrderAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/retail/B2b/closeb2border", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenB2BOrderApiCloseOrderResponse result = Json.Deserialize<WechatWxOpenB2BOrderApiCloseOrderResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse CloseOrderAsync(string mchid, string outTradeNo, string orderId, string paySig) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("mchid", mchid);
+        req.BodyString("out_trade_no", outTradeNo);
+        req.BodyString("order_id", orderId);
+        req.BodyString("paySig", paySig);
+        return await this.CloseOrderAsync(req);
     }
 
     public async WechatResponse CloseOrderRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/retail/B2b/closeb2border", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenB2BOrderApiRefundOrderResponse RefundOrderAsync(WechatWxOpenB2BOrderApiRefundOrderRequest request) {
-        if (request == null) { request = new WechatWxOpenB2BOrderApiRefundOrderRequest(); }
+    public async WechatWxOpenB2BRefundJsonResult RefundOrderAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/retail/B2b/refund", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenB2BOrderApiRefundOrderResponse result = Json.Deserialize<WechatWxOpenB2BOrderApiRefundOrderResponse>(raw.Data);
+        WechatWxOpenB2BRefundJsonResult result = Json.Deserialize<WechatWxOpenB2BRefundJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -48,84 +65,136 @@ public class WechatWxOpenB2BOrderApi {
         return await this.client.RequestAsync("POST", "/retail/B2b/refund", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenB2BOrderApiGetRefundResponse GetRefundAsync(WechatWxOpenB2BOrderApiGetRefundRequest request) {
-        if (request == null) { request = new WechatWxOpenB2BOrderApiGetRefundRequest(); }
+    public async WechatWxOpenB2BGetRefundJsonResult GetRefundAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/retail/B2b/getrefund", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenB2BOrderApiGetRefundResponse result = Json.Deserialize<WechatWxOpenB2BOrderApiGetRefundResponse>(raw.Data);
+        WechatWxOpenB2BGetRefundJsonResult result = Json.Deserialize<WechatWxOpenB2BGetRefundJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenB2BGetRefundJsonResult GetRefundAsync(string mchid, string outRefundNo, string refundId, string paySig) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("mchid", mchid);
+        req.BodyString("out_refund_no", outRefundNo);
+        req.BodyString("refund_id", refundId);
+        req.BodyString("paySig", paySig);
+        return await this.GetRefundAsync(req);
     }
 
     public async WechatResponse GetRefundRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/retail/B2b/getrefund", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenB2BOrderApiGetAppKeyResponse GetAppKeyAsync(WechatWxOpenB2BOrderApiGetAppKeyRequest request) {
-        if (request == null) { request = new WechatWxOpenB2BOrderApiGetAppKeyRequest(); }
+    public async WechatWxOpenB2BGetAppKeyJsonResult GetAppKeyAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/retail/B2b/getappkey", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenB2BOrderApiGetAppKeyResponse result = Json.Deserialize<WechatWxOpenB2BOrderApiGetAppKeyResponse>(raw.Data);
+        WechatWxOpenB2BGetAppKeyJsonResult result = Json.Deserialize<WechatWxOpenB2BGetAppKeyJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenB2BGetAppKeyJsonResult GetAppKeyAsync(string mchid) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("mchid", mchid);
+        return await this.GetAppKeyAsync(req);
     }
 
     public async WechatResponse GetAppKeyRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/retail/B2b/getappkey", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenB2BOrderApiDownloadBillResponse DownloadBillAsync(WechatWxOpenB2BOrderApiDownloadBillRequest request) {
-        if (request == null) { request = new WechatWxOpenB2BOrderApiDownloadBillRequest(); }
+    public async WechatWxOpenB2BDownloadBillJsonResult DownloadBillAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/retail/B2b/downloadbill", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenB2BOrderApiDownloadBillResponse result = Json.Deserialize<WechatWxOpenB2BOrderApiDownloadBillResponse>(raw.Data);
+        WechatWxOpenB2BDownloadBillJsonResult result = Json.Deserialize<WechatWxOpenB2BDownloadBillJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenB2BDownloadBillJsonResult DownloadBillAsync(string billDate, string mchid, string paySig) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("bill_date", billDate);
+        req.BodyString("mchid", mchid);
+        req.BodyString("paySig", paySig);
+        return await this.DownloadBillAsync(req);
     }
 
     public async WechatResponse DownloadBillRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/retail/B2b/downloadbill", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenB2BOrderApiGetMerchantBalanceResponse GetMerchantBalanceAsync(WechatWxOpenB2BOrderApiGetMerchantBalanceRequest request) {
-        if (request == null) { request = new WechatWxOpenB2BOrderApiGetMerchantBalanceRequest(); }
+    public async WechatWxOpenB2BGetMerchantBalanceJsonResult GetMerchantBalanceAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/retail/B2b/getmchbalance", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenB2BOrderApiGetMerchantBalanceResponse result = Json.Deserialize<WechatWxOpenB2BOrderApiGetMerchantBalanceResponse>(raw.Data);
+        WechatWxOpenB2BGetMerchantBalanceJsonResult result = Json.Deserialize<WechatWxOpenB2BGetMerchantBalanceJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenB2BGetMerchantBalanceJsonResult GetMerchantBalanceAsync(string mchid, string paySig) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("mchid", mchid);
+        req.BodyString("paySig", paySig);
+        return await this.GetMerchantBalanceAsync(req);
     }
 
     public async WechatResponse GetMerchantBalanceRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/retail/B2b/getmchbalance", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenB2BOrderApiWithdrawResponse WithdrawAsync(WechatWxOpenB2BOrderApiWithdrawRequest request) {
-        if (request == null) { request = new WechatWxOpenB2BOrderApiWithdrawRequest(); }
+    public async WechatResponse WithdrawAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/retail/B2b/withdraw", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenB2BOrderApiWithdrawResponse result = Json.Deserialize<WechatWxOpenB2BOrderApiWithdrawResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse WithdrawAsync(long withdrawAmount, string outWithdrawNo, string mchid, string paySig) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyLong("withdraw_amount", withdrawAmount);
+        req.BodyString("out_withdraw_no", outWithdrawNo);
+        req.BodyString("mchid", mchid);
+        req.BodyString("paySig", paySig);
+        return await this.WithdrawAsync(req);
     }
 
     public async WechatResponse WithdrawRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/retail/B2b/withdraw", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenB2BOrderApiQueryWithdrawResponse QueryWithdrawAsync(WechatWxOpenB2BOrderApiQueryWithdrawRequest request) {
-        if (request == null) { request = new WechatWxOpenB2BOrderApiQueryWithdrawRequest(); }
+    public async WechatWxOpenB2BQueryWithdrawJsonResult QueryWithdrawAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/retail/B2b/querywithdraw", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenB2BOrderApiQueryWithdrawResponse result = Json.Deserialize<WechatWxOpenB2BOrderApiQueryWithdrawResponse>(raw.Data);
+        WechatWxOpenB2BQueryWithdrawJsonResult result = Json.Deserialize<WechatWxOpenB2BQueryWithdrawJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenB2BQueryWithdrawJsonResult QueryWithdrawAsync(string outWithdrawNo, string mchid, string paySig) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("out_withdraw_no", outWithdrawNo);
+        req.BodyString("mchid", mchid);
+        req.BodyString("paySig", paySig);
+        return await this.QueryWithdrawAsync(req);
     }
 
     public async WechatResponse QueryWithdrawRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/retail/B2b/querywithdraw", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenB2BOrderApiSetAutoWithdrawResponse SetAutoWithdrawAsync(WechatWxOpenB2BOrderApiSetAutoWithdrawRequest request) {
-        if (request == null) { request = new WechatWxOpenB2BOrderApiSetAutoWithdrawRequest(); }
+    public async WechatResponse SetAutoWithdrawAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/retail/B2b/setautowithdraw", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenB2BOrderApiSetAutoWithdrawResponse result = Json.Deserialize<WechatWxOpenB2BOrderApiSetAutoWithdrawResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse SetAutoWithdrawAsync(int status, long retainAmt, string mchid, string paySig) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyInt("status", status);
+        req.BodyLong("retain_amt", retainAmt);
+        req.BodyString("mchid", mchid);
+        req.BodyString("paySig", paySig);
+        return await this.SetAutoWithdrawAsync(req);
     }
 
     public async WechatResponse SetAutoWithdrawRawAsync(string query, string jsonBody) {

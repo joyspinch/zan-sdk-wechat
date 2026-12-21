@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Work.LinkedCorp;
 
 public class WechatWorkLinkedCorpDepartmentListResult {
     public List<WechatWorkLinkedCorpDepartment> department_list;
+    public string Raw;
 }

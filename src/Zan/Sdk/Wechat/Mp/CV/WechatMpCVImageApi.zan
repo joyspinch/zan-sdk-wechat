@@ -1,6 +1,7 @@
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
+using Zan.Security.Cryptography;
 
 namespace Zan.Sdk.Wechat.Mp.CV;
 
@@ -11,12 +12,18 @@ public class WechatMpCVImageApi {
         this.client = client;
     }
 
-    public async WechatMpCVImageApiQrCodeResponse QrCodeAsync(WechatMpCVImageApiQrCodeRequest request) {
-        if (request == null) { request = new WechatMpCVImageApiQrCodeRequest(); }
+    public async WechatMpQrCodeJsonResult QrCodeAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cv/img/qrcode", request.QueryText(), request.JsonBody());
-        WechatMpCVImageApiQrCodeResponse result = Json.Deserialize<WechatMpCVImageApiQrCodeResponse>(raw.Data);
+        WechatMpQrCodeJsonResult result = Json.Deserialize<WechatMpQrCodeJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpQrCodeJsonResult QrCodeAsync(string imgUrl) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("img_url", imgUrl);
+        return await this.QrCodeAsync(req);
     }
 
     public async WechatResponse QrCodeRawAsync(string query, string jsonBody) {

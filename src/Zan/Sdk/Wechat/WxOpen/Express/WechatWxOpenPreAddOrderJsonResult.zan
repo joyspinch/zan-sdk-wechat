@@ -14,4 +14,5 @@ public class WechatWxOpenPreAddOrderJsonResult {
     public string delivery_token;
     public int resultcode;
     public string resultmsg;
+    public string Raw;
 }

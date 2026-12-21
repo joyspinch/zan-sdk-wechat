@@ -11,81 +11,107 @@ public class WechatMpMediaApi {
         this.client = client;
     }
 
-    public async WechatMpMediaApiUploadTemporaryNewsResponse UploadTemporaryNewsAsync(WechatMpMediaApiUploadTemporaryNewsRequest request) {
-        if (request == null) { request = new WechatMpMediaApiUploadTemporaryNewsRequest(); }
+    public async WechatMpUploadTemporaryMediaResult UploadTemporaryNewsAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/media/uploadnews", request.QueryText(), request.JsonBody());
-        WechatMpMediaApiUploadTemporaryNewsResponse result = Json.Deserialize<WechatMpMediaApiUploadTemporaryNewsResponse>(raw.Data);
+        WechatMpUploadTemporaryMediaResult result = Json.Deserialize<WechatMpUploadTemporaryMediaResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpUploadTemporaryMediaResult UploadTemporaryNewsAsync(List<WechatMpNewsModel> news) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyJson("articles", Json.Serialize<List<WechatMpNewsModel>>(news));
+        return await this.UploadTemporaryNewsAsync(req);
     }
 
     public async WechatResponse UploadTemporaryNewsRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/media/uploadnews", query, jsonBody);
     }
 
-    public async WechatMpMediaApiUploadNewsResponse UploadNewsAsync(WechatMpMediaApiUploadNewsRequest request) {
-        if (request == null) { request = new WechatMpMediaApiUploadNewsRequest(); }
+    public async WechatMpUploadForeverMediaResult UploadNewsAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/material/add_news", request.QueryText(), request.JsonBody());
-        WechatMpMediaApiUploadNewsResponse result = Json.Deserialize<WechatMpMediaApiUploadNewsResponse>(raw.Data);
+        WechatMpUploadForeverMediaResult result = Json.Deserialize<WechatMpUploadForeverMediaResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpUploadForeverMediaResult UploadNewsAsync(List<WechatMpNewsModel> news) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyJson("articles", Json.Serialize<List<WechatMpNewsModel>>(news));
+        return await this.UploadNewsAsync(req);
     }
 
     public async WechatResponse UploadNewsRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/material/add_news", query, jsonBody);
     }
 
-    public async WechatMpMediaApiGetForeverNewsResponse GetForeverNewsAsync(WechatMpMediaApiGetForeverNewsRequest request) {
-        if (request == null) { request = new WechatMpMediaApiGetForeverNewsRequest(); }
+    public async WechatMpGetNewsResultJson GetForeverNewsAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/material/get_material", request.QueryText(), request.JsonBody());
-        WechatMpMediaApiGetForeverNewsResponse result = Json.Deserialize<WechatMpMediaApiGetForeverNewsResponse>(raw.Data);
+        WechatMpGetNewsResultJson result = Json.Deserialize<WechatMpGetNewsResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpGetNewsResultJson GetForeverNewsAsync(string mediaId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("media_id", mediaId);
+        return await this.GetForeverNewsAsync(req);
     }
 
     public async WechatResponse GetForeverNewsRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/material/get_material", query, jsonBody);
     }
 
-    public async WechatMpMediaApiGetForeverVideoResponse GetForeverVideoAsync(WechatMpMediaApiGetForeverVideoRequest request) {
-        if (request == null) { request = new WechatMpMediaApiGetForeverVideoRequest(); }
+    public async WechatMpGetForeverMediaVideoResultJson GetForeverVideoAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/material/get_material", request.QueryText(), request.JsonBody());
-        WechatMpMediaApiGetForeverVideoResponse result = Json.Deserialize<WechatMpMediaApiGetForeverVideoResponse>(raw.Data);
+        WechatMpGetForeverMediaVideoResultJson result = Json.Deserialize<WechatMpGetForeverMediaVideoResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpGetForeverMediaVideoResultJson GetForeverVideoAsync(string mediaId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("media_id", mediaId);
+        return await this.GetForeverVideoAsync(req);
     }
 
     public async WechatResponse GetForeverVideoRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/material/get_material", query, jsonBody);
     }
 
-    public async WechatMpMediaApiDeleteForeverMediaResponse DeleteForeverMediaAsync(WechatMpMediaApiDeleteForeverMediaRequest request) {
-        if (request == null) { request = new WechatMpMediaApiDeleteForeverMediaRequest(); }
+    public async WechatResponse DeleteForeverMediaAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/material/del_material", request.QueryText(), request.JsonBody());
-        WechatMpMediaApiDeleteForeverMediaResponse result = Json.Deserialize<WechatMpMediaApiDeleteForeverMediaResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse DeleteForeverMediaAsync(string mediaId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("media_id", mediaId);
+        return await this.DeleteForeverMediaAsync(req);
     }
 
     public async WechatResponse DeleteForeverMediaRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/material/del_material", query, jsonBody);
     }
 
-    public async WechatMpMediaApiUpdateForeverNewsResponse UpdateForeverNewsAsync(WechatMpMediaApiUpdateForeverNewsRequest request) {
-        if (request == null) { request = new WechatMpMediaApiUpdateForeverNewsRequest(); }
+    public async WechatResponse UpdateForeverNewsAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/material/update_news", request.QueryText(), request.JsonBody());
-        WechatMpMediaApiUpdateForeverNewsResponse result = Json.Deserialize<WechatMpMediaApiUpdateForeverNewsResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
     }
 
     public async WechatResponse UpdateForeverNewsRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/material/update_news", query, jsonBody);
     }
 
-    public async WechatMpMediaApiGetMediaCountResponse GetMediaCountAsync() {
+    public async WechatMpGetMediaCountResultJson GetMediaCountAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/material/get_materialcount", "", "");
-        WechatMpMediaApiGetMediaCountResponse result = Json.Deserialize<WechatMpMediaApiGetMediaCountResponse>(raw.Data);
+        WechatMpGetMediaCountResultJson result = Json.Deserialize<WechatMpGetMediaCountResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -94,48 +120,77 @@ public class WechatMpMediaApi {
         return await this.client.RequestAsync("GET", "/cgi-bin/material/get_materialcount", query, "");
     }
 
-    public async WechatMpMediaApiGetNewsMediaListResponse GetNewsMediaListAsync(WechatMpMediaApiGetNewsMediaListRequest request) {
-        if (request == null) { request = new WechatMpMediaApiGetNewsMediaListRequest(); }
+    public async WechatMpMediaListNewsResult GetNewsMediaListAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/material/batchget_material", request.QueryText(), request.JsonBody());
-        WechatMpMediaApiGetNewsMediaListResponse result = Json.Deserialize<WechatMpMediaApiGetNewsMediaListResponse>(raw.Data);
+        WechatMpMediaListNewsResult result = Json.Deserialize<WechatMpMediaListNewsResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpMediaListNewsResult GetNewsMediaListAsync(int offset, int count) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyInt("offset", offset);
+        req.BodyInt("count", count);
+        return await this.GetNewsMediaListAsync(req);
     }
 
     public async WechatResponse GetNewsMediaListRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/material/batchget_material", query, jsonBody);
     }
 
-    public async WechatMpMediaApiGetOthersMediaListResponse GetOthersMediaListAsync(WechatMpMediaApiGetOthersMediaListRequest request) {
-        if (request == null) { request = new WechatMpMediaApiGetOthersMediaListRequest(); }
+    public async WechatMpMediaListOthersResult GetOthersMediaListAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/material/batchget_material", request.QueryText(), request.JsonBody());
-        WechatMpMediaApiGetOthersMediaListResponse result = Json.Deserialize<WechatMpMediaApiGetOthersMediaListResponse>(raw.Data);
+        WechatMpMediaListOthersResult result = Json.Deserialize<WechatMpMediaListOthersResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpMediaListOthersResult GetOthersMediaListAsync(int type, int offset, int count) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyInt("type", type);
+        req.BodyInt("offset", offset);
+        req.BodyInt("count", count);
+        return await this.GetOthersMediaListAsync(req);
     }
 
     public async WechatResponse GetOthersMediaListRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/material/batchget_material", query, jsonBody);
     }
 
-    public async WechatMpMediaApiQueryRecoResultResponse QueryRecoResultAsync(WechatMpMediaApiQueryRecoResultRequest request) {
-        if (request == null) { request = new WechatMpMediaApiQueryRecoResultRequest(); }
+    public async WechatMpQueryRecoResultResultJson QueryRecoResultAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/media/voice/queryrecoresultfortext", request.QueryText(), request.JsonBody());
-        WechatMpMediaApiQueryRecoResultResponse result = Json.Deserialize<WechatMpMediaApiQueryRecoResultResponse>(raw.Data);
+        WechatMpQueryRecoResultResultJson result = Json.Deserialize<WechatMpQueryRecoResultResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpQueryRecoResultResultJson QueryRecoResultAsync(string voiceId, string lang) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("voice_id", voiceId);
+        req.BodyString("lang", lang);
+        return await this.QueryRecoResultAsync(req);
     }
 
     public async WechatResponse QueryRecoResultRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/media/voice/queryrecoresultfortext", query, jsonBody);
     }
 
-    public async WechatMpMediaApiTranslateContentResponse TranslateContentAsync(WechatMpMediaApiTranslateContentRequest request) {
-        if (request == null) { request = new WechatMpMediaApiTranslateContentRequest(); }
+    public async WechatMpTranslateContentResultJson TranslateContentAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/media/voice/translatecontent", request.QueryText(), request.JsonBody());
-        WechatMpMediaApiTranslateContentResponse result = Json.Deserialize<WechatMpMediaApiTranslateContentResponse>(raw.Data);
+        WechatMpTranslateContentResultJson result = Json.Deserialize<WechatMpTranslateContentResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpTranslateContentResultJson TranslateContentAsync(string ifrom, string ito) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("Ifrom", ifrom);
+        req.BodyString("Ito", ito);
+        return await this.TranslateContentAsync(req);
     }
 
     public async WechatResponse TranslateContentRawAsync(string query, string jsonBody) {

@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.WxOpen.XPay;
 public class WechatWxOpenQueryFundsBillJsonResult {
     public List<WechatWxOpenQueryFundsBillItem> bill_list;
     public int total_page;
+    public string Raw;
 }

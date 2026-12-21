@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Work.Corpgroup;
 
 public class WechatWorkGetChainGroupResult {
     public List<WechatWorkGetChainGroupItem> groups;
+    public string Raw;
 }

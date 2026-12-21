@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Work.ContactP1;
 public class WechatWorkGetExportContactResult {
     public int status;
     public List<WechatWorkExportContactData> data_list;
+    public string Raw;
 }

@@ -1,6 +1,7 @@
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
+using Zan.Security.Cryptography;
 
 namespace Zan.Sdk.Wechat.Mp.Analysis;
 
@@ -11,252 +12,357 @@ public class WechatMpAnalysisApi {
         this.client = client;
     }
 
-    public async WechatMpAnalysisApiGetArticleSummaryResponse GetArticleSummaryAsync(WechatMpAnalysisApiGetArticleSummaryRequest request) {
-        if (request == null) { request = new WechatMpAnalysisApiGetArticleSummaryRequest(); }
+    public async WechatResponse GetArticleSummaryAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getarticlesummary", request.QueryText(), request.JsonBody());
-        WechatMpAnalysisApiGetArticleSummaryResponse result = Json.Deserialize<WechatMpAnalysisApiGetArticleSummaryResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse GetArticleSummaryAsync(string beginDate, string endDate) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("begin_date", beginDate);
+        req.BodyString("end_date", endDate);
+        return await this.GetArticleSummaryAsync(req);
     }
 
     public async WechatResponse GetArticleSummaryRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/datacube/getarticlesummary", query, jsonBody);
     }
 
-    public async WechatMpAnalysisApiGetArticleTotalResponse GetArticleTotalAsync(WechatMpAnalysisApiGetArticleTotalRequest request) {
-        if (request == null) { request = new WechatMpAnalysisApiGetArticleTotalRequest(); }
+    public async WechatResponse GetArticleTotalAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getarticletotal", request.QueryText(), request.JsonBody());
-        WechatMpAnalysisApiGetArticleTotalResponse result = Json.Deserialize<WechatMpAnalysisApiGetArticleTotalResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse GetArticleTotalAsync(string beginDate, string endDate) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("begin_date", beginDate);
+        req.BodyString("end_date", endDate);
+        return await this.GetArticleTotalAsync(req);
     }
 
     public async WechatResponse GetArticleTotalRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/datacube/getarticletotal", query, jsonBody);
     }
 
-    public async WechatMpAnalysisApiGetUserReadResponse GetUserReadAsync(WechatMpAnalysisApiGetUserReadRequest request) {
-        if (request == null) { request = new WechatMpAnalysisApiGetUserReadRequest(); }
+    public async WechatResponse GetUserReadAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getuserread", request.QueryText(), request.JsonBody());
-        WechatMpAnalysisApiGetUserReadResponse result = Json.Deserialize<WechatMpAnalysisApiGetUserReadResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse GetUserReadAsync(string beginDate, string endDate) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("begin_date", beginDate);
+        req.BodyString("end_date", endDate);
+        return await this.GetUserReadAsync(req);
     }
 
     public async WechatResponse GetUserReadRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/datacube/getuserread", query, jsonBody);
     }
 
-    public async WechatMpAnalysisApiGetUserReadHourResponse GetUserReadHourAsync(WechatMpAnalysisApiGetUserReadHourRequest request) {
-        if (request == null) { request = new WechatMpAnalysisApiGetUserReadHourRequest(); }
+    public async WechatResponse GetUserReadHourAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getuserreadhour", request.QueryText(), request.JsonBody());
-        WechatMpAnalysisApiGetUserReadHourResponse result = Json.Deserialize<WechatMpAnalysisApiGetUserReadHourResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse GetUserReadHourAsync(string beginDate, string endDate) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("begin_date", beginDate);
+        req.BodyString("end_date", endDate);
+        return await this.GetUserReadHourAsync(req);
     }
 
     public async WechatResponse GetUserReadHourRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/datacube/getuserreadhour", query, jsonBody);
     }
 
-    public async WechatMpAnalysisApiGetUserShareResponse GetUserShareAsync(WechatMpAnalysisApiGetUserShareRequest request) {
-        if (request == null) { request = new WechatMpAnalysisApiGetUserShareRequest(); }
+    public async WechatResponse GetUserShareAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getusershare", request.QueryText(), request.JsonBody());
-        WechatMpAnalysisApiGetUserShareResponse result = Json.Deserialize<WechatMpAnalysisApiGetUserShareResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse GetUserShareAsync(string beginDate, string endDate) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("begin_date", beginDate);
+        req.BodyString("end_date", endDate);
+        return await this.GetUserShareAsync(req);
     }
 
     public async WechatResponse GetUserShareRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/datacube/getusershare", query, jsonBody);
     }
 
-    public async WechatMpAnalysisApiGetUserShareHourResponse GetUserShareHourAsync(WechatMpAnalysisApiGetUserShareHourRequest request) {
-        if (request == null) { request = new WechatMpAnalysisApiGetUserShareHourRequest(); }
+    public async WechatResponse GetUserShareHourAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getusersharehour", request.QueryText(), request.JsonBody());
-        WechatMpAnalysisApiGetUserShareHourResponse result = Json.Deserialize<WechatMpAnalysisApiGetUserShareHourResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse GetUserShareHourAsync(string beginDate, string endDate) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("begin_date", beginDate);
+        req.BodyString("end_date", endDate);
+        return await this.GetUserShareHourAsync(req);
     }
 
     public async WechatResponse GetUserShareHourRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/datacube/getusersharehour", query, jsonBody);
     }
 
-    public async WechatMpAnalysisApiGetPublishedArticleReadResponse GetPublishedArticleReadAsync(WechatMpAnalysisApiGetPublishedArticleReadRequest request) {
-        if (request == null) { request = new WechatMpAnalysisApiGetPublishedArticleReadRequest(); }
+    public async WechatResponse GetPublishedArticleReadAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getarticleread", request.QueryText(), request.JsonBody());
-        WechatMpAnalysisApiGetPublishedArticleReadResponse result = Json.Deserialize<WechatMpAnalysisApiGetPublishedArticleReadResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse GetPublishedArticleReadAsync(string beginDate, string endDate) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("begin_date", beginDate);
+        req.BodyString("end_date", endDate);
+        return await this.GetPublishedArticleReadAsync(req);
     }
 
     public async WechatResponse GetPublishedArticleReadRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/datacube/getarticleread", query, jsonBody);
     }
 
-    public async WechatMpAnalysisApiGetPublishedArticleShareResponse GetPublishedArticleShareAsync(WechatMpAnalysisApiGetPublishedArticleShareRequest request) {
-        if (request == null) { request = new WechatMpAnalysisApiGetPublishedArticleShareRequest(); }
+    public async WechatResponse GetPublishedArticleShareAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getarticleshare", request.QueryText(), request.JsonBody());
-        WechatMpAnalysisApiGetPublishedArticleShareResponse result = Json.Deserialize<WechatMpAnalysisApiGetPublishedArticleShareResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse GetPublishedArticleShareAsync(string beginDate, string endDate) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("begin_date", beginDate);
+        req.BodyString("end_date", endDate);
+        return await this.GetPublishedArticleShareAsync(req);
     }
 
     public async WechatResponse GetPublishedArticleShareRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/datacube/getarticleshare", query, jsonBody);
     }
 
-    public async WechatMpAnalysisApiGetPublishedArticleBizSummaryResponse GetPublishedArticleBizSummaryAsync(WechatMpAnalysisApiGetPublishedArticleBizSummaryRequest request) {
-        if (request == null) { request = new WechatMpAnalysisApiGetPublishedArticleBizSummaryRequest(); }
+    public async WechatResponse GetPublishedArticleBizSummaryAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getbizsummary", request.QueryText(), request.JsonBody());
-        WechatMpAnalysisApiGetPublishedArticleBizSummaryResponse result = Json.Deserialize<WechatMpAnalysisApiGetPublishedArticleBizSummaryResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse GetPublishedArticleBizSummaryAsync(string beginDate, string endDate) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("begin_date", beginDate);
+        req.BodyString("end_date", endDate);
+        return await this.GetPublishedArticleBizSummaryAsync(req);
     }
 
     public async WechatResponse GetPublishedArticleBizSummaryRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/datacube/getbizsummary", query, jsonBody);
     }
 
-    public async WechatMpAnalysisApiGetPublishedArticleTotalDetailResponse GetPublishedArticleTotalDetailAsync(WechatMpAnalysisApiGetPublishedArticleTotalDetailRequest request) {
-        if (request == null) { request = new WechatMpAnalysisApiGetPublishedArticleTotalDetailRequest(); }
+    public async WechatResponse GetPublishedArticleTotalDetailAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getarticletotaldetail", request.QueryText(), request.JsonBody());
-        WechatMpAnalysisApiGetPublishedArticleTotalDetailResponse result = Json.Deserialize<WechatMpAnalysisApiGetPublishedArticleTotalDetailResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse GetPublishedArticleTotalDetailAsync(string beginDate, string endDate) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("begin_date", beginDate);
+        req.BodyString("end_date", endDate);
+        return await this.GetPublishedArticleTotalDetailAsync(req);
     }
 
     public async WechatResponse GetPublishedArticleTotalDetailRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/datacube/getarticletotaldetail", query, jsonBody);
     }
 
-    public async WechatMpAnalysisApiGetInterfaceSummaryResponse GetInterfaceSummaryAsync(WechatMpAnalysisApiGetInterfaceSummaryRequest request) {
-        if (request == null) { request = new WechatMpAnalysisApiGetInterfaceSummaryRequest(); }
+    public async WechatResponse GetInterfaceSummaryAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getinterfacesummary", request.QueryText(), request.JsonBody());
-        WechatMpAnalysisApiGetInterfaceSummaryResponse result = Json.Deserialize<WechatMpAnalysisApiGetInterfaceSummaryResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse GetInterfaceSummaryAsync(string beginDate, string endDate) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("begin_date", beginDate);
+        req.BodyString("end_date", endDate);
+        return await this.GetInterfaceSummaryAsync(req);
     }
 
     public async WechatResponse GetInterfaceSummaryRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/datacube/getinterfacesummary", query, jsonBody);
     }
 
-    public async WechatMpAnalysisApiGetInterfaceSummaryHourResponse GetInterfaceSummaryHourAsync(WechatMpAnalysisApiGetInterfaceSummaryHourRequest request) {
-        if (request == null) { request = new WechatMpAnalysisApiGetInterfaceSummaryHourRequest(); }
+    public async WechatResponse GetInterfaceSummaryHourAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getinterfacesummaryhour", request.QueryText(), request.JsonBody());
-        WechatMpAnalysisApiGetInterfaceSummaryHourResponse result = Json.Deserialize<WechatMpAnalysisApiGetInterfaceSummaryHourResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse GetInterfaceSummaryHourAsync(string beginDate, string endDate) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("begin_date", beginDate);
+        req.BodyString("end_date", endDate);
+        return await this.GetInterfaceSummaryHourAsync(req);
     }
 
     public async WechatResponse GetInterfaceSummaryHourRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/datacube/getinterfacesummaryhour", query, jsonBody);
     }
 
-    public async WechatMpAnalysisApiGetUpStreamMsgResponse GetUpStreamMsgAsync(WechatMpAnalysisApiGetUpStreamMsgRequest request) {
-        if (request == null) { request = new WechatMpAnalysisApiGetUpStreamMsgRequest(); }
+    public async WechatResponse GetUpStreamMsgAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getupstreammsg", request.QueryText(), request.JsonBody());
-        WechatMpAnalysisApiGetUpStreamMsgResponse result = Json.Deserialize<WechatMpAnalysisApiGetUpStreamMsgResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse GetUpStreamMsgAsync(string beginDate, string endDate) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("begin_date", beginDate);
+        req.BodyString("end_date", endDate);
+        return await this.GetUpStreamMsgAsync(req);
     }
 
     public async WechatResponse GetUpStreamMsgRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/datacube/getupstreammsg", query, jsonBody);
     }
 
-    public async WechatMpAnalysisApiGetUpStreamMsgHourResponse GetUpStreamMsgHourAsync(WechatMpAnalysisApiGetUpStreamMsgHourRequest request) {
-        if (request == null) { request = new WechatMpAnalysisApiGetUpStreamMsgHourRequest(); }
+    public async WechatResponse GetUpStreamMsgHourAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getupstreammsghour", request.QueryText(), request.JsonBody());
-        WechatMpAnalysisApiGetUpStreamMsgHourResponse result = Json.Deserialize<WechatMpAnalysisApiGetUpStreamMsgHourResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse GetUpStreamMsgHourAsync(string beginDate, string endDate) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("begin_date", beginDate);
+        req.BodyString("end_date", endDate);
+        return await this.GetUpStreamMsgHourAsync(req);
     }
 
     public async WechatResponse GetUpStreamMsgHourRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/datacube/getupstreammsghour", query, jsonBody);
     }
 
-    public async WechatMpAnalysisApiGetUpStreamMsgWeekResponse GetUpStreamMsgWeekAsync(WechatMpAnalysisApiGetUpStreamMsgWeekRequest request) {
-        if (request == null) { request = new WechatMpAnalysisApiGetUpStreamMsgWeekRequest(); }
+    public async WechatResponse GetUpStreamMsgWeekAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getupstreammsgweek", request.QueryText(), request.JsonBody());
-        WechatMpAnalysisApiGetUpStreamMsgWeekResponse result = Json.Deserialize<WechatMpAnalysisApiGetUpStreamMsgWeekResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse GetUpStreamMsgWeekAsync(string beginDate, string endDate) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("begin_date", beginDate);
+        req.BodyString("end_date", endDate);
+        return await this.GetUpStreamMsgWeekAsync(req);
     }
 
     public async WechatResponse GetUpStreamMsgWeekRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/datacube/getupstreammsgweek", query, jsonBody);
     }
 
-    public async WechatMpAnalysisApiGetUpStreamMsgMonthResponse GetUpStreamMsgMonthAsync(WechatMpAnalysisApiGetUpStreamMsgMonthRequest request) {
-        if (request == null) { request = new WechatMpAnalysisApiGetUpStreamMsgMonthRequest(); }
+    public async WechatResponse GetUpStreamMsgMonthAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getupstreammsgmonth", request.QueryText(), request.JsonBody());
-        WechatMpAnalysisApiGetUpStreamMsgMonthResponse result = Json.Deserialize<WechatMpAnalysisApiGetUpStreamMsgMonthResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse GetUpStreamMsgMonthAsync(string beginDate, string endDate) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("begin_date", beginDate);
+        req.BodyString("end_date", endDate);
+        return await this.GetUpStreamMsgMonthAsync(req);
     }
 
     public async WechatResponse GetUpStreamMsgMonthRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/datacube/getupstreammsgmonth", query, jsonBody);
     }
 
-    public async WechatMpAnalysisApiGetUpStreamMsgDistResponse GetUpStreamMsgDistAsync(WechatMpAnalysisApiGetUpStreamMsgDistRequest request) {
-        if (request == null) { request = new WechatMpAnalysisApiGetUpStreamMsgDistRequest(); }
+    public async WechatResponse GetUpStreamMsgDistAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getupstreammsgdist", request.QueryText(), request.JsonBody());
-        WechatMpAnalysisApiGetUpStreamMsgDistResponse result = Json.Deserialize<WechatMpAnalysisApiGetUpStreamMsgDistResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse GetUpStreamMsgDistAsync(string beginDate, string endDate) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("begin_date", beginDate);
+        req.BodyString("end_date", endDate);
+        return await this.GetUpStreamMsgDistAsync(req);
     }
 
     public async WechatResponse GetUpStreamMsgDistRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/datacube/getupstreammsgdist", query, jsonBody);
     }
 
-    public async WechatMpAnalysisApiGetUpStreamMsgDistWeekResponse GetUpStreamMsgDistWeekAsync(WechatMpAnalysisApiGetUpStreamMsgDistWeekRequest request) {
-        if (request == null) { request = new WechatMpAnalysisApiGetUpStreamMsgDistWeekRequest(); }
+    public async WechatResponse GetUpStreamMsgDistWeekAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getupstreammsgdistweek", request.QueryText(), request.JsonBody());
-        WechatMpAnalysisApiGetUpStreamMsgDistWeekResponse result = Json.Deserialize<WechatMpAnalysisApiGetUpStreamMsgDistWeekResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse GetUpStreamMsgDistWeekAsync(string beginDate, string endDate) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("begin_date", beginDate);
+        req.BodyString("end_date", endDate);
+        return await this.GetUpStreamMsgDistWeekAsync(req);
     }
 
     public async WechatResponse GetUpStreamMsgDistWeekRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/datacube/getupstreammsgdistweek", query, jsonBody);
     }
 
-    public async WechatMpAnalysisApiGetUpStreamMsgDistMonthResponse GetUpStreamMsgDistMonthAsync(WechatMpAnalysisApiGetUpStreamMsgDistMonthRequest request) {
-        if (request == null) { request = new WechatMpAnalysisApiGetUpStreamMsgDistMonthRequest(); }
+    public async WechatResponse GetUpStreamMsgDistMonthAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getupstreammsgdistmonth", request.QueryText(), request.JsonBody());
-        WechatMpAnalysisApiGetUpStreamMsgDistMonthResponse result = Json.Deserialize<WechatMpAnalysisApiGetUpStreamMsgDistMonthResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse GetUpStreamMsgDistMonthAsync(string beginDate, string endDate) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("begin_date", beginDate);
+        req.BodyString("end_date", endDate);
+        return await this.GetUpStreamMsgDistMonthAsync(req);
     }
 
     public async WechatResponse GetUpStreamMsgDistMonthRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/datacube/getupstreammsgdistmonth", query, jsonBody);
     }
 
-    public async WechatMpAnalysisApiGetUserSummaryResponse GetUserSummaryAsync(WechatMpAnalysisApiGetUserSummaryRequest request) {
-        if (request == null) { request = new WechatMpAnalysisApiGetUserSummaryRequest(); }
+    public async WechatResponse GetUserSummaryAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getusersummary", request.QueryText(), request.JsonBody());
-        WechatMpAnalysisApiGetUserSummaryResponse result = Json.Deserialize<WechatMpAnalysisApiGetUserSummaryResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse GetUserSummaryAsync(string beginDate, string endDate) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("begin_date", beginDate);
+        req.BodyString("end_date", endDate);
+        return await this.GetUserSummaryAsync(req);
     }
 
     public async WechatResponse GetUserSummaryRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/datacube/getusersummary", query, jsonBody);
     }
 
-    public async WechatMpAnalysisApiGetUserCumulateResponse GetUserCumulateAsync(WechatMpAnalysisApiGetUserCumulateRequest request) {
-        if (request == null) { request = new WechatMpAnalysisApiGetUserCumulateRequest(); }
+    public async WechatResponse GetUserCumulateAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getusercumulate", request.QueryText(), request.JsonBody());
-        WechatMpAnalysisApiGetUserCumulateResponse result = Json.Deserialize<WechatMpAnalysisApiGetUserCumulateResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse GetUserCumulateAsync(string beginDate, string endDate) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("begin_date", beginDate);
+        req.BodyString("end_date", endDate);
+        return await this.GetUserCumulateAsync(req);
     }
 
     public async WechatResponse GetUserCumulateRawAsync(string query, string jsonBody) {

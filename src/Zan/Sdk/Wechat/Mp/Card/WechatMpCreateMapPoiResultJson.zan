@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Mp.Card;
 public class WechatMpCreateMapPoiResultJson {
     public string error;
     public WechatMpCreateMapPoiResultJsonData data;
+    public string Raw;
 }

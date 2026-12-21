@@ -7,4 +7,5 @@ public class WechatWxOpenWxDatabaseUpdateJsonResult {
     public int matched;
     public int modified;
     public string id;
+    public string Raw;
 }

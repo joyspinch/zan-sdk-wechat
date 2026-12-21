@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Mp.ShakeAround;
 
 public class WechatMpRelationSearchResultJson {
     public WechatMpRelationSearchDate data;
+    public string Raw;
 }

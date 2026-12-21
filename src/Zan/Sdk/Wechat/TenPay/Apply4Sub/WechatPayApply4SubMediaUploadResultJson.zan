@@ -7,4 +7,5 @@ public class WechatPayApply4SubMediaUploadResultJson {
     public string media_id;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

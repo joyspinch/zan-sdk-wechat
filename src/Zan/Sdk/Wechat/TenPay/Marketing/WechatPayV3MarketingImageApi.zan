@@ -1,0 +1,38 @@
+using System;
+using System.Text;
+using Zan.Json;
+using Zan.Sdk.Wechat;
+using Zan.Sdk.Wechat.TenPay;
+
+namespace Zan.Sdk.Wechat.TenPay.Marketing;
+
+public class WechatPayV3MarketingImageApi {
+    WechatPayV3Client client;
+
+    public WechatPayV3MarketingImageApi(WechatPayV3Client client) { this.client = client; }
+
+    // POST /v3/marketing/favor/media/图片-upload; C# 参数：UploadImageRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayMarketingReturnJsonUploadImageReturnJson UploadImage(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/favor/media/image-upload";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayMarketingReturnJsonUploadImageReturnJson result = Json.Deserialize<WechatPayMarketingReturnJsonUploadImageReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayMarketingReturnJsonUploadImageReturnJson UploadImage(string file, WechatPayMeta meta) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("file", file);
+        req.BodyJson("meta", Json.Serialize<WechatPayMeta>(meta));
+        return await this.UploadImage(req);
+    }
+
+    public async WechatRawResponse UploadImage(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+}

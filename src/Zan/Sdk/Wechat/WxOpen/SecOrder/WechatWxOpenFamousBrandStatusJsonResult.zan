@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.SecOrder;
 public class WechatWxOpenFamousBrandStatusJsonResult {
     public WechatWxOpenFamousBrandProgress progress;
     public WechatWxOpenFamousBrandStatusApplication application;
+    public string Raw;
 }

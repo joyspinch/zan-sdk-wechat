@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Work.Corpgroup;
 public class WechatWorkGetResultResult {
     public int status;
     public WechatWorkGetResultResultResult result;
+    public string Raw;
 }

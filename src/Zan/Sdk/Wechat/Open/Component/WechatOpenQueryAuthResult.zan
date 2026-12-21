@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Open.Component;
 
 public class WechatOpenQueryAuthResult {
     public WechatOpenAuthorizationInfo authorization_info;
+    public string Raw;
 }

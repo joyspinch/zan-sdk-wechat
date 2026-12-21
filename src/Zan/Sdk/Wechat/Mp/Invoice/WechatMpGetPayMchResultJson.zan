@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Mp.Invoice;
 
 public class WechatMpGetPayMchResultJson {
     public WechatMpPayMchInfoData paymch_info;
+    public string Raw;
 }

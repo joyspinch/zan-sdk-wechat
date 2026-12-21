@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Open.P1;
 
 public class WechatOpenBindOpenAccountJsonResult {
     public bool have_open;
+    public string Raw;
 }

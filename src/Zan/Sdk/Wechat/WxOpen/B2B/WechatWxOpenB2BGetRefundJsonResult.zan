@@ -20,4 +20,5 @@ public class WechatWxOpenB2BGetRefundJsonResult {
     public long reverse_sett_amt;
     public WechatWxOpenB2BRefundChannelInfo refund_channel_info;
     public string description;
+    public string Raw;
 }

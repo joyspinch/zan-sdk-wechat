@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.WxApp;
 
 public class WechatWxOpenGenerateSchemeJsonResult {
     public string openlink;
+    public string Raw;
 }

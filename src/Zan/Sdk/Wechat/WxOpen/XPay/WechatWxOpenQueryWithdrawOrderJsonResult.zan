@@ -11,4 +11,5 @@ public class WechatWxOpenQueryWithdrawOrderJsonResult {
     public string withdraw_success_timestamp;
     public string create_time;
     public string fail_reason;
+    public string Raw;
 }

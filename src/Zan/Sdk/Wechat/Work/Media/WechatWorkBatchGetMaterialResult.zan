@@ -8,4 +8,5 @@ public class WechatWorkBatchGetMaterialResult {
     public int total_count;
     public int item_count;
     public List<WechatWorkBatchGetMaterialItem> itemlist;
+    public string Raw;
 }

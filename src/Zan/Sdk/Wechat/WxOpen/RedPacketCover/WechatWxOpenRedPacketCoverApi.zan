@@ -12,12 +12,19 @@ public class WechatWxOpenRedPacketCoverApi {
         this.client = client;
     }
 
-    public async WechatWxOpenRedPacketCoverApiGetCoverUrlResponse GetCoverUrlAsync(WechatWxOpenRedPacketCoverApiGetCoverUrlRequest request) {
-        if (request == null) { request = new WechatWxOpenRedPacketCoverApiGetCoverUrlRequest(); }
+    public async WechatWxOpenRedPacketCoverUrlJsonResult GetCoverUrlAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/redpacketcover/wxapp/cover_url/get_by_token", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenRedPacketCoverApiGetCoverUrlResponse result = Json.Deserialize<WechatWxOpenRedPacketCoverApiGetCoverUrlResponse>(raw.Data);
+        WechatWxOpenRedPacketCoverUrlJsonResult result = Json.Deserialize<WechatWxOpenRedPacketCoverUrlJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenRedPacketCoverUrlJsonResult GetCoverUrlAsync(string openid, string ctoken) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("openid", openid);
+        req.BodyString("ctoken", ctoken);
+        return await this.GetCoverUrlAsync(req);
     }
 
     public async WechatResponse GetCoverUrlRawAsync(string query, string jsonBody) {

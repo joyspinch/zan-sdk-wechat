@@ -8,4 +8,5 @@ public class WechatMpGetCurrentAutoreplyInfoResult {
     public WechatMpAddFriendAutoReplyInfo add_friend_autoreply_info;
     public WechatMpMessageDefaultAutoReplyInfo message_default_autoreply_info;
     public WechatMpKeywordAutoReplyInfo keyword_autoreply_info;
+    public string Raw;
 }

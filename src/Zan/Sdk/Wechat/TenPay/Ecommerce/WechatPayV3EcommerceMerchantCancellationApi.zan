@@ -1,0 +1,228 @@
+using System;
+using System.Text;
+using Zan.Json;
+using Zan.Sdk.Wechat;
+using Zan.Sdk.Wechat.TenPay;
+
+namespace Zan.Sdk.Wechat.TenPay.Ecommerce;
+
+public class WechatPayV3EcommerceMerchantCancellationApi {
+    WechatPayV3Client client;
+
+    public WechatPayV3EcommerceMerchantCancellationApi(WechatPayV3Client client) { this.client = client; }
+
+    // GET /v3/ecommerce/account/apply-cancel-withdraw/validate-cancel/{EscapeMerchantCancellationPath(subMchId)}; C# 参数：string subMchId, int timeOut = Config.TIME_OUT
+    public async WechatPayEcommerceCancellationValidationResultJson ValidateMerchantCancellationAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/ecommerce/account/apply-cancel-withdraw/validate-cancel/{EscapeMerchantCancellationPath(subMchId)}";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayEcommerceCancellationValidationResultJson result = Json.Deserialize<WechatPayEcommerceCancellationValidationResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayEcommerceCancellationValidationResultJson ValidateMerchantCancellationAsync(string subMchId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("subMchId", subMchId);
+        return await this.ValidateMerchantCancellationAsync(req);
+    }
+
+    public async WechatRawResponse ValidateMerchantCancellationRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // POST /v3/ecommerce/account/apply-cancel-withdraw; C# 参数：EcommerceApplyCancelWithdrawRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayEcommerceCancellationApplyResultJson ApplyCancelWithdrawAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/ecommerce/account/apply-cancel-withdraw";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayEcommerceCancellationApplyResultJson result = Json.Deserialize<WechatPayEcommerceCancellationApplyResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse ApplyCancelWithdrawRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // GET /v3/ecommerce/account/apply-cancel-withdraw/out-请求-no/{EscapeMerchantCancellationPath(outRequestNo)}; C# 参数：string outRequestNo, int timeOut = Config.TIME_OUT
+    public async WechatPayEcommerceCancelWithdrawQueryResultJson QueryCancelWithdrawByOutRequestNoAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/ecommerce/account/apply-cancel-withdraw/out-request-no/{EscapeMerchantCancellationPath(outRequestNo)}";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayEcommerceCancelWithdrawQueryResultJson result = Json.Deserialize<WechatPayEcommerceCancelWithdrawQueryResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayEcommerceCancelWithdrawQueryResultJson QueryCancelWithdrawByOutRequestNoAsync(string outRequestNo) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("outRequestNo", outRequestNo);
+        return await this.QueryCancelWithdrawByOutRequestNoAsync(req);
+    }
+
+    public async WechatRawResponse QueryCancelWithdrawByOutRequestNoRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // GET /v3/ecommerce/account/apply-cancel-withdraw/applyment-id/{EscapeMerchantCancellationPath(applymentId)}; C# 参数：string applymentId, int timeOut = Config.TIME_OUT
+    public async WechatPayEcommerceCancelWithdrawQueryResultJson QueryCancelWithdrawByApplymentIdAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/ecommerce/account/apply-cancel-withdraw/applyment-id/{EscapeMerchantCancellationPath(applymentId)}";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayEcommerceCancelWithdrawQueryResultJson result = Json.Deserialize<WechatPayEcommerceCancelWithdrawQueryResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayEcommerceCancelWithdrawQueryResultJson QueryCancelWithdrawByApplymentIdAsync(string applymentId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("applymentId", applymentId);
+        return await this.QueryCancelWithdrawByApplymentIdAsync(req);
+    }
+
+    public async WechatRawResponse QueryCancelWithdrawByApplymentIdRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // POST /v3/ecommerce/account/cancel-applications; C# 参数：EcommerceLegacyCancelApplicationRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayEcommerceLegacyCancelApplicationResultJson SubmitLegacyCancelApplicationAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/ecommerce/account/cancel-applications";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayEcommerceLegacyCancelApplicationResultJson result = Json.Deserialize<WechatPayEcommerceLegacyCancelApplicationResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayEcommerceLegacyCancelApplicationResultJson SubmitLegacyCancelApplicationAsync(string subMchid, string outApplyNo, List<WechatPayEcommerceLegacyCancelApplicationMaterial> applicationInfo) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("sub_mchid", subMchid);
+        req.BodyString("out_apply_no", outApplyNo);
+        req.BodyJson("application_info", Json.Serialize<List<WechatPayEcommerceLegacyCancelApplicationMaterial>>(applicationInfo));
+        return await this.SubmitLegacyCancelApplicationAsync(req);
+    }
+
+    public async WechatRawResponse SubmitLegacyCancelApplicationRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // GET /v3/ecommerce/account/cancel-applications/out-apply-no/{EscapeMerchantCancellationPath(outApplyNo)}; C# 参数：string outApplyNo, int timeOut = Config.TIME_OUT
+    public async WechatPayEcommerceLegacyCancelApplicationResultJson QueryLegacyCancelApplicationAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/ecommerce/account/cancel-applications/out-apply-no/{EscapeMerchantCancellationPath(outApplyNo)}";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayEcommerceLegacyCancelApplicationResultJson result = Json.Deserialize<WechatPayEcommerceLegacyCancelApplicationResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayEcommerceLegacyCancelApplicationResultJson QueryLegacyCancelApplicationAsync(string outApplyNo) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("outApplyNo", outApplyNo);
+        return await this.QueryLegacyCancelApplicationAsync(req);
+    }
+
+    public async WechatRawResponse QueryLegacyCancelApplicationRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // POST /v3/ecommerce/account/cancel-applications/media; C# 参数：string fileName, Stream fileStream, int timeOut = Config.TIME_OUT
+    public async WechatPayEcommerceCancellationMediaUploadResultJson UploadCancelApplicationImageAsync(WechatTypedRequest request, WechatMultipart multipart) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/ecommerce/account/cancel-applications/media";
+        }
+        WechatRawResponse raw = await this.client.RequestMultipartAsync("POST", reqPath, request.QueryText(), multipart);
+        WechatPayEcommerceCancellationMediaUploadResultJson result = Json.Deserialize<WechatPayEcommerceCancellationMediaUploadResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse UploadCancelApplicationImageRawAsync(string path, string query, WechatMultipart multipart) {
+        return await this.client.RequestMultipartAsync("POST", path, query, multipart);
+    }
+
+    // POST /v3/mch_operate/risk/withdrawl-apply; C# 参数：EcommerceLegacyCancelWithdrawRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayEcommerceCancellationApplyResultJson SubmitLegacyCancelWithdrawAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/mch_operate/risk/withdrawl-apply";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayEcommerceCancellationApplyResultJson result = Json.Deserialize<WechatPayEcommerceCancellationApplyResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse SubmitLegacyCancelWithdrawRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // GET /v3/mch_operate/risk/withdrawl-apply/out-请求-no/{EscapeMerchantCancellationPath(outRequestNo)}; C# 参数：string outRequestNo, int timeOut = Config.TIME_OUT
+    public async WechatPayEcommerceLegacyCancelWithdrawQueryResultJson QueryLegacyCancelWithdrawByOutRequestNoAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/mch_operate/risk/withdrawl-apply/out-request-no/{EscapeMerchantCancellationPath(outRequestNo)}";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayEcommerceLegacyCancelWithdrawQueryResultJson result = Json.Deserialize<WechatPayEcommerceLegacyCancelWithdrawQueryResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayEcommerceLegacyCancelWithdrawQueryResultJson QueryLegacyCancelWithdrawByOutRequestNoAsync(string outRequestNo) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("outRequestNo", outRequestNo);
+        return await this.QueryLegacyCancelWithdrawByOutRequestNoAsync(req);
+    }
+
+    public async WechatRawResponse QueryLegacyCancelWithdrawByOutRequestNoRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // GET /v3/mch_operate/risk/withdrawl-apply/applyment-id/{EscapeMerchantCancellationPath(applymentId)}; C# 参数：string applymentId, int timeOut = Config.TIME_OUT
+    public async WechatPayEcommerceLegacyCancelWithdrawQueryResultJson QueryLegacyCancelWithdrawByApplymentIdAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/mch_operate/risk/withdrawl-apply/applyment-id/{EscapeMerchantCancellationPath(applymentId)}";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayEcommerceLegacyCancelWithdrawQueryResultJson result = Json.Deserialize<WechatPayEcommerceLegacyCancelWithdrawQueryResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayEcommerceLegacyCancelWithdrawQueryResultJson QueryLegacyCancelWithdrawByApplymentIdAsync(string applymentId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("applymentId", applymentId);
+        return await this.QueryLegacyCancelWithdrawByApplymentIdAsync(req);
+    }
+
+    public async WechatRawResponse QueryLegacyCancelWithdrawByApplymentIdRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+}

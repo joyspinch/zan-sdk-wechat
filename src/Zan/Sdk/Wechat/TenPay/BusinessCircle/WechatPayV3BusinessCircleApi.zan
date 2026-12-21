@@ -1,0 +1,57 @@
+using System;
+using System.Text;
+using Zan.Json;
+using Zan.Sdk.Wechat;
+using Zan.Sdk.Wechat.Models.TenPay;
+using Zan.Sdk.Wechat.TenPay;
+
+namespace Zan.Sdk.Wechat.TenPay.BusinessCircle;
+
+public class WechatPayV3BusinessCircleApi {
+    WechatPayV3Client client;
+
+    public WechatPayV3BusinessCircleApi(WechatPayV3Client client) { this.client = client; }
+
+    // POST /v3/businesscircle/points/notify; C# 参数：NotifyBusinessCirclePointsRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayReturnJsonBase NotifyBusinessCirclePointsAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/businesscircle/points/notify";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayReturnJsonBase result = Json.Deserialize<WechatPayReturnJsonBase>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse NotifyBusinessCirclePointsRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // GET /v3/businesscircle/user-authorizations/{openid}?appid={appid}; C# 参数：string appid, string openid, int timeOut = Config.TIME_OUT
+    public async WechatPayQueryUserAuthorizationReturnJson QueryUserAuthorizationAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/businesscircle/user-authorizations/{openid}";
+            reqPath = reqPath.Replace("{openid}", Encoding.UrlEncode(request.ValueText("openid")));
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayQueryUserAuthorizationReturnJson result = Json.Deserialize<WechatPayQueryUserAuthorizationReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayQueryUserAuthorizationReturnJson QueryUserAuthorizationAsync(string appid, string openid) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("appid", appid);
+        req.PathString("openid", openid);
+        return await this.QueryUserAuthorizationAsync(req);
+    }
+
+    public async WechatRawResponse QueryUserAuthorizationRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+}

@@ -8,4 +8,5 @@ public class WechatPayQueryBankListReturnJson {
     public int total_count;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

@@ -7,4 +7,5 @@ public class WechatPayDisassociateBusifavorReturnJson {
     public string wechatpay_disassociate_time;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

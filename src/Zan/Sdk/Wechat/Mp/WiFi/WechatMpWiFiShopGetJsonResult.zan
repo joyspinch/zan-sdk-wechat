@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Mp.WiFi;
 
 public class WechatMpWiFiShopGetJsonResult {
     public WechatMpShopGetData data;
+    public string Raw;
 }

@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.WxApp;
 
 public class WechatWxOpenGetNearbyDetailPageJsonResult {
     public JsonValue Value;
+    public string Raw;
 }

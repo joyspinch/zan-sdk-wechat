@@ -9,4 +9,5 @@ public class WechatWxOpenCityServiceGetServicePathJsonResult {
     public string app_id;
     public string username;
     public string query_string;
+    public string Raw;
 }

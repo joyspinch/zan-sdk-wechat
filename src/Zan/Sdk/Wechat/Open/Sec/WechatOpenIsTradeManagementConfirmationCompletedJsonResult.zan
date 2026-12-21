@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Open.Sec;
 
 public class WechatOpenIsTradeManagementConfirmationCompletedJsonResult {
     public bool completed;
+    public string Raw;
 }

@@ -12,4 +12,5 @@ public class WechatPayQueryFapiaoReturnJson {
     public int fapiao_amount;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

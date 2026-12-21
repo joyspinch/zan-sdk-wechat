@@ -6,4 +6,5 @@ public class WechatWorkGetExternalContactResultJson {
     public WechatWorkExternalContact external_contact;
     public List<WechatWorkFollowUser> follow_user;
     public string next_cursor;
+    public string Raw;
 }

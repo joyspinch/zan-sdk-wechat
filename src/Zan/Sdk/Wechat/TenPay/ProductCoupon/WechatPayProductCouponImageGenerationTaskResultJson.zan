@@ -12,4 +12,5 @@ public class WechatPayProductCouponImageGenerationTaskResultJson {
     public WechatPayProductCouponImageResult cut_out_result;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

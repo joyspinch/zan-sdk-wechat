@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Mp.Merchant;
 
 public class WechatMpGetByIdExpressResult {
     public WechatMpTemplateInfo template_info;
+    public string Raw;
 }

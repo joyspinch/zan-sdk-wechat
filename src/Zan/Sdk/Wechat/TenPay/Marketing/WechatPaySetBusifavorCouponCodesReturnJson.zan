@@ -15,4 +15,5 @@ public class WechatPaySetBusifavorCouponCodesReturnJson {
     public List<string> duplicate_codes;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

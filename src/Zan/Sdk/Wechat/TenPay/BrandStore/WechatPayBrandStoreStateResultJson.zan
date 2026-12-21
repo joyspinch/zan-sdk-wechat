@@ -8,4 +8,5 @@ public class WechatPayBrandStoreStateResultJson {
     public string store_state;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

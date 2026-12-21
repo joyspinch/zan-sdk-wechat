@@ -11,34 +11,44 @@ public class WechatMpCommentApi {
         this.client = client;
     }
 
-    public async WechatMpCommentApiOpenResponse OpenAsync(WechatMpCommentApiOpenRequest request) {
-        if (request == null) { request = new WechatMpCommentApiOpenRequest(); }
+    public async WechatResponse OpenAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/comment/open", request.QueryText(), request.JsonBody());
-        WechatMpCommentApiOpenResponse result = Json.Deserialize<WechatMpCommentApiOpenResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse OpenAsync(long msgDataId, long index) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyLong("msg_data_id", msgDataId);
+        req.BodyLong("index", index);
+        return await this.OpenAsync(req);
     }
 
     public async WechatResponse OpenRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/comment/open", query, jsonBody);
     }
 
-    public async WechatMpCommentApiCloseResponse CloseAsync(WechatMpCommentApiCloseRequest request) {
-        if (request == null) { request = new WechatMpCommentApiCloseRequest(); }
+    public async WechatResponse CloseAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/comment/close", request.QueryText(), request.JsonBody());
-        WechatMpCommentApiCloseResponse result = Json.Deserialize<WechatMpCommentApiCloseResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse CloseAsync(long msgDataId, long index) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyLong("msg_data_id", msgDataId);
+        req.BodyLong("index", index);
+        return await this.CloseAsync(req);
     }
 
     public async WechatResponse CloseRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/comment/close", query, jsonBody);
     }
 
-    public async WechatMpCommentApiListResponse ListAsync(WechatMpCommentApiListRequest request) {
-        if (request == null) { request = new WechatMpCommentApiListRequest(); }
+    public async WechatMpListResultJson ListAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/comment/list", request.QueryText(), request.JsonBody());
-        WechatMpCommentApiListResponse result = Json.Deserialize<WechatMpCommentApiListResponse>(raw.Data);
+        WechatMpListResultJson result = Json.Deserialize<WechatMpListResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -47,60 +57,91 @@ public class WechatMpCommentApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/comment/list", query, jsonBody);
     }
 
-    public async WechatMpCommentApiMarkElectResponse MarkElectAsync(WechatMpCommentApiMarkElectRequest request) {
-        if (request == null) { request = new WechatMpCommentApiMarkElectRequest(); }
+    public async WechatResponse MarkElectAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/comment/markelect", request.QueryText(), request.JsonBody());
-        WechatMpCommentApiMarkElectResponse result = Json.Deserialize<WechatMpCommentApiMarkElectResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse MarkElectAsync(long msgDataId, long index, long userCommentId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyLong("msg_data_id", msgDataId);
+        req.BodyLong("index", index);
+        req.BodyLong("user_comment_id", userCommentId);
+        return await this.MarkElectAsync(req);
     }
 
     public async WechatResponse MarkElectRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/comment/markelect", query, jsonBody);
     }
 
-    public async WechatMpCommentApiUnmarkElectResponse UnmarkElectAsync(WechatMpCommentApiUnmarkElectRequest request) {
-        if (request == null) { request = new WechatMpCommentApiUnmarkElectRequest(); }
+    public async WechatResponse UnmarkElectAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/comment/unmarkelect", request.QueryText(), request.JsonBody());
-        WechatMpCommentApiUnmarkElectResponse result = Json.Deserialize<WechatMpCommentApiUnmarkElectResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse UnmarkElectAsync(long msgDataId, long index, long userCommentId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyLong("msg_data_id", msgDataId);
+        req.BodyLong("index", index);
+        req.BodyLong("user_comment_id", userCommentId);
+        return await this.UnmarkElectAsync(req);
     }
 
     public async WechatResponse UnmarkElectRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/comment/unmarkelect", query, jsonBody);
     }
 
-    public async WechatMpCommentApiDeleteResponse DeleteAsync(WechatMpCommentApiDeleteRequest request) {
-        if (request == null) { request = new WechatMpCommentApiDeleteRequest(); }
+    public async WechatResponse DeleteAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/comment/delete", request.QueryText(), request.JsonBody());
-        WechatMpCommentApiDeleteResponse result = Json.Deserialize<WechatMpCommentApiDeleteResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse DeleteAsync(long msgDataId, long index, long userCommentId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyLong("msg_data_id", msgDataId);
+        req.BodyLong("index", index);
+        req.BodyLong("user_comment_id", userCommentId);
+        return await this.DeleteAsync(req);
     }
 
     public async WechatResponse DeleteRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/comment/delete", query, jsonBody);
     }
 
-    public async WechatMpCommentApiReplyAddResponse ReplyAddAsync(WechatMpCommentApiReplyAddRequest request) {
-        if (request == null) { request = new WechatMpCommentApiReplyAddRequest(); }
+    public async WechatResponse ReplyAddAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/comment/reply/add", request.QueryText(), request.JsonBody());
-        WechatMpCommentApiReplyAddResponse result = Json.Deserialize<WechatMpCommentApiReplyAddResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse ReplyAddAsync(long msgDataId, long index, long userCommentId, string content) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyLong("msg_data_id", msgDataId);
+        req.BodyLong("index", index);
+        req.BodyLong("user_comment_id", userCommentId);
+        req.BodyString("content", content);
+        return await this.ReplyAddAsync(req);
     }
 
     public async WechatResponse ReplyAddRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/comment/reply/add", query, jsonBody);
     }
 
-    public async WechatMpCommentApiReplyDeleteResponse ReplyDeleteAsync(WechatMpCommentApiReplyDeleteRequest request) {
-        if (request == null) { request = new WechatMpCommentApiReplyDeleteRequest(); }
+    public async WechatResponse ReplyDeleteAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/comment/reply/delete", request.QueryText(), request.JsonBody());
-        WechatMpCommentApiReplyDeleteResponse result = Json.Deserialize<WechatMpCommentApiReplyDeleteResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse ReplyDeleteAsync(long msgDataId, long index, long userCommentId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyLong("msg_data_id", msgDataId);
+        req.BodyLong("index", index);
+        req.BodyLong("user_comment_id", userCommentId);
+        return await this.ReplyDeleteAsync(req);
     }
 
     public async WechatResponse ReplyDeleteRawAsync(string query, string jsonBody) {

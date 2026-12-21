@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.WxOpen.LiveBroadcast;
 public class WechatWxOpenLiveBroadcastCreateRoomJsonResult {
     public long roomId;
     public string qrcode_url;
+    public string Raw;
 }

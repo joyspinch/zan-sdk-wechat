@@ -67,4 +67,5 @@ public class WechatWorkGetMemberResult {
             this.direct_leader.Add(a.directLeader);
         }
     }
+    public string Raw;
 }

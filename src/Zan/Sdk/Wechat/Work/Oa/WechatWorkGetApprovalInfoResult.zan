@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkGetApprovalInfoResult {
     public List<string> sp_no_list;
+    public string Raw;
 }

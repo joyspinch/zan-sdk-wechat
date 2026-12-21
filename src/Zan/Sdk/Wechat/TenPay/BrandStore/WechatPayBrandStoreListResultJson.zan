@@ -10,4 +10,5 @@ public class WechatPayBrandStoreListResultJson {
     public long total_count;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

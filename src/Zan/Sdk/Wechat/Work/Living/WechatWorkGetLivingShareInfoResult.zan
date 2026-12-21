@@ -10,4 +10,5 @@ public class WechatWorkGetLivingShareInfoResult {
     public string viewer_external_userid;
     public string invitor_userid;
     public string invitor_external_userid;
+    public string Raw;
 }

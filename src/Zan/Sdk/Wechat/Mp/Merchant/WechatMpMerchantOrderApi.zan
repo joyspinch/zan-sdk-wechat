@@ -11,48 +11,64 @@ public class WechatMpMerchantOrderApi {
         this.client = client;
     }
 
-    public async WechatMpMerchantOrderApiGetByIdOrderResponse GetByIdOrderAsync(WechatMpMerchantOrderApiGetByIdOrderRequest request) {
-        if (request == null) { request = new WechatMpMerchantOrderApiGetByIdOrderRequest(); }
+    public async WechatMpGetByIdOrderResult GetByIdOrderAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/order/getbyid", request.QueryText(), request.JsonBody());
-        WechatMpMerchantOrderApiGetByIdOrderResponse result = Json.Deserialize<WechatMpMerchantOrderApiGetByIdOrderResponse>(raw.Data);
+        WechatMpGetByIdOrderResult result = Json.Deserialize<WechatMpGetByIdOrderResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpGetByIdOrderResult GetByIdOrderAsync(string orderId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("order_id", orderId);
+        return await this.GetByIdOrderAsync(req);
     }
 
     public async WechatResponse GetByIdOrderRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/merchant/order/getbyid", query, jsonBody);
     }
 
-    public async WechatMpMerchantOrderApiGetByFilterOrderResponse GetByFilterOrderAsync(WechatMpMerchantOrderApiGetByFilterOrderRequest request) {
-        if (request == null) { request = new WechatMpMerchantOrderApiGetByFilterOrderRequest(); }
+    public async WechatMpGetByFilterResult GetByFilterOrderAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/order/getbyfilter", request.QueryText(), request.JsonBody());
-        WechatMpMerchantOrderApiGetByFilterOrderResponse result = Json.Deserialize<WechatMpMerchantOrderApiGetByFilterOrderResponse>(raw.Data);
+        WechatMpGetByFilterResult result = Json.Deserialize<WechatMpGetByFilterResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpGetByFilterResult GetByFilterOrderAsync(int status, string beginTime, string endTime) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyInt("status", status);
+        req.BodyString("begintime", beginTime);
+        req.BodyString("endtime", endTime);
+        return await this.GetByFilterOrderAsync(req);
     }
 
     public async WechatResponse GetByFilterOrderRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/merchant/order/getbyfilter", query, jsonBody);
     }
 
-    public async WechatMpMerchantOrderApiSetdeliveryOrderResponse SetdeliveryOrderAsync(WechatMpMerchantOrderApiSetdeliveryOrderRequest request) {
-        if (request == null) { request = new WechatMpMerchantOrderApiSetdeliveryOrderRequest(); }
+    public async WechatResponse SetdeliveryOrderAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/order/setdelivery", request.QueryText(), request.JsonBody());
-        WechatMpMerchantOrderApiSetdeliveryOrderResponse result = Json.Deserialize<WechatMpMerchantOrderApiSetdeliveryOrderResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
     }
 
     public async WechatResponse SetdeliveryOrderRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/merchant/order/setdelivery", query, jsonBody);
     }
 
-    public async WechatMpMerchantOrderApiCloseOrderResponse CloseOrderAsync(WechatMpMerchantOrderApiCloseOrderRequest request) {
-        if (request == null) { request = new WechatMpMerchantOrderApiCloseOrderRequest(); }
+    public async WechatResponse CloseOrderAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/order/close", request.QueryText(), request.JsonBody());
-        WechatMpMerchantOrderApiCloseOrderResponse result = Json.Deserialize<WechatMpMerchantOrderApiCloseOrderResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse CloseOrderAsync(string orderId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("order_id", orderId);
+        return await this.CloseOrderAsync(req);
     }
 
     public async WechatResponse CloseOrderRawAsync(string query, string jsonBody) {

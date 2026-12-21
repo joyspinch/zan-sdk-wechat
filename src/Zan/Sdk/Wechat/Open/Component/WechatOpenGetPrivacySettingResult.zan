@@ -10,4 +10,5 @@ public class WechatOpenGetPrivacySettingResult {
     public long update_time;
     public WechatOpenGetPrivacySettingDataOwnerSetting owner_setting;
     public WechatOpenGetPrivacySettingDataPrivacyDesc privacy_desc;
+    public string Raw;
 }

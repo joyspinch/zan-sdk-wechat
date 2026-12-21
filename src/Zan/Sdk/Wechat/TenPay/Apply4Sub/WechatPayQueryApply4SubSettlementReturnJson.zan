@@ -8,4 +8,5 @@ public class WechatPayQueryApply4SubSettlementReturnJson {
     public WechatPayApply4SubAccountInfo account_info;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

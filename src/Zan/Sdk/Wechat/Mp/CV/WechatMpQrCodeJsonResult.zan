@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Mp.CV;
 public class WechatMpQrCodeJsonResult {
     public List<WechatMpQrCodeResult> code_results;
     public WechatMpImgSize img_size;
+    public string Raw;
 }

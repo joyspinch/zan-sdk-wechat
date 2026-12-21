@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Open.Wxa;
 
 public class WechatOpenApplySetOrderPathInfoJsonResult {
     public JsonValue Value;
+    public string Raw;
 }

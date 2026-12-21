@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Mp.Invoice;
 
 public class WechatMpAuthFieldResultJson {
     public WechatMpAuthFieldData auth_field;
+    public string Raw;
 }

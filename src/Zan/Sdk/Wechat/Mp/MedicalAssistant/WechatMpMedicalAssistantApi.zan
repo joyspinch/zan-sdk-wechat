@@ -1,6 +1,7 @@
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
+using Zan.Security.Cryptography;
 
 namespace Zan.Sdk.Wechat.Mp.MedicalAssistant;
 
@@ -11,12 +12,16 @@ public class WechatMpMedicalAssistantApi {
         this.client = client;
     }
 
-    public async WechatMpMedicalAssistantApiSendChannelMessageResponse SendChannelMessageAsync(WechatMpMedicalAssistantApiSendChannelMessageRequest request) {
-        if (request == null) { request = new WechatMpMedicalAssistantApiSendChannelMessageRequest(); }
+    public async WechatResponse SendChannelMessageAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cityservice/sendchannelmsg", request.QueryText(), request.JsonBody());
-        WechatMpMedicalAssistantApiSendChannelMessageResponse result = Json.Deserialize<WechatMpMedicalAssistantApiSendChannelMessageResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse SendChannelMessageAsync(WechatMpSendChannelMessageRequest requestVal) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyJson("request", Json.Serialize<WechatMpSendChannelMessageRequest>(requestVal));
+        return await this.SendChannelMessageAsync(req);
     }
 
     public async WechatResponse SendChannelMessageRawAsync(string query, string jsonBody) {

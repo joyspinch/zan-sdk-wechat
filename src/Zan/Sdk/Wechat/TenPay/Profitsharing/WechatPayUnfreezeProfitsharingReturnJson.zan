@@ -11,4 +11,5 @@ public class WechatPayUnfreezeProfitsharingReturnJson {
     public List<WechatPayProfitsharingReturnJsonUnfreezeProfitsharingReturnJsonReceivers> receivers;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

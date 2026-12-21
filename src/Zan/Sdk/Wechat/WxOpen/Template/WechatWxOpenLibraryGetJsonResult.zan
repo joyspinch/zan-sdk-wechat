@@ -7,4 +7,5 @@ public class WechatWxOpenLibraryGetJsonResult {
     public string id;
     public string title;
     public List<WechatWxOpenLibraryGetJsonResultKeywordList> keyword_list;
+    public string Raw;
 }

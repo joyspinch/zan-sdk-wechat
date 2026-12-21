@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpGetCardBizuinInfoResultJson {
     public List<WechatMpGetCardBizuinInfoList> list;
+    public string Raw;
 }

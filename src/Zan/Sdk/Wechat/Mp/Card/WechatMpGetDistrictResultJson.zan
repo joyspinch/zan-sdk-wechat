@@ -8,4 +8,5 @@ public class WechatMpGetDistrictResultJson {
     public string message;
     public string data_version;
     public List<List<WechatMpResult>> result;
+    public string Raw;
 }

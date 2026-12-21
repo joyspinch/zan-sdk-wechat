@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Work.Asynchronous;
 
 public class WechatWorkAsynchronousJobId {
     public string jobid;
+    public string Raw;
 }

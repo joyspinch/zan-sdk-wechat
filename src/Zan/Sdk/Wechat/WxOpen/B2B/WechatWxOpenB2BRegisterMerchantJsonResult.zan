@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.B2B;
 
 public class WechatWxOpenB2BRegisterMerchantJsonResult {
     public string order_no;
+    public string Raw;
 }

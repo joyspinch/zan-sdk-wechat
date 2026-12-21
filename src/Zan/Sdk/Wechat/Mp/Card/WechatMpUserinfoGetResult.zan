@@ -12,4 +12,5 @@ public class WechatMpUserinfoGetResult {
     public WechatMpUserinfoGetResultUserInfo user_info;
     public int user_card_status;
     public bool has_active;
+    public string Raw;
 }

@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.WxOpen.XPay;
 public class WechatWxOpenQueryAdverFundsJsonResult {
     public List<WechatWxOpenQueryAdverFundsItem> adver_funds_list;
     public int total_page;
+    public string Raw;
 }

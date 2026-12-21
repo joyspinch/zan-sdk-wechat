@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Mp.Merchant;
 
 public class WechatMpGetProductResult {
     public WechatMpProductInfoData product_info;
+    public string Raw;
 }

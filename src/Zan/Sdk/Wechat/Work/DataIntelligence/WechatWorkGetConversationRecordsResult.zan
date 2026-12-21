@@ -8,4 +8,5 @@ public class WechatWorkGetConversationRecordsResult {
     public bool has_more;
     public string next_cursor;
     public List<WechatWorkConversationRecord> records;
+    public string Raw;
 }

@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Open.Icp;
 
 public class WechatOpenQueryIcpDistrictCodeResultJson {
     public List<WechatOpenProvinceModel> items;
+    public string Raw;
 }

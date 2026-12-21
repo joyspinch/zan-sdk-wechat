@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Open.Code;
 
 public class WechatOpenCodeResultJson {
     public List<WechatOpenVersionList> version_list;
+    public string Raw;
 }

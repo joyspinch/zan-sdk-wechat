@@ -10,4 +10,5 @@ public class WechatPayDeleteProfitsharingReceiverReturnJson {
     public string account;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

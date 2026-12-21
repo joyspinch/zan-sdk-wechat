@@ -13,4 +13,5 @@ public class WechatWxOpenImmediateDeliveryGetOrderJsonResult {
     public int reach_time;
     public int resultcode;
     public string resultmsg;
+    public string Raw;
 }

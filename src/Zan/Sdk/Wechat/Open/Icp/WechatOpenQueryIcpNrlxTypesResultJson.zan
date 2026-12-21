@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Open.Icp;
 
 public class WechatOpenQueryIcpNrlxTypesResultJson {
     public List<WechatOpenNrlxItemModel> items;
+    public string Raw;
 }

@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Work.Corpgroup;
 
 public class WechatWorkCorpgroupBaseUnionIdToExternalUserIdResult {
     public List<WechatWorkUnionIdToExternalUserIdResultExternalUserIdInfo> external_userid_info;
+    public string Raw;
 }

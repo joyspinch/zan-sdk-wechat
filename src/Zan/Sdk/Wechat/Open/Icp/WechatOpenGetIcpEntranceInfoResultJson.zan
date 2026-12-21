@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Open.Icp;
 
 public class WechatOpenGetIcpEntranceInfoResultJson {
     public WechatOpenGetIcpEntranceInfoModel info;
+    public string Raw;
 }

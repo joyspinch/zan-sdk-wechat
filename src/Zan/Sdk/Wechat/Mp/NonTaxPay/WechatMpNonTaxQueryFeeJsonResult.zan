@@ -13,4 +13,5 @@ public class WechatMpNonTaxQueryFeeJsonResult {
     public string region_code;
     public long payment_notice_create_time;
     public string payment_expire_date;
+    public string Raw;
 }

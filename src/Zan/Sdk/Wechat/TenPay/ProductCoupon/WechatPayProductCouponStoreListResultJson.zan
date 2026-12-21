@@ -9,4 +9,5 @@ public class WechatPayProductCouponStoreListResultJson {
     public string next_page_token;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

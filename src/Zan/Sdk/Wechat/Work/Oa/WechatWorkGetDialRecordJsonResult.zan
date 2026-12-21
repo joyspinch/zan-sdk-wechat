@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkGetDialRecordJsonResult {
     public List<WechatWorkRecord> record;
+    public string Raw;
 }

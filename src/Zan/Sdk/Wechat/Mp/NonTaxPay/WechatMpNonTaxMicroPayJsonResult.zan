@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Mp.NonTaxPay;
 
 public class WechatMpNonTaxMicroPayJsonResult {
     public string order_id;
+    public string Raw;
 }

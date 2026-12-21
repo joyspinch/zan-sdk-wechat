@@ -7,4 +7,5 @@ namespace Zan.Sdk.Wechat.TenPay.Ecommerce;
 public class WechatPayCloseCombineTransactionsReturnJson {
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

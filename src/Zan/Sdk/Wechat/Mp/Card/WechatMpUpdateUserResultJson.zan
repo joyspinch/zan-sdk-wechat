@@ -7,4 +7,5 @@ public class WechatMpUpdateUserResultJson {
     public int result_bonus;
     public int result_balance;
     public string openid;
+    public string Raw;
 }

@@ -1,6 +1,6 @@
 using System;
-using Zan.Json;
 using System.Text;
+using Zan.Json;
 using Zan.Sdk.Wechat;
 using Zan.Sdk.Wechat.TenPay;
 
@@ -29,11 +29,9 @@ public class WechatPayLegacyTenPayV3Api {
     }
 
     // POST /pay/unifiedorder; C# 参数：string 数据, int timeOut = Config.TIME_OUT
-    public async WechatPayLegacyTenPayV3ApiUnifiedorderResponse UnifiedorderAsync(WechatPayLegacyTenPayV3ApiUnifiedorderRequest request) {
+    public async WechatRawResponse UnifiedorderAsync(WechatPayLegacyTenPayV3ApiUnifiedorderRequest request) {
         WechatRawResponse raw = await this.client.RequestAsync("/pay/unifiedorder", request.Inner(), false);
-        WechatPayLegacyTenPayV3ApiUnifiedorderResponse result = new WechatPayLegacyTenPayV3ApiUnifiedorderResponse();
-        result.Raw = raw.Body;
-        return result;
+        return raw;
     }
 
     public async WechatRawResponse UnifiedorderRawAsync(WechatPayV2Request request) {
@@ -112,11 +110,9 @@ public class WechatPayLegacyTenPayV3Api {
     }
 
     // POST /pay/orderquery; C# 参数：string 数据
-    public async WechatPayLegacyTenPayV3ApiOrderQueryResponse OrderQueryAsync(WechatPayLegacyTenPayV3ApiOrderQueryRequest request) {
+    public async WechatRawResponse OrderQueryAsync(WechatPayLegacyTenPayV3ApiOrderQueryRequest request) {
         WechatRawResponse raw = await this.client.RequestAsync("/pay/orderquery", request.Inner(), false);
-        WechatPayLegacyTenPayV3ApiOrderQueryResponse result = new WechatPayLegacyTenPayV3ApiOrderQueryResponse();
-        result.Raw = raw.Body;
-        return result;
+        return raw;
     }
 
     public async WechatRawResponse OrderQueryRawAsync(WechatPayV2Request request) {
@@ -124,11 +120,9 @@ public class WechatPayLegacyTenPayV3Api {
     }
 
     // POST /pay/closeorder; C# 参数：string 数据
-    public async WechatPayLegacyTenPayV3ApiCloseOrderResponse CloseOrderAsync(WechatPayLegacyTenPayV3ApiCloseOrderRequest request) {
+    public async WechatRawResponse CloseOrderAsync(WechatPayLegacyTenPayV3ApiCloseOrderRequest request) {
         WechatRawResponse raw = await this.client.RequestAsync("/pay/closeorder", request.Inner(), false);
-        WechatPayLegacyTenPayV3ApiCloseOrderResponse result = new WechatPayLegacyTenPayV3ApiCloseOrderResponse();
-        result.Raw = raw.Body;
-        return result;
+        return raw;
     }
 
     public async WechatRawResponse CloseOrderRawAsync(WechatPayV2Request request) {
@@ -136,11 +130,9 @@ public class WechatPayLegacyTenPayV3Api {
     }
 
     // POST /secapi/pay/reverse; C# 参数：string 数据
-    public async WechatPayLegacyTenPayV3ApiReverseResponse ReverseAsync(WechatPayLegacyTenPayV3ApiReverseRequest request) {
+    public async WechatRawResponse ReverseAsync(WechatPayLegacyTenPayV3ApiReverseRequest request) {
         WechatRawResponse raw = await this.client.RequestAsync("/secapi/pay/reverse", request.Inner(), true);
-        WechatPayLegacyTenPayV3ApiReverseResponse result = new WechatPayLegacyTenPayV3ApiReverseResponse();
-        result.Raw = raw.Body;
-        return result;
+        return raw;
     }
 
     public async WechatRawResponse ReverseRawAsync(WechatPayV2Request request) {
@@ -148,11 +140,9 @@ public class WechatPayLegacyTenPayV3Api {
     }
 
     // POST /pay/refundquery; C# 参数：string 数据
-    public async WechatPayLegacyTenPayV3ApiRefundQueryResponse RefundQueryAsync(WechatPayLegacyTenPayV3ApiRefundQueryRequest request) {
+    public async WechatRawResponse RefundQueryAsync(WechatPayLegacyTenPayV3ApiRefundQueryRequest request) {
         WechatRawResponse raw = await this.client.RequestAsync("/pay/refundquery", request.Inner(), false);
-        WechatPayLegacyTenPayV3ApiRefundQueryResponse result = new WechatPayLegacyTenPayV3ApiRefundQueryResponse();
-        result.Raw = raw.Body;
-        return result;
+        return raw;
     }
 
     public async WechatRawResponse RefundQueryRawAsync(WechatPayV2Request request) {
@@ -160,11 +150,9 @@ public class WechatPayLegacyTenPayV3Api {
     }
 
     // POST /pay/downloadbill; C# 参数：string 数据
-    public async WechatPayLegacyTenPayV3ApiDownloadBillResponse DownloadBillAsync(WechatPayLegacyTenPayV3ApiDownloadBillRequest request) {
+    public async WechatRawResponse DownloadBillAsync(WechatPayLegacyTenPayV3ApiDownloadBillRequest request) {
         WechatRawResponse raw = await this.client.RequestAsync("/pay/downloadbill", request.Inner(), false);
-        WechatPayLegacyTenPayV3ApiDownloadBillResponse result = new WechatPayLegacyTenPayV3ApiDownloadBillResponse();
-        result.Raw = raw.Body;
-        return result;
+        return raw;
     }
 
     public async WechatRawResponse DownloadBillRawAsync(WechatPayV2Request request) {
@@ -172,11 +160,9 @@ public class WechatPayLegacyTenPayV3Api {
     }
 
     // POST /tools/shorturl; C# 参数：string 数据
-    public async WechatPayLegacyTenPayV3ApiShortUrlResponse ShortUrlAsync(WechatPayLegacyTenPayV3ApiShortUrlRequest request) {
+    public async WechatRawResponse ShortUrlAsync(WechatPayLegacyTenPayV3ApiShortUrlRequest request) {
         WechatRawResponse raw = await this.client.RequestAsync("/tools/shorturl", request.Inner(), false);
-        WechatPayLegacyTenPayV3ApiShortUrlResponse result = new WechatPayLegacyTenPayV3ApiShortUrlResponse();
-        result.Raw = raw.Body;
-        return result;
+        return raw;
     }
 
     public async WechatRawResponse ShortUrlRawAsync(WechatPayV2Request request) {
@@ -184,11 +170,9 @@ public class WechatPayLegacyTenPayV3Api {
     }
 
     // POST /pay/micropay; C# 参数：string 数据
-    public async WechatPayLegacyTenPayV3ApiMicroPayResponse MicroPayAsync(WechatPayLegacyTenPayV3ApiMicroPayRequest request) {
+    public async WechatRawResponse MicroPayAsync(WechatPayLegacyTenPayV3ApiMicroPayRequest request) {
         WechatRawResponse raw = await this.client.RequestAsync("/pay/micropay", request.Inner(), false);
-        WechatPayLegacyTenPayV3ApiMicroPayResponse result = new WechatPayLegacyTenPayV3ApiMicroPayResponse();
-        result.Raw = raw.Body;
-        return result;
+        return raw;
     }
 
     public async WechatRawResponse MicroPayRawAsync(WechatPayV2Request request) {
@@ -196,11 +180,9 @@ public class WechatPayLegacyTenPayV3Api {
     }
 
     // POST /mmpaymkttransfers/promotion/transfers; C# 参数：string 数据, int timeOut = Config.TIME_OUT
-    public async WechatPayLegacyTenPayV3ApiTransfersResponse TransfersAsync(WechatPayLegacyTenPayV3ApiTransfersRequest request) {
+    public async WechatRawResponse TransfersAsync(WechatPayLegacyTenPayV3ApiTransfersRequest request) {
         WechatRawResponse raw = await this.client.RequestAsync("/mmpaymkttransfers/promotion/transfers", request.Inner(), true);
-        WechatPayLegacyTenPayV3ApiTransfersResponse result = new WechatPayLegacyTenPayV3ApiTransfersResponse();
-        result.Raw = raw.Body;
-        return result;
+        return raw;
     }
 
     public async WechatRawResponse TransfersRawAsync(WechatPayV2Request request) {
@@ -233,11 +215,9 @@ public class WechatPayLegacyTenPayV3Api {
     }
 
     // POST /mmpaymkttransfers/gettransferinfo; C# 参数：string 数据, int timeOut = Config.TIME_OUT
-    public async WechatPayLegacyTenPayV3ApiGetTransferInfoResponse GetTransferInfoAsync(WechatPayLegacyTenPayV3ApiGetTransferInfoRequest request) {
+    public async WechatRawResponse GetTransferInfoAsync(WechatPayLegacyTenPayV3ApiGetTransferInfoRequest request) {
         WechatRawResponse raw = await this.client.RequestAsync("/mmpaymkttransfers/gettransferinfo", request.Inner(), true);
-        WechatPayLegacyTenPayV3ApiGetTransferInfoResponse result = new WechatPayLegacyTenPayV3ApiGetTransferInfoResponse();
-        result.Raw = raw.Body;
-        return result;
+        return raw;
     }
 
     public async WechatRawResponse GetTransferInfoRawAsync(WechatPayV2Request request) {

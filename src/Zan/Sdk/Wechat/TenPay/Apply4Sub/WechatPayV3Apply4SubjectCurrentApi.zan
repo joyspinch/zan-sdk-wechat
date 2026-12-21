@@ -1,0 +1,121 @@
+using System;
+using System.Text;
+using Zan.Json;
+using Zan.Sdk.Wechat;
+using Zan.Sdk.Wechat.Models.TenPay;
+using Zan.Sdk.Wechat.TenPay;
+
+namespace Zan.Sdk.Wechat.TenPay.Apply4Sub;
+
+public class WechatPayV3Apply4SubjectCurrentApi {
+    WechatPayV3Client client;
+
+    public WechatPayV3Apply4SubjectCurrentApi(WechatPayV3Client client) { this.client = client; }
+
+    // POST /v3/apply4subject/applyment/; C# 参数：Apply4SubjectApplicationRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayApply4SubjectApplicationResultJson SubmitApplymentAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/apply4subject/applyment/";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayApply4SubjectApplicationResultJson result = Json.Deserialize<WechatPayApply4SubjectApplicationResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse SubmitApplymentRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/apply4subject/applyment/{Escape(identifier)}/cancel; C# 参数：string businessCode = null, long? applymentId = null, int timeOut = Config.TIME_OUT
+    public async WechatPayReturnJsonBase CancelApplymentAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/apply4subject/applyment/{Escape(identifier)}/cancel";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayReturnJsonBase result = Json.Deserialize<WechatPayReturnJsonBase>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayReturnJsonBase CancelApplymentAsync(string businessCode, long applymentId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("businessCode", businessCode);
+        req.BodyLong("applymentId", applymentId);
+        return await this.CancelApplymentAsync(req);
+    }
+
+    public async WechatRawResponse CancelApplymentRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // GET /v3/apply4subject/applyment; C# 参数：long? applymentId = null, string businessCode = null, int timeOut = Config.TIME_OUT
+    public async WechatPayApply4SubjectAuditResultJson QueryApplymentAuditResultAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/apply4subject/applyment";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayApply4SubjectAuditResultJson result = Json.Deserialize<WechatPayApply4SubjectAuditResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayApply4SubjectAuditResultJson QueryApplymentAuditResultAsync(long applymentId, string businessCode) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryLong("applymentId", applymentId);
+        req.QueryString("businessCode", businessCode);
+        return await this.QueryApplymentAuditResultAsync(req);
+    }
+
+    public async WechatRawResponse QueryApplymentAuditResultRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // GET /v3/apply4subject/applyment/merchants/{Escape(subMchId)}/state; C# 参数：string subMchId, int timeOut = Config.TIME_OUT
+    public async WechatPayApply4SubjectAuthorizationStateResultJson QueryMerchantAuthorizationStateAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/apply4subject/applyment/merchants/{Escape(subMchId)}/state";
+            reqPath = reqPath.Replace("{Escape(subMchId)}", Encoding.UrlEncode(request.ValueText("subMchId")));
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayApply4SubjectAuthorizationStateResultJson result = Json.Deserialize<WechatPayApply4SubjectAuthorizationStateResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayApply4SubjectAuthorizationStateResultJson QueryMerchantAuthorizationStateAsync(string subMchId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.PathString("subMchId", subMchId);
+        return await this.QueryMerchantAuthorizationStateAsync(req);
+    }
+
+    public async WechatRawResponse QueryMerchantAuthorizationStateRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // POST /v3/merchant/media/upload; C# 参数：string fileName, Stream fileStream, int timeOut = Config.TIME_OUT
+    public async WechatPayApply4SubjectMediaUploadResultJson UploadImageAsync(WechatTypedRequest request, WechatMultipart multipart) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/merchant/media/upload";
+        }
+        WechatRawResponse raw = await this.client.RequestMultipartAsync("POST", reqPath, request.QueryText(), multipart);
+        WechatPayApply4SubjectMediaUploadResultJson result = Json.Deserialize<WechatPayApply4SubjectMediaUploadResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse UploadImageRawAsync(string path, string query, WechatMultipart multipart) {
+        return await this.client.RequestMultipartAsync("POST", path, query, multipart);
+    }
+
+}

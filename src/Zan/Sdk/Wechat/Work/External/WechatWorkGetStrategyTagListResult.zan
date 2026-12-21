@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Work.External;
 
 public class WechatWorkGetStrategyTagListResult {
     public List<WechatWorkGetStrategyTagListResultTagGroup> tag_group;
+    public string Raw;
 }

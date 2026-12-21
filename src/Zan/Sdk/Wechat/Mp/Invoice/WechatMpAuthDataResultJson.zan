@@ -6,4 +6,5 @@ public class WechatMpAuthDataResultJson {
     public string invoice_status;
     public int auth_time;
     public WechatMpUserAuthInfo user_auth_info;
+    public string Raw;
 }

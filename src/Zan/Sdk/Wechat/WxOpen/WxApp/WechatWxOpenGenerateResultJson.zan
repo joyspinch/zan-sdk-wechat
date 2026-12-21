@@ -8,4 +8,5 @@ public class WechatWxOpenGenerateResultJson {
     public string warn_icon;
     public string entrance_url;
     public string entrance_icon;
+    public string Raw;
 }

@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.XPay;
 
 public class WechatWxOpenCancelCurrencyPayJsonResult {
     public string order_id;
+    public string Raw;
 }

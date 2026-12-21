@@ -6,4 +6,5 @@ public class WechatMpGetMsgListResultJson {
     public List<WechatMpGetMsgList> recordList;
     public int number;
     public long msgid;
+    public string Raw;
 }

@@ -8,4 +8,5 @@ public class WechatPayDeletePaygiftActivitiyMerchantsReturnJson {
     public string delete_time;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Open.WxOpen;
 
 public class WechatOpenCategoryListJsonResult {
     public WechatOpenCategoriesList categories_list;
+    public string Raw;
 }

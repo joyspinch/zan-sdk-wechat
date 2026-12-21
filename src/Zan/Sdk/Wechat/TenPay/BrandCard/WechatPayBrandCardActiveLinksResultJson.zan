@@ -11,4 +11,5 @@ public class WechatPayBrandCardActiveLinksResultJson {
     public int page_size;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

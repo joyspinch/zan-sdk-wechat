@@ -10,4 +10,5 @@ public class WechatPayBatchesReturnJson {
     public string batch_status;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

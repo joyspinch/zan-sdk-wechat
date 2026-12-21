@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Work.MailList;
 public class WechatWorkGetMemberIdListResult {
     public string next_cursor;
     public List<WechatWorkDeptUser> dept_user;
+    public string Raw;
 }

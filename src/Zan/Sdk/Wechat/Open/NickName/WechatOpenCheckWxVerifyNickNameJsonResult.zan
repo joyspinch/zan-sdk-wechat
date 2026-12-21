@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Open.NickName;
 public class WechatOpenCheckWxVerifyNickNameJsonResult {
     public bool hit_condition;
     public string wording;
+    public string Raw;
 }

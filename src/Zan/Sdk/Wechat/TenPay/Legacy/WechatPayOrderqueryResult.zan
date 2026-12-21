@@ -8,4 +8,5 @@ public class WechatPayOrderqueryResult {
     public int errcode;
     public string errmsg;
     public WechatPayOrderInfo orderInfo;
+    public string Raw;
 }

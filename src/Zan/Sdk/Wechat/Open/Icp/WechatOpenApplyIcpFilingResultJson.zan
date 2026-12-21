@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Open.Icp;
 
 public class WechatOpenApplyIcpFilingResultJson {
     public List<WechatOpenHintsModel> hints;
+    public string Raw;
 }

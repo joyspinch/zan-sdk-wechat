@@ -10,4 +10,5 @@ public class WechatWxOpenDeliveryDeliveryJsonJsonResultGetOrderJsonResult {
     public string delivery_id;
     public string waybill_id;
     public int order_status;
+    public string Raw;
 }

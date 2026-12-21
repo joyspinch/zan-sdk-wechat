@@ -12,12 +12,20 @@ public class WechatWxOpenSoterApi {
         this.client = client;
     }
 
-    public async WechatWxOpenSoterApiVerifySignatureResponse VerifySignatureAsync(WechatWxOpenSoterApiVerifySignatureRequest request) {
-        if (request == null) { request = new WechatWxOpenSoterApiVerifySignatureRequest(); }
+    public async WechatWxOpenSoterVerifySignatureJsonResult VerifySignatureAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/soter/verify_signature", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenSoterApiVerifySignatureResponse result = Json.Deserialize<WechatWxOpenSoterApiVerifySignatureResponse>(raw.Data);
+        WechatWxOpenSoterVerifySignatureJsonResult result = Json.Deserialize<WechatWxOpenSoterVerifySignatureJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenSoterVerifySignatureJsonResult VerifySignatureAsync(string openid, string jsonString, string jsonSignature) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("openid", openid);
+        req.BodyString("json_string", jsonString);
+        req.BodyString("json_signature", jsonSignature);
+        return await this.VerifySignatureAsync(req);
     }
 
     public async WechatResponse VerifySignatureRawAsync(string query, string jsonBody) {

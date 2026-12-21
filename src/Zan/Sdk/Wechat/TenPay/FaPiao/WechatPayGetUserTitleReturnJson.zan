@@ -13,4 +13,5 @@ public class WechatPayGetUserTitleReturnJson {
     public string bank_account;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

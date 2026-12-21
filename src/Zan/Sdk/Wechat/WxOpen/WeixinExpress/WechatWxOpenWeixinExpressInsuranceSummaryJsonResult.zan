@@ -9,4 +9,5 @@ public class WechatWxOpenWeixinExpressInsuranceSummaryJsonResult {
     public long premium;
     public long funds;
     public bool need_close;
+    public string Raw;
 }

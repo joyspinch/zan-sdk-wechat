@@ -16,4 +16,5 @@ public class WechatPayParkingLotInfoResultJson {
     public string reason;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

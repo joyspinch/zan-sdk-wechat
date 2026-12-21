@@ -9,4 +9,5 @@ public class WechatWxOpenWeixinExpressIntracityCancelOrderJsonResult {
     public int order_status;
     public string appid;
     public long deductfee;
+    public string Raw;
 }

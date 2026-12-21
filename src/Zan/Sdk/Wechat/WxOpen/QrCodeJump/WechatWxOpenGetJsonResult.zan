@@ -8,4 +8,5 @@ public class WechatWxOpenGetJsonResult {
     public long qrcodejump_pub_quota;
     public long list_size;
     public List<WechatWxOpenRule> rule_list;
+    public string Raw;
 }

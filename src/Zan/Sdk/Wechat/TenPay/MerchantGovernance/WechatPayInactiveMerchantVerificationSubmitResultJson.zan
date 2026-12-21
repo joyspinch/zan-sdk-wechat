@@ -7,4 +7,5 @@ public class WechatPayInactiveMerchantVerificationSubmitResultJson {
     public string verification_id;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

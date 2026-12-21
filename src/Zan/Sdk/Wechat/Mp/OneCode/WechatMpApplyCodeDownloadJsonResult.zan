@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Mp.OneCode;
 
 public class WechatMpApplyCodeDownloadJsonResult {
     public string buffer;
+    public string Raw;
 }

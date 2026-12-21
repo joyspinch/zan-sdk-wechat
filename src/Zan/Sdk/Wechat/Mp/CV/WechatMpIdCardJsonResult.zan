@@ -11,4 +11,5 @@ public class WechatMpIdCardJsonResult {
     public string gender;
     public string nationality;
     public string valid_date;
+    public string Raw;
 }

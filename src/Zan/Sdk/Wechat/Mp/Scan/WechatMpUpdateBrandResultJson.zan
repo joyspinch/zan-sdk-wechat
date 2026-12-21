@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Mp.Scan;
 
 public class WechatMpUpdateBrandResultJson {
     public string pid;
+    public string Raw;
 }

@@ -9,4 +9,5 @@ public class WechatWxOpenWxDatabaseMigrateQueryInfoJsonResult {
     public int record_fail;
     public string err_msg;
     public string file_url;
+    public string Raw;
 }

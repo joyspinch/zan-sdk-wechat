@@ -9,4 +9,5 @@ public class WechatOpenQueryAuthAndIcpJsonResult {
     public string refill_reason;
     public string fail_reason;
     public JsonValue icp_audit;
+    public string Raw;
 }

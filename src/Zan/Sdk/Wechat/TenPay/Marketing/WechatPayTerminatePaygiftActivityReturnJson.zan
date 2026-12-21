@@ -8,4 +8,5 @@ public class WechatPayTerminatePaygiftActivityReturnJson {
     public string activity_id;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

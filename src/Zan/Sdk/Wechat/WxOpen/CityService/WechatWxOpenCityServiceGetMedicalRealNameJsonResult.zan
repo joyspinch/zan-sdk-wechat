@@ -9,4 +9,5 @@ public class WechatWxOpenCityServiceGetMedicalRealNameJsonResult {
     public string app_id;
     public string open_id;
     public string openid_id;
+    public string Raw;
 }

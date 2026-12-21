@@ -8,4 +8,5 @@ public class WechatPayPauseStockReturnJson {
     public string stock_id;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

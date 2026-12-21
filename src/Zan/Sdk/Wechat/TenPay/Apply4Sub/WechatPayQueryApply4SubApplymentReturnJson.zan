@@ -15,4 +15,5 @@ public class WechatPayQueryApply4SubApplymentReturnJson {
     public string sub_mchid;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

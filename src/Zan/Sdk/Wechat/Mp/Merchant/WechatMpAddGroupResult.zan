@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Mp.Merchant;
 
 public class WechatMpAddGroupResult {
     public int group_id;
+    public string Raw;
 }

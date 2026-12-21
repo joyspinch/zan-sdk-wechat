@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.XPay;
 
 public class WechatWxOpenQueryOrderJsonResult {
     public WechatWxOpenXPayXPayJsonQueryOrderJsonResultOrder order;
+    public string Raw;
 }

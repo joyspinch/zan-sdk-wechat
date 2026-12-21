@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Work.Oa;
 public class WechatWorkGetTemplateDetailResult {
     public List<WechatWorkGetTemplateDetailResultTextAndLang> template_names;
     public WechatWorkGetTemplateDetailResultTemplateContent template_content;
+    public string Raw;
 }

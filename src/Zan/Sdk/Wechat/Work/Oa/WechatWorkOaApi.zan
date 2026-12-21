@@ -12,22 +12,28 @@ public class WechatWorkOaApi {
         this.client = client;
     }
 
-    public async WechatWorkOaApiGetTemplateDetailResponse GetTemplateDetailAsync(WechatWorkOaApiGetTemplateDetailRequest request) {
-        if (request == null) { request = new WechatWorkOaApiGetTemplateDetailRequest(); }
+    public async WechatWorkGetTemplateDetailResult GetTemplateDetailAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/oa/gettemplatedetail", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkOaApiGetTemplateDetailResponse result = Json.Deserialize<WechatWorkOaApiGetTemplateDetailResponse>(raw.Data);
+        WechatWorkGetTemplateDetailResult result = Json.Deserialize<WechatWorkGetTemplateDetailResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWorkGetTemplateDetailResult GetTemplateDetailAsync(string templateId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("template_id", templateId);
+        return await this.GetTemplateDetailAsync(req);
     }
 
     public async WechatResponse GetTemplateDetailRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/oa/gettemplatedetail", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkOaApiApplyEventResponse ApplyEventAsync(WechatWorkOaApiApplyEventRequest request) {
-        if (request == null) { request = new WechatWorkOaApiApplyEventRequest(); }
+    public async WechatWorkApplyEventResult ApplyEventAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/oa/applyevent", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkOaApiApplyEventResponse result = Json.Deserialize<WechatWorkOaApiApplyEventResponse>(raw.Data);
+        WechatWorkApplyEventResult result = Json.Deserialize<WechatWorkApplyEventResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -36,10 +42,10 @@ public class WechatWorkOaApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/oa/applyevent", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkOaApiGetApprovalInfoResponse GetApprovalInfoAsync(WechatWorkOaApiGetApprovalInfoRequest request) {
-        if (request == null) { request = new WechatWorkOaApiGetApprovalInfoRequest(); }
+    public async WechatWorkGetApprovalInfoResult GetApprovalInfoAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/oa/getapprovalinfo", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkOaApiGetApprovalInfoResponse result = Json.Deserialize<WechatWorkOaApiGetApprovalInfoResponse>(raw.Data);
+        WechatWorkGetApprovalInfoResult result = Json.Deserialize<WechatWorkGetApprovalInfoResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -48,21 +54,27 @@ public class WechatWorkOaApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/oa/getapprovalinfo", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkOaApiGetApprovalDetailResponse GetApprovalDetailAsync(WechatWorkOaApiGetApprovalDetailRequest request) {
-        if (request == null) { request = new WechatWorkOaApiGetApprovalDetailRequest(); }
+    public async WechatWorkGetApprovalDetailResult GetApprovalDetailAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/oa/getapprovaldetail", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkOaApiGetApprovalDetailResponse result = Json.Deserialize<WechatWorkOaApiGetApprovalDetailResponse>(raw.Data);
+        WechatWorkGetApprovalDetailResult result = Json.Deserialize<WechatWorkGetApprovalDetailResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWorkGetApprovalDetailResult GetApprovalDetailAsync(string spNo) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("sp_no", spNo);
+        return await this.GetApprovalDetailAsync(req);
     }
 
     public async WechatResponse GetApprovalDetailRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/oa/getapprovaldetail", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkOaApiVacationGetCorpConfResponse VacationGetCorpConfAsync() {
+    public async WechatWorkVacationGetCorpConfResult VacationGetCorpConfAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/oa/vacation/getcorpconf", "", "", WechatCredentialKind.AccessToken);
-        WechatWorkOaApiVacationGetCorpConfResponse result = Json.Deserialize<WechatWorkOaApiVacationGetCorpConfResponse>(raw.Data);
+        WechatWorkVacationGetCorpConfResult result = Json.Deserialize<WechatWorkVacationGetCorpConfResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -71,60 +83,83 @@ public class WechatWorkOaApi {
         return await this.client.RequestAsync("GET", "/cgi-bin/oa/vacation/getcorpconf", query, "", WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkOaApiVacationGetUserVacationQuotaResponse VacationGetUserVacationQuotaAsync(WechatWorkOaApiVacationGetUserVacationQuotaRequest request) {
-        if (request == null) { request = new WechatWorkOaApiVacationGetUserVacationQuotaRequest(); }
+    public async WechatWorkVacationGetUserVacationQuotaResult VacationGetUserVacationQuotaAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/oa/vacation/getuservacationquota", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkOaApiVacationGetUserVacationQuotaResponse result = Json.Deserialize<WechatWorkOaApiVacationGetUserVacationQuotaResponse>(raw.Data);
+        WechatWorkVacationGetUserVacationQuotaResult result = Json.Deserialize<WechatWorkVacationGetUserVacationQuotaResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWorkVacationGetUserVacationQuotaResult VacationGetUserVacationQuotaAsync(string userid) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("userid", userid);
+        return await this.VacationGetUserVacationQuotaAsync(req);
     }
 
     public async WechatResponse VacationGetUserVacationQuotaRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/oa/vacation/getuservacationquota", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkOaApiSetOneUserQuotaResponse SetOneUserQuotaAsync(WechatWorkOaApiSetOneUserQuotaRequest request) {
-        if (request == null) { request = new WechatWorkOaApiSetOneUserQuotaRequest(); }
+    public async WechatResponse SetOneUserQuotaAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/oa/vacation/setoneuserquota", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkOaApiSetOneUserQuotaResponse result = Json.Deserialize<WechatWorkOaApiSetOneUserQuotaResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
     }
 
     public async WechatResponse SetOneUserQuotaRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/oa/vacation/setoneuserquota", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkOaApiApprovalCopyTemplateResponse ApprovalCopyTemplateAsync(WechatWorkOaApiApprovalCopyTemplateRequest request) {
-        if (request == null) { request = new WechatWorkOaApiApprovalCopyTemplateRequest(); }
+    public async WechatWorkApprovalCopyTemplateResult ApprovalCopyTemplateAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/oa/approval/copytemplate", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkOaApiApprovalCopyTemplateResponse result = Json.Deserialize<WechatWorkOaApiApprovalCopyTemplateResponse>(raw.Data);
+        WechatWorkApprovalCopyTemplateResult result = Json.Deserialize<WechatWorkApprovalCopyTemplateResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWorkApprovalCopyTemplateResult ApprovalCopyTemplateAsync(string openTemplateId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("open_template_id", openTemplateId);
+        return await this.ApprovalCopyTemplateAsync(req);
     }
 
     public async WechatResponse ApprovalCopyTemplateRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/oa/approval/copytemplate", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkOaApiApprovalCreateTemplateResponse ApprovalCreateTemplateAsync(WechatWorkOaApiApprovalCreateTemplateRequest request) {
-        if (request == null) { request = new WechatWorkOaApiApprovalCreateTemplateRequest(); }
+    public async WechatWorkApprovalCreateTemplateResult ApprovalCreateTemplateAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/oa/approval/create_template", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkOaApiApprovalCreateTemplateResponse result = Json.Deserialize<WechatWorkOaApiApprovalCreateTemplateResponse>(raw.Data);
+        WechatWorkApprovalCreateTemplateResult result = Json.Deserialize<WechatWorkApprovalCreateTemplateResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWorkApprovalCreateTemplateResult ApprovalCreateTemplateAsync(List<WechatWorkApprovalCreateTemplateRequestTextAndLang> templateName, WechatWorkApprovalCreateTemplateRequestTemplateContent templateContent) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyJson("template_name", Json.Serialize<List<WechatWorkApprovalCreateTemplateRequestTextAndLang>>(templateName));
+        req.BodyJson("template_content", Json.Serialize<WechatWorkApprovalCreateTemplateRequestTemplateContent>(templateContent));
+        return await this.ApprovalCreateTemplateAsync(req);
     }
 
     public async WechatResponse ApprovalCreateTemplateRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/oa/approval/create_template", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkOaApiApprovalUpdateTemplateResponse ApprovalUpdateTemplateAsync(WechatWorkOaApiApprovalUpdateTemplateRequest request) {
-        if (request == null) { request = new WechatWorkOaApiApprovalUpdateTemplateRequest(); }
+    public async WechatResponse ApprovalUpdateTemplateAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/oa/approval/update_template", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkOaApiApprovalUpdateTemplateResponse result = Json.Deserialize<WechatWorkOaApiApprovalUpdateTemplateResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse ApprovalUpdateTemplateAsync(string templateId, List<WechatWorkApprovalCreateTemplateRequestTextAndLang> templateName, WechatWorkApprovalCreateTemplateRequestTemplateContent templateContent) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("template_id", templateId);
+        req.BodyJson("template_name", Json.Serialize<List<WechatWorkApprovalCreateTemplateRequestTextAndLang>>(templateName));
+        req.BodyJson("template_content", Json.Serialize<WechatWorkApprovalCreateTemplateRequestTemplateContent>(templateContent));
+        return await this.ApprovalUpdateTemplateAsync(req);
     }
 
     public async WechatResponse ApprovalUpdateTemplateRawAsync(string query, string jsonBody) {

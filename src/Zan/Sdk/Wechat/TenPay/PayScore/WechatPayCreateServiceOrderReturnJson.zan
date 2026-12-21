@@ -22,4 +22,5 @@ public class WechatPayCreateServiceOrderReturnJson {
     public string package;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

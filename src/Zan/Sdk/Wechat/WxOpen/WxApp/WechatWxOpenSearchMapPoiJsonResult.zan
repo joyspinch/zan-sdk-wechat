@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.WxApp;
 
 public class WechatWxOpenSearchMapPoiJsonResult {
     public WechatWxOpenItems data;
+    public string Raw;
 }

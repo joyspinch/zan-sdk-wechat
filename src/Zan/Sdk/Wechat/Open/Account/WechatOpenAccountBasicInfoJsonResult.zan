@@ -16,4 +16,5 @@ public class WechatOpenAccountBasicInfoJsonResult {
     public WechatOpenNicknameInfo nickname_info;
     public int registered_country;
     public int customer_type;
+    public string Raw;
 }

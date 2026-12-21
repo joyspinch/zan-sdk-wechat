@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpSubmerChantSubmitJsonResult {
     public WechatMpSubmerChantSubmitInfo info;
+    public string Raw;
 }

@@ -12,10 +12,10 @@ public class WechatOpenModifyDomainApi {
         this.client = client;
     }
 
-    public async WechatOpenModifyDomainApiModifyDomainResponse ModifyDomainAsync(WechatOpenModifyDomainApiModifyDomainRequest request) {
-        if (request == null) { request = new WechatOpenModifyDomainApiModifyDomainRequest(); }
+    public async WechatOpenWxaAPIsModifyDomainModifyDomainJsonModifyDomainResultJson ModifyDomainAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/modify_domain", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenModifyDomainApiModifyDomainResponse result = Json.Deserialize<WechatOpenModifyDomainApiModifyDomainResponse>(raw.Data);
+        WechatOpenWxaAPIsModifyDomainModifyDomainJsonModifyDomainResultJson result = Json.Deserialize<WechatOpenWxaAPIsModifyDomainModifyDomainJsonModifyDomainResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }

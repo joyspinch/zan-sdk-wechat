@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Mp.Invoice;
 
 public class WechatMpGetInvoiceListResultJson {
     public List<WechatMpInvoiceItemInfo> item_list;
+    public string Raw;
 }

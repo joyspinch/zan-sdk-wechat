@@ -9,4 +9,5 @@ public class WechatPayQueryProfitsharingConfigsReturnJson {
     public int max_ratio;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

@@ -17,4 +17,5 @@ public class WechatMpBizLicenseJsonResult {
     public string valid_period;
     public string registered_date;
     public WechatMpPosition cert_position;
+    public string Raw;
 }

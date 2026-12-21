@@ -11,4 +11,5 @@ public class WechatPayQueryServiceReturnJson {
     public string service_state;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Work.WorkBench;
 
 public class WechatWorkSetWorkBenchTemplateJsonResult {
     public JsonValue Value;
+    public string Raw;
 }

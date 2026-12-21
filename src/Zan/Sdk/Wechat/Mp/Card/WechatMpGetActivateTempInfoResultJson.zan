@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpGetActivateTempInfoResultJson {
     public WechatMpUserinfoGetResultUserInfo info;
+    public string Raw;
 }

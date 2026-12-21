@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkGetCheckinScheduleListJsonResult {
     public List<WechatWorkCheckinUserSchedule> schedule_list;
+    public string Raw;
 }

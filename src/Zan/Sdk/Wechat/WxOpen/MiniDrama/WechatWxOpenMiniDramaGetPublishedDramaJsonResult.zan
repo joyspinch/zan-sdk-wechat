@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.WxOpen.MiniDrama;
 
 public class WechatWxOpenMiniDramaGetPublishedDramaJsonResult {
     public List<WechatWxOpenMiniDramaPublishedDrama> list;
+    public string Raw;
 }

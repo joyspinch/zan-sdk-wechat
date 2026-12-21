@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.WxOpen.XPay;
 public class WechatWxOpenGetNegotiationHistoryJsonResult {
     public List<WechatWxOpenHistoryItem> history;
     public int total;
+    public string Raw;
 }

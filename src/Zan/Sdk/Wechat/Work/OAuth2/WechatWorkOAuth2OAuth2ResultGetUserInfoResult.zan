@@ -12,4 +12,5 @@ public class WechatWorkOAuth2OAuth2ResultGetUserInfoResult {
     public string user_doc_ticket;
     public int expires_in;
     public string external_userid;
+    public string Raw;
 }

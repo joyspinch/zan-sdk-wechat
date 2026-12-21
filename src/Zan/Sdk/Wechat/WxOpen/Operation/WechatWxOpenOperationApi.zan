@@ -12,22 +12,28 @@ public class WechatWxOpenOperationApi {
         this.client = client;
     }
 
-    public async WechatWxOpenOperationApiGetDomainInfoResponse GetDomainInfoAsync(WechatWxOpenOperationApiGetDomainInfoRequest request) {
-        if (request == null) { request = new WechatWxOpenOperationApiGetDomainInfoRequest(); }
+    public async WechatWxOpenGetDomainInfoJsonResult GetDomainInfoAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/getwxadevinfo", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenOperationApiGetDomainInfoResponse result = Json.Deserialize<WechatWxOpenOperationApiGetDomainInfoResponse>(raw.Data);
+        WechatWxOpenGetDomainInfoJsonResult result = Json.Deserialize<WechatWxOpenGetDomainInfoJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenGetDomainInfoJsonResult GetDomainInfoAsync(string action) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("action", action);
+        return await this.GetDomainInfoAsync(req);
     }
 
     public async WechatResponse GetDomainInfoRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/getwxadevinfo", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenOperationApiGetPerformanceResponse GetPerformanceAsync(WechatWxOpenOperationApiGetPerformanceRequest request) {
-        if (request == null) { request = new WechatWxOpenOperationApiGetPerformanceRequest(); }
+    public async WechatWxOpenGetOperationPerformanceJsonResult GetPerformanceAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxaapi/log/get_performance", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenOperationApiGetPerformanceResponse result = Json.Deserialize<WechatWxOpenOperationApiGetPerformanceResponse>(raw.Data);
+        WechatWxOpenGetOperationPerformanceJsonResult result = Json.Deserialize<WechatWxOpenGetOperationPerformanceJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -36,9 +42,9 @@ public class WechatWxOpenOperationApi {
         return await this.client.RequestAsync("POST", "/wxaapi/log/get_performance", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenOperationApiGetSceneListResponse GetSceneListAsync() {
+    public async WechatWxOpenGetSceneListJsonResult GetSceneListAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxaapi/log/get_scene", "", "", WechatCredentialKind.AccessToken);
-        WechatWxOpenOperationApiGetSceneListResponse result = Json.Deserialize<WechatWxOpenOperationApiGetSceneListResponse>(raw.Data);
+        WechatWxOpenGetSceneListJsonResult result = Json.Deserialize<WechatWxOpenGetSceneListJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -47,9 +53,9 @@ public class WechatWxOpenOperationApi {
         return await this.client.RequestAsync("GET", "/wxaapi/log/get_scene", query, "", WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenOperationApiGetVersionListResponse GetVersionListAsync() {
+    public async WechatWxOpenGetVersionListJsonResult GetVersionListAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxaapi/log/get_client_version", "", "", WechatCredentialKind.AccessToken);
-        WechatWxOpenOperationApiGetVersionListResponse result = Json.Deserialize<WechatWxOpenOperationApiGetVersionListResponse>(raw.Data);
+        WechatWxOpenGetVersionListJsonResult result = Json.Deserialize<WechatWxOpenGetVersionListJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -58,10 +64,10 @@ public class WechatWxOpenOperationApi {
         return await this.client.RequestAsync("GET", "/wxaapi/log/get_client_version", query, "", WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenOperationApiRealTimeLogSearchResponse RealTimeLogSearchAsync(WechatWxOpenOperationApiRealTimeLogSearchRequest request) {
-        if (request == null) { request = new WechatWxOpenOperationApiRealTimeLogSearchRequest(); }
+    public async WechatWxOpenRealTimeLogSearchJsonResult RealTimeLogSearchAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxaapi/userlog/userlog_search", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWxOpenOperationApiRealTimeLogSearchResponse result = Json.Deserialize<WechatWxOpenOperationApiRealTimeLogSearchResponse>(raw.Data);
+        WechatWxOpenRealTimeLogSearchJsonResult result = Json.Deserialize<WechatWxOpenRealTimeLogSearchJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -70,22 +76,30 @@ public class WechatWxOpenOperationApi {
         return await this.client.RequestAsync("GET", "/wxaapi/userlog/userlog_search", query, "", WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenOperationApiGetFeedbackResponse GetFeedbackAsync(WechatWxOpenOperationApiGetFeedbackRequest request) {
-        if (request == null) { request = new WechatWxOpenOperationApiGetFeedbackRequest(); }
+    public async WechatWxOpenGetFeedbackJsonResult GetFeedbackAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxaapi/feedback/list", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWxOpenOperationApiGetFeedbackResponse result = Json.Deserialize<WechatWxOpenOperationApiGetFeedbackResponse>(raw.Data);
+        WechatWxOpenGetFeedbackJsonResult result = Json.Deserialize<WechatWxOpenGetFeedbackJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenGetFeedbackJsonResult GetFeedbackAsync(int page, int num, int type) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryInt("page", page);
+        req.QueryInt("num", num);
+        req.QueryInt("type", type);
+        return await this.GetFeedbackAsync(req);
     }
 
     public async WechatResponse GetFeedbackRawAsync(string query) {
         return await this.client.RequestAsync("GET", "/wxaapi/feedback/list", query, "", WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenOperationApiGetJsErrDetailResponse GetJsErrDetailAsync(WechatWxOpenOperationApiGetJsErrDetailRequest request) {
-        if (request == null) { request = new WechatWxOpenOperationApiGetJsErrDetailRequest(); }
+    public async WechatWxOpenGetJsErrDetailJsonResult GetJsErrDetailAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxaapi/log/jserr_detail", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenOperationApiGetJsErrDetailResponse result = Json.Deserialize<WechatWxOpenOperationApiGetJsErrDetailResponse>(raw.Data);
+        WechatWxOpenGetJsErrDetailJsonResult result = Json.Deserialize<WechatWxOpenGetJsErrDetailJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -94,10 +108,10 @@ public class WechatWxOpenOperationApi {
         return await this.client.RequestAsync("POST", "/wxaapi/log/jserr_detail", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenOperationApiGetJsErrListResponse GetJsErrListAsync(WechatWxOpenOperationApiGetJsErrListRequest request) {
-        if (request == null) { request = new WechatWxOpenOperationApiGetJsErrListRequest(); }
+    public async WechatWxOpenGetJsErrListJsonResult GetJsErrListAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxaapi/log/jserr_list", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenOperationApiGetJsErrListResponse result = Json.Deserialize<WechatWxOpenOperationApiGetJsErrListResponse>(raw.Data);
+        WechatWxOpenGetJsErrListJsonResult result = Json.Deserialize<WechatWxOpenGetJsErrListJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }

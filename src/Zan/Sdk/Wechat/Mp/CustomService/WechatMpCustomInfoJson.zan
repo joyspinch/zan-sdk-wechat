@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Mp.CustomService;
 
 public class WechatMpCustomInfoJson {
     public List<WechatMpCustomServiceCustomerServiceManageJsonCustomInfoJsonCustomInfoJson> kf_list;
+    public string Raw;
 }

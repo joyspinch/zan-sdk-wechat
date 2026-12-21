@@ -11,4 +11,5 @@ public class WechatPayBrandMemberCardUserFeedResultJson {
     public string cell;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

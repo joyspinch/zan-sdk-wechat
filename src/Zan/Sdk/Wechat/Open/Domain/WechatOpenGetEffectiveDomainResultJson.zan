@@ -8,4 +8,5 @@ public class WechatOpenGetEffectiveDomainResultJson {
     public WechatOpenGetEffectiveDomainResultDomain third_domain;
     public WechatOpenGetEffectiveDomainResultDomain direct_domain;
     public WechatOpenGetEffectiveDomainResultDomain effective_domain;
+    public string Raw;
 }

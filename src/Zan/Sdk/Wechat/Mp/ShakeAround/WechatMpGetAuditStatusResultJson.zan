@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Mp.ShakeAround;
 
 public class WechatMpGetAuditStatusResultJson {
     public WechatMpGetAuditStatusResultJsonData data;
+    public string Raw;
 }

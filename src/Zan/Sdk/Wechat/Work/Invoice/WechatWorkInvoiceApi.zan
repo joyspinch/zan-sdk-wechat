@@ -2,6 +2,7 @@ using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
 using Zan.Sdk.Wechat.Work;
+using Zan.Security.Cryptography;
 
 namespace Zan.Sdk.Wechat.Work.Invoice;
 
@@ -12,48 +13,73 @@ public class WechatWorkInvoiceApi {
         this.client = client;
     }
 
-    public async WechatWorkInvoiceApiGetInvoiceInfoResponse GetInvoiceInfoAsync(WechatWorkInvoiceApiGetInvoiceInfoRequest request) {
-        if (request == null) { request = new WechatWorkInvoiceApiGetInvoiceInfoRequest(); }
+    public async WechatWorkGetInvoiceInfoResultJson GetInvoiceInfoAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/card/invoice/reimburse/getinvoiceinfo", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkInvoiceApiGetInvoiceInfoResponse result = Json.Deserialize<WechatWorkInvoiceApiGetInvoiceInfoResponse>(raw.Data);
+        WechatWorkGetInvoiceInfoResultJson result = Json.Deserialize<WechatWorkGetInvoiceInfoResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWorkGetInvoiceInfoResultJson GetInvoiceInfoAsync(string cardId, string encryptCode) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("card_id", cardId);
+        req.BodyString("encrypt_code", encryptCode);
+        return await this.GetInvoiceInfoAsync(req);
     }
 
     public async WechatResponse GetInvoiceInfoRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/card/invoice/reimburse/getinvoiceinfo", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkInvoiceApiGetInvoiceListInfoResponse GetInvoiceListInfoAsync(WechatWorkInvoiceApiGetInvoiceListInfoRequest request) {
-        if (request == null) { request = new WechatWorkInvoiceApiGetInvoiceListInfoRequest(); }
+    public async WechatWorkGetInvoiceInfoResultJson GetInvoiceListInfoAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/card/invoice/reimburse/getinvoicebatch", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkInvoiceApiGetInvoiceListInfoResponse result = Json.Deserialize<WechatWorkInvoiceApiGetInvoiceListInfoResponse>(raw.Data);
+        WechatWorkGetInvoiceInfoResultJson result = Json.Deserialize<WechatWorkGetInvoiceInfoResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWorkGetInvoiceInfoResultJson GetInvoiceListInfoAsync(List<WechatWorkInvoiceItem> itemList) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyJson("item_list", Json.Serialize<List<WechatWorkInvoiceItem>>(itemList));
+        return await this.GetInvoiceListInfoAsync(req);
     }
 
     public async WechatResponse GetInvoiceListInfoRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/card/invoice/reimburse/getinvoicebatch", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkInvoiceApiUpdateInvoiceStatusResponse UpdateInvoiceStatusAsync(WechatWorkInvoiceApiUpdateInvoiceStatusRequest request) {
-        if (request == null) { request = new WechatWorkInvoiceApiUpdateInvoiceStatusRequest(); }
+    public async WechatResponse UpdateInvoiceStatusAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/card/invoice/reimburse/updateinvoicestatus", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkInvoiceApiUpdateInvoiceStatusResponse result = Json.Deserialize<WechatWorkInvoiceApiUpdateInvoiceStatusResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse UpdateInvoiceStatusAsync(string cardId, string encryptCode, string reimburseStatus) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("card_id", cardId);
+        req.BodyString("encrypt_code", encryptCode);
+        req.BodyString("reimburse_status", reimburseStatus);
+        return await this.UpdateInvoiceStatusAsync(req);
     }
 
     public async WechatResponse UpdateInvoiceStatusRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/card/invoice/reimburse/updateinvoicestatus", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkInvoiceApiUpdateInvoiceListStatusResponse UpdateInvoiceListStatusAsync(WechatWorkInvoiceApiUpdateInvoiceListStatusRequest request) {
-        if (request == null) { request = new WechatWorkInvoiceApiUpdateInvoiceListStatusRequest(); }
+    public async WechatResponse UpdateInvoiceListStatusAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/card/invoice/reimburse/updatestatusbatch", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkInvoiceApiUpdateInvoiceListStatusResponse result = Json.Deserialize<WechatWorkInvoiceApiUpdateInvoiceListStatusResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse UpdateInvoiceListStatusAsync(string openId, string reimburseStatus, List<WechatWorkInvoiceItem> itemList) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("openid", openId);
+        req.BodyString("reimburse_status", reimburseStatus);
+        req.BodyJson("invoice_list", Json.Serialize<List<WechatWorkInvoiceItem>>(itemList));
+        return await this.UpdateInvoiceListStatusAsync(req);
     }
 
     public async WechatResponse UpdateInvoiceListStatusRawAsync(string query, string jsonBody) {

@@ -7,4 +7,5 @@ public class WechatWxOpenWeixinExpressIntracityBalanceQueryJsonResult {
     public string appid;
     public long all_balance;
     public List<WechatWxOpenWeixinExpressIntracityBalanceDetail> balance_detail;
+    public string Raw;
 }

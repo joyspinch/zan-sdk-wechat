@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Work.External;
 public class WechatWorkGetMomentListResult {
     public List<WechatWorkGetMomentList> moment_list;
     public string next_cursor;
+    public string Raw;
 }

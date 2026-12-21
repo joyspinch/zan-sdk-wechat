@@ -8,4 +8,5 @@ public class WechatWxOpenWeixinExpressGetReturnIdJsonResult {
     public int order_status;
     public string delivery_id;
     public string delivery_name;
+    public string Raw;
 }

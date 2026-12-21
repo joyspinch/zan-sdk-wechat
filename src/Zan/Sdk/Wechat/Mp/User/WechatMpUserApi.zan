@@ -11,96 +11,141 @@ public class WechatMpUserApi {
         this.client = client;
     }
 
-    public async WechatMpUserApiInfoResponse InfoAsync(WechatMpUserApiInfoRequest request) {
-        if (request == null) { request = new WechatMpUserApiInfoRequest(); }
+    public async WechatMpUserInfoJson InfoAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/user/info", request.QueryText(), "");
-        WechatMpUserApiInfoResponse result = Json.Deserialize<WechatMpUserApiInfoResponse>(raw.Data);
+        WechatMpUserInfoJson result = Json.Deserialize<WechatMpUserInfoJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpUserInfoJson InfoAsync(string openId, JsonValue lang) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("openid", openId);
+        req.QueryValue("lang", lang);
+        return await this.InfoAsync(req);
     }
 
     public async WechatResponse InfoRawAsync(string query) {
         return await this.client.RequestAsync("GET", "/cgi-bin/user/info", query, "");
     }
 
-    public async WechatMpUserApiGetResponse GetAsync(WechatMpUserApiGetRequest request) {
-        if (request == null) { request = new WechatMpUserApiGetRequest(); }
+    public async WechatMpOpenIdResultJson GetAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/user/get", request.QueryText(), "");
-        WechatMpUserApiGetResponse result = Json.Deserialize<WechatMpUserApiGetResponse>(raw.Data);
+        WechatMpOpenIdResultJson result = Json.Deserialize<WechatMpOpenIdResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpOpenIdResultJson GetAsync(string nextOpenId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("nextOpenId", nextOpenId);
+        return await this.GetAsync(req);
     }
 
     public async WechatResponse GetRawAsync(string query) {
         return await this.client.RequestAsync("GET", "/cgi-bin/user/get", query, "");
     }
 
-    public async WechatMpUserApiUpdateRemarkResponse UpdateRemarkAsync(WechatMpUserApiUpdateRemarkRequest request) {
-        if (request == null) { request = new WechatMpUserApiUpdateRemarkRequest(); }
+    public async WechatResponse UpdateRemarkAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/user/info/updateremark", request.QueryText(), request.JsonBody());
-        WechatMpUserApiUpdateRemarkResponse result = Json.Deserialize<WechatMpUserApiUpdateRemarkResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse UpdateRemarkAsync(string openId, string remark) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("openid", openId);
+        req.BodyString("remark", remark);
+        return await this.UpdateRemarkAsync(req);
     }
 
     public async WechatResponse UpdateRemarkRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/user/info/updateremark", query, jsonBody);
     }
 
-    public async WechatMpUserApiBatchGetUserInfoResponse BatchGetUserInfoAsync(WechatMpUserApiBatchGetUserInfoRequest request) {
-        if (request == null) { request = new WechatMpUserApiBatchGetUserInfoRequest(); }
+    public async WechatMpBatchGetUserInfoJsonResult BatchGetUserInfoAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/user/info/batchget", request.QueryText(), request.JsonBody());
-        WechatMpUserApiBatchGetUserInfoResponse result = Json.Deserialize<WechatMpUserApiBatchGetUserInfoResponse>(raw.Data);
+        WechatMpBatchGetUserInfoJsonResult result = Json.Deserialize<WechatMpBatchGetUserInfoJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpBatchGetUserInfoJsonResult BatchGetUserInfoAsync(List<WechatMpBatchGetUserInfoData> userList) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyJson("user_list", Json.Serialize<List<WechatMpBatchGetUserInfoData>>(userList));
+        return await this.BatchGetUserInfoAsync(req);
     }
 
     public async WechatResponse BatchGetUserInfoRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/user/info/batchget", query, jsonBody);
     }
 
-    public async WechatMpUserApiChangeOpenIdResponse ChangeOpenIdAsync(WechatMpUserApiChangeOpenIdRequest request) {
-        if (request == null) { request = new WechatMpUserApiChangeOpenIdRequest(); }
+    public async WechatMpChangeOpenIdJsonResult ChangeOpenIdAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/changeopenid", request.QueryText(), request.JsonBody());
-        WechatMpUserApiChangeOpenIdResponse result = Json.Deserialize<WechatMpUserApiChangeOpenIdResponse>(raw.Data);
+        WechatMpChangeOpenIdJsonResult result = Json.Deserialize<WechatMpChangeOpenIdJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpChangeOpenIdJsonResult ChangeOpenIdAsync(string fromAppId, List<string> openIdList) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("from_appid", fromAppId);
+        req.BodyStrings("openid_list", openIdList);
+        return await this.ChangeOpenIdAsync(req);
     }
 
     public async WechatResponse ChangeOpenIdRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/changeopenid", query, jsonBody);
     }
 
-    public async WechatMpUserApiGetBlackListResponse GetBlackListAsync(WechatMpUserApiGetBlackListRequest request) {
-        if (request == null) { request = new WechatMpUserApiGetBlackListRequest(); }
+    public async WechatMpOpenIdResultJson GetBlackListAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/tags/members/getblacklist", request.QueryText(), request.JsonBody());
-        WechatMpUserApiGetBlackListResponse result = Json.Deserialize<WechatMpUserApiGetBlackListResponse>(raw.Data);
+        WechatMpOpenIdResultJson result = Json.Deserialize<WechatMpOpenIdResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpOpenIdResultJson GetBlackListAsync(string beginOpenId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("begin_openid", beginOpenId);
+        return await this.GetBlackListAsync(req);
     }
 
     public async WechatResponse GetBlackListRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/tags/members/getblacklist", query, jsonBody);
     }
 
-    public async WechatMpUserApiBatchUnBlackListResponse BatchUnBlackListAsync(WechatMpUserApiBatchUnBlackListRequest request) {
-        if (request == null) { request = new WechatMpUserApiBatchUnBlackListRequest(); }
+    public async WechatResponse BatchUnBlackListAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/tags/members/batchunblacklist", request.QueryText(), request.JsonBody());
-        WechatMpUserApiBatchUnBlackListResponse result = Json.Deserialize<WechatMpUserApiBatchUnBlackListResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse BatchUnBlackListAsync(List<string> openidList) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyStrings("openid_list", openidList);
+        return await this.BatchUnBlackListAsync(req);
     }
 
     public async WechatResponse BatchUnBlackListRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/tags/members/batchunblacklist", query, jsonBody);
     }
 
-    public async WechatMpUserApiBatchBlackListResponse BatchBlackListAsync(WechatMpUserApiBatchBlackListRequest request) {
-        if (request == null) { request = new WechatMpUserApiBatchBlackListRequest(); }
+    public async WechatResponse BatchBlackListAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/tags/members/batchblacklist", request.QueryText(), request.JsonBody());
-        WechatMpUserApiBatchBlackListResponse result = Json.Deserialize<WechatMpUserApiBatchBlackListResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse BatchBlackListAsync(List<string> openidList) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyStrings("openid_list", openidList);
+        return await this.BatchBlackListAsync(req);
     }
 
     public async WechatResponse BatchBlackListRawAsync(string query, string jsonBody) {

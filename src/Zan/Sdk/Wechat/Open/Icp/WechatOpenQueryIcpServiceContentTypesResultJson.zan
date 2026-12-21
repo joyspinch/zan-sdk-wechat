@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Open.Icp;
 
 public class WechatOpenQueryIcpServiceContentTypesResultJson {
     public List<WechatOpenQueryIcpServiceCoententTypesItemModel> items;
+    public string Raw;
 }

@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Work.Media;
 
 public class WechatWorkUploadForeverResultJson {
     public string media_id;
+    public string Raw;
 }

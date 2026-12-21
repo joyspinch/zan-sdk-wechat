@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.Template;
 
 public class WechatWxOpenListJsonResult {
     public List<WechatWxOpenListJsonResultList> list;
+    public string Raw;
 }

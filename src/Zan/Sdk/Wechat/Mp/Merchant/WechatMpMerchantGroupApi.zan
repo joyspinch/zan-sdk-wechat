@@ -11,57 +11,77 @@ public class WechatMpMerchantGroupApi {
         this.client = client;
     }
 
-    public async WechatMpMerchantGroupApiAddGroupResponse AddGroupAsync(WechatMpMerchantGroupApiAddGroupRequest request) {
-        if (request == null) { request = new WechatMpMerchantGroupApiAddGroupRequest(); }
+    public async WechatMpAddGroupResult AddGroupAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/group/add", request.QueryText(), request.JsonBody());
-        WechatMpMerchantGroupApiAddGroupResponse result = Json.Deserialize<WechatMpMerchantGroupApiAddGroupResponse>(raw.Data);
+        WechatMpAddGroupResult result = Json.Deserialize<WechatMpAddGroupResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpAddGroupResult AddGroupAsync(WechatMpGroupDetail groupDetail) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyJson("group_detail", Json.Serialize<WechatMpGroupDetail>(groupDetail));
+        return await this.AddGroupAsync(req);
     }
 
     public async WechatResponse AddGroupRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/merchant/group/add", query, jsonBody);
     }
 
-    public async WechatMpMerchantGroupApiDeleteGroupResponse DeleteGroupAsync(WechatMpMerchantGroupApiDeleteGroupRequest request) {
-        if (request == null) { request = new WechatMpMerchantGroupApiDeleteGroupRequest(); }
+    public async WechatResponse DeleteGroupAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/group/del", request.QueryText(), request.JsonBody());
-        WechatMpMerchantGroupApiDeleteGroupResponse result = Json.Deserialize<WechatMpMerchantGroupApiDeleteGroupResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse DeleteGroupAsync(int groupId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyInt("group_id", groupId);
+        return await this.DeleteGroupAsync(req);
     }
 
     public async WechatResponse DeleteGroupRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/merchant/group/del", query, jsonBody);
     }
 
-    public async WechatMpMerchantGroupApiPropertyModGroupResponse PropertyModGroupAsync(WechatMpMerchantGroupApiPropertyModGroupRequest request) {
-        if (request == null) { request = new WechatMpMerchantGroupApiPropertyModGroupRequest(); }
+    public async WechatResponse PropertyModGroupAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/group/propertymod", request.QueryText(), request.JsonBody());
-        WechatMpMerchantGroupApiPropertyModGroupResponse result = Json.Deserialize<WechatMpMerchantGroupApiPropertyModGroupResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse PropertyModGroupAsync(int groupId, string groupName) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyInt("group_id", groupId);
+        req.BodyString("group_name", groupName);
+        return await this.PropertyModGroupAsync(req);
     }
 
     public async WechatResponse PropertyModGroupRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/merchant/group/propertymod", query, jsonBody);
     }
 
-    public async WechatMpMerchantGroupApiProductModGroupResponse ProductModGroupAsync(WechatMpMerchantGroupApiProductModGroupRequest request) {
-        if (request == null) { request = new WechatMpMerchantGroupApiProductModGroupRequest(); }
+    public async WechatResponse ProductModGroupAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/group/productmod", request.QueryText(), request.JsonBody());
-        WechatMpMerchantGroupApiProductModGroupResponse result = Json.Deserialize<WechatMpMerchantGroupApiProductModGroupResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse ProductModGroupAsync(int groupId, List<WechatMpProduct> product) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyInt("group_id", groupId);
+        req.BodyJson("product", Json.Serialize<List<WechatMpProduct>>(product));
+        return await this.ProductModGroupAsync(req);
     }
 
     public async WechatResponse ProductModGroupRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/merchant/group/productmod", query, jsonBody);
     }
 
-    public async WechatMpMerchantGroupApiGetAllGroupResponse GetAllGroupAsync() {
+    public async WechatMpGetAllGroup GetAllGroupAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/merchant/group/getall", "", "");
-        WechatMpMerchantGroupApiGetAllGroupResponse result = Json.Deserialize<WechatMpMerchantGroupApiGetAllGroupResponse>(raw.Data);
+        WechatMpGetAllGroup result = Json.Deserialize<WechatMpGetAllGroup>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -70,12 +90,18 @@ public class WechatMpMerchantGroupApi {
         return await this.client.RequestAsync("GET", "/merchant/group/getall", query, "");
     }
 
-    public async WechatMpMerchantGroupApiGetByIdGroupResponse GetByIdGroupAsync(WechatMpMerchantGroupApiGetByIdGroupRequest request) {
-        if (request == null) { request = new WechatMpMerchantGroupApiGetByIdGroupRequest(); }
+    public async WechatMpGetByIdGroup GetByIdGroupAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/group/getbyid", request.QueryText(), request.JsonBody());
-        WechatMpMerchantGroupApiGetByIdGroupResponse result = Json.Deserialize<WechatMpMerchantGroupApiGetByIdGroupResponse>(raw.Data);
+        WechatMpGetByIdGroup result = Json.Deserialize<WechatMpGetByIdGroup>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpGetByIdGroup GetByIdGroupAsync(int groupId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyInt("group_id", groupId);
+        return await this.GetByIdGroupAsync(req);
     }
 
     public async WechatResponse GetByIdGroupRawAsync(string query, string jsonBody) {

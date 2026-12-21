@@ -11,4 +11,5 @@ public class WechatMpGetInvoiceInfoResultJson {
     public string payee;
     public string detail;
     public WechatMpUserInfo user_info;
+    public string Raw;
 }

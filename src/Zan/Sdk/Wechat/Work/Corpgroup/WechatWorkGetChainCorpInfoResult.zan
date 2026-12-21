@@ -9,4 +9,5 @@ public class WechatWorkGetChainCorpInfoResult {
     public string custom_id;
     public int qualification_status;
     public bool is_joined;
+    public string Raw;
 }

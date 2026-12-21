@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Mp.NonTaxPay;
 
 public class WechatMpNonTaxDownloadBillJsonResult {
     public string content;
+    public string Raw;
 }

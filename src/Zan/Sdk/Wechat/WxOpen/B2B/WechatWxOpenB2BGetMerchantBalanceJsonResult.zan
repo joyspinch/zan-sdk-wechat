@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.B2B;
 
 public class WechatWxOpenB2BGetMerchantBalanceJsonResult {
     public List<WechatWxOpenB2BMerchantBalance> balance_list;
+    public string Raw;
 }

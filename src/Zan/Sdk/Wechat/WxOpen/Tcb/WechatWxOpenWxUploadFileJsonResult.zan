@@ -9,4 +9,5 @@ public class WechatWxOpenWxUploadFileJsonResult {
     public string authorization;
     public string file_id;
     public string cos_file_id;
+    public string Raw;
 }

@@ -8,4 +8,5 @@ public class WechatPayAssignSmartGuideReturnJson {
     public string out_trade_no;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

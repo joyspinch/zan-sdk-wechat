@@ -7,4 +7,5 @@ public class WechatPayTerminatePartnershipsReturnJson {
     public string terminate_time;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

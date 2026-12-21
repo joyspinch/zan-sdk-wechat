@@ -7,4 +7,5 @@ public class WechatPayBrandStoreUnbindRecipientResultJson {
     public string failed_reason;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

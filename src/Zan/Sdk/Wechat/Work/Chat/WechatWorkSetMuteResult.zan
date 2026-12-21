@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Work.Chat;
 
 public class WechatWorkSetMuteResult {
     public List<string> invaliduser;
+    public string Raw;
 }

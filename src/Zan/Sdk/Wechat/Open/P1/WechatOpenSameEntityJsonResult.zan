@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Open.P1;
 
 public class WechatOpenSameEntityJsonResult {
     public bool same_entity;
+    public string Raw;
 }

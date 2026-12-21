@@ -1,8 +1,9 @@
 using System;
-using Zan.Json;
 using System.Text;
+using Zan.Json;
 using Zan.Sdk.Wechat;
 using Zan.Sdk.Wechat.TenPay;
+using Zan.Security.Cryptography;
 
 namespace Zan.Sdk.Wechat.TenPay.Legacy;
 
@@ -12,11 +13,21 @@ public class WechatPayLegacyTenPayRightsApi {
     public WechatPayLegacyTenPayRightsApi(WechatPayLegacyMpClient client) { this.client = client; }
 
     // GET /payfeedback/更新?access_token={0}&openid={1}&feedbackid={2}; C# 参数：string accessToken, string openId, string feedBackId
-    public async WechatPayLegacyTenPayRightsApiUpDateFeedBackResponse UpDateFeedBackAsync(WechatPayLegacyTenPayRightsApiUpDateFeedBackRequest request) {
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", request.Path(), request.QueryText(), "");
-        WechatPayLegacyTenPayRightsApiUpDateFeedBackResponse result = Json.Deserialize<WechatPayLegacyTenPayRightsApiUpDateFeedBackResponse>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+    public async WechatResponse UpDateFeedBackAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/payfeedback/update";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        return WechatResponse.Parse(raw.Body);
+    }
+
+    public async WechatResponse UpDateFeedBackAsync(string openId, string feedBackId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("openid", openId);
+        req.QueryString("feedbackid", feedBackId);
+        return await this.UpDateFeedBackAsync(req);
     }
 
     public async WechatRawResponse UpDateFeedBackRawAsync(string path, string query) {

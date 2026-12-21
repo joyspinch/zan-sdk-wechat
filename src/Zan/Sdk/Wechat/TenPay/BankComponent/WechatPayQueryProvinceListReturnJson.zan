@@ -7,4 +7,5 @@ public class WechatPayQueryProvinceListReturnJson {
     public List<WechatPayProvinceInfo> data;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

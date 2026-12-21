@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Work.Schedule;
 
 public class WechatWorkGetScheduleJsonResult {
     public List<WechatWorkScheduleItem> schedule_list;
+    public string Raw;
 }

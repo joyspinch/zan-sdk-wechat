@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Open.Domain;
 public class WechatOpenGetPrefetchDNSDomainResultJson {
     public List<WechatOpenGetPrefetchDNSDomainData> prefetch_dns_domain;
     public int size_limit;
+    public string Raw;
 }

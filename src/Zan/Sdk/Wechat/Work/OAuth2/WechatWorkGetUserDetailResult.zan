@@ -15,4 +15,5 @@ public class WechatWorkGetUserDetailResult {
     public string qr_code;
     public string biz_mail;
     public string address;
+    public string Raw;
 }

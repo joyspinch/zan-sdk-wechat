@@ -15,4 +15,5 @@ public class WechatPayApply4SubSettlementModificationResultJson {
     public string verify_finish_time;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

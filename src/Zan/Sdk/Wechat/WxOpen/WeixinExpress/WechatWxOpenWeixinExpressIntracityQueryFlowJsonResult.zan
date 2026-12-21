@@ -8,4 +8,5 @@ public class WechatWxOpenWeixinExpressIntracityQueryFlowJsonResult {
     public long total_pay_amt;
     public long total_refund_amt;
     public long total_deduct_amt;
+    public string Raw;
 }

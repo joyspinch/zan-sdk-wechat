@@ -10,4 +10,5 @@ public class WechatWxOpenQueryPunishmentReasonsJsonResult {
     public List<string> limited_functions;
     public string other_limited_functions;
     public List<WechatWxOpenXPayRecoverySpecification> recovery_specifications;
+    public string Raw;
 }

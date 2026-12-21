@@ -12,24 +12,36 @@ public class WechatWorkMailListCurrentApi {
         this.client = client;
     }
 
-    public async WechatWorkMailListCurrentApiGetJoinQrcodeResponse GetJoinQrcodeAsync(WechatWorkMailListCurrentApiGetJoinQrcodeRequest request) {
-        if (request == null) { request = new WechatWorkMailListCurrentApiGetJoinQrcodeRequest(); }
+    public async WechatWorkGetJoinQrcodeResult GetJoinQrcodeAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/corp/get_join_qrcode", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWorkMailListCurrentApiGetJoinQrcodeResponse result = Json.Deserialize<WechatWorkMailListCurrentApiGetJoinQrcodeResponse>(raw.Data);
+        WechatWorkGetJoinQrcodeResult result = Json.Deserialize<WechatWorkGetJoinQrcodeResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWorkGetJoinQrcodeResult GetJoinQrcodeAsync(int sizeType) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryInt("sizeType", sizeType);
+        return await this.GetJoinQrcodeAsync(req);
     }
 
     public async WechatResponse GetJoinQrcodeRawAsync(string query) {
         return await this.client.RequestAsync("GET", "/cgi-bin/corp/get_join_qrcode", query, "", WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkMailListCurrentApiGetDepartmentResponse GetDepartmentAsync(WechatWorkMailListCurrentApiGetDepartmentRequest request) {
-        if (request == null) { request = new WechatWorkMailListCurrentApiGetDepartmentRequest(); }
+    public async WechatWorkGetDepartmentResult GetDepartmentAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/department/get", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWorkMailListCurrentApiGetDepartmentResponse result = Json.Deserialize<WechatWorkMailListCurrentApiGetDepartmentResponse>(raw.Data);
+        WechatWorkGetDepartmentResult result = Json.Deserialize<WechatWorkGetDepartmentResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWorkGetDepartmentResult GetDepartmentAsync(long id) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryLong("id", id);
+        return await this.GetDepartmentAsync(req);
     }
 
     public async WechatResponse GetDepartmentRawAsync(string query) {

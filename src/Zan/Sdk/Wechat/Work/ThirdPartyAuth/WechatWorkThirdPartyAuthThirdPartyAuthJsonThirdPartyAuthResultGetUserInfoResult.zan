@@ -11,4 +11,5 @@ public class WechatWorkThirdPartyAuthThirdPartyAuthJsonThirdPartyAuthResultGetUs
     public string user_ticket;
     public int expires_in;
     public string open_userid;
+    public string Raw;
 }

@@ -11,60 +11,91 @@ public class WechatMpFreePublishApi {
         this.client = client;
     }
 
-    public async WechatMpFreePublishApiSubmitResponse SubmitAsync(WechatMpFreePublishApiSubmitRequest request) {
-        if (request == null) { request = new WechatMpFreePublishApiSubmitRequest(); }
+    public async WechatMpSubmitFreePublishResultJson SubmitAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/freepublish/submit", request.QueryText(), request.JsonBody());
-        WechatMpFreePublishApiSubmitResponse result = Json.Deserialize<WechatMpFreePublishApiSubmitResponse>(raw.Data);
+        WechatMpSubmitFreePublishResultJson result = Json.Deserialize<WechatMpSubmitFreePublishResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpSubmitFreePublishResultJson SubmitAsync(string mediaId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("media_id", mediaId);
+        return await this.SubmitAsync(req);
     }
 
     public async WechatResponse SubmitRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/freepublish/submit", query, jsonBody);
     }
 
-    public async WechatMpFreePublishApiGetResponse GetAsync(WechatMpFreePublishApiGetRequest request) {
-        if (request == null) { request = new WechatMpFreePublishApiGetRequest(); }
+    public async WechatMpGetFreePublishResultJson GetAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/freepublish/get", request.QueryText(), request.JsonBody());
-        WechatMpFreePublishApiGetResponse result = Json.Deserialize<WechatMpFreePublishApiGetResponse>(raw.Data);
+        WechatMpGetFreePublishResultJson result = Json.Deserialize<WechatMpGetFreePublishResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpGetFreePublishResultJson GetAsync(string publishId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("publish_id", publishId);
+        return await this.GetAsync(req);
     }
 
     public async WechatResponse GetRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/freepublish/get", query, jsonBody);
     }
 
-    public async WechatMpFreePublishApiDeleteResponse DeleteAsync(WechatMpFreePublishApiDeleteRequest request) {
-        if (request == null) { request = new WechatMpFreePublishApiDeleteRequest(); }
+    public async WechatResponse DeleteAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/freepublish/delete", request.QueryText(), request.JsonBody());
-        WechatMpFreePublishApiDeleteResponse result = Json.Deserialize<WechatMpFreePublishApiDeleteResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse DeleteAsync(string articleId, int index) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("article_id", articleId);
+        req.BodyInt("index", index);
+        return await this.DeleteAsync(req);
     }
 
     public async WechatResponse DeleteRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/freepublish/delete", query, jsonBody);
     }
 
-    public async WechatMpFreePublishApiGetArticleResponse GetArticleAsync(WechatMpFreePublishApiGetArticleRequest request) {
-        if (request == null) { request = new WechatMpFreePublishApiGetArticleRequest(); }
+    public async WechatMpFreePublishGetArticleResultJson GetArticleAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/freepublish/getarticle", request.QueryText(), request.JsonBody());
-        WechatMpFreePublishApiGetArticleResponse result = Json.Deserialize<WechatMpFreePublishApiGetArticleResponse>(raw.Data);
+        WechatMpFreePublishGetArticleResultJson result = Json.Deserialize<WechatMpFreePublishGetArticleResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpFreePublishGetArticleResultJson GetArticleAsync(string articleId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("article_id", articleId);
+        return await this.GetArticleAsync(req);
     }
 
     public async WechatResponse GetArticleRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/freepublish/getarticle", query, jsonBody);
     }
 
-    public async WechatMpFreePublishApiGetFreePublishListResponse GetFreePublishListAsync(WechatMpFreePublishApiGetFreePublishListRequest request) {
-        if (request == null) { request = new WechatMpFreePublishApiGetFreePublishListRequest(); }
+    public async WechatMpFreePublishBatchGetResultJson GetFreePublishListAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/freepublish/batchget", request.QueryText(), request.JsonBody());
-        WechatMpFreePublishApiGetFreePublishListResponse result = Json.Deserialize<WechatMpFreePublishApiGetFreePublishListResponse>(raw.Data);
+        WechatMpFreePublishBatchGetResultJson result = Json.Deserialize<WechatMpFreePublishBatchGetResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpFreePublishBatchGetResultJson GetFreePublishListAsync(int offset, int count, int noContent) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyInt("offset", offset);
+        req.BodyInt("count", count);
+        req.BodyInt("no_content", noContent);
+        return await this.GetFreePublishListAsync(req);
     }
 
     public async WechatResponse GetFreePublishListRawAsync(string query, string jsonBody) {

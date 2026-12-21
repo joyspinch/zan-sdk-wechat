@@ -12,9 +12,9 @@ public class WechatOpenSearchStatusApi {
         this.client = client;
     }
 
-    public async WechatOpenSearchStatusApiGetWxaSearchStatusResponse GetWxaSearchStatusAsync() {
+    public async WechatOpenGetWxaSearchStatusJsonResult GetWxaSearchStatusAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/getwxasearchstatus", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenSearchStatusApiGetWxaSearchStatusResponse result = Json.Deserialize<WechatOpenSearchStatusApiGetWxaSearchStatusResponse>(raw.Data);
+        WechatOpenGetWxaSearchStatusJsonResult result = Json.Deserialize<WechatOpenGetWxaSearchStatusJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -23,12 +23,16 @@ public class WechatOpenSearchStatusApi {
         return await this.client.RequestAsync("GET", "/wxa/getwxasearchstatus", query, "", WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenSearchStatusApiChangeWxaSearchStatusResponse ChangeWxaSearchStatusAsync(WechatOpenSearchStatusApiChangeWxaSearchStatusRequest request) {
-        if (request == null) { request = new WechatOpenSearchStatusApiChangeWxaSearchStatusRequest(); }
+    public async WechatResponse ChangeWxaSearchStatusAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/changewxasearchstatus", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenSearchStatusApiChangeWxaSearchStatusResponse result = Json.Deserialize<WechatOpenSearchStatusApiChangeWxaSearchStatusResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse ChangeWxaSearchStatusAsync(int status) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyInt("status", status);
+        return await this.ChangeWxaSearchStatusAsync(req);
     }
 
     public async WechatResponse ChangeWxaSearchStatusRawAsync(string query, string jsonBody) {

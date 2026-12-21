@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Open.Open;
 
 public class WechatOpenMpAPIsOpenJsonCreateJsonResult {
     public string open_appid;
+    public string Raw;
 }

@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.WxOpen.WeixinExpress;
 
 public class WechatWxOpenWeixinExpressInsuranceOpenStatusJsonResult {
     public int is_open;
+    public string Raw;
 }

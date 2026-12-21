@@ -13,4 +13,5 @@ public class WechatWxOpenWeixinExpressIntracityAddOrderJsonResult {
     public long fee;
     public string fetch_code;
     public string order_seq;
+    public string Raw;
 }

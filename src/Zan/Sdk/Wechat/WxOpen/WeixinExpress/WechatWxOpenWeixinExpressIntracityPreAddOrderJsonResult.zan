@@ -6,4 +6,5 @@ public class WechatWxOpenWeixinExpressIntracityPreAddOrderJsonResult {
     public string service_trans_id;
     public double distance;
     public long fee;
+    public string Raw;
 }

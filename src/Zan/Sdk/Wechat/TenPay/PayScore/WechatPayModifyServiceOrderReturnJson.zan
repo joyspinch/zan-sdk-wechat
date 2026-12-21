@@ -24,4 +24,5 @@ public class WechatPayModifyServiceOrderReturnJson {
     public WechatPayPayScoreReturnJsonModifyServiceOrderReturnJsonCollection collection;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

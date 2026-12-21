@@ -7,4 +7,5 @@ public class WechatWxOpenGetAllImmeDeliveryJsonResult {
     public List<WechatWxOpenGetAllImmeDeliveryJsonResultList> list;
     public int resultcode;
     public string resultmsg;
+    public string Raw;
 }

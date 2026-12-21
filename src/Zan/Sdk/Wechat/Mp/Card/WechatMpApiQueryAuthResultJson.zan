@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpApiQueryAuthResultJson {
     public WechatMpAuthorizationInfo authorization_info;
+    public string Raw;
 }

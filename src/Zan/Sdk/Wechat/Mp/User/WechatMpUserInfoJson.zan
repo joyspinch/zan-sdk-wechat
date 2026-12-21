@@ -20,4 +20,5 @@ public class WechatMpUserInfoJson {
     public string subscribe_scene;
     public long qr_scene;
     public string qr_scene_str;
+    public string Raw;
 }

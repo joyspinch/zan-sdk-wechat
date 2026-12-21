@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.Soter;
 
 public class WechatWxOpenSoterVerifySignatureJsonResult {
     public bool is_ok;
+    public string Raw;
 }

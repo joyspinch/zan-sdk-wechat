@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.LiveBroadcast;
 
 public class WechatWxOpenLiveBroadcastRoleJsonResult {
     public string codeurl;
+    public string Raw;
 }

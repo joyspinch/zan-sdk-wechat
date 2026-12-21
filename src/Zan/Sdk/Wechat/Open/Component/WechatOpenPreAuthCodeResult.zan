@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Open.Component;
 public class WechatOpenPreAuthCodeResult {
     public string pre_auth_code;
     public int expires_in;
+    public string Raw;
 }

@@ -12,60 +12,99 @@ public class WechatWorkAsynchronousApi {
         this.client = client;
     }
 
-    public async WechatWorkAsynchronousApiBatchSyncUserResponse BatchSyncUserAsync(WechatWorkAsynchronousApiBatchSyncUserRequest request) {
-        if (request == null) { request = new WechatWorkAsynchronousApiBatchSyncUserRequest(); }
+    public async WechatWorkAsynchronousJobId BatchSyncUserAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/batch/syncuser", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkAsynchronousApiBatchSyncUserResponse result = Json.Deserialize<WechatWorkAsynchronousApiBatchSyncUserResponse>(raw.Data);
+        WechatWorkAsynchronousJobId result = Json.Deserialize<WechatWorkAsynchronousJobId>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWorkAsynchronousJobId BatchSyncUserAsync(string url, string token, string encodingaeskey, string mediaId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("url", url);
+        req.BodyString("token", token);
+        req.BodyString("encodingaeskey", encodingaeskey);
+        req.BodyString("mediaId", mediaId);
+        return await this.BatchSyncUserAsync(req);
     }
 
     public async WechatResponse BatchSyncUserRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/batch/syncuser", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkAsynchronousApiBatchReplaceUserResponse BatchReplaceUserAsync(WechatWorkAsynchronousApiBatchReplaceUserRequest request) {
-        if (request == null) { request = new WechatWorkAsynchronousApiBatchReplaceUserRequest(); }
+    public async WechatWorkAsynchronousJobId BatchReplaceUserAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/batch/replaceuser", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkAsynchronousApiBatchReplaceUserResponse result = Json.Deserialize<WechatWorkAsynchronousApiBatchReplaceUserResponse>(raw.Data);
+        WechatWorkAsynchronousJobId result = Json.Deserialize<WechatWorkAsynchronousJobId>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWorkAsynchronousJobId BatchReplaceUserAsync(string url, string token, string encodingaeskey, string mediaId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("url", url);
+        req.BodyString("token", token);
+        req.BodyString("encodingaeskey", encodingaeskey);
+        req.BodyString("mediaId", mediaId);
+        return await this.BatchReplaceUserAsync(req);
     }
 
     public async WechatResponse BatchReplaceUserRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/batch/replaceuser", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkAsynchronousApiBatchReplacePartyResponse BatchReplacePartyAsync(WechatWorkAsynchronousApiBatchReplacePartyRequest request) {
-        if (request == null) { request = new WechatWorkAsynchronousApiBatchReplacePartyRequest(); }
+    public async WechatWorkAsynchronousJobId BatchReplacePartyAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/batch/replaceparty", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkAsynchronousApiBatchReplacePartyResponse result = Json.Deserialize<WechatWorkAsynchronousApiBatchReplacePartyResponse>(raw.Data);
+        WechatWorkAsynchronousJobId result = Json.Deserialize<WechatWorkAsynchronousJobId>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWorkAsynchronousJobId BatchReplacePartyAsync(string url, string token, string encodingaeskey, string mediaId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("url", url);
+        req.BodyString("token", token);
+        req.BodyString("encodingaeskey", encodingaeskey);
+        req.BodyString("mediaId", mediaId);
+        return await this.BatchReplacePartyAsync(req);
     }
 
     public async WechatResponse BatchReplacePartyRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/batch/replaceparty", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkAsynchronousApiGetReplaceUserResultResponse GetReplaceUserResultAsync(WechatWorkAsynchronousApiGetReplaceUserResultRequest request) {
-        if (request == null) { request = new WechatWorkAsynchronousApiGetReplaceUserResultRequest(); }
+    public async WechatWorkAsynchronousReplaceUserResult GetReplaceUserResultAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/batch/getresult", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWorkAsynchronousApiGetReplaceUserResultResponse result = Json.Deserialize<WechatWorkAsynchronousApiGetReplaceUserResultResponse>(raw.Data);
+        WechatWorkAsynchronousReplaceUserResult result = Json.Deserialize<WechatWorkAsynchronousReplaceUserResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWorkAsynchronousReplaceUserResult GetReplaceUserResultAsync(string jobId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("jobid", jobId);
+        return await this.GetReplaceUserResultAsync(req);
     }
 
     public async WechatResponse GetReplaceUserResultRawAsync(string query) {
         return await this.client.RequestAsync("GET", "/cgi-bin/batch/getresult", query, "", WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkAsynchronousApiGetReplacePartyResultResponse GetReplacePartyResultAsync(WechatWorkAsynchronousApiGetReplacePartyResultRequest request) {
-        if (request == null) { request = new WechatWorkAsynchronousApiGetReplacePartyResultRequest(); }
+    public async WechatWorkAsynchronousReplacePartyResult GetReplacePartyResultAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/batch/getresult", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWorkAsynchronousApiGetReplacePartyResultResponse result = Json.Deserialize<WechatWorkAsynchronousApiGetReplacePartyResultResponse>(raw.Data);
+        WechatWorkAsynchronousReplacePartyResult result = Json.Deserialize<WechatWorkAsynchronousReplacePartyResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWorkAsynchronousReplacePartyResult GetReplacePartyResultAsync(string jobId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("jobid", jobId);
+        return await this.GetReplacePartyResultAsync(req);
     }
 
     public async WechatResponse GetReplacePartyResultRawAsync(string query) {

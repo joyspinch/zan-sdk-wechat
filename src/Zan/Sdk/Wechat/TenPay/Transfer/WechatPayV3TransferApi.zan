@@ -1,0 +1,31 @@
+using System;
+using System.Text;
+using Zan.Json;
+using Zan.Sdk.Wechat;
+using Zan.Sdk.Wechat.TenPay;
+
+namespace Zan.Sdk.Wechat.TenPay.Transfer;
+
+public class WechatPayV3TransferApi {
+    WechatPayV3Client client;
+
+    public WechatPayV3TransferApi(WechatPayV3Client client) { this.client = client; }
+
+    // POST /v3/transfer/batches; C# 参数：BatchesRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayBatchesReturnJson BatchesAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/transfer/batches";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayBatchesReturnJson result = Json.Deserialize<WechatPayBatchesReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse BatchesRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+}

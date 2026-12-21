@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.WxOpen.WxApp;
 public class WechatWxOpenCreateMapPoiJsonResult {
     public string error;
     public WechatWxOpenResultData data;
+    public string Raw;
 }

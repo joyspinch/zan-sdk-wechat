@@ -8,4 +8,5 @@ public class WechatPayProductCouponStockBundleResultJson {
     public List<WechatPayProductCouponStockResultJson> stock_list;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

@@ -8,4 +8,5 @@ public class WechatMpGetFreePublishResultJson {
     public string article_id;
     public WechatMpFreePublishArticleDetail article_detail;
     public List<int> fail_idx;
+    public string Raw;
 }

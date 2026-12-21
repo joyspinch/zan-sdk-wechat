@@ -8,4 +8,5 @@ public class WechatWxOpenB2BQueryWithdrawJsonResult {
     public long withdraw_amount;
     public string status;
     public string fail_reason;
+    public string Raw;
 }

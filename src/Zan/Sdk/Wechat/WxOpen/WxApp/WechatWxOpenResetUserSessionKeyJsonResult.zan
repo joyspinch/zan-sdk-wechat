@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.WxOpen.WxApp;
 public class WechatWxOpenResetUserSessionKeyJsonResult {
     public string openid;
     public string session_key;
+    public string Raw;
 }

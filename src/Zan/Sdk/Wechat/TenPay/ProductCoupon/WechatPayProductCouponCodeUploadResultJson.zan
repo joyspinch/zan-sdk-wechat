@@ -11,4 +11,5 @@ public class WechatPayProductCouponCodeUploadResultJson {
     public List<string> duplicate_code_list;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

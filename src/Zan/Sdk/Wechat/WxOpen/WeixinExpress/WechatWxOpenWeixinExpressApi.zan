@@ -12,21 +12,28 @@ public class WechatWxOpenWeixinExpressApi {
         this.client = client;
     }
 
-    public async WechatWxOpenWeixinExpressApiQueryTraceResponse QueryTraceAsync(WechatWxOpenWeixinExpressApiQueryTraceRequest request) {
-        if (request == null) { request = new WechatWxOpenWeixinExpressApiQueryTraceRequest(); }
+    public async WechatWxOpenWeixinExpressQueryTraceJsonResult QueryTraceAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/delivery/open_msg/query_trace", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWeixinExpressApiQueryTraceResponse result = Json.Deserialize<WechatWxOpenWeixinExpressApiQueryTraceResponse>(raw.Data);
+        WechatWxOpenWeixinExpressQueryTraceJsonResult result = Json.Deserialize<WechatWxOpenWeixinExpressQueryTraceJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenWeixinExpressQueryTraceJsonResult QueryTraceAsync(string waybillToken, string openid) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("waybill_token", waybillToken);
+        req.BodyString("openid", openid);
+        return await this.QueryTraceAsync(req);
     }
 
     public async WechatResponse QueryTraceRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/express/delivery/open_msg/query_trace", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenWeixinExpressApiGetDeliveryListResponse GetDeliveryListAsync() {
+    public async WechatWxOpenWeixinExpressDeliveryListJsonResult GetDeliveryListAsync() {
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/delivery/open_msg/get_delivery_list", "", "", WechatCredentialKind.AccessToken);
-        WechatWxOpenWeixinExpressApiGetDeliveryListResponse result = Json.Deserialize<WechatWxOpenWeixinExpressApiGetDeliveryListResponse>(raw.Data);
+        WechatWxOpenWeixinExpressDeliveryListJsonResult result = Json.Deserialize<WechatWxOpenWeixinExpressDeliveryListJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -35,10 +42,10 @@ public class WechatWxOpenWeixinExpressApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/express/delivery/open_msg/get_delivery_list", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenWeixinExpressApiTraceWaybillResponse TraceWaybillAsync(WechatWxOpenWeixinExpressApiTraceWaybillRequest request) {
-        if (request == null) { request = new WechatWxOpenWeixinExpressApiTraceWaybillRequest(); }
+    public async WechatWxOpenWeixinExpressTraceWaybillJsonResult TraceWaybillAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/delivery/open_msg/trace_waybill", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWeixinExpressApiTraceWaybillResponse result = Json.Deserialize<WechatWxOpenWeixinExpressApiTraceWaybillResponse>(raw.Data);
+        WechatWxOpenWeixinExpressTraceWaybillJsonResult result = Json.Deserialize<WechatWxOpenWeixinExpressTraceWaybillJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -47,46 +54,65 @@ public class WechatWxOpenWeixinExpressApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/express/delivery/open_msg/trace_waybill", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenWeixinExpressApiUpdateWaybillGoodsResponse UpdateWaybillGoodsAsync(WechatWxOpenWeixinExpressApiUpdateWaybillGoodsRequest request) {
-        if (request == null) { request = new WechatWxOpenWeixinExpressApiUpdateWaybillGoodsRequest(); }
+    public async WechatResponse UpdateWaybillGoodsAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/delivery/open_msg/update_waybill_goods", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWeixinExpressApiUpdateWaybillGoodsResponse result = Json.Deserialize<WechatWxOpenWeixinExpressApiUpdateWaybillGoodsResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse UpdateWaybillGoodsAsync(string waybillToken, string openid, WechatWxOpenWeixinExpressGoodsInfo goodsInfo) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("waybill_token", waybillToken);
+        req.BodyString("openid", openid);
+        req.BodyJson("goods_info", Json.Serialize<WechatWxOpenWeixinExpressGoodsInfo>(goodsInfo));
+        return await this.UpdateWaybillGoodsAsync(req);
     }
 
     public async WechatResponse UpdateWaybillGoodsRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/express/delivery/open_msg/update_waybill_goods", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenWeixinExpressApiUpdateFollowWaybillGoodsResponse UpdateFollowWaybillGoodsAsync(WechatWxOpenWeixinExpressApiUpdateFollowWaybillGoodsRequest request) {
-        if (request == null) { request = new WechatWxOpenWeixinExpressApiUpdateFollowWaybillGoodsRequest(); }
+    public async WechatResponse UpdateFollowWaybillGoodsAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/delivery/open_msg/update_follow_waybill_goods", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWeixinExpressApiUpdateFollowWaybillGoodsResponse result = Json.Deserialize<WechatWxOpenWeixinExpressApiUpdateFollowWaybillGoodsResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse UpdateFollowWaybillGoodsAsync(string waybillToken, string openid, WechatWxOpenWeixinExpressGoodsInfo goodsInfo) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("waybill_token", waybillToken);
+        req.BodyString("openid", openid);
+        req.BodyJson("goods_info", Json.Serialize<WechatWxOpenWeixinExpressGoodsInfo>(goodsInfo));
+        return await this.UpdateFollowWaybillGoodsAsync(req);
     }
 
     public async WechatResponse UpdateFollowWaybillGoodsRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/express/delivery/open_msg/update_follow_waybill_goods", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenWeixinExpressApiQueryFollowTraceResponse QueryFollowTraceAsync(WechatWxOpenWeixinExpressApiQueryFollowTraceRequest request) {
-        if (request == null) { request = new WechatWxOpenWeixinExpressApiQueryFollowTraceRequest(); }
+    public async WechatWxOpenWeixinExpressQueryTraceJsonResult QueryFollowTraceAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/delivery/open_msg/query_follow_trace", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWeixinExpressApiQueryFollowTraceResponse result = Json.Deserialize<WechatWxOpenWeixinExpressApiQueryFollowTraceResponse>(raw.Data);
+        WechatWxOpenWeixinExpressQueryTraceJsonResult result = Json.Deserialize<WechatWxOpenWeixinExpressQueryTraceJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenWeixinExpressQueryTraceJsonResult QueryFollowTraceAsync(string waybillToken, string openid) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("waybill_token", waybillToken);
+        req.BodyString("openid", openid);
+        return await this.QueryFollowTraceAsync(req);
     }
 
     public async WechatResponse QueryFollowTraceRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/express/delivery/open_msg/query_follow_trace", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenWeixinExpressApiFollowWaybillResponse FollowWaybillAsync(WechatWxOpenWeixinExpressApiFollowWaybillRequest request) {
-        if (request == null) { request = new WechatWxOpenWeixinExpressApiFollowWaybillRequest(); }
+    public async WechatWxOpenWeixinExpressTraceWaybillJsonResult FollowWaybillAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/delivery/open_msg/follow_waybill", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWeixinExpressApiFollowWaybillResponse result = Json.Deserialize<WechatWxOpenWeixinExpressApiFollowWaybillResponse>(raw.Data);
+        WechatWxOpenWeixinExpressTraceWaybillJsonResult result = Json.Deserialize<WechatWxOpenWeixinExpressTraceWaybillJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }

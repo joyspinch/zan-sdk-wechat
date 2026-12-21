@@ -11,4 +11,5 @@ public class WechatWxOpenUsageResultJson {
     public long endServiceTime;
     public int total;
     public List<WechatWxOpenUsageResultJsonDetailList> detailList;
+    public string Raw;
 }

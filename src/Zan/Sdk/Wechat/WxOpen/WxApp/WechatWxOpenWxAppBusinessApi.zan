@@ -12,72 +12,110 @@ public class WechatWxOpenWxAppBusinessApi {
         this.client = client;
     }
 
-    public async WechatWxOpenWxAppBusinessApiGetUserPhoneNumberResponse GetUserPhoneNumberAsync(WechatWxOpenWxAppBusinessApiGetUserPhoneNumberRequest request) {
-        if (request == null) { request = new WechatWxOpenWxAppBusinessApiGetUserPhoneNumberRequest(); }
+    public async WechatWxOpenGetUserPhoneNumberJsonResult GetUserPhoneNumberAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/business/getuserphonenumber", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWxAppBusinessApiGetUserPhoneNumberResponse result = Json.Deserialize<WechatWxOpenWxAppBusinessApiGetUserPhoneNumberResponse>(raw.Data);
+        WechatWxOpenGetUserPhoneNumberJsonResult result = Json.Deserialize<WechatWxOpenGetUserPhoneNumberJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenGetUserPhoneNumberJsonResult GetUserPhoneNumberAsync(string code) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("code", code);
+        return await this.GetUserPhoneNumberAsync(req);
     }
 
     public async WechatResponse GetUserPhoneNumberRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/business/getuserphonenumber", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenWxAppBusinessApiUnBindUserAuthinfoResponse UnBindUserAuthinfoAsync(WechatWxOpenWxAppBusinessApiUnBindUserAuthinfoRequest request) {
-        if (request == null) { request = new WechatWxOpenWxAppBusinessApiUnBindUserAuthinfoRequest(); }
+    public async WechatResponse UnBindUserAuthinfoAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/business/unbinduserb2cauthinfo", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWxAppBusinessApiUnBindUserAuthinfoResponse result = Json.Deserialize<WechatWxOpenWxAppBusinessApiUnBindUserAuthinfoResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse UnBindUserAuthinfoAsync(List<string> openidList) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyStrings("openid_list", openidList);
+        return await this.UnBindUserAuthinfoAsync(req);
     }
 
     public async WechatResponse UnBindUserAuthinfoRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/business/unbinduserb2cauthinfo", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenWxAppBusinessApiGetPluginOpenPidResponse GetPluginOpenPidAsync(WechatWxOpenWxAppBusinessApiGetPluginOpenPidRequest request) {
-        if (request == null) { request = new WechatWxOpenWxAppBusinessApiGetPluginOpenPidRequest(); }
+    public async WechatWxOpenGetPluginOpenPidJsonResult GetPluginOpenPidAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/getpluginopenpid", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWxAppBusinessApiGetPluginOpenPidResponse result = Json.Deserialize<WechatWxOpenWxAppBusinessApiGetPluginOpenPidResponse>(raw.Data);
+        WechatWxOpenGetPluginOpenPidJsonResult result = Json.Deserialize<WechatWxOpenGetPluginOpenPidJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenGetPluginOpenPidJsonResult GetPluginOpenPidAsync(string code) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("code", code);
+        return await this.GetPluginOpenPidAsync(req);
     }
 
     public async WechatResponse GetPluginOpenPidRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/getpluginopenpid", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenWxAppBusinessApiCheckEncryptedDataResponse CheckEncryptedDataAsync(WechatWxOpenWxAppBusinessApiCheckEncryptedDataRequest request) {
-        if (request == null) { request = new WechatWxOpenWxAppBusinessApiCheckEncryptedDataRequest(); }
+    public async WechatWxOpenCheckEncryptedDataJsonResult CheckEncryptedDataAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/business/checkencryptedmsg", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWxAppBusinessApiCheckEncryptedDataResponse result = Json.Deserialize<WechatWxOpenWxAppBusinessApiCheckEncryptedDataResponse>(raw.Data);
+        WechatWxOpenCheckEncryptedDataJsonResult result = Json.Deserialize<WechatWxOpenCheckEncryptedDataJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenCheckEncryptedDataJsonResult CheckEncryptedDataAsync(string encryptedMsgHash) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("encrypted_msg_hash", encryptedMsgHash);
+        return await this.CheckEncryptedDataAsync(req);
     }
 
     public async WechatResponse CheckEncryptedDataRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/business/checkencryptedmsg", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenWxAppBusinessApiGetUserEncryptKeyResponse GetUserEncryptKeyAsync(WechatWxOpenWxAppBusinessApiGetUserEncryptKeyRequest request) {
-        if (request == null) { request = new WechatWxOpenWxAppBusinessApiGetUserEncryptKeyRequest(); }
+    public async WechatWxOpenGetUserEncryptKeyJsonResult GetUserEncryptKeyAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/business/getuserencryptkey", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWxOpenWxAppBusinessApiGetUserEncryptKeyResponse result = Json.Deserialize<WechatWxOpenWxAppBusinessApiGetUserEncryptKeyResponse>(raw.Data);
+        WechatWxOpenGetUserEncryptKeyJsonResult result = Json.Deserialize<WechatWxOpenGetUserEncryptKeyJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenGetUserEncryptKeyJsonResult GetUserEncryptKeyAsync(string openId, string signature, string sigMethod) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("openid", openId);
+        req.QueryString("signature", signature);
+        req.QueryString("sig_method", sigMethod);
+        return await this.GetUserEncryptKeyAsync(req);
     }
 
     public async WechatResponse GetUserEncryptKeyRawAsync(string query) {
         return await this.client.RequestAsync("GET", "/wxa/business/getuserencryptkey", query, "", WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenWxAppBusinessApiResetUserSessionKeyResponse ResetUserSessionKeyAsync(WechatWxOpenWxAppBusinessApiResetUserSessionKeyRequest request) {
-        if (request == null) { request = new WechatWxOpenWxAppBusinessApiResetUserSessionKeyRequest(); }
+    public async WechatWxOpenResetUserSessionKeyJsonResult ResetUserSessionKeyAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/resetusersessionkey", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWxOpenWxAppBusinessApiResetUserSessionKeyResponse result = Json.Deserialize<WechatWxOpenWxAppBusinessApiResetUserSessionKeyResponse>(raw.Data);
+        WechatWxOpenResetUserSessionKeyJsonResult result = Json.Deserialize<WechatWxOpenResetUserSessionKeyJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenResetUserSessionKeyJsonResult ResetUserSessionKeyAsync(string openId, string signature, string sigMethod) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("openid", openId);
+        req.QueryString("signature", signature);
+        req.QueryString("sig_method", sigMethod);
+        return await this.ResetUserSessionKeyAsync(req);
     }
 
     public async WechatResponse ResetUserSessionKeyRawAsync(string query) {

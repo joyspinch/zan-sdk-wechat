@@ -12,36 +12,55 @@ public class WechatWorkMiniProgramMiniApi {
         this.client = client;
     }
 
-    public async WechatWorkMiniProgramMiniApiLoginCheckResponse LoginCheckAsync(WechatWorkMiniProgramMiniApiLoginCheckRequest request) {
-        if (request == null) { request = new WechatWorkMiniProgramMiniApiLoginCheckRequest(); }
+    public async WechatWorkLoginCheckResultJson LoginCheckAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/miniprogram/jscode2session", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWorkMiniProgramMiniApiLoginCheckResponse result = Json.Deserialize<WechatWorkMiniProgramMiniApiLoginCheckResponse>(raw.Data);
+        WechatWorkLoginCheckResultJson result = Json.Deserialize<WechatWorkLoginCheckResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWorkLoginCheckResultJson LoginCheckAsync(string code) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("code", code);
+        return await this.LoginCheckAsync(req);
     }
 
     public async WechatResponse LoginCheckRawAsync(string query) {
         return await this.client.RequestAsync("GET", "/cgi-bin/miniprogram/jscode2session", query, "", WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkMiniProgramMiniApiThirdLoginCheckResponse ThirdLoginCheckAsync(WechatWorkMiniProgramMiniApiThirdLoginCheckRequest request) {
-        if (request == null) { request = new WechatWorkMiniProgramMiniApiThirdLoginCheckRequest(); }
+    public async WechatWorkLoginCheckResultJson ThirdLoginCheckAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/service/miniprogram/jscode2session", request.QueryText(), "", WechatCredentialKind.SuiteAccessToken);
-        WechatWorkMiniProgramMiniApiThirdLoginCheckResponse result = Json.Deserialize<WechatWorkMiniProgramMiniApiThirdLoginCheckResponse>(raw.Data);
+        WechatWorkLoginCheckResultJson result = Json.Deserialize<WechatWorkLoginCheckResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWorkLoginCheckResultJson ThirdLoginCheckAsync(string code) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("code", code);
+        return await this.ThirdLoginCheckAsync(req);
     }
 
     public async WechatResponse ThirdLoginCheckRawAsync(string query) {
         return await this.client.RequestAsync("GET", "/cgi-bin/service/miniprogram/jscode2session", query, "", WechatCredentialKind.SuiteAccessToken);
     }
 
-    public async WechatWorkMiniProgramMiniApiTransferSessionResponse TransferSessionAsync(WechatWorkMiniProgramMiniApiTransferSessionRequest request) {
-        if (request == null) { request = new WechatWorkMiniProgramMiniApiTransferSessionRequest(); }
+    public async WechatWorkTransferSessionResultJson TransferSessionAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/miniprogram/transfer_session", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkMiniProgramMiniApiTransferSessionResponse result = Json.Deserialize<WechatWorkMiniProgramMiniApiTransferSessionResponse>(raw.Data);
+        WechatWorkTransferSessionResultJson result = Json.Deserialize<WechatWorkTransferSessionResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWorkTransferSessionResultJson TransferSessionAsync(string userid, string sessionKey) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("userid", userid);
+        req.BodyString("session_key", sessionKey);
+        return await this.TransferSessionAsync(req);
     }
 
     public async WechatResponse TransferSessionRawAsync(string query, string jsonBody) {

@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpCardGetUrlResultJson {
     public string url;
+    public string Raw;
 }

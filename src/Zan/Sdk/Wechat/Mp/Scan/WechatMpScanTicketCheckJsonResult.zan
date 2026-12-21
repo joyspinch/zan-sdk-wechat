@@ -9,4 +9,5 @@ public class WechatMpScanTicketCheckJsonResult {
     public string scene;
     public string is_check;
     public string is_contact;
+    public string Raw;
 }

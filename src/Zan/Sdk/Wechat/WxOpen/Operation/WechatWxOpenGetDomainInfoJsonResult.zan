@@ -10,4 +10,5 @@ public class WechatWxOpenGetDomainInfoJsonResult {
     public List<string> downloaddomain;
     public List<string> udpdomain;
     public List<string> bizdomain;
+    public string Raw;
 }

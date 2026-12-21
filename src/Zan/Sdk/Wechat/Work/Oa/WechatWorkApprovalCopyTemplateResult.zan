@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkApprovalCopyTemplateResult {
     public string template_id;
+    public string Raw;
 }

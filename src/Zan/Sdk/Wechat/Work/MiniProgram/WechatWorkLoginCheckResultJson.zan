@@ -8,4 +8,5 @@ public class WechatWorkLoginCheckResultJson {
     public string userid;
     public string session_key;
     public string open_userid;
+    public string Raw;
 }

@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.WxOpen.SecOrder;
 
 public class WechatWxOpenIsTradeManagedJsonResult {
     public bool is_trade_managed;
+    public string Raw;
 }

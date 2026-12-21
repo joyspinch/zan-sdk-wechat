@@ -12,10 +12,10 @@ public class WechatWorkWorkBenchApi {
         this.client = client;
     }
 
-    public async WechatWorkWorkBenchApiSetWorkBenchTemplateResponse SetWorkBenchTemplateAsync(WechatWorkWorkBenchApiSetWorkBenchTemplateRequest request) {
-        if (request == null) { request = new WechatWorkWorkBenchApiSetWorkBenchTemplateRequest(); }
+    public async WechatWorkSetWorkBenchTemplateJsonResult SetWorkBenchTemplateAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/agent/set_workbench_template", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkWorkBenchApiSetWorkBenchTemplateResponse result = Json.Deserialize<WechatWorkWorkBenchApiSetWorkBenchTemplateResponse>(raw.Data);
+        WechatWorkSetWorkBenchTemplateJsonResult result = Json.Deserialize<WechatWorkSetWorkBenchTemplateJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -24,24 +24,28 @@ public class WechatWorkWorkBenchApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/agent/set_workbench_template", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkWorkBenchApiGetWorkBenchTemplateResponse GetWorkBenchTemplateAsync(WechatWorkWorkBenchApiGetWorkBenchTemplateRequest request) {
-        if (request == null) { request = new WechatWorkWorkBenchApiGetWorkBenchTemplateRequest(); }
+    public async WechatWorkGetWorkBenchTemplateJsonResult GetWorkBenchTemplateAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/agent/get_workbench_template", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWorkWorkBenchApiGetWorkBenchTemplateResponse result = Json.Deserialize<WechatWorkWorkBenchApiGetWorkBenchTemplateResponse>(raw.Data);
+        WechatWorkGetWorkBenchTemplateJsonResult result = Json.Deserialize<WechatWorkGetWorkBenchTemplateJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWorkGetWorkBenchTemplateJsonResult GetWorkBenchTemplateAsync(int agentid) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryInt("agentid", agentid);
+        return await this.GetWorkBenchTemplateAsync(req);
     }
 
     public async WechatResponse GetWorkBenchTemplateRawAsync(string query) {
         return await this.client.RequestAsync("GET", "/cgi-bin/agent/get_workbench_template", query, "", WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkWorkBenchApiSetWorkBenchDataResponse SetWorkBenchDataAsync(WechatWorkWorkBenchApiSetWorkBenchDataRequest request) {
-        if (request == null) { request = new WechatWorkWorkBenchApiSetWorkBenchDataRequest(); }
+    public async WechatResponse SetWorkBenchDataAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/agent/set_workbench_data", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkWorkBenchApiSetWorkBenchDataResponse result = Json.Deserialize<WechatWorkWorkBenchApiSetWorkBenchDataResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
     }
 
     public async WechatResponse SetWorkBenchDataRawAsync(string query, string jsonBody) {

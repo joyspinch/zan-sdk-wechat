@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.Tcb;
 
 public class WechatWxOpenWxDatabaseMigrateJsonResult {
     public int job_id;
+    public string Raw;
 }

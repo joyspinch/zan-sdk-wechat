@@ -7,4 +7,5 @@ public class WechatWxOpenGetBindAccountJsonResult {
     public List<WechatWxOpenGetBindAccountJsonResultShopList> shop_list;
     public int resultcode;
     public string resultmsg;
+    public string Raw;
 }

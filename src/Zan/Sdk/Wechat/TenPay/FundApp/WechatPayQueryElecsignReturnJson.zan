@@ -12,4 +12,5 @@ public class WechatPayQueryElecsignReturnJson {
     public string fail_reason;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

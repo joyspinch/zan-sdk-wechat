@@ -14,4 +14,5 @@ public class WechatWxOpenB2BDownloadBillJsonResult {
     public string profit_sharing_bill_url;
     public string profit_refund_bill_url;
     public string bankpay_fund_bill_url;
+    public string Raw;
 }

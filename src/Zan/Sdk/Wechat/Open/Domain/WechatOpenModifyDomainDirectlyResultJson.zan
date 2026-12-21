@@ -10,4 +10,5 @@ public class WechatOpenModifyDomainDirectlyResultJson {
     public List<string> downloaddomain;
     public List<string> udpdomain;
     public List<string> tcpdomain;
+    public string Raw;
 }

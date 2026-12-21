@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.Work.Media;
 public class WechatWorkGetForeverMpNewsResult {
     public string type;
     public WechatWorkGetForeverMpNewsResultMpNews mpnews;
+    public string Raw;
 }

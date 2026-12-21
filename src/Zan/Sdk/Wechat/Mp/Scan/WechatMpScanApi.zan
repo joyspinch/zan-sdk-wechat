@@ -11,9 +11,9 @@ public class WechatMpScanApi {
         this.client = client;
     }
 
-    public async WechatMpScanApiMerchantInfoGetResponse MerchantInfoGetAsync() {
+    public async WechatMpMerchantInfoGetResultJson MerchantInfoGetAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/scan/merchantinfo/get", "", "");
-        WechatMpScanApiMerchantInfoGetResponse result = Json.Deserialize<WechatMpScanApiMerchantInfoGetResponse>(raw.Data);
+        WechatMpMerchantInfoGetResultJson result = Json.Deserialize<WechatMpMerchantInfoGetResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -22,10 +22,10 @@ public class WechatMpScanApi {
         return await this.client.RequestAsync("GET", "/scan/merchantinfo/get", query, "");
     }
 
-    public async WechatMpScanApiProductCreateResponse ProductCreateAsync(WechatMpScanApiProductCreateRequest request) {
-        if (request == null) { request = new WechatMpScanApiProductCreateRequest(); }
+    public async WechatMpProductCreateResultJson ProductCreateAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/scan/product/create", request.QueryText(), request.JsonBody());
-        WechatMpScanApiProductCreateResponse result = Json.Deserialize<WechatMpScanApiProductCreateResponse>(raw.Data);
+        WechatMpProductCreateResultJson result = Json.Deserialize<WechatMpProductCreateResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -34,84 +34,131 @@ public class WechatMpScanApi {
         return await this.client.RequestAsync("POST", "/scan/product/create", query, jsonBody);
     }
 
-    public async WechatMpScanApiModStatusResponse ModStatusAsync(WechatMpScanApiModStatusRequest request) {
-        if (request == null) { request = new WechatMpScanApiModStatusRequest(); }
+    public async WechatResponse ModStatusAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/scan/product/modstatus", request.QueryText(), request.JsonBody());
-        WechatMpScanApiModStatusResponse result = Json.Deserialize<WechatMpScanApiModStatusResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse ModStatusAsync(string keyStandard, string keyStr, string status) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("keystandard", keyStandard);
+        req.BodyString("keystr", keyStr);
+        req.BodyString("status", status);
+        return await this.ModStatusAsync(req);
     }
 
     public async WechatResponse ModStatusRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/scan/product/modstatus", query, jsonBody);
     }
 
-    public async WechatMpScanApiTestWhiteListSetResponse TestWhiteListSetAsync(WechatMpScanApiTestWhiteListSetRequest request) {
-        if (request == null) { request = new WechatMpScanApiTestWhiteListSetRequest(); }
+    public async WechatResponse TestWhiteListSetAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/scan/testwhitelist/set", request.QueryText(), request.JsonBody());
-        WechatMpScanApiTestWhiteListSetResponse result = Json.Deserialize<WechatMpScanApiTestWhiteListSetResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse TestWhiteListSetAsync(string openId, string userName) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("openid", openId);
+        req.BodyString("userName", userName);
+        return await this.TestWhiteListSetAsync(req);
     }
 
     public async WechatResponse TestWhiteListSetRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/scan/testwhitelist/set", query, jsonBody);
     }
 
-    public async WechatMpScanApiProductGetListResponse ProductGetListAsync(WechatMpScanApiProductGetListRequest request) {
-        if (request == null) { request = new WechatMpScanApiProductGetListRequest(); }
+    public async WechatMpProductGetListJsonResult ProductGetListAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/scan/product/getlist", request.QueryText(), request.JsonBody());
-        WechatMpScanApiProductGetListResponse result = Json.Deserialize<WechatMpScanApiProductGetListResponse>(raw.Data);
+        WechatMpProductGetListJsonResult result = Json.Deserialize<WechatMpProductGetListJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpProductGetListJsonResult ProductGetListAsync(int offset, int limit, string status) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyInt("offset", offset);
+        req.BodyInt("limit", limit);
+        req.BodyString("status", status);
+        return await this.ProductGetListAsync(req);
     }
 
     public async WechatResponse ProductGetListRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/scan/product/getlist", query, jsonBody);
     }
 
-    public async WechatMpScanApiProductClearResponse ProductClearAsync(WechatMpScanApiProductClearRequest request) {
-        if (request == null) { request = new WechatMpScanApiProductClearRequest(); }
+    public async WechatResponse ProductClearAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/scan/product/clear", request.QueryText(), request.JsonBody());
-        WechatMpScanApiProductClearResponse result = Json.Deserialize<WechatMpScanApiProductClearResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse ProductClearAsync(int keyStandard, string keyStr) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyInt("keystandard", keyStandard);
+        req.BodyString("keystr", keyStr);
+        return await this.ProductClearAsync(req);
     }
 
     public async WechatResponse ProductClearRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/scan/product/clear", query, jsonBody);
     }
 
-    public async WechatMpScanApiScanTicketCheckResponse ScanTicketCheckAsync(WechatMpScanApiScanTicketCheckRequest request) {
-        if (request == null) { request = new WechatMpScanApiScanTicketCheckRequest(); }
+    public async WechatMpScanTicketCheckJsonResult ScanTicketCheckAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/scan/scanticket/check", request.QueryText(), request.JsonBody());
-        WechatMpScanApiScanTicketCheckResponse result = Json.Deserialize<WechatMpScanApiScanTicketCheckResponse>(raw.Data);
+        WechatMpScanTicketCheckJsonResult result = Json.Deserialize<WechatMpScanTicketCheckJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpScanTicketCheckJsonResult ScanTicketCheckAsync(string ticket) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("ticket", ticket);
+        return await this.ScanTicketCheckAsync(req);
     }
 
     public async WechatResponse ScanTicketCheckRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/scan/scanticket/check", query, jsonBody);
     }
 
-    public async WechatMpScanApiGetQrCodeResponse GetQrCodeAsync(WechatMpScanApiGetQrCodeRequest request) {
-        if (request == null) { request = new WechatMpScanApiGetQrCodeRequest(); }
+    public async WechatMpProductGetQrCodeJsonResult GetQrCodeAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/scan/product/getqrcode", request.QueryText(), request.JsonBody());
-        WechatMpScanApiGetQrCodeResponse result = Json.Deserialize<WechatMpScanApiGetQrCodeResponse>(raw.Data);
+        WechatMpProductGetQrCodeJsonResult result = Json.Deserialize<WechatMpProductGetQrCodeJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpProductGetQrCodeJsonResult GetQrCodeAsync(string keystandard, string keystr, string extinfo, int qrcodeSize) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("keystandard", keystandard);
+        req.BodyString("keystr", keystr);
+        req.BodyString("extinfo", extinfo);
+        req.BodyInt("qrcode_size", qrcodeSize);
+        return await this.GetQrCodeAsync(req);
     }
 
     public async WechatResponse GetQrCodeRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/scan/product/getqrcode", query, jsonBody);
     }
 
-    public async WechatMpScanApiUpdateBrandResponse UpdateBrandAsync(WechatMpScanApiUpdateBrandRequest request) {
-        if (request == null) { request = new WechatMpScanApiUpdateBrandRequest(); }
+    public async WechatMpUpdateBrandResultJson UpdateBrandAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/scan/product/update", request.QueryText(), request.JsonBody());
-        WechatMpScanApiUpdateBrandResponse result = Json.Deserialize<WechatMpScanApiUpdateBrandResponse>(raw.Data);
+        WechatMpUpdateBrandResultJson result = Json.Deserialize<WechatMpUpdateBrandResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatMpUpdateBrandResultJson UpdateBrandAsync(string keystandard, string keystr, WechatMpBrandInfo brandInfo) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("keystandard", keystandard);
+        req.BodyString("keystr", keystr);
+        req.BodyJson("brand_info", Json.Serialize<WechatMpBrandInfo>(brandInfo));
+        return await this.UpdateBrandAsync(req);
     }
 
     public async WechatResponse UpdateBrandRawAsync(string query, string jsonBody) {

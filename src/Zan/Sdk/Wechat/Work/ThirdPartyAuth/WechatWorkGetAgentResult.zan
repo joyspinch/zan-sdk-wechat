@@ -16,4 +16,5 @@ public class WechatWorkGetAgentResult {
     public string redirect_domain;
     public int report_location_flag;
     public int isreportuser;
+    public string Raw;
 }

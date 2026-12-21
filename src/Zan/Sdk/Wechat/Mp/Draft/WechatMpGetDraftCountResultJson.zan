@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Mp.Draft;
 
 public class WechatMpGetDraftCountResultJson {
     public int total_count;
+    public string Raw;
 }

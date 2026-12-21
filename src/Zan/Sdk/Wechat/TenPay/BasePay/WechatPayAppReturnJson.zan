@@ -8,4 +8,5 @@ public class WechatPayAppReturnJson {
     public string prepay_id;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

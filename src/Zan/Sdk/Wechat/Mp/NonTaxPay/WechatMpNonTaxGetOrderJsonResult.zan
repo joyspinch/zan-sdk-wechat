@@ -33,4 +33,5 @@ public class WechatMpNonTaxGetOrderJsonResult {
     public WechatMpNonTaxPartialRefundInfo partial_refund_info;
     public List<WechatMpNonTaxNotifyHistory> notify_history;
     public string scene;
+    public string Raw;
 }

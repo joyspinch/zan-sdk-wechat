@@ -8,4 +8,5 @@ public class WechatMpCardGetResultJson {
     public bool can_consume;
     public int user_card_status;
     public WechatMpGetCard card;
+    public string Raw;
 }

@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Mp.WiFi;
 
 public class WechatMpGetStatisticsResult {
     public List<WechatMpGetStatisticsData> date;
+    public string Raw;
 }

@@ -7,4 +7,5 @@ public class WechatPayReturnBusifavorCouponReturnJson {
     public string wechatpay_return_time;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

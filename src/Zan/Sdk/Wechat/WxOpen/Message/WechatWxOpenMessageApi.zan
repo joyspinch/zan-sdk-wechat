@@ -12,24 +12,29 @@ public class WechatWxOpenMessageApi {
         this.client = client;
     }
 
-    public async WechatWxOpenMessageApiSendSubscribeResponse SendSubscribeAsync(WechatWxOpenMessageApiSendSubscribeRequest request) {
-        if (request == null) { request = new WechatWxOpenMessageApiSendSubscribeRequest(); }
+    public async WechatResponse SendSubscribeAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/subscribe/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenMessageApiSendSubscribeResponse result = Json.Deserialize<WechatWxOpenMessageApiSendSubscribeResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
     }
 
     public async WechatResponse SendSubscribeRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/cgi-bin/message/subscribe/send", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenMessageApiSendEmployeeRelationMessageResponse SendEmployeeRelationMessageAsync(WechatWxOpenMessageApiSendEmployeeRelationMessageRequest request) {
-        if (request == null) { request = new WechatWxOpenMessageApiSendEmployeeRelationMessageRequest(); }
+    public async WechatResponse SendEmployeeRelationMessageAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/wxopen/employeerelationmsg/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenMessageApiSendEmployeeRelationMessageResponse result = Json.Deserialize<WechatWxOpenMessageApiSendEmployeeRelationMessageResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse SendEmployeeRelationMessageAsync(string toUser, string templateId, string page, JsonValue data) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("touser", toUser);
+        req.BodyString("template_id", templateId);
+        req.BodyString("page", page);
+        req.BodyValue("data", data);
+        return await this.SendEmployeeRelationMessageAsync(req);
     }
 
     public async WechatResponse SendEmployeeRelationMessageRawAsync(string query, string jsonBody) {

@@ -4,4 +4,5 @@ namespace Zan.Sdk.Wechat.Mp.WiFi;
 
 public class WechatMpGetDeviceListResult {
     public WechatMpGetDeviceListData data;
+    public string Raw;
 }

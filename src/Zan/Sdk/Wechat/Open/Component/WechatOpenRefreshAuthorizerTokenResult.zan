@@ -7,4 +7,5 @@ public class WechatOpenRefreshAuthorizerTokenResult {
     public string authorizer_access_token;
     public int expires_in;
     public string authorizer_refresh_token;
+    public string Raw;
 }

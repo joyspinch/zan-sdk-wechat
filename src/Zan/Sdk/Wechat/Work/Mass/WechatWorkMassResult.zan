@@ -9,4 +9,5 @@ public class WechatWorkMassResult {
     public string unlicenseduser;
     public string msgid;
     public string response_code;
+    public string Raw;
 }

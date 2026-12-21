@@ -15,4 +15,5 @@ public class WechatPayCreateParkingReturnJson {
     public string block_reason;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

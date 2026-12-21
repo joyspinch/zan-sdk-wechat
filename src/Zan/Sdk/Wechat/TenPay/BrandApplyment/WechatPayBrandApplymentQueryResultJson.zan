@@ -13,4 +13,5 @@ public class WechatPayBrandApplymentQueryResultJson {
     public string brand_id;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

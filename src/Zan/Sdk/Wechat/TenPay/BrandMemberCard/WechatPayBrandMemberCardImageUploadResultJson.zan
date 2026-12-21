@@ -7,4 +7,5 @@ public class WechatPayBrandMemberCardImageUploadResultJson {
     public string media_url;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

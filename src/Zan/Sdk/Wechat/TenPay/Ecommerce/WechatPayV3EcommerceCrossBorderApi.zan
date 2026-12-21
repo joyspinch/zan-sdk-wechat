@@ -1,0 +1,104 @@
+using System;
+using System.Text;
+using Zan.Json;
+using Zan.Sdk.Wechat;
+using Zan.Sdk.Wechat.TenPay;
+
+namespace Zan.Sdk.Wechat.TenPay.Ecommerce;
+
+public class WechatPayV3EcommerceCrossBorderApi {
+    WechatPayV3Client client;
+
+    public WechatPayV3EcommerceCrossBorderApi(WechatPayV3Client client) { this.client = client; }
+
+    // GET /v3/funds-to-oversea/transactions/{EscapeFundsToOverseaValue(transactionId)}/available_abroad_amounts; C# 参数：string transactionId, string subMchId, int timeOut = Config.TIME_OUT
+    public async WechatPayEcommerceFundsToOverseaAvailableAmountResultJson QueryFundsToOverseaAvailableAmountAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/funds-to-oversea/transactions/{EscapeFundsToOverseaValue(transactionId)}/available_abroad_amounts";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayEcommerceFundsToOverseaAvailableAmountResultJson result = Json.Deserialize<WechatPayEcommerceFundsToOverseaAvailableAmountResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayEcommerceFundsToOverseaAvailableAmountResultJson QueryFundsToOverseaAvailableAmountAsync(string transactionId, string subMchId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("transactionId", transactionId);
+        req.QueryString("subMchId", subMchId);
+        return await this.QueryFundsToOverseaAvailableAmountAsync(req);
+    }
+
+    public async WechatRawResponse QueryFundsToOverseaAvailableAmountRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // POST /v3/funds-to-oversea/orders; C# 参数：EcommerceFundsToOverseaRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayEcommerceFundsToOverseaOrderResultJson ApplyFundsToOverseaAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/funds-to-oversea/orders";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayEcommerceFundsToOverseaOrderResultJson result = Json.Deserialize<WechatPayEcommerceFundsToOverseaOrderResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse ApplyFundsToOverseaRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // GET /v3/funds-to-oversea/orders/{EscapeFundsToOverseaValue(outOrderId)}; C# 参数：string outOrderId, string subMchId, string transactionId, int timeOut = Config.TIME_OUT
+    public async WechatPayEcommerceFundsToOverseaOrderResultJson QueryFundsToOverseaOrderAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/funds-to-oversea/orders/{EscapeFundsToOverseaValue(outOrderId)}";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayEcommerceFundsToOverseaOrderResultJson result = Json.Deserialize<WechatPayEcommerceFundsToOverseaOrderResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayEcommerceFundsToOverseaOrderResultJson QueryFundsToOverseaOrderAsync(string outOrderId, string subMchId, string transactionId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("outOrderId", outOrderId);
+        req.QueryString("subMchId", subMchId);
+        req.QueryString("transactionId", transactionId);
+        return await this.QueryFundsToOverseaOrderAsync(req);
+    }
+
+    public async WechatRawResponse QueryFundsToOverseaOrderRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // GET /v3/funds-to-oversea/bill-download-url; C# 参数：EcommerceFundsToOverseaBillRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayEcommerceFundsToOverseaBillResultJson QueryFundsToOverseaBillDownloadUrlAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/funds-to-oversea/bill-download-url";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayEcommerceFundsToOverseaBillResultJson result = Json.Deserialize<WechatPayEcommerceFundsToOverseaBillResultJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayEcommerceFundsToOverseaBillResultJson QueryFundsToOverseaBillDownloadUrlAsync(string billDate, string subMchid) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.QueryString("bill_date", billDate);
+        req.QueryString("sub_mchid", subMchid);
+        return await this.QueryFundsToOverseaBillDownloadUrlAsync(req);
+    }
+
+    public async WechatRawResponse QueryFundsToOverseaBillDownloadUrlRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+}

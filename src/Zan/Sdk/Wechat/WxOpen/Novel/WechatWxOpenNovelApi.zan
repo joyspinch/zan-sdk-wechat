@@ -12,10 +12,10 @@ public class WechatWxOpenNovelApi {
         this.client = client;
     }
 
-    public async WechatWxOpenNovelApiCreateBookResponse CreateBookAsync(WechatWxOpenNovelApiCreateBookRequest request) {
-        if (request == null) { request = new WechatWxOpenNovelApiCreateBookRequest(); }
+    public async WechatWxOpenNovelBookIdJsonResult CreateBookAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/book/createbook", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenNovelApiCreateBookResponse result = Json.Deserialize<WechatWxOpenNovelApiCreateBookResponse>(raw.Data);
+        WechatWxOpenNovelBookIdJsonResult result = Json.Deserialize<WechatWxOpenNovelBookIdJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -24,106 +24,153 @@ public class WechatWxOpenNovelApi {
         return await this.client.RequestAsync("POST", "/wxa/book/createbook", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenNovelApiUpdateBookResponse UpdateBookAsync(WechatWxOpenNovelApiUpdateBookRequest request) {
-        if (request == null) { request = new WechatWxOpenNovelApiUpdateBookRequest(); }
+    public async WechatResponse UpdateBookAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/book/updatebook", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenNovelApiUpdateBookResponse result = Json.Deserialize<WechatWxOpenNovelApiUpdateBookResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
     }
 
     public async WechatResponse UpdateBookRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/book/updatebook", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenNovelApiDeleteBookResponse DeleteBookAsync(WechatWxOpenNovelApiDeleteBookRequest request) {
-        if (request == null) { request = new WechatWxOpenNovelApiDeleteBookRequest(); }
+    public async WechatResponse DeleteBookAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/book/deletebook", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenNovelApiDeleteBookResponse result = Json.Deserialize<WechatWxOpenNovelApiDeleteBookResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse DeleteBookAsync(string bookId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("book_id", bookId);
+        return await this.DeleteBookAsync(req);
     }
 
     public async WechatResponse DeleteBookRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/book/deletebook", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenNovelApiListBooksResponse ListBooksAsync(WechatWxOpenNovelApiListBooksRequest request) {
-        if (request == null) { request = new WechatWxOpenNovelApiListBooksRequest(); }
+    public async WechatWxOpenNovelListBooksJsonResult ListBooksAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/book/listbook", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenNovelApiListBooksResponse result = Json.Deserialize<WechatWxOpenNovelApiListBooksResponse>(raw.Data);
+        WechatWxOpenNovelListBooksJsonResult result = Json.Deserialize<WechatWxOpenNovelListBooksJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenNovelListBooksJsonResult ListBooksAsync(int limit, int offset, long lastId, bool needEditedData) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyInt("limit", limit);
+        req.BodyInt("offset", offset);
+        req.BodyLong("last_id", lastId);
+        req.BodyBool("need_edited_data", needEditedData);
+        return await this.ListBooksAsync(req);
     }
 
     public async WechatResponse ListBooksRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/book/listbook", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenNovelApiGetBookResponse GetBookAsync(WechatWxOpenNovelApiGetBookRequest request) {
-        if (request == null) { request = new WechatWxOpenNovelApiGetBookRequest(); }
+    public async WechatWxOpenNovelGetBookJsonResult GetBookAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/book/getbook", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenNovelApiGetBookResponse result = Json.Deserialize<WechatWxOpenNovelApiGetBookResponse>(raw.Data);
+        WechatWxOpenNovelGetBookJsonResult result = Json.Deserialize<WechatWxOpenNovelGetBookJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenNovelGetBookJsonResult GetBookAsync(string bookId, bool needEditedData, string originalId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("book_id", bookId);
+        req.BodyBool("need_edited_data", needEditedData);
+        req.BodyString("original_id", originalId);
+        return await this.GetBookAsync(req);
     }
 
     public async WechatResponse GetBookRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/book/getbook", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenNovelApiCreateChapterResponse CreateChapterAsync(WechatWxOpenNovelApiCreateChapterRequest request) {
-        if (request == null) { request = new WechatWxOpenNovelApiCreateChapterRequest(); }
+    public async WechatWxOpenNovelChapterIdJsonResult CreateChapterAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/book/createchapter", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenNovelApiCreateChapterResponse result = Json.Deserialize<WechatWxOpenNovelApiCreateChapterResponse>(raw.Data);
+        WechatWxOpenNovelChapterIdJsonResult result = Json.Deserialize<WechatWxOpenNovelChapterIdJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenNovelChapterIdJsonResult CreateChapterAsync(string bookId, WechatWxOpenNovelChapterInput chapter) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("book_id", bookId);
+        req.BodyJson("chapter", Json.Serialize<WechatWxOpenNovelChapterInput>(chapter));
+        return await this.CreateChapterAsync(req);
     }
 
     public async WechatResponse CreateChapterRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/book/createchapter", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenNovelApiBatchCreateChaptersResponse BatchCreateChaptersAsync(WechatWxOpenNovelApiBatchCreateChaptersRequest request) {
-        if (request == null) { request = new WechatWxOpenNovelApiBatchCreateChaptersRequest(); }
+    public async WechatWxOpenNovelBatchCreateChaptersJsonResult BatchCreateChaptersAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/book/batchcreatechapter", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenNovelApiBatchCreateChaptersResponse result = Json.Deserialize<WechatWxOpenNovelApiBatchCreateChaptersResponse>(raw.Data);
+        WechatWxOpenNovelBatchCreateChaptersJsonResult result = Json.Deserialize<WechatWxOpenNovelBatchCreateChaptersJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenNovelBatchCreateChaptersJsonResult BatchCreateChaptersAsync(string bookId, List<WechatWxOpenNovelChapterInput> chapterList) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("book_id", bookId);
+        req.BodyJson("chapter_list", Json.Serialize<List<WechatWxOpenNovelChapterInput>>(chapterList));
+        return await this.BatchCreateChaptersAsync(req);
     }
 
     public async WechatResponse BatchCreateChaptersRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/book/batchcreatechapter", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenNovelApiDeleteChapterResponse DeleteChapterAsync(WechatWxOpenNovelApiDeleteChapterRequest request) {
-        if (request == null) { request = new WechatWxOpenNovelApiDeleteChapterRequest(); }
+    public async WechatResponse DeleteChapterAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/book/deletechapter", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenNovelApiDeleteChapterResponse result = Json.Deserialize<WechatWxOpenNovelApiDeleteChapterResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse DeleteChapterAsync(string bookId, string chapterId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("book_id", bookId);
+        req.BodyString("chapter_id", chapterId);
+        return await this.DeleteChapterAsync(req);
     }
 
     public async WechatResponse DeleteChapterRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/book/deletechapter", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenNovelApiReplaceChapterResponse ReplaceChapterAsync(WechatWxOpenNovelApiReplaceChapterRequest request) {
-        if (request == null) { request = new WechatWxOpenNovelApiReplaceChapterRequest(); }
+    public async WechatWxOpenNovelReplaceChapterJsonResult ReplaceChapterAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/book/replacechapter", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenNovelApiReplaceChapterResponse result = Json.Deserialize<WechatWxOpenNovelApiReplaceChapterResponse>(raw.Data);
+        WechatWxOpenNovelReplaceChapterJsonResult result = Json.Deserialize<WechatWxOpenNovelReplaceChapterJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenNovelReplaceChapterJsonResult ReplaceChapterAsync(string bookId, string chapterId, string newChapterTitle, string newContent) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("book_id", bookId);
+        req.BodyString("chapter_id", chapterId);
+        req.BodyString("new_chapter_title", newChapterTitle);
+        req.BodyString("new_content", newContent);
+        return await this.ReplaceChapterAsync(req);
     }
 
     public async WechatResponse ReplaceChapterRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/book/replacechapter", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenNovelApiListChaptersResponse ListChaptersAsync(WechatWxOpenNovelApiListChaptersRequest request) {
-        if (request == null) { request = new WechatWxOpenNovelApiListChaptersRequest(); }
+    public async WechatWxOpenNovelListChaptersJsonResult ListChaptersAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/book/listchapter", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenNovelApiListChaptersResponse result = Json.Deserialize<WechatWxOpenNovelApiListChaptersResponse>(raw.Data);
+        WechatWxOpenNovelListChaptersJsonResult result = Json.Deserialize<WechatWxOpenNovelListChaptersJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -132,48 +179,72 @@ public class WechatWxOpenNovelApi {
         return await this.client.RequestAsync("POST", "/wxa/book/listchapter", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenNovelApiGetChapterResponse GetChapterAsync(WechatWxOpenNovelApiGetChapterRequest request) {
-        if (request == null) { request = new WechatWxOpenNovelApiGetChapterRequest(); }
+    public async WechatWxOpenNovelGetChapterJsonResult GetChapterAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/book/getchapter", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenNovelApiGetChapterResponse result = Json.Deserialize<WechatWxOpenNovelApiGetChapterResponse>(raw.Data);
+        WechatWxOpenNovelGetChapterJsonResult result = Json.Deserialize<WechatWxOpenNovelGetChapterJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatWxOpenNovelGetChapterJsonResult GetChapterAsync(string bookId, string chapterId, bool needEditedData) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("book_id", bookId);
+        req.BodyString("chapter_id", chapterId);
+        req.BodyBool("need_edited_data", needEditedData);
+        return await this.GetChapterAsync(req);
     }
 
     public async WechatResponse GetChapterRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/book/getchapter", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenNovelApiReorderChapterResponse ReorderChapterAsync(WechatWxOpenNovelApiReorderChapterRequest request) {
-        if (request == null) { request = new WechatWxOpenNovelApiReorderChapterRequest(); }
+    public async WechatResponse ReorderChapterAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/book/reorderchapter", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenNovelApiReorderChapterResponse result = Json.Deserialize<WechatWxOpenNovelApiReorderChapterResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse ReorderChapterAsync(string bookId, string chapterId, string targetChapterId, int operation) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("book_id", bookId);
+        req.BodyString("chapter_id", chapterId);
+        req.BodyString("target_chapter_id", targetChapterId);
+        req.BodyInt("operation", operation);
+        return await this.ReorderChapterAsync(req);
     }
 
     public async WechatResponse ReorderChapterRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/book/reorderchapter", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenNovelApiUpdateChapterSequenceResponse UpdateChapterSequenceAsync(WechatWxOpenNovelApiUpdateChapterSequenceRequest request) {
-        if (request == null) { request = new WechatWxOpenNovelApiUpdateChapterSequenceRequest(); }
+    public async WechatResponse UpdateChapterSequenceAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/book/updatechapterseq", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenNovelApiUpdateChapterSequenceResponse result = Json.Deserialize<WechatWxOpenNovelApiUpdateChapterSequenceResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse UpdateChapterSequenceAsync(string bookId, List<WechatWxOpenNovelChapterSequence> chapterSeqList) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("book_id", bookId);
+        req.BodyJson("chapter_seq_list", Json.Serialize<List<WechatWxOpenNovelChapterSequence>>(chapterSeqList));
+        return await this.UpdateChapterSequenceAsync(req);
     }
 
     public async WechatResponse UpdateChapterSequenceRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/book/updatechapterseq", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenNovelApiAuditBookResponse AuditBookAsync(WechatWxOpenNovelApiAuditBookRequest request) {
-        if (request == null) { request = new WechatWxOpenNovelApiAuditBookRequest(); }
+    public async WechatResponse AuditBookAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/book/auditbook", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenNovelApiAuditBookResponse result = Json.Deserialize<WechatWxOpenNovelApiAuditBookResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw;
+    }
+
+    public async WechatResponse AuditBookAsync(string bookId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyString("book_id", bookId);
+        return await this.AuditBookAsync(req);
     }
 
     public async WechatResponse AuditBookRawAsync(string query, string jsonBody) {

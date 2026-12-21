@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.TenPay.MerchantRisk;
 public class WechatPayDeleteMerchantRiskNotifyUrlReturnJson {
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
+    public string Raw;
 }

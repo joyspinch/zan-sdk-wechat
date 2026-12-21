@@ -6,4 +6,5 @@ namespace Zan.Sdk.Wechat.WxOpen.ImmediateDelivery;
 public class WechatWxOpenImmediateDeliveryJsonResult {
     public int resultcode;
     public string resultmsg;
+    public string Raw;
 }

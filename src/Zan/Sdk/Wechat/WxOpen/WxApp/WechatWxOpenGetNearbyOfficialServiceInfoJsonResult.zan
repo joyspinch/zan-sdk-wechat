@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.WxApp;
 
 public class WechatWxOpenGetNearbyOfficialServiceInfoJsonResult {
     public WechatWxOpenServiceInfos data;
+    public string Raw;
 }

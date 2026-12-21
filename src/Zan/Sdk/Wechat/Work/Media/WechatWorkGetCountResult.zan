@@ -10,4 +10,5 @@ public class WechatWorkGetCountResult {
     public int video_count;
     public int file_count;
     public int mpnews_count;
+    public string Raw;
 }

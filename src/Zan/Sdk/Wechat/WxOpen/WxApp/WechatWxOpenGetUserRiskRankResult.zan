@@ -5,4 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.WxApp;
 
 public class WechatWxOpenGetUserRiskRankResult {
     public int risk_rank;
+    public string Raw;
 }

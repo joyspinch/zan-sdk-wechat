@@ -1,0 +1,208 @@
+using System;
+using System.Text;
+using Zan.Json;
+using Zan.Sdk.Wechat;
+using Zan.Sdk.Wechat.TenPay;
+
+namespace Zan.Sdk.Wechat.TenPay.Marketing;
+
+public class WechatPayV3MarketingPaygiftApi {
+    WechatPayV3Client client;
+
+    public WechatPayV3MarketingPaygiftApi(WechatPayV3Client client) { this.client = client; }
+
+    // POST /v3/marketing/paygiftactivity/unique-threshold-activity; C# 参数：CreateUniqueThresholdActivityRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayCreateUniqueThresholdActivityReturnJson CreateUniqueThresholdActivityAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/paygiftactivity/unique-threshold-activity";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayCreateUniqueThresholdActivityReturnJson result = Json.Deserialize<WechatPayCreateUniqueThresholdActivityReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayCreateUniqueThresholdActivityReturnJson CreateUniqueThresholdActivityAsync(WechatPayMarketingCreateUniqueThresholdActivityRequestDataActivityBaseInfo activityBaseInfo, WechatPayMarketingCreateUniqueThresholdActivityRequestDataAwardSendRule awardSendRule, WechatPayMarketingCreateUniqueThresholdActivityRequestDataAdvancedSetting advancedSetting) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyJson("activity_base_info", Json.Serialize<WechatPayMarketingCreateUniqueThresholdActivityRequestDataActivityBaseInfo>(activityBaseInfo));
+        req.BodyJson("award_send_rule", Json.Serialize<WechatPayMarketingCreateUniqueThresholdActivityRequestDataAwardSendRule>(awardSendRule));
+        req.BodyJson("advanced_setting", Json.Serialize<WechatPayMarketingCreateUniqueThresholdActivityRequestDataAdvancedSetting>(advancedSetting));
+        return await this.CreateUniqueThresholdActivityAsync(req);
+    }
+
+    public async WechatRawResponse CreateUniqueThresholdActivityRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // GET /v3/marketing/paygiftactivity/activities/{activity_id}; C# 参数：string activity_id, int timeOut = Config.TIME_OUT
+    public async WechatPayQueryPaygiftActivityReturnJson QueryPaygiftActivityAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/paygiftactivity/activities/{activity_id}";
+            reqPath = reqPath.Replace("{activity_id}", Encoding.UrlEncode(request.ValueText("activity_id")));
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayQueryPaygiftActivityReturnJson result = Json.Deserialize<WechatPayQueryPaygiftActivityReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayQueryPaygiftActivityReturnJson QueryPaygiftActivityAsync(string activityId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.PathString("activity_id", activityId);
+        return await this.QueryPaygiftActivityAsync(req);
+    }
+
+    public async WechatRawResponse QueryPaygiftActivityRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // GET /v3/marketing/paygiftactivity/activities/{activity_id}/merchants?偏移={偏移}&limit={limit}; C# 参数：string activity_id, ulong limit = 10, ulong 偏移 = 0, int timeOut = Config.TIME_OUT
+    public async WechatPayQueryPaygiftActivityMerchantsReturnJson QueryPaygiftActivityMerchantsAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/paygiftactivity/activities/{activity_id}/merchants";
+            reqPath = reqPath.Replace("{activity_id}", Encoding.UrlEncode(request.ValueText("activity_id")));
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayQueryPaygiftActivityMerchantsReturnJson result = Json.Deserialize<WechatPayQueryPaygiftActivityMerchantsReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayQueryPaygiftActivityMerchantsReturnJson QueryPaygiftActivityMerchantsAsync(string activityId, long limit, long offset) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.PathString("activity_id", activityId);
+        req.QueryLong("limit", limit);
+        req.QueryLong("offset", offset);
+        return await this.QueryPaygiftActivityMerchantsAsync(req);
+    }
+
+    public async WechatRawResponse QueryPaygiftActivityMerchantsRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // GET /v3/marketing/paygiftactivity/activities/{activity_id}/goods?偏移={偏移}&limit={limit}; C# 参数：string activity_id, ulong limit = 10, ulong 偏移 = 0, int timeOut = Config.TIME_OUT
+    public async WechatPayQueryPaygiftActivityGoodsReturnJson QueryPaygiftActivityGoodsAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/paygiftactivity/activities/{activity_id}/goods";
+            reqPath = reqPath.Replace("{activity_id}", Encoding.UrlEncode(request.ValueText("activity_id")));
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayQueryPaygiftActivityGoodsReturnJson result = Json.Deserialize<WechatPayQueryPaygiftActivityGoodsReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayQueryPaygiftActivityGoodsReturnJson QueryPaygiftActivityGoodsAsync(string activityId, long limit, long offset) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.PathString("activity_id", activityId);
+        req.QueryLong("limit", limit);
+        req.QueryLong("offset", offset);
+        return await this.QueryPaygiftActivityGoodsAsync(req);
+    }
+
+    public async WechatRawResponse QueryPaygiftActivityGoodsRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // POST /v3/marketing/paygiftactivity/activities/{activity_id}/terminate; C# 参数：string activity_id, int timeOut = Config.TIME_OUT
+    public async WechatPayTerminatePaygiftActivityReturnJson TerminatePaygiftActivityAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/paygiftactivity/activities/{activity_id}/terminate";
+            reqPath = reqPath.Replace("{activity_id}", Encoding.UrlEncode(request.ValueText("activity_id")));
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayTerminatePaygiftActivityReturnJson result = Json.Deserialize<WechatPayTerminatePaygiftActivityReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayTerminatePaygiftActivityReturnJson TerminatePaygiftActivityAsync(string activityId) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.PathString("activity_id", activityId);
+        return await this.TerminatePaygiftActivityAsync(req);
+    }
+
+    public async WechatRawResponse TerminatePaygiftActivityRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // POST /v3/marketing/paygiftactivity/activities/{数据.activity_id}/merchants/添加; C# 参数：AddPaygiftActivityMerchantsRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayAddPaygiftActivityMerchantsReturnJson AddPaygiftActivityMerchantsAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/paygiftactivity/activities/{data.activity_id}/merchants/add";
+            reqPath = reqPath.Replace("{data.activity_id}", Encoding.UrlEncode(request.ValueText("activity_id")));
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayAddPaygiftActivityMerchantsReturnJson result = Json.Deserialize<WechatPayAddPaygiftActivityMerchantsReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayAddPaygiftActivityMerchantsReturnJson AddPaygiftActivityMerchantsAsync(string activityId, List<string> merchantIdList, string addRequestNo) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.PathString("activity_id", activityId);
+        req.BodyStrings("merchant_id_list", merchantIdList);
+        req.BodyString("add_request_no", addRequestNo);
+        return await this.AddPaygiftActivityMerchantsAsync(req);
+    }
+
+    public async WechatRawResponse AddPaygiftActivityMerchantsRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+    // GET /v3/marketing/paygiftactivity/activities?偏移={偏移}&limit={limit}; C# 参数：string activity_name, string activity_status, string award_type, int limit = 10, int 偏移 = 0, int timeOut = Config.TIME_OUT
+    public async WechatPayQueryPaygiftActivitiesReturnJson QueryPaygiftActivitiesAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/paygiftactivity/activities";
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
+        WechatPayQueryPaygiftActivitiesReturnJson result = Json.Deserialize<WechatPayQueryPaygiftActivitiesReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatRawResponse QueryPaygiftActivitiesRawAsync(string path, string query) {
+        return await this.client.RequestJsonAsync("GET", path, query, "");
+    }
+
+    // POST /v3/marketing/paygiftactivity/activities/{数据.activity_id}/merchants/删除; C# 参数：DeletePaygiftActivitiyMerchantsRequestData 数据, int timeOut = Config.TIME_OUT
+    public async WechatPayDeletePaygiftActivitiyMerchantsReturnJson DeletePaygiftActivitiyMerchantsAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
+        string reqPath = request.OverridePath();
+        if (reqPath.Length == 0) {
+            reqPath = "/v3/marketing/paygiftactivity/activities/{data.activity_id}/merchants/delete";
+            reqPath = reqPath.Replace("{data.activity_id}", Encoding.UrlEncode(request.ValueText("activity_id")));
+        }
+        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
+        WechatPayDeletePaygiftActivitiyMerchantsReturnJson result = Json.Deserialize<WechatPayDeletePaygiftActivitiyMerchantsReturnJson>(raw.Body);
+        result.Raw = raw.Body;
+        return result;
+    }
+
+    public async WechatPayDeletePaygiftActivitiyMerchantsReturnJson DeletePaygiftActivitiyMerchantsAsync(string activityId, List<string> merchantIdList, string deleteRequestNo) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.PathString("activity_id", activityId);
+        req.BodyStrings("merchant_id_list", merchantIdList);
+        req.BodyString("delete_request_no", deleteRequestNo);
+        return await this.DeletePaygiftActivitiyMerchantsAsync(req);
+    }
+
+    public async WechatRawResponse DeletePaygiftActivitiyMerchantsRawAsync(string path, string query, string jsonBody) {
+        return await this.client.RequestJsonAsync("POST", path, query, jsonBody);
+    }
+
+}

@@ -12,10 +12,10 @@ public class WechatOpenDomainApi {
         this.client = client;
     }
 
-    public async WechatOpenDomainApiModifyDomainResponse ModifyDomainAsync(WechatOpenDomainApiModifyDomainRequest request) {
-        if (request == null) { request = new WechatOpenDomainApiModifyDomainRequest(); }
+    public async WechatOpenWxaAPIsDomainDomainJsonModifyDomainResultJson ModifyDomainAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/modify_domain", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenDomainApiModifyDomainResponse result = Json.Deserialize<WechatOpenDomainApiModifyDomainResponse>(raw.Data);
+        WechatOpenWxaAPIsDomainDomainJsonModifyDomainResultJson result = Json.Deserialize<WechatOpenWxaAPIsDomainDomainJsonModifyDomainResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -24,22 +24,29 @@ public class WechatOpenDomainApi {
         return await this.client.RequestAsync("POST", "/wxa/modify_domain", query, jsonBody, WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenDomainApiSetWebViewDomainResponse SetWebViewDomainAsync(WechatOpenDomainApiSetWebViewDomainRequest request) {
-        if (request == null) { request = new WechatOpenDomainApiSetWebViewDomainRequest(); }
+    public async WechatOpenSetWebViewDomainResultJson SetWebViewDomainAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/setwebviewdomain", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenDomainApiSetWebViewDomainResponse result = Json.Deserialize<WechatOpenDomainApiSetWebViewDomainResponse>(raw.Data);
+        WechatOpenSetWebViewDomainResultJson result = Json.Deserialize<WechatOpenSetWebViewDomainResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatOpenSetWebViewDomainResultJson SetWebViewDomainAsync(int action, List<string> webviewdomain) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyInt("action", action);
+        req.BodyStrings("webviewdomain", webviewdomain);
+        return await this.SetWebViewDomainAsync(req);
     }
 
     public async WechatResponse SetWebViewDomainRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/setwebviewdomain", query, jsonBody, WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenDomainApiModifyDomainDirectlyResponse ModifyDomainDirectlyAsync(WechatOpenDomainApiModifyDomainDirectlyRequest request) {
-        if (request == null) { request = new WechatOpenDomainApiModifyDomainDirectlyRequest(); }
+    public async WechatOpenModifyDomainDirectlyResultJson ModifyDomainDirectlyAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/modify_domain_directly", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenDomainApiModifyDomainDirectlyResponse result = Json.Deserialize<WechatOpenDomainApiModifyDomainDirectlyResponse>(raw.Data);
+        WechatOpenModifyDomainDirectlyResultJson result = Json.Deserialize<WechatOpenModifyDomainDirectlyResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -48,9 +55,9 @@ public class WechatOpenDomainApi {
         return await this.client.RequestAsync("POST", "/wxa/modify_domain_directly", query, jsonBody, WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenDomainApiGetWebViewDomainConfirmFileResponse GetWebViewDomainConfirmFileAsync() {
+    public async WechatOpenGetWebViewDomainConfirmFileResultJson GetWebViewDomainConfirmFileAsync() {
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/get_webviewdomain_confirmfile", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenDomainApiGetWebViewDomainConfirmFileResponse result = Json.Deserialize<WechatOpenDomainApiGetWebViewDomainConfirmFileResponse>(raw.Data);
+        WechatOpenGetWebViewDomainConfirmFileResultJson result = Json.Deserialize<WechatOpenGetWebViewDomainConfirmFileResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -59,21 +66,28 @@ public class WechatOpenDomainApi {
         return await this.client.RequestAsync("POST", "/wxa/get_webviewdomain_confirmfile", query, jsonBody, WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenDomainApiSetWebViewDomainDirectlyResponse SetWebViewDomainDirectlyAsync(WechatOpenDomainApiSetWebViewDomainDirectlyRequest request) {
-        if (request == null) { request = new WechatOpenDomainApiSetWebViewDomainDirectlyRequest(); }
+    public async WechatOpenSetWebViewDomainDirectlyResultJson SetWebViewDomainDirectlyAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/setwebviewdomain_directly", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenDomainApiSetWebViewDomainDirectlyResponse result = Json.Deserialize<WechatOpenDomainApiSetWebViewDomainDirectlyResponse>(raw.Data);
+        WechatOpenSetWebViewDomainDirectlyResultJson result = Json.Deserialize<WechatOpenSetWebViewDomainDirectlyResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatOpenSetWebViewDomainDirectlyResultJson SetWebViewDomainDirectlyAsync(int action, List<string> webviewdomain) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyInt("action", action);
+        req.BodyStrings("webviewdomain", webviewdomain);
+        return await this.SetWebViewDomainDirectlyAsync(req);
     }
 
     public async WechatResponse SetWebViewDomainDirectlyRawAsync(string query, string jsonBody) {
         return await this.client.RequestAsync("POST", "/wxa/setwebviewdomain_directly", query, jsonBody, WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenDomainApiGetEffectiveDomainResponse GetEffectiveDomainAsync() {
+    public async WechatOpenGetEffectiveDomainResultJson GetEffectiveDomainAsync() {
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/get_effective_domain", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenDomainApiGetEffectiveDomainResponse result = Json.Deserialize<WechatOpenDomainApiGetEffectiveDomainResponse>(raw.Data);
+        WechatOpenGetEffectiveDomainResultJson result = Json.Deserialize<WechatOpenGetEffectiveDomainResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -82,9 +96,9 @@ public class WechatOpenDomainApi {
         return await this.client.RequestAsync("POST", "/wxa/get_effective_domain", query, jsonBody, WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenDomainApiGetEffectiveWebViewDomainResponse GetEffectiveWebViewDomainAsync() {
+    public async WechatOpenGetEffectiveWebViewDomainResultJson GetEffectiveWebViewDomainAsync() {
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/get_effective_webviewdomain", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenDomainApiGetEffectiveWebViewDomainResponse result = Json.Deserialize<WechatOpenDomainApiGetEffectiveWebViewDomainResponse>(raw.Data);
+        WechatOpenGetEffectiveWebViewDomainResultJson result = Json.Deserialize<WechatOpenGetEffectiveWebViewDomainResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -93,9 +107,9 @@ public class WechatOpenDomainApi {
         return await this.client.RequestAsync("POST", "/wxa/get_effective_webviewdomain", query, jsonBody, WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenDomainApiGetPrefetchDNSDomainResponse GetPrefetchDNSDomainAsync() {
+    public async WechatOpenGetPrefetchDNSDomainResultJson GetPrefetchDNSDomainAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/get_prefetchdnsdomain", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenDomainApiGetPrefetchDNSDomainResponse result = Json.Deserialize<WechatOpenDomainApiGetPrefetchDNSDomainResponse>(raw.Data);
+        WechatOpenGetPrefetchDNSDomainResultJson result = Json.Deserialize<WechatOpenGetPrefetchDNSDomainResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -104,12 +118,18 @@ public class WechatOpenDomainApi {
         return await this.client.RequestAsync("GET", "/wxa/get_prefetchdnsdomain", query, "", WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenDomainApiSetPrefetchDNSDomainResponse SetPrefetchDNSDomainAsync(WechatOpenDomainApiSetPrefetchDNSDomainRequest request) {
-        if (request == null) { request = new WechatOpenDomainApiSetPrefetchDNSDomainRequest(); }
+    public async WechatOpenSetPrefetchDNSDomainResultJson SetPrefetchDNSDomainAsync(WechatTypedRequest request) {
+        if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/set_prefetchdnsdomain", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenDomainApiSetPrefetchDNSDomainResponse result = Json.Deserialize<WechatOpenDomainApiSetPrefetchDNSDomainResponse>(raw.Data);
+        WechatOpenSetPrefetchDNSDomainResultJson result = Json.Deserialize<WechatOpenSetPrefetchDNSDomainResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async WechatOpenSetPrefetchDNSDomainResultJson SetPrefetchDNSDomainAsync(List<WechatOpenSetPrefetchDNSDomainData> prefetchDnsDomain) {
+        WechatTypedRequest req = new WechatTypedRequest();
+        req.BodyJson("prefetch_dns_domain", Json.Serialize<List<WechatOpenSetPrefetchDNSDomainData>>(prefetchDnsDomain));
+        return await this.SetPrefetchDNSDomainAsync(req);
     }
 
     public async WechatResponse SetPrefetchDNSDomainRawAsync(string query, string jsonBody) {
