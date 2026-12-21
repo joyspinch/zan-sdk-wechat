@@ -8,14 +8,14 @@ public class WechatMpInvoiceSpecialApi {
     WechatClient client;
     public WechatMpInvoiceSpecialApi(WechatClient client) { this.client = client; }
 
-    public async WechatMpSpecialSetPdfResponse SetPdfAsync(
+    public async WechatMpSetPDFResultJson SetPdfAsync(
             string fileName, string contentType, string fileBytes) {
         WechatMultipart form = WechatMultipart.ForFile("pdf", fileName, contentType, fileBytes);
         WechatResponse parsed = await this.client.UploadJsonAsync(
             "/card/invoice/platform/setpdf", "", form,
             WechatCredentialKind.AccessToken);
-        WechatMpSpecialSetPdfResponse result =
-            Json.Deserialize<WechatMpSpecialSetPdfResponse>(parsed.Data);
+        WechatMpSetPDFResultJson result =
+            Json.Deserialize<WechatMpSetPDFResultJson>(parsed.Data);
         result.Raw = parsed.Raw;
         return result;
     }

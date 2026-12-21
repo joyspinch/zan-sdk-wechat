@@ -8,7 +8,7 @@ public class WechatMpCvSpecialApi {
     WechatClient client;
     public WechatMpCvSpecialApi(WechatClient client) { this.client = client; }
 
-    public async WechatMpSpecialAiCropResponse AiCropAsync(string imageUrl, string ratios) {
+    public async WechatMpAiCropJsonResult AiCropAsync(string imageUrl, string ratios) {
         string query = "img_url=" + Encoding.UrlEncode(imageUrl);
         WechatResponse parsed;
         if (ratios.Length == 0) {
@@ -18,42 +18,42 @@ public class WechatMpCvSpecialApi {
             parsed = await this.client.UploadJsonAsync(
                 "/cv/img/aicrop", query, form, WechatCredentialKind.AccessToken);
         }
-        WechatMpSpecialAiCropResponse result =
-            Json.Deserialize<WechatMpSpecialAiCropResponse>(parsed.Data);
+        WechatMpAiCropJsonResult result =
+            Json.Deserialize<WechatMpAiCropJsonResult>(parsed.Data);
         result.Raw = parsed.Raw;
         return result;
     }
 
-    public async WechatMpSpecialAiCropResponse AiCropByFileAsync(
+    public async WechatMpAiCropJsonResult AiCropByFileAsync(
             string ratios, string fileName, string contentType, string fileBytes) {
         WechatMultipart form = WechatMultipart.ForFile("img", fileName, contentType, fileBytes);
         if (ratios.Length > 0) { form.AddField("ratios", ratios); }
         WechatResponse parsed = await this.client.UploadJsonAsync(
             "/cv/img/aicrop", "", form, WechatCredentialKind.AccessToken);
-        WechatMpSpecialAiCropResponse result =
-            Json.Deserialize<WechatMpSpecialAiCropResponse>(parsed.Data);
+        WechatMpAiCropJsonResult result =
+            Json.Deserialize<WechatMpAiCropJsonResult>(parsed.Data);
         result.Raw = parsed.Raw;
         return result;
     }
 
-    public async WechatMpSpecialQrCodeResponse QrCodeByFileAsync(
+    public async WechatMpQrCodeJsonResult QrCodeByFileAsync(
             string fileName, string contentType, string fileBytes) {
         WechatMultipart form = WechatMultipart.ForFile("img", fileName, contentType, fileBytes);
         WechatResponse parsed = await this.client.UploadJsonAsync(
             "/cv/img/qrcode", "", form, WechatCredentialKind.AccessToken);
-        WechatMpSpecialQrCodeResponse result =
-            Json.Deserialize<WechatMpSpecialQrCodeResponse>(parsed.Data);
+        WechatMpQrCodeJsonResult result =
+            Json.Deserialize<WechatMpQrCodeJsonResult>(parsed.Data);
         result.Raw = parsed.Raw;
         return result;
     }
 
-    public async WechatMpSpecialDrivingLicenseResponse DrivingLicenseByFileAsync(
+    public async WechatMpDrivingLicenseJsonResult DrivingLicenseByFileAsync(
             string fileName, string contentType, string fileBytes) {
         WechatMultipart form = WechatMultipart.ForFile("img", fileName, contentType, fileBytes);
         WechatResponse parsed = await this.client.UploadJsonAsync(
             "/cv/ocr/drivinglicense", "", form, WechatCredentialKind.AccessToken);
-        WechatMpSpecialDrivingLicenseResponse result =
-            Json.Deserialize<WechatMpSpecialDrivingLicenseResponse>(parsed.Data);
+        WechatMpDrivingLicenseJsonResult result =
+            Json.Deserialize<WechatMpDrivingLicenseJsonResult>(parsed.Data);
         result.Raw = parsed.Raw;
         return result;
     }

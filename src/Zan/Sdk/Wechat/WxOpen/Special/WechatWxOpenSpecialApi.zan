@@ -10,11 +10,10 @@ public class WechatWxOpenSpecialApi {
     WechatWxOpenClient client;
     public WechatWxOpenSpecialApi(WechatWxOpenClient client) { this.client = client; }
 
-    public async WechatWxOpenSpecialOperationResponse SendTextAsync(WechatWxOpenSpecialSendTextRequest request) {
+    public async WechatResponse SendTextAsync(WechatWxOpenSpecialSendTextRequest request) {
         WechatResponse raw = await this.client.RequestAsync("POST", request.Path(), "",
             request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenSpecialOperationResponse result = new WechatWxOpenSpecialOperationResponse();
-        result.Raw = raw.Raw; return result;
+        return raw;
     }
 
     public async WechatResponse SendTextRawAsync(string businessId, string jsonBody) {
@@ -23,11 +22,10 @@ public class WechatWxOpenSpecialApi {
         return await this.client.RequestAsync("POST", path, "", jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenSpecialOperationResponse GetTypingStatusAsync(WechatWxOpenSpecialTypingRequest request) {
+    public async WechatResponse GetTypingStatusAsync(WechatWxOpenSpecialTypingRequest request) {
         WechatResponse raw = await this.client.RequestAsync("POST", request.Path(), "",
             request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenSpecialOperationResponse result = new WechatWxOpenSpecialOperationResponse();
-        result.Raw = raw.Raw; return result;
+        return raw;
     }
 
     public async WechatResponse GetTypingStatusRawAsync(string businessId, string jsonBody) {

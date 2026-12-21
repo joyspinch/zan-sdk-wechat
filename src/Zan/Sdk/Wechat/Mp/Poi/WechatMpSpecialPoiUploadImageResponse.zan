@@ -1,8 +1,0 @@
-using Zan.Sdk.Wechat.Mp.Media;
-using System;
-using Zan.Json;
-using Zan.Security.Cryptography;
-
-namespace Zan.Sdk.Wechat.Mp.Poi;
-
-public class WechatMpSpecialPoiUploadImageResponse : WechatMpUploadImgResult { public string Raw; }

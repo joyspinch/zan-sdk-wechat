@@ -8,15 +8,15 @@ public class WechatMpMediaSpecialApi {
     WechatClient client;
     public WechatMpMediaSpecialApi(WechatClient client) { this.client = client; }
 
-    public async WechatMpSpecialUploadTemporaryMediaResponse UploadTemporaryMediaAsync(
+    public async WechatMpUploadTemporaryMediaResult UploadTemporaryMediaAsync(
             WechatMpMediaType mediaType, string fileName,
             string contentType, string fileBytes) {
         WechatMultipart form = WechatMultipart.ForFile("media", fileName, contentType, fileBytes);
         string query = "type=" + Encoding.UrlEncode(WechatMpSpecialProtocol.MediaType(mediaType));
         WechatResponse parsed = await this.client.UploadJsonAsync(
             "/cgi-bin/media/upload", query, form, WechatCredentialKind.AccessToken);
-        WechatMpSpecialUploadTemporaryMediaResponse result =
-            Json.Deserialize<WechatMpSpecialUploadTemporaryMediaResponse>(parsed.Data);
+        WechatMpUploadTemporaryMediaResult result =
+            Json.Deserialize<WechatMpUploadTemporaryMediaResult>(parsed.Data);
         result.Raw = parsed.Raw;
         return result;
     }
@@ -33,28 +33,28 @@ public class WechatMpMediaSpecialApi {
             WechatCredentialKind.AccessToken);
     }
 
-    public async WechatMpSpecialUploadForeverMediaResponse UploadForeverMediaAsync(
+    public async WechatMpUploadForeverMediaResult UploadForeverMediaAsync(
             WechatMpMediaType mediaType, string fileName,
             string contentType, string fileBytes) {
         WechatMultipart form = WechatMultipart.ForFile("media", fileName, contentType, fileBytes);
         string query = "type=" + Encoding.UrlEncode(WechatMpSpecialProtocol.MediaType(mediaType));
         WechatResponse parsed = await this.client.UploadJsonAsync(
             "/cgi-bin/material/add_material", query, form, WechatCredentialKind.AccessToken);
-        WechatMpSpecialUploadForeverMediaResponse result =
-            Json.Deserialize<WechatMpSpecialUploadForeverMediaResponse>(parsed.Data);
+        WechatMpUploadForeverMediaResult result =
+            Json.Deserialize<WechatMpUploadForeverMediaResult>(parsed.Data);
         result.Raw = parsed.Raw;
         return result;
     }
 
-    public async WechatMpSpecialUploadForeverMediaResponse UploadForeverVideoAsync(
+    public async WechatMpUploadForeverMediaResult UploadForeverVideoAsync(
             string title, string introduction, string fileName,
             string contentType, string fileBytes) {
         WechatMultipart form = WechatMultipart.ForFile("media", fileName, contentType, fileBytes);
         form.AddField("description", WechatMpSpecialProtocol.VideoDescription(title, introduction));
         WechatResponse parsed = await this.client.UploadJsonAsync(
             "/cgi-bin/material/add_material", "type=video", form, WechatCredentialKind.AccessToken);
-        WechatMpSpecialUploadForeverMediaResponse result =
-            Json.Deserialize<WechatMpSpecialUploadForeverMediaResponse>(parsed.Data);
+        WechatMpUploadForeverMediaResult result =
+            Json.Deserialize<WechatMpUploadForeverMediaResult>(parsed.Data);
         result.Raw = parsed.Raw;
         return result;
     }
@@ -71,13 +71,13 @@ public class WechatMpMediaSpecialApi {
         return await this.GetForeverMediaAsync(mediaId);
     }
 
-    public async WechatMpSpecialUploadImgResponse UploadImgAsync(
+    public async WechatMpUploadImgResult UploadImgAsync(
             string fileName, string contentType, string fileBytes) {
         WechatMultipart form = WechatMultipart.ForFile("media", fileName, contentType, fileBytes);
         WechatResponse parsed = await this.client.UploadJsonAsync(
             "/cgi-bin/media/uploadimg", "", form, WechatCredentialKind.AccessToken);
-        WechatMpSpecialUploadImgResponse result =
-            Json.Deserialize<WechatMpSpecialUploadImgResponse>(parsed.Data);
+        WechatMpUploadImgResult result =
+            Json.Deserialize<WechatMpUploadImgResult>(parsed.Data);
         result.Raw = parsed.Raw;
         return result;
     }

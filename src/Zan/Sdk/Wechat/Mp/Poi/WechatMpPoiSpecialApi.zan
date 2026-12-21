@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Mp.Media;
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
@@ -8,13 +9,13 @@ public class WechatMpPoiSpecialApi {
     WechatClient client;
     public WechatMpPoiSpecialApi(WechatClient client) { this.client = client; }
 
-    public async WechatMpSpecialPoiUploadImageResponse UploadImageAsync(
+    public async WechatMpUploadImgResult UploadImageAsync(
             string fileName, string contentType, string fileBytes) {
         WechatMultipart form = WechatMultipart.ForFile("media", fileName, contentType, fileBytes);
         WechatResponse parsed = await this.client.UploadJsonAsync(
             "/cgi-bin/media/uploadimg", "", form, WechatCredentialKind.AccessToken);
-        WechatMpSpecialPoiUploadImageResponse result =
-            Json.Deserialize<WechatMpSpecialPoiUploadImageResponse>(parsed.Data);
+        WechatMpUploadImgResult result =
+            Json.Deserialize<WechatMpUploadImgResult>(parsed.Data);
         result.Raw = parsed.Raw;
         return result;
     }

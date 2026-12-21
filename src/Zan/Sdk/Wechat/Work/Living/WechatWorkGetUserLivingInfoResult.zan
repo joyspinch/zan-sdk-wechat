@@ -23,4 +23,5 @@ public class WechatWorkGetUserLivingInfoResult {
     public string push_stream_url;
     public int online_count;
     public int subscribe_count;
+    public string Raw;
 }

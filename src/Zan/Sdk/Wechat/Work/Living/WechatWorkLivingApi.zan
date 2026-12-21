@@ -33,15 +33,19 @@ public class WechatWorkLivingApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/living/get_user_all_livingid", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkGetUserLivingInfoResponse GetLivingInfoAsync(WechatTypedRequest request) {
+    public async WechatWorkGetUserLivingInfoResult GetLivingInfoAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/living/get_living_info", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWorkGetUserLivingInfoResponse result = Json.Deserialize<WechatWorkGetUserLivingInfoResponse>(raw.Data);
+        JsonValue root = JsonValue.Parse(raw.Data);
+        JsonValue li = root != null ? root.Get("living_info") : null;
+        WechatWorkGetUserLivingInfoResult result = li != null
+            ? Json.Deserialize<WechatWorkGetUserLivingInfoResult>(li.ToJson())
+            : new WechatWorkGetUserLivingInfoResult();
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatWorkGetUserLivingInfoResponse GetLivingInfoAsync(string livingid) {
+    public async WechatWorkGetUserLivingInfoResult GetLivingInfoAsync(string livingid) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.QueryString("livingid", livingid);
         return await this.GetLivingInfoAsync(req);

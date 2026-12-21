@@ -305,8 +305,8 @@ class Program {
         WechatWorkLivingApi api15 = new WechatWorkLivingApi(client);
         WechatWorkGetUserLivingResponse r193 = await api15.GetUserAllLivingidAsync(req);
         WechatWorkGetUserLivingResponse r194 = await api15.GetUserAllLivingidAsync("", "", 0);
-        WechatWorkGetUserLivingInfoResponse r195 = await api15.GetLivingInfoAsync(req);
-        WechatWorkGetUserLivingInfoResponse r196 = await api15.GetLivingInfoAsync("");
+        WechatWorkGetUserLivingInfoResult r195 = await api15.GetLivingInfoAsync(req);
+        WechatWorkGetUserLivingInfoResult r196 = await api15.GetLivingInfoAsync("");
         WechatWorkGetUserLivingWatchStateResponse r197 = await api15.GetLivingWatchStateAsync(req);
         WechatWorkGetUserLivingWatchStateResponse r198 = await api15.GetLivingWatchStateAsync("", "");
         WechatWorkCreateLivingResult r199 = await api15.CreateAsync(req);

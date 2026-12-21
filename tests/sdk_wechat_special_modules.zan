@@ -27,39 +27,39 @@ class Program {
             "kf", "head.png", "image/png", "x");
 
         WechatMpCvSpecialApi cv = new WechatMpCvSpecialApi(mp);
-        WechatMpSpecialAiCropResponse a1 = await cv.AiCropAsync("https://x", "1:1");
-        WechatMpSpecialAiCropResponse a2 = await cv.AiCropByFileAsync(
+        WechatMpAiCropJsonResult a1 = await cv.AiCropAsync("https://x", "1:1");
+        WechatMpAiCropJsonResult a2 = await cv.AiCropByFileAsync(
             "1:1", "a.png", "image/png", "x");
-        WechatMpSpecialQrCodeResponse a3 = await cv.QrCodeByFileAsync(
+        WechatMpQrCodeJsonResult a3 = await cv.QrCodeByFileAsync(
             "a.png", "image/png", "x");
-        WechatMpSpecialDrivingLicenseResponse a4 = await cv.DrivingLicenseByFileAsync(
+        WechatMpDrivingLicenseJsonResult a4 = await cv.DrivingLicenseByFileAsync(
             "a.png", "image/png", "x");
 
         WechatMpInvoiceSpecialApi invoice = new WechatMpInvoiceSpecialApi(mp);
-        WechatMpSpecialSetPdfResponse a5 = await invoice.SetPdfAsync(
+        WechatMpSetPDFResultJson a5 = await invoice.SetPdfAsync(
             "a.pdf", "application/pdf", "x");
 
         WechatMpMediaSpecialApi media = new WechatMpMediaSpecialApi(mp);
-        WechatMpSpecialUploadTemporaryMediaResponse a6 =
+        WechatMpUploadTemporaryMediaResult a6 =
             await media.UploadTemporaryMediaAsync(WechatMpMediaType.Image,
                 "a.png", "image/png", "x");
         WechatRawResponse a7 = await media.GetAsync("media");
         WechatRawResponse a8 = await media.GetJssdkAsync("media");
-        WechatMpSpecialUploadForeverMediaResponse a9 =
+        WechatMpUploadForeverMediaResult a9 =
             await media.UploadForeverMediaAsync(WechatMpMediaType.Image,
                 "a.png", "image/png", "x");
-        WechatMpSpecialUploadForeverMediaResponse a10 =
+        WechatMpUploadForeverMediaResult a10 =
             await media.UploadForeverVideoAsync("title", "intro",
                 "a.mp4", "video/mp4", "x");
         WechatRawResponse a11 = await media.GetForeverMediaAsync("media");
         WechatRawResponse a12 = await media.GetForeverMediaWithContentTypeAsync("media");
-        WechatMpSpecialUploadImgResponse a13 = await media.UploadImgAsync(
+        WechatMpUploadImgResult a13 = await media.UploadImgAsync(
             "a.png", "image/png", "x");
         WechatMpSpecialOperationResponse a14 = await media.AddVoiceAsync(
             "mp3", "voice", "zh_CN", "audio/mpeg", "x");
 
         WechatMpMerchantSpecialApi merchant = new WechatMpMerchantSpecialApi(mp);
-        WechatMpSpecialPictureResponse a15 = await merchant.UploadImgAsync(
+        WechatMpPictureResult a15 = await merchant.UploadImgAsync(
             "a.png", "image/png", "x");
 
         WechatMpNonTaxDownloadBillRequest bill = new WechatMpNonTaxDownloadBillRequest();
@@ -68,15 +68,15 @@ class Program {
         bill.bill_date = "20260728";
         bill.bill_type = "ALL";
         WechatMpNonTaxSpecialApi nonTax = new WechatMpNonTaxSpecialApi(mp);
-        WechatMpSpecialNonTaxBillResponse a16 = await nonTax.DownloadBillAsync(bill);
+        WechatRawResponse a16 = await nonTax.DownloadBillAsync(bill);
 
         WechatMpPoiSpecialApi poi = new WechatMpPoiSpecialApi(mp);
-        WechatMpSpecialPoiUploadImageResponse a17 = await poi.UploadImageAsync(
+        WechatMpUploadImgResult a17 = await poi.UploadImageAsync(
             "a.png", "image/png", "x");
         WechatMpQrCodeSpecialApi qr = new WechatMpQrCodeSpecialApi();
         WechatRawResponse a18 = await qr.ShowQrCodeAsync("ticket");
         WechatMpShakeAroundSpecialApi shake = new WechatMpShakeAroundSpecialApi(mp);
-        WechatMpSpecialShakeUploadImageResponse a19 = await shake.UploadImageAsync(
+        WechatMpUploadImageResultJson a19 = await shake.UploadImageAsync(
             "a.png", "image/png", "x");
     }
     static async void CompileWork(WechatWorkClient work) {
@@ -110,10 +110,10 @@ class Program {
         WechatWxOpenSpecialApi api = new WechatWxOpenSpecialApi(wx);
         WechatWxOpenSpecialSendTextRequest send = new WechatWxOpenSpecialSendTextRequest();
         send.OpenId("openid").Content("hello").BusinessId("business");
-        WechatWxOpenSpecialOperationResponse a0 = await api.SendTextAsync(send);
+        WechatResponse a0 = await api.SendTextAsync(send);
         WechatWxOpenSpecialTypingRequest typing = new WechatWxOpenSpecialTypingRequest();
         typing.OpenId("openid").Command("Typing").BusinessId("business");
-        WechatWxOpenSpecialOperationResponse a1 = await api.GetTypingStatusAsync(typing);
+        WechatResponse a1 = await api.GetTypingStatusAsync(typing);
         WechatResponse a2 = await api.AiCropAsync("https://x", "1:1");
         WechatResponse a3 = await api.AiCropByFileAsync("1:1", "a.png", "image/png", "x");
         WechatResponse a4 = await api.QrCodeAsync("https://x");
@@ -169,7 +169,7 @@ class Program {
         WechatOpenSpecialLibraryListResponse a10 = await api.ListAsync(templateList);
         WechatOpenSpecialTemplateDeleteRequest deleteReq = new WechatOpenSpecialTemplateDeleteRequest();
         deleteReq.TemplateId("template");
-        WechatOpenSpecialOperationResponse a11 = await api.DelAsync(deleteReq);
+        WechatResponse a11 = await api.DelAsync(deleteReq);
     }
 
     static void Main() {

@@ -8,7 +8,7 @@ public class WechatMpNonTaxSpecialApi {
     WechatClient client;
     public WechatMpNonTaxSpecialApi(WechatClient client) { this.client = client; }
 
-    public async WechatMpSpecialNonTaxBillResponse DownloadBillAsync(
+    public async WechatRawResponse DownloadBillAsync(
             WechatMpNonTaxDownloadBillRequest request) {
         WechatRawResponse raw = await this.client.RequestRawAsync("POST",
             "/nontax/downloadbill", "",
@@ -17,10 +17,6 @@ public class WechatMpNonTaxSpecialApi {
         if (!raw.IsSuccess() || WechatMpSpecialProtocol.LooksLikeJson(raw.Body)) {
             raw.Json();
         }
-        WechatMpSpecialNonTaxBillResponse result =
-            new WechatMpSpecialNonTaxBillResponse();
-        result.content = raw.Body;
-        result.Raw = raw.Body;
-        return result;
+        return raw;
     }
 }

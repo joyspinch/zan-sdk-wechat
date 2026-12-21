@@ -98,11 +98,9 @@ public class WechatOpenSpecialApi {
         WechatOpenSpecialLibraryListResponse result = Json.Deserialize<WechatOpenSpecialLibraryListResponse>(raw.Raw);
         result.Raw = raw.Raw; return result;
     }
-    public async WechatOpenSpecialOperationResponse DelAsync(WechatOpenSpecialTemplateDeleteRequest request) {
-        WechatResponse raw = await this.client.RequestAsync("POST",
+    public async WechatResponse DelAsync(WechatOpenSpecialTemplateDeleteRequest request) {
+        return await this.client.RequestAsync("POST",
             "/cgi-bin/wxopen/template/del", "", request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenSpecialOperationResponse result = new WechatOpenSpecialOperationResponse();
-        result.Raw = raw.Raw; return result;
     }
 
     public async WechatResponse LibraryListRawAsync(string query, string jsonBody) {
