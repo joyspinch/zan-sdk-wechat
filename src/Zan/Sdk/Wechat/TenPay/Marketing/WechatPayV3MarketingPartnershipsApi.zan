@@ -48,10 +48,10 @@ public class WechatPayV3MarketingPartnershipsApi {
         return result;
     }
 
-    public async WechatPayTerminatePartnershipsReturnJson TerminatePartnershipsAsync(WechatPayMarketingTerminatePartnershipsRequestDataPartner partner, WechatPayMarketingTerminatePartnershipsRequestDataAuthorizedData authorizedData) {
+    public async WechatPayTerminatePartnershipsReturnJson TerminatePartnershipsAsync(WechatPayMarketingBuildPartnershipsRequestDataPartner partner, WechatPayMarketingBuildPartnershipsRequestDataAuthorizedData authorizedData) {
         WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("partner", Json.Serialize<WechatPayMarketingTerminatePartnershipsRequestDataPartner>(partner));
-        req.BodyJson("authorized_data", Json.Serialize<WechatPayMarketingTerminatePartnershipsRequestDataAuthorizedData>(authorizedData));
+        req.BodyJson("partner", Json.Serialize<WechatPayMarketingBuildPartnershipsRequestDataPartner>(partner));
+        req.BodyJson("authorized_data", Json.Serialize<WechatPayMarketingBuildPartnershipsRequestDataAuthorizedData>(authorizedData));
         return await this.TerminatePartnershipsAsync(req);
     }
 
@@ -72,10 +72,10 @@ public class WechatPayV3MarketingPartnershipsApi {
         return result;
     }
 
-    public async WechatPayQueryPartnershipsReturnJson QueryPartnershipsAsync(WechatPayMarketingQueryPartnershipsRequestDataPartner partner, WechatPayMarketingQueryPartnershipsRequestDataAuthorizedData authorizedData, long limit, long offset) {
+    public async WechatPayQueryPartnershipsReturnJson QueryPartnershipsAsync(WechatPayMarketingBuildPartnershipsRequestDataPartner partner, WechatPayMarketingBuildPartnershipsRequestDataAuthorizedData authorizedData, long limit, long offset) {
         WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryJson("partner", Json.Serialize<WechatPayMarketingQueryPartnershipsRequestDataPartner>(partner));
-        req.QueryJson("authorized_data", Json.Serialize<WechatPayMarketingQueryPartnershipsRequestDataAuthorizedData>(authorizedData));
+        req.QueryJson("partner", Json.Serialize<WechatPayMarketingBuildPartnershipsRequestDataPartner>(partner));
+        req.QueryJson("authorized_data", Json.Serialize<WechatPayMarketingBuildPartnershipsRequestDataAuthorizedData>(authorizedData));
         req.QueryLong("limit", limit);
         req.QueryLong("offset", offset);
         return await this.QueryPartnershipsAsync(req);

@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Mp.Card;
 using System;
 using Zan.Json;
 
@@ -5,5 +6,5 @@ namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkApprovalTemplateAttendanceConfig {
     public int type;
-    public WechatWorkApprovalTemplateAttendanceDateRange date_range;
+    public WechatMpCustomInfo date_range;
 }

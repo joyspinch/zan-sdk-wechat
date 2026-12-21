@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.TenPay.Profitsharing;
 using System;
 using System.Text;
 using Zan.Json;
@@ -277,19 +278,19 @@ public class WechatPayV3EcommerceAccountFundsApi {
     }
 
     // GET /v3/merchant/fund/withdraw/bill-type/{EscapeAccountFundsValue(billType)}; C# 参数：string billType, string billDate, string tarType = null, int timeOut = Config.TIME_OUT
-    public async WechatPayEcommerceWithdrawalAbnormalBillResultJson QueryWithdrawalAbnormalBillAsync(WechatTypedRequest request) {
+    public async WechatPayQueryProfitsharingBillsReturnJson QueryWithdrawalAbnormalBillAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         string reqPath = request.OverridePath();
         if (reqPath.Length == 0) {
             reqPath = "/v3/merchant/fund/withdraw/bill-type/{EscapeAccountFundsValue(billType)}";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayEcommerceWithdrawalAbnormalBillResultJson result = Json.Deserialize<WechatPayEcommerceWithdrawalAbnormalBillResultJson>(raw.Body);
+        WechatPayQueryProfitsharingBillsReturnJson result = Json.Deserialize<WechatPayQueryProfitsharingBillsReturnJson>(raw.Body);
         result.Raw = raw.Body;
         return result;
     }
 
-    public async WechatPayEcommerceWithdrawalAbnormalBillResultJson QueryWithdrawalAbnormalBillAsync(string billType, string billDate, string tarType) {
+    public async WechatPayQueryProfitsharingBillsReturnJson QueryWithdrawalAbnormalBillAsync(string billType, string billDate, string tarType) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.QueryString("billType", billType);
         req.QueryString("billDate", billDate);

@@ -12,8 +12,8 @@ public class WechatPayMarketingReturnJsonQueryBusifavorCouponsReturnJsonData {
     public bool shareable;
     public string coupon_state;
     public WechatPayMarketingReturnJsonQueryBusifavorCouponsReturnJsonDisplayPatternInfo display_pattern_info;
-    public WechatPayMarketingReturnJsonQueryBusifavorCouponsReturnJsonCouponUseRule coupon_use_rule;
-    public WechatPayMarketingReturnJsonQueryBusifavorCouponsReturnJsonCustomEntrance custom_entrance;
+    public WechatPayMarketingReturnJsonQueryBusifavorStockReturnJsonCouponUseRule coupon_use_rule;
+    public WechatPayMarketingReturnJsonQueryBusifavorStockReturnJsonCustomEntrance custom_entrance;
     public string coupon_code;
     public string stock_id;
     public string available_start_time;

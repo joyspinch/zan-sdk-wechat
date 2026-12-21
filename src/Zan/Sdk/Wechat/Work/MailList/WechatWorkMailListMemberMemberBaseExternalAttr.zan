@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Work.LinkedCorp;
 using System;
 using Zan.Json;
 
@@ -6,7 +7,7 @@ namespace Zan.Sdk.Wechat.Work.MailList;
 public class WechatWorkMailListMemberMemberBaseExternalAttr {
     public int type;
     public string name;
-    public WechatWorkMailListMemberMemberBaseText text;
-    public WechatWorkMailListMemberMemberBaseWeb web;
+    public WechatWorkLinkedCorpTextAttribute text;
+    public WechatWorkLinkedCorpWebAttribute web;
     public WechatWorkMailListMemberMemberBaseMiniprogram miniprogram;
 }

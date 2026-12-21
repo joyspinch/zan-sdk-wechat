@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.WxOpen.QrCodeJump;
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
@@ -184,10 +185,10 @@ public class WechatOpenComponentApi {
         return await this.client.RequestAsync("GET", "/cgi-bin/ticket/getticket", query, "", WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenFastRegisterEnterpriseWeAppResult FastRegisterEnterpriseWeAppAsync(WechatTypedRequest request) {
+    public async WechatOpenFastRegisterPersonalWeAppResult FastRegisterEnterpriseWeAppAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/component/fastregisterenterpriseweapp", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenFastRegisterEnterpriseWeAppResult result = Json.Deserialize<WechatOpenFastRegisterEnterpriseWeAppResult>(raw.Data);
+        WechatOpenFastRegisterPersonalWeAppResult result = Json.Deserialize<WechatOpenFastRegisterPersonalWeAppResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -339,15 +340,15 @@ public class WechatOpenComponentApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/component/modify_wxa_server_domain", query, jsonBody, WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenGetDomainConfirmFileResult GetDomainConfirmFileAsync(WechatTypedRequest request) {
+    public async WechatWxOpenDownloadJsonResult GetDomainConfirmFileAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/component/get_domain_confirmfile", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenGetDomainConfirmFileResult result = Json.Deserialize<WechatOpenGetDomainConfirmFileResult>(raw.Data);
+        WechatWxOpenDownloadJsonResult result = Json.Deserialize<WechatWxOpenDownloadJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatOpenGetDomainConfirmFileResult GetDomainConfirmFileAsync(string componentAccessToken) {
+    public async WechatWxOpenDownloadJsonResult GetDomainConfirmFileAsync(string componentAccessToken) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyString("componentAccessToken", componentAccessToken);
         return await this.GetDomainConfirmFileAsync(req);

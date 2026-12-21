@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Work.MailList;
 using System;
 
 namespace Zan.Sdk.Wechat.Work.External;
@@ -12,5 +13,5 @@ public class WechatWorkExternalContact {
     public int type;
     public int gender;
     public string unionid;
-    public WechatWorkExternalGetExternalContactResultExternalProfile external_profile;
+    public WechatWorkMailListMemberMemberBaseExternalProfile external_profile;
 }

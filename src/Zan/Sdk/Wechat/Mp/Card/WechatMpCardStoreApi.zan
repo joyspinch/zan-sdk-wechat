@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Mp.Wxa;
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
@@ -11,9 +12,9 @@ public class WechatMpCardStoreApi {
         this.client = client;
     }
 
-    public async WechatMpGetMerchantCategoryResultJson GetMerchantCategoryAsync() {
+    public async WechatMpGetMerchantCategoryResult GetMerchantCategoryAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/get_merchant_category", "", "");
-        WechatMpGetMerchantCategoryResultJson result = Json.Deserialize<WechatMpGetMerchantCategoryResultJson>(raw.Data);
+        WechatMpGetMerchantCategoryResult result = Json.Deserialize<WechatMpGetMerchantCategoryResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -179,15 +180,15 @@ public class WechatMpCardStoreApi {
         return await this.client.RequestAsync("POST", "/wxa/del_store", query, jsonBody);
     }
 
-    public async WechatMpGetStoreCardResultJson GetStoreCardAsync(WechatTypedRequest request) {
+    public async WechatMpCardCreateResultJson GetStoreCardAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/card/storewxa/get", request.QueryText(), request.JsonBody());
-        WechatMpGetStoreCardResultJson result = Json.Deserialize<WechatMpGetStoreCardResultJson>(raw.Data);
+        WechatMpCardCreateResultJson result = Json.Deserialize<WechatMpCardCreateResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatMpGetStoreCardResultJson GetStoreCardAsync(string poiId) {
+    public async WechatMpCardCreateResultJson GetStoreCardAsync(string poiId) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyString("poi_id", poiId);
         return await this.GetStoreCardAsync(req);

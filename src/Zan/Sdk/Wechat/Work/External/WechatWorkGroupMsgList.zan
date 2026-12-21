@@ -7,6 +7,6 @@ public class WechatWorkGroupMsgList {
     public string creator;
     public string create_time;
     public int create_type;
-    public WechatWorkExternalExternalJsonGetGroupMsgListV2ResultText text;
-    public List<WechatWorkExternalExternalJsonGetGroupMsgListV2ResultAttachment> attachments;
+    public WechatWorkGetMomentListText text;
+    public List<WechatWorkExternalExternalJsonSendWelcomeMsgRequestAttachment> attachments;
 }

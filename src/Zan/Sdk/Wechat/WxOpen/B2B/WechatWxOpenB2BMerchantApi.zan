@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.WxOpen.XPay;
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
@@ -25,15 +26,15 @@ public class WechatWxOpenB2BMerchantApi {
         return await this.client.RequestAsync("POST", "/retail/B2b/retailregistermch", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenB2BUploadMerchantFileJsonResult UploadMerchantFileAsync(WechatTypedRequest request) {
+    public async WechatWxOpenUploadVpFileJsonResult UploadMerchantFileAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/retail/B2b/retailuploadmchfile", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenB2BUploadMerchantFileJsonResult result = Json.Deserialize<WechatWxOpenB2BUploadMerchantFileJsonResult>(raw.Data);
+        WechatWxOpenUploadVpFileJsonResult result = Json.Deserialize<WechatWxOpenUploadVpFileJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatWxOpenB2BUploadMerchantFileJsonResult UploadMerchantFileAsync(string fileName, string file) {
+    public async WechatWxOpenUploadVpFileJsonResult UploadMerchantFileAsync(string fileName, string file) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyString("file_name", fileName);
         req.BodyString("file", file);

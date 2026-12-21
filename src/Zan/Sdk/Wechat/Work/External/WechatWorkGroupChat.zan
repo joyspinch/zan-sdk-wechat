@@ -10,5 +10,5 @@ public class WechatWorkGroupChat {
     public string notice;
     public string member_version;
     public List<WechatWorkMemberList> member_list;
-    public List<WechatWorkAdminList> admin_list;
+    public List<WechatWorkInvitor> admin_list;
 }

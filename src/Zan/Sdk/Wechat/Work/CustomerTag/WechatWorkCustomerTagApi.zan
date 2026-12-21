@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Work.External;
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
@@ -12,15 +13,15 @@ public class WechatWorkCustomerTagApi {
         this.client = client;
     }
 
-    public async WechatWorkCustomerTagCorpTagJsonGetCorpTagListResult GetCustomerTagListAsync(WechatTypedRequest request) {
+    public async WechatWorkExternalExternalJsonGetCorpTagListResult GetCustomerTagListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/externalcontact/get_corp_tag_list", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkCustomerTagCorpTagJsonGetCorpTagListResult result = Json.Deserialize<WechatWorkCustomerTagCorpTagJsonGetCorpTagListResult>(raw.Data);
+        WechatWorkExternalExternalJsonGetCorpTagListResult result = Json.Deserialize<WechatWorkExternalExternalJsonGetCorpTagListResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatWorkCustomerTagCorpTagJsonGetCorpTagListResult GetCustomerTagListAsync(string accessTokenOrAppkey) {
+    public async WechatWorkExternalExternalJsonGetCorpTagListResult GetCustomerTagListAsync(string accessTokenOrAppkey) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyString("accessTokenOrAppkey", accessTokenOrAppkey);
         return await this.GetCustomerTagListAsync(req);

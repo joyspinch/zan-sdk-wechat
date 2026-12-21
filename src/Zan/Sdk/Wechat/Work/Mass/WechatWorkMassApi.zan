@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Work.Chat;
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
@@ -169,10 +170,10 @@ public class WechatWorkMassApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/message/update_template_card", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkUpdateTaskCardResultJson UpdateTaskCardAsync(WechatTypedRequest request) {
+    public async WechatWorkSetMuteResult UpdateTaskCardAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/update_taskcard", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkUpdateTaskCardResultJson result = Json.Deserialize<WechatWorkUpdateTaskCardResultJson>(raw.Data);
+        WechatWorkSetMuteResult result = Json.Deserialize<WechatWorkSetMuteResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }

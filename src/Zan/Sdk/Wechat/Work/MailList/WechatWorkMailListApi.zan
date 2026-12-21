@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Work.Mass;
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
@@ -406,15 +407,15 @@ public class WechatWorkMailListApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/invite/send", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkInviteMemberListResultJson InviteAsync(WechatTypedRequest request) {
+    public async WechatWorkLinkedCorpMassResult InviteAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/batch/invite", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkInviteMemberListResultJson result = Json.Deserialize<WechatWorkInviteMemberListResultJson>(raw.Data);
+        WechatWorkLinkedCorpMassResult result = Json.Deserialize<WechatWorkLinkedCorpMassResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatWorkInviteMemberListResultJson InviteAsync(List<string> user, List<string> party, List<string> tag) {
+    public async WechatWorkLinkedCorpMassResult InviteAsync(List<string> user, List<string> party, List<string> tag) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyStrings("user", user);
         req.BodyStrings("party", party);

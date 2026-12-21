@@ -7,7 +7,7 @@ public class WechatWorkGroup {
     public int grouptype;
     public int groupid;
     public List<WechatWorkCheckindate> checkindate;
-    public List<WechatWorkSpeWorkdays> spe_workdays;
+    public List<WechatWorkSpeOffdays> spe_workdays;
     public List<WechatWorkSpeOffdays> spe_offdays;
     public bool sync_holidays;
     public string groupname;

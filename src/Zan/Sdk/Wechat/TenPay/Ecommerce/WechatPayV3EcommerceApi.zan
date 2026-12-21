@@ -1,3 +1,6 @@
+using Zan.Sdk.Wechat.Models.TenPay;
+using Zan.Sdk.Wechat.TenPay.Apply4Sub;
+using Zan.Sdk.Wechat.TenPay.BasePay;
 using System;
 using System.Text;
 using Zan.Json;
@@ -12,14 +15,14 @@ public class WechatPayV3EcommerceApi {
     public WechatPayV3EcommerceApi(WechatPayV3Client client) { this.client = client; }
 
     // POST /v3/ecommerce/applyments/; C# 参数：SubMerchantApplymentRequestData 数据, int timeOut = Config.TIME_OUT
-    public async WechatPaySubMerchantApplymentReturnJson SubMerchantApplymentAsync(WechatTypedRequest request) {
+    public async WechatPayApply4SubApplymentReturnJson SubMerchantApplymentAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         string reqPath = request.OverridePath();
         if (reqPath.Length == 0) {
             reqPath = "/v3/ecommerce/applyments/";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPaySubMerchantApplymentReturnJson result = Json.Deserialize<WechatPaySubMerchantApplymentReturnJson>(raw.Body);
+        WechatPayApply4SubApplymentReturnJson result = Json.Deserialize<WechatPayApply4SubApplymentReturnJson>(raw.Body);
         result.Raw = raw.Body;
         return result;
     }
@@ -29,7 +32,7 @@ public class WechatPayV3EcommerceApi {
     }
 
     // GET /v3/ecommerce/applyments/{数据.applyment_id}; C# 参数：QuerySubMerchantApplymentRequestData 数据, int timeOut = Config.TIME_OUT
-    public async WechatPayQuerySubMerchantApplymentReturnJson QuerySubMerchantApplymentAsync(WechatTypedRequest request) {
+    public async WechatPayQueryApply4SubApplymentReturnJson QuerySubMerchantApplymentAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         string reqPath = request.OverridePath();
         if (reqPath.Length == 0) {
@@ -37,12 +40,12 @@ public class WechatPayV3EcommerceApi {
             reqPath = reqPath.Replace("{data.applyment_id}", Encoding.UrlEncode(request.ValueText("applyment_id")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayQuerySubMerchantApplymentReturnJson result = Json.Deserialize<WechatPayQuerySubMerchantApplymentReturnJson>(raw.Body);
+        WechatPayQueryApply4SubApplymentReturnJson result = Json.Deserialize<WechatPayQueryApply4SubApplymentReturnJson>(raw.Body);
         result.Raw = raw.Body;
         return result;
     }
 
-    public async WechatPayQuerySubMerchantApplymentReturnJson QuerySubMerchantApplymentAsync(string applymentId) {
+    public async WechatPayQueryApply4SubApplymentReturnJson QuerySubMerchantApplymentAsync(string applymentId) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.PathString("applyment_id", applymentId);
         return await this.QuerySubMerchantApplymentAsync(req);
@@ -53,7 +56,7 @@ public class WechatPayV3EcommerceApi {
     }
 
     // GET /v3/ecommerce/applyments/out-请求-no/{数据.out_request_no}; C# 参数：QuerySubMerchantApplymentByOutRequestNoRequestData 数据, int timeOut = Config.TIME_OUT
-    public async WechatPayQuerySubMerchantApplymentReturnJson QuerySubMerchantApplymentByOutRequestNoAsync(WechatTypedRequest request) {
+    public async WechatPayQueryApply4SubApplymentReturnJson QuerySubMerchantApplymentByOutRequestNoAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         string reqPath = request.OverridePath();
         if (reqPath.Length == 0) {
@@ -61,12 +64,12 @@ public class WechatPayV3EcommerceApi {
             reqPath = reqPath.Replace("{data.out_request_no}", Encoding.UrlEncode(request.ValueText("out_request_no")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayQuerySubMerchantApplymentReturnJson result = Json.Deserialize<WechatPayQuerySubMerchantApplymentReturnJson>(raw.Body);
+        WechatPayQueryApply4SubApplymentReturnJson result = Json.Deserialize<WechatPayQueryApply4SubApplymentReturnJson>(raw.Body);
         result.Raw = raw.Body;
         return result;
     }
 
-    public async WechatPayQuerySubMerchantApplymentReturnJson QuerySubMerchantApplymentByOutRequestNoAsync(string outRequestNo) {
+    public async WechatPayQueryApply4SubApplymentReturnJson QuerySubMerchantApplymentByOutRequestNoAsync(string outRequestNo) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.PathString("out_request_no", outRequestNo);
         return await this.QuerySubMerchantApplymentByOutRequestNoAsync(req);
@@ -77,14 +80,14 @@ public class WechatPayV3EcommerceApi {
     }
 
     // POST /v3/ecommerce/combine/transactions/jsapi; C# 参数：CombineTransactionsRequestData 数据, int timeOut = Config.TIME_OUT
-    public async WechatPayCombineTransactionsReturnJson CombineTransactionsAsync(WechatTypedRequest request) {
+    public async WechatPayAppReturnJson CombineTransactionsAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         string reqPath = request.OverridePath();
         if (reqPath.Length == 0) {
             reqPath = "/v3/ecommerce/combine/transactions/jsapi";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayCombineTransactionsReturnJson result = Json.Deserialize<WechatPayCombineTransactionsReturnJson>(raw.Body);
+        WechatPayAppReturnJson result = Json.Deserialize<WechatPayAppReturnJson>(raw.Body);
         result.Raw = raw.Body;
         return result;
     }
@@ -118,7 +121,7 @@ public class WechatPayV3EcommerceApi {
     }
 
     // POST /v3/ecommerce/combine/transactions/out-trade-no/{数据.combine_out_trade_no}/close; C# 参数：CloseCombineTransactionsRequestData 数据, int timeOut = Config.TIME_OUT
-    public async WechatPayCloseCombineTransactionsReturnJson CloseCombineTransactionsAsync(WechatTypedRequest request) {
+    public async WechatPayReturnJsonBase CloseCombineTransactionsAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         string reqPath = request.OverridePath();
         if (reqPath.Length == 0) {
@@ -126,12 +129,12 @@ public class WechatPayV3EcommerceApi {
             reqPath = reqPath.Replace("{data.combine_out_trade_no}", Encoding.UrlEncode(request.ValueText("combine_out_trade_no")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayCloseCombineTransactionsReturnJson result = Json.Deserialize<WechatPayCloseCombineTransactionsReturnJson>(raw.Body);
+        WechatPayReturnJsonBase result = Json.Deserialize<WechatPayReturnJsonBase>(raw.Body);
         result.Raw = raw.Body;
         return result;
     }
 
-    public async WechatPayCloseCombineTransactionsReturnJson CloseCombineTransactionsAsync(string combineOutTradeNo, List<WechatPayCombineSubOrderInfo> subOrders) {
+    public async WechatPayReturnJsonBase CloseCombineTransactionsAsync(string combineOutTradeNo, List<WechatPayCombineSubOrderInfo> subOrders) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.PathString("combine_out_trade_no", combineOutTradeNo);
         req.BodyJson("sub_orders", Json.Serialize<List<WechatPayCombineSubOrderInfo>>(subOrders));

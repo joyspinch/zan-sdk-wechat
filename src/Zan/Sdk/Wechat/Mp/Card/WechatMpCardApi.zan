@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Mp.CV;
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
@@ -224,15 +225,15 @@ public class WechatMpCardApi {
         return await this.client.RequestAsync("POST", "/card/code/checkcode", query, jsonBody);
     }
 
-    public async WechatMpGetHtmlResultJson GetHtmlAsync(WechatTypedRequest request) {
+    public async WechatMpMenuJsonResult GetHtmlAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/card/mpnews/gethtml", request.QueryText(), request.JsonBody());
-        WechatMpGetHtmlResultJson result = Json.Deserialize<WechatMpGetHtmlResultJson>(raw.Data);
+        WechatMpMenuJsonResult result = Json.Deserialize<WechatMpMenuJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatMpGetHtmlResultJson GetHtmlAsync(string cardId) {
+    public async WechatMpMenuJsonResult GetHtmlAsync(string cardId) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyString("card_id", cardId);
         return await this.GetHtmlAsync(req);
@@ -1008,15 +1009,15 @@ public class WechatMpCardApi {
         return await this.client.RequestAsync("POST", "/card/giftcard/maintain/set", query, jsonBody);
     }
 
-    public async WechatMpPayGiftCardResultJson PayGiftCardAsync(WechatTypedRequest request) {
+    public async WechatMpCardGetUrlResultJson PayGiftCardAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/card/giftcard/pay/whitelist/add", request.QueryText(), request.JsonBody());
-        WechatMpPayGiftCardResultJson result = Json.Deserialize<WechatMpPayGiftCardResultJson>(raw.Data);
+        WechatMpCardGetUrlResultJson result = Json.Deserialize<WechatMpCardGetUrlResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatMpPayGiftCardResultJson PayGiftCardAsync(string subId) {
+    public async WechatMpCardGetUrlResultJson PayGiftCardAsync(string subId) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyString("sub_mch_id", subId);
         return await this.PayGiftCardAsync(req);
@@ -1090,10 +1091,10 @@ public class WechatMpCardApi {
         return await this.client.RequestAsync("POST", "/card/giftcard/order/batchget", query, jsonBody);
     }
 
-    public async WechatMpUpdateUserGiftCardResultJson UpdateUserGiftCardAsync(WechatTypedRequest request) {
+    public async WechatMpUpdateUserResultJson UpdateUserGiftCardAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/card/generalcard/updateuser", request.QueryText(), request.JsonBody());
-        WechatMpUpdateUserGiftCardResultJson result = Json.Deserialize<WechatMpUpdateUserGiftCardResultJson>(raw.Data);
+        WechatMpUpdateUserResultJson result = Json.Deserialize<WechatMpUpdateUserResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }

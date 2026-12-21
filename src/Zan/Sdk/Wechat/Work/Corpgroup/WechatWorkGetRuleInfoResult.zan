@@ -4,6 +4,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.Corpgroup;
 
 public class WechatWorkGetRuleInfoResult {
-    public WechatWorkGetRuleInfoResultRuleInfo rule_info;
+    public WechatWorkAddRuleRequestRuleInfo rule_info;
     public string Raw;
 }

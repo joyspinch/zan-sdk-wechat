@@ -80,19 +80,19 @@ public class WechatPayV3ComplaintApi {
     }
 
     // POST /v3/merchant-service/complaint-notifications; C# 参数：CreateComplaintNotifyUrlRequestData 数据, int timeOut = Config.TIME_OUT
-    public async WechatPayCreateComplaintNotifyUrlReturnJson CreateComplaintNotifyUrlAsync(WechatTypedRequest request) {
+    public async WechatPayQueryComplaintNotifyUrlReturnJson CreateComplaintNotifyUrlAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         string reqPath = request.OverridePath();
         if (reqPath.Length == 0) {
             reqPath = "/v3/merchant-service/complaint-notifications";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayCreateComplaintNotifyUrlReturnJson result = Json.Deserialize<WechatPayCreateComplaintNotifyUrlReturnJson>(raw.Body);
+        WechatPayQueryComplaintNotifyUrlReturnJson result = Json.Deserialize<WechatPayQueryComplaintNotifyUrlReturnJson>(raw.Body);
         result.Raw = raw.Body;
         return result;
     }
 
-    public async WechatPayCreateComplaintNotifyUrlReturnJson CreateComplaintNotifyUrlAsync(string url) {
+    public async WechatPayQueryComplaintNotifyUrlReturnJson CreateComplaintNotifyUrlAsync(string url) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyString("url", url);
         return await this.CreateComplaintNotifyUrlAsync(req);
@@ -120,19 +120,19 @@ public class WechatPayV3ComplaintApi {
     }
 
     // POST /v3/merchant-service/complaint-notifications; C# 参数：ModifyComplaintNotifyUrlRequestData 数据, int timeOut = Config.TIME_OUT
-    public async WechatPayModifyComplaintNotifyUrlReturnJson ModifyComplaintNotifyUrlAsync(WechatTypedRequest request) {
+    public async WechatPayQueryComplaintNotifyUrlReturnJson ModifyComplaintNotifyUrlAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         string reqPath = request.OverridePath();
         if (reqPath.Length == 0) {
             reqPath = "/v3/merchant-service/complaint-notifications";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayModifyComplaintNotifyUrlReturnJson result = Json.Deserialize<WechatPayModifyComplaintNotifyUrlReturnJson>(raw.Body);
+        WechatPayQueryComplaintNotifyUrlReturnJson result = Json.Deserialize<WechatPayQueryComplaintNotifyUrlReturnJson>(raw.Body);
         result.Raw = raw.Body;
         return result;
     }
 
-    public async WechatPayModifyComplaintNotifyUrlReturnJson ModifyComplaintNotifyUrlAsync(string url) {
+    public async WechatPayQueryComplaintNotifyUrlReturnJson ModifyComplaintNotifyUrlAsync(string url) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyString("url", url);
         return await this.ModifyComplaintNotifyUrlAsync(req);

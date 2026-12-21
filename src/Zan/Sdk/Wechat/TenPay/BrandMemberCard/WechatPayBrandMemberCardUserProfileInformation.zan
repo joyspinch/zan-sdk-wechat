@@ -1,8 +1,9 @@
+using Zan.Sdk.Wechat.Work.MailList;
 using System;
 
 namespace Zan.Sdk.Wechat.TenPay.BrandMemberCard;
 
 public class WechatPayBrandMemberCardUserProfileInformation {
-    public List<WechatPayBrandMemberCardCommonFieldValue> common_field_list;
+    public List<WechatWorkAttr> common_field_list;
     public List<WechatPayBrandMemberCardCustomFieldValue> custom_field_list;
 }

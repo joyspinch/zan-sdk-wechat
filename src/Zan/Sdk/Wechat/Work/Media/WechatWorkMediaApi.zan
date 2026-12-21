@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Mp.Draft;
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
@@ -12,15 +13,15 @@ public class WechatWorkMediaApi {
         this.client = client;
     }
 
-    public async WechatWorkUploadForeverResultJson AddMpNewsAsync(WechatTypedRequest request) {
+    public async WechatMpAddDraftResultJson AddMpNewsAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/material/add_mpnews", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkUploadForeverResultJson result = Json.Deserialize<WechatWorkUploadForeverResultJson>(raw.Data);
+        WechatMpAddDraftResultJson result = Json.Deserialize<WechatMpAddDraftResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatWorkUploadForeverResultJson AddMpNewsAsync(int agentId, JsonValue mpNewsArticles) {
+    public async WechatMpAddDraftResultJson AddMpNewsAsync(int agentId, JsonValue mpNewsArticles) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyInt("agentid", agentId);
         req.BodyValue("mpnews", mpNewsArticles);
@@ -67,15 +68,15 @@ public class WechatWorkMediaApi {
         return await this.client.RequestAsync("GET", "/cgi-bin/material/del", query, "", WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkUploadForeverResultJson UpdateMpNewsAsync(WechatTypedRequest request) {
+    public async WechatMpAddDraftResultJson UpdateMpNewsAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/material/update_mpnews", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkUploadForeverResultJson result = Json.Deserialize<WechatWorkUploadForeverResultJson>(raw.Data);
+        WechatMpAddDraftResultJson result = Json.Deserialize<WechatMpAddDraftResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatWorkUploadForeverResultJson UpdateMpNewsAsync(int agentId, string mediaId, JsonValue mpNewsArticles) {
+    public async WechatMpAddDraftResultJson UpdateMpNewsAsync(int agentId, string mediaId, JsonValue mpNewsArticles) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyInt("agentid", agentId);
         req.BodyString("media_id", mediaId);

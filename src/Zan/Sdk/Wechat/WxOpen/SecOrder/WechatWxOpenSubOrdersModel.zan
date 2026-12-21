@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Open.Sec;
 using System;
 
 namespace Zan.Sdk.Wechat.WxOpen.SecOrder;
@@ -7,5 +8,5 @@ public class WechatWxOpenSubOrdersModel {
     public int logistics_type;
     public int delivery_mode;
     public bool is_all_delivered;
-    public List<WechatWxOpenShippingListModel> shipping_list;
+    public List<WechatOpenShipping> shipping_list;
 }

@@ -6,9 +6,9 @@ namespace Zan.Sdk.Wechat.TenPay.Marketing;
 public class WechatPayQueryPaygiftActivityReturnJson {
     public string activity_id;
     public string activity_type;
-    public WechatPayMarketingReturnJsonQueryPaygiftActivityReturnJsonActivityBaseInfo activity_base_info;
+    public WechatPayMarketingCreateUniqueThresholdActivityRequestDataActivityBaseInfo activity_base_info;
     public WechatPayMarketingReturnJsonQueryPaygiftActivityReturnJsonAwardSendRule award_send_rule;
-    public WechatPayMarketingReturnJsonQueryPaygiftActivityReturnJsonAdvancedSetting advanced_setting;
+    public WechatPayMarketingCreateUniqueThresholdActivityRequestDataAdvancedSetting advanced_setting;
     public string activity_status;
     public string creator_merchant_id;
     public string belong_merchant_id;

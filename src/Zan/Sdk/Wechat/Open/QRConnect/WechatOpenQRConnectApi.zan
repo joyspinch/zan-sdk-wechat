@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Open.OAuth;
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
@@ -53,15 +54,15 @@ public class WechatOpenQRConnectApi {
         return await this.client.RequestAsync("GET", "/sns/oauth2/refresh_token", query, "", WechatCredentialKind.None);
     }
 
-    public async WechatOpenQRConnectUserInfo GetUserInfoAsync(WechatTypedRequest request) {
+    public async WechatOpenOAuthUserInfo GetUserInfoAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/sns/userinfo", request.QueryText(), "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenQRConnectUserInfo result = Json.Deserialize<WechatOpenQRConnectUserInfo>(raw.Data);
+        WechatOpenOAuthUserInfo result = Json.Deserialize<WechatOpenOAuthUserInfo>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatOpenQRConnectUserInfo GetUserInfoAsync(string openId) {
+    public async WechatOpenOAuthUserInfo GetUserInfoAsync(string openId) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.QueryString("openid", openId);
         return await this.GetUserInfoAsync(req);

@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Work.MailList;
 using System;
 using Zan.Json;
 
@@ -10,7 +11,7 @@ public class WechatWorkGetApprovalDetailResultInfoApplyDataContentsValue {
     public string new_money;
     public WechatWorkGetApprovalDetailResultDate date;
     public WechatWorkGetApprovalDetailResultSelector selector;
-    public List<WechatWorkGetApprovalDetailResultMember> members;
+    public List<WechatWorkTagUserList> members;
     public List<WechatWorkGetApprovalDetailResultDepartment> departments;
     public List<WechatWorkGetApprovalDetailResultFile> files;
     public List<WechatWorkGetApprovalDetailResultTableChildren> children;

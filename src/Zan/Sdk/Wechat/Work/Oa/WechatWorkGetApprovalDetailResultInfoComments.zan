@@ -1,10 +1,11 @@
+using Zan.Sdk.Wechat.Work.External;
 using System;
 using Zan.Json;
 
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkGetApprovalDetailResultInfoComments {
-    public WechatWorkGetApprovalDetailResultInfoCommentsCommentUserInfo commentUserInfo;
+    public WechatWorkInvitor commentUserInfo;
     public long commenttime;
     public string commentcontent;
     public string commentid;

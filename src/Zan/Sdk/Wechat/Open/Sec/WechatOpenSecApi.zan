@@ -13,10 +13,10 @@ public class WechatOpenSecApi {
         this.client = client;
     }
 
-    public async WechatOpenWxaAuthJsonResult WxaAuthAsync(WechatTypedRequest request) {
+    public async WechatOpenReauthJsonResult WxaAuthAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/wxaauth", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenWxaAuthJsonResult result = Json.Deserialize<WechatOpenWxaAuthJsonResult>(raw.Data);
+        WechatOpenReauthJsonResult result = Json.Deserialize<WechatOpenReauthJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }

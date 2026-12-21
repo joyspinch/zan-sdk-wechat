@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Mp.Card;
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
@@ -90,12 +91,12 @@ public class WechatWxOpenTcbApi {
         return raw;
     }
 
-    public async WechatResponse UpdateIndexAsync(string env, string collectionName, List<WechatWxOpenCreateIndex> createIndexes, List<WechatWxOpenDropIndex> dropIndexes) {
+    public async WechatResponse UpdateIndexAsync(string env, string collectionName, List<WechatWxOpenCreateIndex> createIndexes, List<WechatMpInnerList> dropIndexes) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyString("env", env);
         req.BodyString("collection_name", collectionName);
         req.BodyJson("create_indexes", Json.Serialize<List<WechatWxOpenCreateIndex>>(createIndexes));
-        req.BodyJson("drop_indexes", Json.Serialize<List<WechatWxOpenDropIndex>>(dropIndexes));
+        req.BodyJson("drop_indexes", Json.Serialize<List<WechatMpInnerList>>(dropIndexes));
         return await this.UpdateIndexAsync(req);
     }
 
@@ -252,15 +253,15 @@ public class WechatWxOpenTcbApi {
         return await this.client.RequestAsync("POST", "/tcb/databaseaggregate", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenWxDatabaseCountJsonResult DatabaseCountAsync(WechatTypedRequest request) {
+    public async WechatMpGetDepositCountResultJson DatabaseCountAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/tcb/databasecount", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWxDatabaseCountJsonResult result = Json.Deserialize<WechatWxOpenWxDatabaseCountJsonResult>(raw.Data);
+        WechatMpGetDepositCountResultJson result = Json.Deserialize<WechatMpGetDepositCountResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatWxOpenWxDatabaseCountJsonResult DatabaseCountAsync(string env, string query) {
+    public async WechatMpGetDepositCountResultJson DatabaseCountAsync(string env, string query) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyString("env", env);
         req.BodyString("query", query);

@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Mp.Card;
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
@@ -12,10 +13,10 @@ public class WechatWorkWorkBenchApi {
         this.client = client;
     }
 
-    public async WechatWorkSetWorkBenchTemplateJsonResult SetWorkBenchTemplateAsync(WechatTypedRequest request) {
+    public async WechatMpCardDeleteResultJson SetWorkBenchTemplateAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/agent/set_workbench_template", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkSetWorkBenchTemplateJsonResult result = Json.Deserialize<WechatWorkSetWorkBenchTemplateJsonResult>(raw.Data);
+        WechatMpCardDeleteResultJson result = Json.Deserialize<WechatMpCardDeleteResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }

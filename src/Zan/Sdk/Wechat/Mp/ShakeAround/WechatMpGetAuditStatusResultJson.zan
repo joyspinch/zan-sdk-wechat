@@ -5,6 +5,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Mp.ShakeAround;
 
 public class WechatMpGetAuditStatusResultJson {
-    public WechatMpGetAuditStatusResultJsonData data;
+    public WechatMpGetDeviceStatusData data;
     public string Raw;
 }

@@ -22,10 +22,10 @@ public class WechatMpScanApi {
         return await this.client.RequestAsync("GET", "/scan/merchantinfo/get", query, "");
     }
 
-    public async WechatMpProductCreateResultJson ProductCreateAsync(WechatTypedRequest request) {
+    public async WechatMpUpdateBrandResultJson ProductCreateAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/scan/product/create", request.QueryText(), request.JsonBody());
-        WechatMpProductCreateResultJson result = Json.Deserialize<WechatMpProductCreateResultJson>(raw.Data);
+        WechatMpUpdateBrandResultJson result = Json.Deserialize<WechatMpUpdateBrandResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }

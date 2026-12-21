@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Mp.NewTmpl;
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
@@ -13,15 +14,15 @@ public class WechatOpenNewTmplApi {
         this.client = client;
     }
 
-    public async WechatOpenGetPubTemplateTitlesJsonResult GetPubTemplateTitlesAsync(WechatTypedRequest request) {
+    public async WechatMpGetPubTemplateTitlesJsonResult GetPubTemplateTitlesAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxaapi/newtmpl/getpubtemplatetitles", request.QueryText(), "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenGetPubTemplateTitlesJsonResult result = Json.Deserialize<WechatOpenGetPubTemplateTitlesJsonResult>(raw.Data);
+        WechatMpGetPubTemplateTitlesJsonResult result = Json.Deserialize<WechatMpGetPubTemplateTitlesJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatOpenGetPubTemplateTitlesJsonResult GetPubTemplateTitlesAsync(string ids, int start, int limit) {
+    public async WechatMpGetPubTemplateTitlesJsonResult GetPubTemplateTitlesAsync(string ids, int start, int limit) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.QueryString("ids", ids);
         req.QueryInt("start", start);
@@ -33,15 +34,15 @@ public class WechatOpenNewTmplApi {
         return await this.client.RequestAsync("GET", "/wxaapi/newtmpl/getpubtemplatetitles", query, "", WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenGetPubTemplateKeyWordsByIdJsonResult GetPubTemplateKeyWordsByIdAsync(WechatTypedRequest request) {
+    public async WechatMpGetPubTemplateKeyWordsByIdJsonResult GetPubTemplateKeyWordsByIdAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxaapi/newtmpl/getpubtemplatekeywords", request.QueryText(), "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenGetPubTemplateKeyWordsByIdJsonResult result = Json.Deserialize<WechatOpenGetPubTemplateKeyWordsByIdJsonResult>(raw.Data);
+        WechatMpGetPubTemplateKeyWordsByIdJsonResult result = Json.Deserialize<WechatMpGetPubTemplateKeyWordsByIdJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatOpenGetPubTemplateKeyWordsByIdJsonResult GetPubTemplateKeyWordsByIdAsync(string tid) {
+    public async WechatMpGetPubTemplateKeyWordsByIdJsonResult GetPubTemplateKeyWordsByIdAsync(string tid) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.QueryString("tid", tid);
         return await this.GetPubTemplateKeyWordsByIdAsync(req);
@@ -71,9 +72,9 @@ public class WechatOpenNewTmplApi {
         return await this.client.RequestAsync("POST", "/wxaapi/newtmpl/addtemplate", query, jsonBody, WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenGetTemplateListJsonResult GetTemplateListAsync() {
+    public async WechatMpGetTemplateListJsonResult GetTemplateListAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxaapi/newtmpl/gettemplate", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenGetTemplateListJsonResult result = Json.Deserialize<WechatOpenGetTemplateListJsonResult>(raw.Data);
+        WechatMpGetTemplateListJsonResult result = Json.Deserialize<WechatMpGetTemplateListJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -82,9 +83,9 @@ public class WechatOpenNewTmplApi {
         return await this.client.RequestAsync("GET", "/wxaapi/newtmpl/gettemplate", query, "", WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenWxaAPIsNewTmplNewTmplJsonGetCategoryJsonResult GetCategoryAsync() {
+    public async WechatMpGetCategoryJsonResult GetCategoryAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxaapi/newtmpl/getcategory", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenWxaAPIsNewTmplNewTmplJsonGetCategoryJsonResult result = Json.Deserialize<WechatOpenWxaAPIsNewTmplNewTmplJsonGetCategoryJsonResult>(raw.Data);
+        WechatMpGetCategoryJsonResult result = Json.Deserialize<WechatMpGetCategoryJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }

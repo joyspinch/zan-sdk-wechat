@@ -17,10 +17,10 @@ public class WechatPayQueryParkingReturnJson {
     public string user_repaid;
     public string attach;
     public string trade_scene;
-    public WechatPayVehicleParkingReturnJsonQueryParkingReturnJsonParkingInfo parking_info;
+    public WechatPayVehicleParkingReturnJsonPayParkingReturnJsonParkingInfo parking_info;
     public WechatPayVehicleParkingReturnJsonQueryParkingReturnJsonPayer payer;
-    public WechatPayVehicleParkingReturnJsonQueryParkingReturnJsonAmount amount;
-    public List<WechatPayVehicleParkingReturnJsonQueryParkingReturnJsonPromotionDetail> promotion_detail;
+    public WechatPayVehicleParkingReturnJsonPayParkingReturnJsonAmount amount;
+    public List<WechatPayVehicleParkingReturnJsonPayParkingReturnJsonPromotionDetail> promotion_detail;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
     public string Raw;

@@ -4,9 +4,9 @@ namespace Zan.Sdk.Wechat.Work.External;
 
 public class WechatWorkExternalExternalJsonSendWelcomeMsgRequestAttachment {
     public string msgtype;
-    public WechatWorkExternalExternalJsonSendWelcomeMsgRequestImage image;
+    public WechatWorkGroupWelcomeTemplateImage image;
     public WechatWorkExternalExternalJsonSendWelcomeMsgRequestLink link;
     public WechatWorkExternalExternalJsonSendWelcomeMsgRequestMiniprogram miniprogram;
-    public WechatWorkExternalExternalJsonSendWelcomeMsgRequestVideo video;
-    public WechatWorkExternalExternalJsonSendWelcomeMsgRequestFile file;
+    public WechatWorkGetMomentListImage video;
+    public WechatWorkGetMomentListImage file;
 }

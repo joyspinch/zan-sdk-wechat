@@ -1,8 +1,9 @@
+using Zan.Sdk.Wechat.Mp.Merchant;
 using System;
 
 namespace Zan.Sdk.Wechat.Mp.NewTmpl;
 
 public class WechatMpGetCategoryJsonResult {
-    public List<WechatMpGetCategoryJsonResulttData> data;
+    public List<WechatMpCateItem> data;
     public string Raw;
 }

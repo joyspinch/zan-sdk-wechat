@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Mp.Card;
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
@@ -59,15 +60,15 @@ public class WechatOpenWxaApi {
         return await this.client.RequestAsync("POST", "/wxa/updateshowwxaitem", query, jsonBody, WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenGetIllegalRecordsJsonResult GetIllegalRecordsAsync(WechatTypedRequest request) {
+    public async WechatMpCardDeleteResultJson GetIllegalRecordsAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/getillegalrecords", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenGetIllegalRecordsJsonResult result = Json.Deserialize<WechatOpenGetIllegalRecordsJsonResult>(raw.Data);
+        WechatMpCardDeleteResultJson result = Json.Deserialize<WechatMpCardDeleteResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatOpenGetIllegalRecordsJsonResult GetIllegalRecordsAsync(long startTime, long endTime) {
+    public async WechatMpCardDeleteResultJson GetIllegalRecordsAsync(long startTime, long endTime) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyLong("start_time", startTime);
         req.BodyLong("end_time", endTime);
@@ -148,10 +149,10 @@ public class WechatOpenWxaApi {
         return await this.client.RequestAsync("POST", "/wxa/security/getorderpathinfo", query, jsonBody, WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenApplySetOrderPathInfoJsonResult ApplySetOrderPathInfoAsync(WechatTypedRequest request) {
+    public async WechatMpCardDeleteResultJson ApplySetOrderPathInfoAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/security/applysetorderpathinfo", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenApplySetOrderPathInfoJsonResult result = Json.Deserialize<WechatOpenApplySetOrderPathInfoJsonResult>(raw.Data);
+        WechatMpCardDeleteResultJson result = Json.Deserialize<WechatMpCardDeleteResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }

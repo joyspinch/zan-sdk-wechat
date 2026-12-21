@@ -8,7 +8,7 @@ public class WechatMpUserInfo {
     public int billing_time;
     public string billing_no;
     public string billing_code;
-    public List<WechatMpInvoiceInvoiceJsonInvoicePlatformResultJsonInfo> info;
+    public List<WechatMpProjectInfo> info;
     public bool accept;
     public int fee_without_tax;
     public int tax;

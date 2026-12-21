@@ -1,9 +1,10 @@
+using Zan.Sdk.Wechat.Open.Component;
 using System;
 using Zan.Json;
 
 namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpFuncInfo {
-    public WechatMpFuncscopeCategory funcscope_category;
+    public WechatOpenStoreInfo funcscope_category;
     public WechatMpConfirmInfo confirm_info;
 }

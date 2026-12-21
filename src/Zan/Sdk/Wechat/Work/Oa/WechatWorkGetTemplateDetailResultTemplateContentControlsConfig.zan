@@ -1,10 +1,11 @@
+using Zan.Sdk.Wechat.Mp.Card;
 using System;
 using Zan.Json;
 
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkGetTemplateDetailResultTemplateContentControlsConfig {
-    public WechatWorkApprovalTemplateDateConfig date;
+    public WechatMpCustomInfo date;
     public WechatWorkGetTemplateDetailResultTemplateContentControlsConfigSelector selector;
     public WechatWorkApprovalTemplateContactConfig contact;
     public WechatWorkApprovalTemplateTableConfig table;

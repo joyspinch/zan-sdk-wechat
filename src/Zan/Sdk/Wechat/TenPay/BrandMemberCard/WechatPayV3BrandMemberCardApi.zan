@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.TenPay.ProductCoupon;
 using System;
 using System.Text;
 using Zan.Json;
@@ -217,19 +218,19 @@ public class WechatPayV3BrandMemberCardApi {
     }
 
     // POST /v3/card-member/pre-auth-tokens; C# 参数：BrandMemberCardPreAuthTokenRequestData 数据, int timeOut = Config.TIME_OUT
-    public async WechatPayBrandMemberCardPreAuthTokenResultJson CreatePreAuthTokenAsync(WechatTypedRequest request) {
+    public async WechatPayProductCouponPreSendResultJson CreatePreAuthTokenAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         string reqPath = request.OverridePath();
         if (reqPath.Length == 0) {
             reqPath = "/v3/card-member/pre-auth-tokens";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayBrandMemberCardPreAuthTokenResultJson result = Json.Deserialize<WechatPayBrandMemberCardPreAuthTokenResultJson>(raw.Body);
+        WechatPayProductCouponPreSendResultJson result = Json.Deserialize<WechatPayProductCouponPreSendResultJson>(raw.Body);
         result.Raw = raw.Body;
         return result;
     }
 
-    public async WechatPayBrandMemberCardPreAuthTokenResultJson CreatePreAuthTokenAsync(string cardId, string openid) {
+    public async WechatPayProductCouponPreSendResultJson CreatePreAuthTokenAsync(string cardId, string openid) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyString("card_id", cardId);
         req.BodyString("openid", openid);

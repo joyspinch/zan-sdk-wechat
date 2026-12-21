@@ -38,10 +38,10 @@ public class WechatWorkCalendarApi {
         return raw;
     }
 
-    public async WechatResponse UpdateAsync(int skipPublicRange, WechatWorkCalendarUpdate calendar) {
+    public async WechatResponse UpdateAsync(int skipPublicRange, WechatWorkCalendarResult calendar) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyInt("skip_public_range", skipPublicRange);
-        req.BodyJson("calendar", Json.Serialize<WechatWorkCalendarUpdate>(calendar));
+        req.BodyJson("calendar", Json.Serialize<WechatWorkCalendarResult>(calendar));
         return await this.UpdateAsync(req);
     }
 

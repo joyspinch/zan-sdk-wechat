@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.WxOpen.WxApp;
 using System;
 using Zan.Json;
 
@@ -8,6 +9,6 @@ public class WechatMpResult {
     public string name;
     public string fullname;
     public List<string> pinyin;
-    public WechatMpCardStoreStoreResultJsonLocation location;
+    public WechatWxOpenLoction location;
     public List<int> cidx;
 }

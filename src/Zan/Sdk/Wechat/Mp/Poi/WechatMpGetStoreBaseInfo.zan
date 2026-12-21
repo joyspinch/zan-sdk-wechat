@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Mp.Card;
 using System;
 using Zan.Sdk.Wechat.Models.Mp;
 
@@ -18,7 +19,7 @@ public class WechatMpGetStoreBaseInfo {
     public string longitude;
     public string latitude;
     public string telephone;
-    public List<WechatMpStorePhoto> photo_list;
+    public List<WechatMpPhotoList> photo_list;
     public string recommend;
     public string special;
     public string introduction;

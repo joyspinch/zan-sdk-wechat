@@ -120,15 +120,15 @@ public class WechatMpCVOCRApi {
         return await this.client.RequestAsync("POST", "/cv/ocr/comm", query, jsonBody);
     }
 
-    public async WechatMpPlateNumJsonResult PlateNumAsync(WechatTypedRequest request) {
+    public async WechatMpBankCardJsonResult PlateNumAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cv/ocr/platenum", request.QueryText(), request.JsonBody());
-        WechatMpPlateNumJsonResult result = Json.Deserialize<WechatMpPlateNumJsonResult>(raw.Data);
+        WechatMpBankCardJsonResult result = Json.Deserialize<WechatMpBankCardJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatMpPlateNumJsonResult PlateNumAsync(string imgUrl) {
+    public async WechatMpBankCardJsonResult PlateNumAsync(string imgUrl) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.QueryString("img_url", imgUrl);
         return await this.PlateNumAsync(req);

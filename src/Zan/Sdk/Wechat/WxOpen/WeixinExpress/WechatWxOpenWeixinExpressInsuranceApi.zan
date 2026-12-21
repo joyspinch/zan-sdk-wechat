@@ -1,3 +1,5 @@
+using Zan.Sdk.Wechat.Mp.Draft;
+using Zan.Sdk.Wechat.Mp.NonTaxPay;
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
@@ -21,9 +23,9 @@ public class WechatWxOpenWeixinExpressInsuranceApi {
         return await this.client.RequestAsync("POST", "/wxa/business/insurance_freight/open", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenWeixinExpressInsuranceOpenStatusJsonResult QueryInsuranceFreightOpenStatusAsync() {
+    public async WechatMpDraftSwitchResultJson QueryInsuranceFreightOpenStatusAsync() {
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/business/insurance_freight/query_open", "", "", WechatCredentialKind.AccessToken);
-        WechatWxOpenWeixinExpressInsuranceOpenStatusJsonResult result = Json.Deserialize<WechatWxOpenWeixinExpressInsuranceOpenStatusJsonResult>(raw.Data);
+        WechatMpDraftSwitchResultJson result = Json.Deserialize<WechatMpDraftSwitchResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -65,15 +67,15 @@ public class WechatWxOpenWeixinExpressInsuranceApi {
         return await this.client.RequestAsync("POST", "/wxa/business/insurance_freight/claim", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenWeixinExpressInsuranceCreateChargeJsonResult CreateInsuranceChargeIdAsync(WechatTypedRequest request) {
+    public async WechatMpNonTaxMicroPayJsonResult CreateInsuranceChargeIdAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/business/insurance_freight/createchargeid", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWeixinExpressInsuranceCreateChargeJsonResult result = Json.Deserialize<WechatWxOpenWeixinExpressInsuranceCreateChargeJsonResult>(raw.Data);
+        WechatMpNonTaxMicroPayJsonResult result = Json.Deserialize<WechatMpNonTaxMicroPayJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatWxOpenWeixinExpressInsuranceCreateChargeJsonResult CreateInsuranceChargeIdAsync(long quota) {
+    public async WechatMpNonTaxMicroPayJsonResult CreateInsuranceChargeIdAsync(long quota) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyLong("quota", quota);
         return await this.CreateInsuranceChargeIdAsync(req);

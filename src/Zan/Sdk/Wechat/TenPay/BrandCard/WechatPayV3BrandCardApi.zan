@@ -96,19 +96,19 @@ public class WechatPayV3BrandCardApi {
     }
 
     // GET /v3/brand/card/card-configs/preview-url; C# 参数：BrandCardConfigApplymentRequestData 数据, int timeOut = Config.TIME_OUT
-    public async WechatPayBrandCardConfigPreviewResultJson GetCardPreviewUrlAsync(WechatTypedRequest request) {
+    public async WechatPayBrandCardConfigSubmitResultJson GetCardPreviewUrlAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         string reqPath = request.OverridePath();
         if (reqPath.Length == 0) {
             reqPath = "/v3/brand/card/card-configs/preview-url";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayBrandCardConfigPreviewResultJson result = Json.Deserialize<WechatPayBrandCardConfigPreviewResultJson>(raw.Body);
+        WechatPayBrandCardConfigSubmitResultJson result = Json.Deserialize<WechatPayBrandCardConfigSubmitResultJson>(raw.Body);
         result.Raw = raw.Body;
         return result;
     }
 
-    public async WechatPayBrandCardConfigPreviewResultJson GetCardPreviewUrlAsync(string businessCode, string applymentId, string brandId) {
+    public async WechatPayBrandCardConfigSubmitResultJson GetCardPreviewUrlAsync(string businessCode, string applymentId, string brandId) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.QueryString("business_code", businessCode);
         req.QueryString("applyment_id", applymentId);

@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.WxOpen.ImmediateDelivery;
 using System;
 
 namespace Zan.Sdk.Wechat.WxOpen.WeixinExpress;
@@ -5,6 +6,6 @@ namespace Zan.Sdk.Wechat.WxOpen.WeixinExpress;
 public class WechatWxOpenWeixinExpressQueryTraceJsonResult {
     public WechatWxOpenWeixinExpressWaybillInfo waybill_info;
     public WechatWxOpenWeixinExpressShopInfo shop_info;
-    public WechatWxOpenWeixinExpressDeliveryInfo delivery_info;
+    public WechatWxOpenImmediateDeliveryCompany delivery_info;
     public string Raw;
 }

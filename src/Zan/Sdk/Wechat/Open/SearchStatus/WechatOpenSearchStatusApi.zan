@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Open.P1;
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
@@ -12,9 +13,9 @@ public class WechatOpenSearchStatusApi {
         this.client = client;
     }
 
-    public async WechatOpenGetWxaSearchStatusJsonResult GetWxaSearchStatusAsync() {
+    public async WechatOpenVisitStatusJsonResult GetWxaSearchStatusAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/getwxasearchstatus", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenGetWxaSearchStatusJsonResult result = Json.Deserialize<WechatOpenGetWxaSearchStatusJsonResult>(raw.Data);
+        WechatOpenVisitStatusJsonResult result = Json.Deserialize<WechatOpenVisitStatusJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }

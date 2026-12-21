@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.WxOpen.Template;
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
@@ -307,10 +308,10 @@ public class WechatWorkExternalApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/externalcontact/get_strategy_tag_list", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkAddStrategyTagResult AddStrategyTagAsync(WechatTypedRequest request) {
+    public async WechatWorkAddCorpTagResult AddStrategyTagAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/externalcontact/add_strategy_tag", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkAddStrategyTagResult result = Json.Deserialize<WechatWorkAddStrategyTagResult>(raw.Data);
+        WechatWorkAddCorpTagResult result = Json.Deserialize<WechatWorkAddCorpTagResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -589,10 +590,10 @@ public class WechatWorkExternalApi {
         return raw;
     }
 
-    public async WechatResponse SendWelcomeMsgAsync(string welcomeCode, WechatWorkExternalExternalJsonSendWelcomeMsgRequestText text, List<WechatWorkExternalExternalJsonSendWelcomeMsgRequestAttachment> attachments) {
+    public async WechatResponse SendWelcomeMsgAsync(string welcomeCode, WechatWorkGetMomentListText text, List<WechatWorkExternalExternalJsonSendWelcomeMsgRequestAttachment> attachments) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyString("welcome_code", welcomeCode);
-        req.BodyJson("text", Json.Serialize<WechatWorkExternalExternalJsonSendWelcomeMsgRequestText>(text));
+        req.BodyJson("text", Json.Serialize<WechatWorkGetMomentListText>(text));
         req.BodyJson("attachments", Json.Serialize<List<WechatWorkExternalExternalJsonSendWelcomeMsgRequestAttachment>>(attachments));
         return await this.SendWelcomeMsgAsync(req);
     }
@@ -601,10 +602,10 @@ public class WechatWorkExternalApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/externalcontact/send_welcome_msg", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkGroupWelcomeTemplateAddResult GroupWelcomeTemplateAddAsync(WechatTypedRequest request) {
+    public async WechatWxOpenAddJsonResult GroupWelcomeTemplateAddAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/externalcontact/group_welcome_template/add", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkGroupWelcomeTemplateAddResult result = Json.Deserialize<WechatWorkGroupWelcomeTemplateAddResult>(raw.Data);
+        WechatWxOpenAddJsonResult result = Json.Deserialize<WechatWxOpenAddJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }

@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.WxOpen.WxApp;
 using System;
 
 namespace Zan.Sdk.Wechat.Mp.Wxa;
@@ -7,6 +8,6 @@ public class WechatMpDistrict {
     public string name;
     public string fullname;
     public List<string> pinyin;
-    public WechatMpWxaMerchantJsonDistrictResultJsonLocation location;
+    public WechatWxOpenLoction location;
     public List<int> cidx;
 }

@@ -23,10 +23,10 @@ public class WechatMpNonTaxPayApi {
         return await this.client.RequestAsync("POST", "/nontax/queryfee", query, jsonBody);
     }
 
-    public async WechatMpNonTaxUnifiedOrderJsonResult UnifiedOrderAsync(WechatTypedRequest request) {
+    public async WechatMpNonTaxQueryFeeJsonResult UnifiedOrderAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/nontax/unifiedorder", request.QueryText(), request.JsonBody());
-        WechatMpNonTaxUnifiedOrderJsonResult result = Json.Deserialize<WechatMpNonTaxUnifiedOrderJsonResult>(raw.Data);
+        WechatMpNonTaxQueryFeeJsonResult result = Json.Deserialize<WechatMpNonTaxQueryFeeJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }

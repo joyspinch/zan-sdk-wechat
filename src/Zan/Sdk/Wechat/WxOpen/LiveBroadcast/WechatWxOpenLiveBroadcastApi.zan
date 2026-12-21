@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Mp.Card;
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
@@ -401,15 +402,15 @@ public class WechatWxOpenLiveBroadcastApi {
         return await this.client.RequestAsync("POST", "/wxaapi/broadcast/room/updatereplay", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenLiveBroadcastGoodsVideoJsonResult GetGoodsVideoAsync(WechatTypedRequest request) {
+    public async WechatMpCardGetUrlResultJson GetGoodsVideoAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxaapi/broadcast/goods/getVideo", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenLiveBroadcastGoodsVideoJsonResult result = Json.Deserialize<WechatWxOpenLiveBroadcastGoodsVideoJsonResult>(raw.Data);
+        WechatMpCardGetUrlResultJson result = Json.Deserialize<WechatMpCardGetUrlResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatWxOpenLiveBroadcastGoodsVideoJsonResult GetGoodsVideoAsync(long roomId, long goodsId) {
+    public async WechatMpCardGetUrlResultJson GetGoodsVideoAsync(long roomId, long goodsId) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyLong("roomId", roomId);
         req.BodyLong("goodsId", goodsId);

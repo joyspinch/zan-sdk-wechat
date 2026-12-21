@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.WxOpen.Template;
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
@@ -60,15 +61,15 @@ public class WechatMpNewTmplApi {
         return await this.client.RequestAsync("GET", "/wxaapi/newtmpl/getpubtemplatekeywords", query, "");
     }
 
-    public async WechatMpAddTemplateJsonResult AddTemplateAsync(WechatTypedRequest request) {
+    public async WechatWxOpenAddJsonResult AddTemplateAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxaapi/newtmpl/addtemplate", request.QueryText(), request.JsonBody());
-        WechatMpAddTemplateJsonResult result = Json.Deserialize<WechatMpAddTemplateJsonResult>(raw.Data);
+        WechatWxOpenAddJsonResult result = Json.Deserialize<WechatWxOpenAddJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatMpAddTemplateJsonResult AddTemplateAsync(string tid, List<int> kidList, string sceneDesc) {
+    public async WechatWxOpenAddJsonResult AddTemplateAsync(string tid, List<int> kidList, string sceneDesc) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyString("tid", tid);
         req.BodyInts("kidList", kidList);

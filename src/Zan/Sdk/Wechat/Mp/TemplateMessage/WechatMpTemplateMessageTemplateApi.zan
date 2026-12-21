@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.WxOpen.Template;
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
@@ -52,15 +53,15 @@ public class WechatMpTemplateMessageTemplateApi {
         return await this.client.RequestAsync("GET", "/cgi-bin/template/get_industry", query, "");
     }
 
-    public async WechatMpAddTemplateJsonResult AddTemplateAsync(WechatTypedRequest request) {
+    public async WechatWxOpenAddJsonResult AddTemplateAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/template/api_add_template", request.QueryText(), request.JsonBody());
-        WechatMpAddTemplateJsonResult result = Json.Deserialize<WechatMpAddTemplateJsonResult>(raw.Data);
+        WechatWxOpenAddJsonResult result = Json.Deserialize<WechatWxOpenAddJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatMpAddTemplateJsonResult AddTemplateAsync(string templateIdShort) {
+    public async WechatWxOpenAddJsonResult AddTemplateAsync(string templateIdShort) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyString("template_id_short", templateIdShort);
         return await this.AddTemplateAsync(req);

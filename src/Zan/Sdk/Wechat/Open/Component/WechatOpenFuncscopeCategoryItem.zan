@@ -4,5 +4,5 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Open.Component;
 
 public class WechatOpenFuncscopeCategoryItem {
-    public WechatOpenAuthorizationInfoFuncscopeCategory funcscope_category;
+    public WechatOpenStoreInfo funcscope_category;
 }

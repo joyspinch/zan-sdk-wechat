@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Work.External;
 using System;
 using Zan.Json;
 using Zan.Security.Cryptography;
@@ -11,7 +12,7 @@ public class WechatWorkScheduleUpdate {
     public int start_time;
     public int end_time;
     public int is_whole_day;
-    public List<WechatWorkAttendee> attendees;
+    public List<WechatWorkInvitor> attendees;
     public string summary;
     public string description;
     public WechatWorkReminders reminders;

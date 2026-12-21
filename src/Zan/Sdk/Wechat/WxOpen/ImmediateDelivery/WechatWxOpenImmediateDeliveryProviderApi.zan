@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.WxOpen.Express;
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
@@ -12,10 +13,10 @@ public class WechatWxOpenImmediateDeliveryProviderApi {
         this.client = client;
     }
 
-    public async WechatWxOpenImmediateDeliveryJsonResult UpdateOrderStatusAsync(WechatTypedRequest request) {
+    public async WechatWxOpenExpressJsonResult UpdateOrderStatusAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/local/delivery/update_order", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenImmediateDeliveryJsonResult result = Json.Deserialize<WechatWxOpenImmediateDeliveryJsonResult>(raw.Data);
+        WechatWxOpenExpressJsonResult result = Json.Deserialize<WechatWxOpenExpressJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }

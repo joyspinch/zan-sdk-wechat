@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.TenPay.ProductCoupon;
 using System;
 
 namespace Zan.Sdk.Wechat.TenPay.Marketing;
@@ -7,6 +8,6 @@ public class WechatPayMarketingReturnJsonQueryBusifavorStockReturnJsonCouponAvai
     public string available_end_time;
     public int available_day_after_receive;
     public WechatPayMarketingReturnJsonQueryBusifavorStockReturnJsonAvailableWeek available_week;
-    public List<WechatPayMarketingReturnJsonQueryBusifavorStockReturnJsonIrregularyAvaliableTime> irregulary_avaliable_time;
+    public List<WechatPayProductCouponIrregularAvailablePeriod> irregulary_avaliable_time;
     public int wait_days_after_receive;
 }

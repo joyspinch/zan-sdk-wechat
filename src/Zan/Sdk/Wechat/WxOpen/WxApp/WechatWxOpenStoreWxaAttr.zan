@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Mp.Wxa;
 using System;
 using Zan.Json;
 
@@ -9,5 +10,5 @@ public class WechatWxOpenStoreWxaAttr {
     public long update_time;
     public long owner_uin;
     public int owner_type;
-    public WechatWxOpenStoreWxaAuditInfo storewxa_audit_info;
+    public WechatMpMerchantAuditInfo storewxa_audit_info;
 }

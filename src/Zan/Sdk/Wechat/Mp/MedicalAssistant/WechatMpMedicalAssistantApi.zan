@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Work.WorkBench;
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
@@ -18,9 +19,9 @@ public class WechatMpMedicalAssistantApi {
         return raw;
     }
 
-    public async WechatResponse SendChannelMessageAsync(WechatMpSendChannelMessageRequest requestVal) {
+    public async WechatResponse SendChannelMessageAsync(WechatWorkWorkBenchListModel requestVal) {
         WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("request", Json.Serialize<WechatMpSendChannelMessageRequest>(requestVal));
+        req.BodyJson("request", Json.Serialize<WechatWorkWorkBenchListModel>(requestVal));
         return await this.SendChannelMessageAsync(req);
     }
 

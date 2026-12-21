@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Mp.Invoice;
 using System;
 using Zan.Json;
 
@@ -5,7 +6,7 @@ namespace Zan.Sdk.Wechat.WxOpen.Delivery;
 
 public class WechatWxOpenDeliveryDeliveryJsonJsonResultGetOrderJsonResult {
     public string print_html;
-    public List<WechatWxOpenWayBillDataModel> waybill_data;
+    public List<WechatMpCustomFieldItem> waybill_data;
     public string order_id;
     public string delivery_id;
     public string waybill_id;

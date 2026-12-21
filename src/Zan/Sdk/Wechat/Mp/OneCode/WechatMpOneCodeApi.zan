@@ -60,15 +60,15 @@ public class WechatMpOneCodeApi {
         return await this.client.RequestAsync("POST", "/intp/marketcode/codeactive", query, jsonBody);
     }
 
-    public async WechatMpCodeActiveQueryJsonResult CodeActiveQueryAsync(WechatTypedRequest request) {
+    public async WechatMpTicketToCodeJsonResult CodeActiveQueryAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/intp/marketcode/codeactivequery", request.QueryText(), request.JsonBody());
-        WechatMpCodeActiveQueryJsonResult result = Json.Deserialize<WechatMpCodeActiveQueryJsonResult>(raw.Data);
+        WechatMpTicketToCodeJsonResult result = Json.Deserialize<WechatMpTicketToCodeJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatMpCodeActiveQueryJsonResult CodeActiveQueryAsync(long applicationId, long codeIndex, string codeUrl, string code) {
+    public async WechatMpTicketToCodeJsonResult CodeActiveQueryAsync(long applicationId, long codeIndex, string codeUrl, string code) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyLong("application_id", applicationId);
         req.BodyLong("code_index", codeIndex);

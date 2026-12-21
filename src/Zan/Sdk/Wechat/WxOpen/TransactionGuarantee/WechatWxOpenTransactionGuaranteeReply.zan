@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Work.External;
 using System;
 
 namespace Zan.Sdk.Wechat.WxOpen.TransactionGuarantee;
@@ -7,6 +8,6 @@ public class WechatWxOpenTransactionGuaranteeReply {
     public string replyId;
     public string createTime;
     public string updateTime;
-    public WechatWxOpenTransactionGuaranteeReplyContent replyContent;
+    public WechatWorkGetMomentListText replyContent;
     public WechatWxOpenTransactionGuaranteeReplyObject replyObject;
 }

@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.TenPay.BrandApplyment;
 using System;
 using System.Text;
 using Zan.Json;
@@ -102,14 +103,14 @@ public class WechatPayV3Apply4SubjectCurrentApi {
     }
 
     // POST /v3/merchant/media/upload; C# 参数：string fileName, Stream fileStream, int timeOut = Config.TIME_OUT
-    public async WechatPayApply4SubjectMediaUploadResultJson UploadImageAsync(WechatTypedRequest request, WechatMultipart multipart) {
+    public async WechatPayBrandMediaUploadResultJson UploadImageAsync(WechatTypedRequest request, WechatMultipart multipart) {
         if (request == null) { request = new WechatTypedRequest(); }
         string reqPath = request.OverridePath();
         if (reqPath.Length == 0) {
             reqPath = "/v3/merchant/media/upload";
         }
         WechatRawResponse raw = await this.client.RequestMultipartAsync("POST", reqPath, request.QueryText(), multipart);
-        WechatPayApply4SubjectMediaUploadResultJson result = Json.Deserialize<WechatPayApply4SubjectMediaUploadResultJson>(raw.Body);
+        WechatPayBrandMediaUploadResultJson result = Json.Deserialize<WechatPayBrandMediaUploadResultJson>(raw.Body);
         result.Raw = raw.Body;
         return result;
     }

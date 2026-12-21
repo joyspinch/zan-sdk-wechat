@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.WxOpen.WxApp;
 using System;
 using Zan.Json;
 
@@ -5,6 +6,6 @@ namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpCreateMapPoiResultJson {
     public string error;
-    public WechatMpCreateMapPoiResultJsonData data;
+    public WechatWxOpenResultData data;
     public string Raw;
 }

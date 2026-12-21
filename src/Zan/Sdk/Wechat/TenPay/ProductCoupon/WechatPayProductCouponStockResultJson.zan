@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.TenPay.Marketing;
 using System;
 using Zan.Sdk.Wechat.Models.TenPay;
 
@@ -8,7 +9,7 @@ public class WechatPayProductCouponStockResultJson {
     public string stock_id;
     public string remark;
     public string coupon_code_mode;
-    public WechatPayProductCouponCodeCountInfo coupon_code_count_info;
+    public WechatPayCouponCodeCount coupon_code_count_info;
     public WechatPayProductCouponStockSendRule stock_send_rule;
     public WechatPayProductCouponSingleUsageRule single_usage_rule;
     public WechatPayProductCouponProgressiveBundleUsageRule progressive_bundle_usage_rule;

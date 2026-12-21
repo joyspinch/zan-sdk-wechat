@@ -6,5 +6,5 @@ namespace Zan.Sdk.Wechat.Mp.ShakeAround;
 
 public class WechatMpGroupGetListData {
     public int total_count;
-    public List<WechatMpGroupGetListGroups> groups;
+    public List<WechatMpGroupAddData> groups;
 }

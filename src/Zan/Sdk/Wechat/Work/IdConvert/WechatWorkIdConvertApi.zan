@@ -1,3 +1,5 @@
+using Zan.Sdk.Wechat.Mp.Card;
+using Zan.Sdk.Wechat.Work.WorkBench;
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
@@ -12,17 +14,17 @@ public class WechatWorkIdConvertApi {
         this.client = client;
     }
 
-    public async WechatWorkUpgradeChatIdForNewCorpResult UpgradeChatIdForNewCorpAsync(WechatTypedRequest request) {
+    public async WechatMpCardDeleteResultJson UpgradeChatIdForNewCorpAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/idconvert/upgrade_chatid_for_new_corp", request.QueryText(), request.JsonBody(), WechatCredentialKind.SuiteAccessToken);
-        WechatWorkUpgradeChatIdForNewCorpResult result = Json.Deserialize<WechatWorkUpgradeChatIdForNewCorpResult>(raw.Data);
+        WechatMpCardDeleteResultJson result = Json.Deserialize<WechatMpCardDeleteResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatWorkUpgradeChatIdForNewCorpResult UpgradeChatIdForNewCorpAsync(WechatWorkUpgradeChatIdForNewCorpRequest requestVal) {
+    public async WechatMpCardDeleteResultJson UpgradeChatIdForNewCorpAsync(WechatWorkWorkBenchListModel requestVal) {
         WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("request", Json.Serialize<WechatWorkUpgradeChatIdForNewCorpRequest>(requestVal));
+        req.BodyJson("request", Json.Serialize<WechatWorkWorkBenchListModel>(requestVal));
         return await this.UpgradeChatIdForNewCorpAsync(req);
     }
 

@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.TenPay.Ecommerce;
 using System;
 using Zan.Sdk.Wechat.Models.TenPay;
 
@@ -10,7 +11,7 @@ public class WechatPayApply4SubCurrentApplymentQueryResultJson {
     public string sign_url;
     public string applyment_state;
     public string applyment_state_msg;
-    public List<WechatPayApply4SubCurrentAuditDetail> audit_detail;
+    public List<WechatPayAuditDetail> audit_detail;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;
     public string Raw;

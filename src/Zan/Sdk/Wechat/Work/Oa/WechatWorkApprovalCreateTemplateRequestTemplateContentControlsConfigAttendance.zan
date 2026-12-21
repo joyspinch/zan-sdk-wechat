@@ -5,5 +5,5 @@ namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkApprovalCreateTemplateRequestTemplateContentControlsConfigAttendance {
     public int type;
-    public WechatWorkApprovalCreateTemplateRequestTemplateContentControlsConfigAttendanceDateRange date_range;
+    public WechatWorkApprovalCreateTemplateRequestTemplateContentControlsConfigDateRange date_range;
 }

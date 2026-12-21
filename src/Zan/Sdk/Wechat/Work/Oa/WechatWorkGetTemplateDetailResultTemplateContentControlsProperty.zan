@@ -6,8 +6,8 @@ namespace Zan.Sdk.Wechat.Work.Oa;
 public class WechatWorkGetTemplateDetailResultTemplateContentControlsProperty {
     public string control;
     public string id;
-    public List<WechatWorkGetTemplateDetailResultTextAndLang> title;
-    public List<WechatWorkGetTemplateDetailResultTextAndLang> placeholder;
+    public List<WechatWorkApplyEventRequestTextLang> title;
+    public List<WechatWorkApplyEventRequestTextLang> placeholder;
     public int require;
     public int un_print;
 }

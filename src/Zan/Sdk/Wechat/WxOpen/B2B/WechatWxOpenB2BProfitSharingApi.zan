@@ -131,10 +131,10 @@ public class WechatWxOpenB2BProfitSharingApi {
         return await this.client.RequestAsync("POST", "/retail/B2b/refundprofitsharing", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenB2BQueryRefundProfitSharingJsonResult QueryRefundProfitSharingOrderAsync(WechatTypedRequest request) {
+    public async WechatWxOpenB2BQueryProfitSharingOrderJsonResult QueryRefundProfitSharingOrderAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/retail/B2b/queryrefundprofitsharingorder", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenB2BQueryRefundProfitSharingJsonResult result = Json.Deserialize<WechatWxOpenB2BQueryRefundProfitSharingJsonResult>(raw.Data);
+        WechatWxOpenB2BQueryProfitSharingOrderJsonResult result = Json.Deserialize<WechatWxOpenB2BQueryProfitSharingOrderJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }

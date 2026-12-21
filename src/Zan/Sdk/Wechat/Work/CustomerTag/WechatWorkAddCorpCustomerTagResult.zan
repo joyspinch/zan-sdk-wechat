@@ -1,8 +1,9 @@
+using Zan.Sdk.Wechat.Work.External;
 using System;
 
 namespace Zan.Sdk.Wechat.Work.CustomerTag;
 
 public class WechatWorkAddCorpCustomerTagResult {
-    public WechatWorkCorpTagGroup tag_group;
+    public WechatWorkTagGroup tag_group;
     public string Raw;
 }

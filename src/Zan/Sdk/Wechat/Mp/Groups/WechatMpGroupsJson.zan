@@ -1,8 +1,9 @@
+using Zan.Sdk.Wechat.Mp.User;
 using System;
 
 namespace Zan.Sdk.Wechat.Mp.Groups;
 
 public class WechatMpGroupsJson {
-    public List<WechatMpGroupsJsonGroup> groups;
+    public List<WechatMpTagJsonTag> groups;
     public string Raw;
 }

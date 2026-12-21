@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.TenPay.ProductCoupon;
 using System;
 using Zan.Sdk.Wechat.Models.TenPay;
 
@@ -17,7 +18,7 @@ public class WechatPayQueryBusifavorStockReturnJson {
     public string coupon_code_mode;
     public string stock_id;
     public WechatPayCouponCodeCount coupon_code_count;
-    public WechatPayMarketingReturnJsonQueryBusifavorStockReturnJsonNotifyConfig notify_config;
+    public WechatPayProductCouponStockNotifyConfig notify_config;
     public WechatPaySendCountInformation send_count_information;
     public WechatPayTenPayApiResultCode ResultCode;
     public bool VerifySignSuccess;

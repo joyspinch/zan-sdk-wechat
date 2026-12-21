@@ -12,15 +12,15 @@ public class WechatOpenOpenApi {
         this.client = client;
     }
 
-    public async WechatOpenMpAPIsOpenJsonCreateJsonResult CreateAsync(WechatTypedRequest request) {
+    public async WechatOpenMpAPIsOpenJsonGetJsonResult CreateAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/open/create", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenMpAPIsOpenJsonCreateJsonResult result = Json.Deserialize<WechatOpenMpAPIsOpenJsonCreateJsonResult>(raw.Data);
+        WechatOpenMpAPIsOpenJsonGetJsonResult result = Json.Deserialize<WechatOpenMpAPIsOpenJsonGetJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatOpenMpAPIsOpenJsonCreateJsonResult CreateAsync(string appId) {
+    public async WechatOpenMpAPIsOpenJsonGetJsonResult CreateAsync(string appId) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyString("appid", appId);
         return await this.CreateAsync(req);

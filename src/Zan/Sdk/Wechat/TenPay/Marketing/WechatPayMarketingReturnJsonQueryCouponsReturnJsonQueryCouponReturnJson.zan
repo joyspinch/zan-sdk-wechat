@@ -6,7 +6,7 @@ public class WechatPayMarketingReturnJsonQueryCouponsReturnJsonQueryCouponReturn
     public string stock_creator_mchid;
     public string stock_id;
     public string coupon_id;
-    public WechatPayMarketingReturnJsonQueryCouponsReturnJsonCutToMessage cut_to_message;
+    public WechatPayMarketingReturnJsonStockReturnJsonCutToMessage cut_to_message;
     public string coupon_name;
     public string status;
     public string description;
@@ -16,6 +16,6 @@ public class WechatPayMarketingReturnJsonQueryCouponsReturnJsonQueryCouponReturn
     public string available_begin_time;
     public string available_end_time;
     public bool singleitem;
-    public WechatPayMarketingReturnJsonQueryCouponsReturnJsonNormalCouponInformation normal_coupon_information;
-    public WechatPayMarketingReturnJsonQueryCouponsReturnJsonConsumeInformation consume_information;
+    public WechatPayMarketingReturnJsonStockReturnJsonFixedNormalCoupon normal_coupon_information;
+    public WechatPayMarketingReturnJsonQueryCouponReturnJsonConsumeInformation consume_information;
 }

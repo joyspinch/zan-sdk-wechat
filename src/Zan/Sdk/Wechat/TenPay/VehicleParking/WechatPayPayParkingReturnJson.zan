@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Open.Sec;
 using System;
 using Zan.Sdk.Wechat.Models.TenPay;
 
@@ -18,7 +19,7 @@ public class WechatPayPayParkingReturnJson {
     public string attach;
     public string trade_scene;
     public WechatPayVehicleParkingReturnJsonPayParkingReturnJsonParkingInfo parking_info;
-    public WechatPayVehicleParkingReturnJsonPayParkingReturnJsonPayer payer;
+    public WechatOpenPayer payer;
     public WechatPayVehicleParkingReturnJsonPayParkingReturnJsonAmount amount;
     public List<WechatPayVehicleParkingReturnJsonPayParkingReturnJsonPromotionDetail> promotion_detail;
     public WechatPayTenPayApiResultCode ResultCode;

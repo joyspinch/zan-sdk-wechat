@@ -1,8 +1,0 @@
-using System;
-
-namespace Zan.Sdk.Wechat.WxOpen.SecOrder;
-
-public class WechatWxOpenIsTradeManagementConfirmationCompletedJsonResult {
-    public bool completed;
-    public string Raw;
-}

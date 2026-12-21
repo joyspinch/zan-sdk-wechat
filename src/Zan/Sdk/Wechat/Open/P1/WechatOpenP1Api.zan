@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Mp.NewTmpl;
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
@@ -59,9 +60,9 @@ public class WechatOpenP1Api {
         return await this.client.RequestAsync("GET", "/cgi-bin/open/sameentity", query, "", WechatCredentialKind.AuthorizerAccessToken);
     }
 
-    public async WechatOpenWxaAPIsNewTmplNewTmplJsonGetCategoryJsonResult GetSettingCategoriesAsync() {
+    public async WechatMpGetCategoryJsonResult GetSettingCategoriesAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/wxopen/getcategory", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenWxaAPIsNewTmplNewTmplJsonGetCategoryJsonResult result = Json.Deserialize<WechatOpenWxaAPIsNewTmplNewTmplJsonGetCategoryJsonResult>(raw.Data);
+        WechatMpGetCategoryJsonResult result = Json.Deserialize<WechatMpGetCategoryJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }

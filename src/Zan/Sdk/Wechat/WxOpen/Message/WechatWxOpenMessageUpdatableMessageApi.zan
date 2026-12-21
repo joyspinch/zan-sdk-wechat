@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Work.MailList;
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
@@ -37,9 +38,9 @@ public class WechatWxOpenMessageUpdatableMessageApi {
         return raw;
     }
 
-    public async WechatResponse SetUpdatableMessageAsync(List<WechatWxOpenUpdatableMessageParameter> parameterList, string activityId, int targetState) {
+    public async WechatResponse SetUpdatableMessageAsync(List<WechatWorkAttr> parameterList, string activityId, int targetState) {
         WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("parameter_list", Json.Serialize<List<WechatWxOpenUpdatableMessageParameter>>(parameterList));
+        req.BodyJson("parameter_list", Json.Serialize<List<WechatWorkAttr>>(parameterList));
         req.BodyString("activityId", activityId);
         req.BodyInt("targetState", targetState);
         return await this.SetUpdatableMessageAsync(req);

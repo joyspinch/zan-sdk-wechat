@@ -77,7 +77,7 @@ public class WechatPayV3ProfitsharingApi {
     }
 
     // GET /v3/profitsharing/return-orders/{out_return_no}?&out_order_no={out_return_no}; C# 参数：string out_return_no, string out_order_no, int timeOut = Config.TIME_OUT
-    public async WechatPayQueryReturnProfitsharingReturnJson QueryReturnProfitsharingAsync(WechatTypedRequest request) {
+    public async WechatPayReturnProfitsharingReturnJson QueryReturnProfitsharingAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         string reqPath = request.OverridePath();
         if (reqPath.Length == 0) {
@@ -85,12 +85,12 @@ public class WechatPayV3ProfitsharingApi {
             reqPath = reqPath.Replace("{out_return_no}", Encoding.UrlEncode(request.ValueText("out_return_no")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayQueryReturnProfitsharingReturnJson result = Json.Deserialize<WechatPayQueryReturnProfitsharingReturnJson>(raw.Body);
+        WechatPayReturnProfitsharingReturnJson result = Json.Deserialize<WechatPayReturnProfitsharingReturnJson>(raw.Body);
         result.Raw = raw.Body;
         return result;
     }
 
-    public async WechatPayQueryReturnProfitsharingReturnJson QueryReturnProfitsharingAsync(string outReturnNo, string outOrderNo) {
+    public async WechatPayReturnProfitsharingReturnJson QueryReturnProfitsharingAsync(string outReturnNo, string outOrderNo) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.PathString("out_return_no", outReturnNo);
         req.QueryString("out_order_no", outOrderNo);

@@ -12,19 +12,19 @@ public class WechatPayV3Apply4SubjectApi {
     public WechatPayV3Apply4SubjectApi(WechatPayV3Client client) { this.client = client; }
 
     // POST /v3/apply4subject/applyment; C# 参数：Apply4SubjectApplymentRequestData 数据, int timeOut = Config.TIME_OUT
-    public async WechatPayApply4SubjectApplymentReturnJson Apply4SubjectApplymentAsync(WechatTypedRequest request) {
+    public async WechatPayApply4SubApplymentReturnJson Apply4SubjectApplymentAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         string reqPath = request.OverridePath();
         if (reqPath.Length == 0) {
             reqPath = "/v3/apply4subject/applyment";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayApply4SubjectApplymentReturnJson result = Json.Deserialize<WechatPayApply4SubjectApplymentReturnJson>(raw.Body);
+        WechatPayApply4SubApplymentReturnJson result = Json.Deserialize<WechatPayApply4SubApplymentReturnJson>(raw.Body);
         result.Raw = raw.Body;
         return result;
     }
 
-    public async WechatPayApply4SubjectApplymentReturnJson Apply4SubjectApplymentAsync(string outRequestNo, WechatPayApply4SubjectInfo subjectInfo, WechatPayApply4SubjectIdentityInfo identityInfo, WechatPayApply4SubjectContactInfo contactInfo) {
+    public async WechatPayApply4SubApplymentReturnJson Apply4SubjectApplymentAsync(string outRequestNo, WechatPayApply4SubjectInfo subjectInfo, WechatPayApply4SubjectIdentityInfo identityInfo, WechatPayApply4SubjectContactInfo contactInfo) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyString("out_request_no", outRequestNo);
         req.BodyJson("subject_info", Json.Serialize<WechatPayApply4SubjectInfo>(subjectInfo));

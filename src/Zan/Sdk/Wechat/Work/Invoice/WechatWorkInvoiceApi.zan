@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Mp.Invoice;
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
@@ -40,9 +41,9 @@ public class WechatWorkInvoiceApi {
         return result;
     }
 
-    public async WechatWorkGetInvoiceInfoResultJson GetInvoiceListInfoAsync(List<WechatWorkInvoiceItem> itemList) {
+    public async WechatWorkGetInvoiceInfoResultJson GetInvoiceListInfoAsync(List<WechatMpInvoiceItem> itemList) {
         WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("item_list", Json.Serialize<List<WechatWorkInvoiceItem>>(itemList));
+        req.BodyJson("item_list", Json.Serialize<List<WechatMpInvoiceItem>>(itemList));
         return await this.GetInvoiceListInfoAsync(req);
     }
 
@@ -74,11 +75,11 @@ public class WechatWorkInvoiceApi {
         return raw;
     }
 
-    public async WechatResponse UpdateInvoiceListStatusAsync(string openId, string reimburseStatus, List<WechatWorkInvoiceItem> itemList) {
+    public async WechatResponse UpdateInvoiceListStatusAsync(string openId, string reimburseStatus, List<WechatMpInvoiceItem> itemList) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyString("openid", openId);
         req.BodyString("reimburse_status", reimburseStatus);
-        req.BodyJson("invoice_list", Json.Serialize<List<WechatWorkInvoiceItem>>(itemList));
+        req.BodyJson("invoice_list", Json.Serialize<List<WechatMpInvoiceItem>>(itemList));
         return await this.UpdateInvoiceListStatusAsync(req);
     }
 

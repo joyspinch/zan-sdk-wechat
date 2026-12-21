@@ -6,6 +6,6 @@ namespace Zan.Sdk.Wechat.Work.Oa;
 public class WechatWorkGetTemplateDetailResultTemplateContentControlsConfigSelector {
     public string type;
     public int exp_type;
-    public List<WechatWorkGetTemplateDetailResultTemplateContentControlsConfigSelectorOptions> options;
+    public List<WechatWorkGetApprovalDetailResultSelectorOption> options;
     public List<WechatWorkApprovalTemplateOptionRelation> op_relations;
 }

@@ -6,8 +6,8 @@ namespace Zan.Sdk.Wechat.Open.Component;
 public class WechatOpenAuthorizerInfo {
     public string nick_name;
     public string head_img;
-    public WechatOpenServiceTypeInfo service_type_info;
-    public WechatOpenVerifyTypeInfo verify_type_info;
+    public WechatOpenStoreInfo service_type_info;
+    public WechatOpenStoreInfo verify_type_info;
     public string user_name;
     public string principal_name;
     public WechatOpenBusinessInfo business_info;
@@ -16,6 +16,6 @@ public class WechatOpenAuthorizerInfo {
     public string alias;
     public WechatOpenMiniProgramInfo MiniProgramInfo;
     public WechatOpenStoreInfo store_info;
-    public WechatOpenTalentInfo talent_info;
-    public WechatOpenSupplierInfo supplier_info;
+    public WechatOpenStoreInfo talent_info;
+    public WechatOpenStoreInfo supplier_info;
 }

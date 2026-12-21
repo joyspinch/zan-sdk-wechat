@@ -8,5 +8,5 @@ public class WechatWorkGetStrategyTagListResultTagGroup {
     public long create_time;
     public long order;
     public int strategy_id;
-    public List<WechatWorkGetStrategyTagListResultTagGroupTag> tag;
+    public List<WechatWorkAddCorpTagResultTagGroupTag> tag;
 }

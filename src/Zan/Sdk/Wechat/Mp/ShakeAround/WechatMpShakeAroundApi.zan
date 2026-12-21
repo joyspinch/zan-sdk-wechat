@@ -56,15 +56,15 @@ public class WechatMpShakeAroundApi {
         return await this.client.RequestAsync("POST", "/shakearound/device/applyid", query, jsonBody);
     }
 
-    public async WechatMpGetDeviceStatusResultJson DeviceApplyStatusAsync(WechatTypedRequest request) {
+    public async WechatMpGetAuditStatusResultJson DeviceApplyStatusAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/shakearound/device/applystatus", request.QueryText(), request.JsonBody());
-        WechatMpGetDeviceStatusResultJson result = Json.Deserialize<WechatMpGetDeviceStatusResultJson>(raw.Data);
+        WechatMpGetAuditStatusResultJson result = Json.Deserialize<WechatMpGetAuditStatusResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatMpGetDeviceStatusResultJson DeviceApplyStatusAsync(long appId) {
+    public async WechatMpGetAuditStatusResultJson DeviceApplyStatusAsync(long appId) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyLong("apply_id", appId);
         return await this.DeviceApplyStatusAsync(req);
@@ -181,10 +181,10 @@ public class WechatMpShakeAroundApi {
         return await this.client.RequestAsync("POST", "/shakearound/page/add", query, jsonBody);
     }
 
-    public async WechatMpUpdatePageResultJson UpdatePageAsync(WechatTypedRequest request) {
+    public async WechatMpAddPageResultJson UpdatePageAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/shakearound/page/update", request.QueryText(), request.JsonBody());
-        WechatMpUpdatePageResultJson result = Json.Deserialize<WechatMpUpdatePageResultJson>(raw.Data);
+        WechatMpAddPageResultJson result = Json.Deserialize<WechatMpAddPageResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }

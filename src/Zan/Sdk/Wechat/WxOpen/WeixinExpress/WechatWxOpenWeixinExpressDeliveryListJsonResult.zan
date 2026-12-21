@@ -1,9 +1,10 @@
+using Zan.Sdk.Wechat.WxOpen.ImmediateDelivery;
 using System;
 
 namespace Zan.Sdk.Wechat.WxOpen.WeixinExpress;
 
 public class WechatWxOpenWeixinExpressDeliveryListJsonResult {
-    public List<WechatWxOpenWeixinExpressDeliveryInfo> delivery_list;
+    public List<WechatWxOpenImmediateDeliveryCompany> delivery_list;
     public int count;
     public string Raw;
 }

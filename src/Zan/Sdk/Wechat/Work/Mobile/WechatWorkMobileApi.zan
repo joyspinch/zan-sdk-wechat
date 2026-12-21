@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Open.Component;
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
@@ -12,9 +13,9 @@ public class WechatWorkMobileApi {
         this.client = client;
     }
 
-    public async WechatWorkGetTicketResultJson GetTicketAsync() {
+    public async WechatOpenJsApiTicketResult GetTicketAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/ticket/get", "", "", WechatCredentialKind.AccessToken);
-        WechatWorkGetTicketResultJson result = Json.Deserialize<WechatWorkGetTicketResultJson>(raw.Data);
+        WechatOpenJsApiTicketResult result = Json.Deserialize<WechatOpenJsApiTicketResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -23,9 +24,9 @@ public class WechatWorkMobileApi {
         return await this.client.RequestAsync("GET", "/cgi-bin/ticket/get", query, "", WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkGetTicketResultJson GetJsApiTicketAsync() {
+    public async WechatOpenJsApiTicketResult GetJsApiTicketAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/ticket/get", "", "", WechatCredentialKind.AccessToken);
-        WechatWorkGetTicketResultJson result = Json.Deserialize<WechatWorkGetTicketResultJson>(raw.Data);
+        WechatOpenJsApiTicketResult result = Json.Deserialize<WechatOpenJsApiTicketResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }

@@ -50,15 +50,15 @@ public class WechatWxOpenDataCubeApi {
         return await this.client.RequestAsync("POST", "/datacube/getweanalysisappiddailyvisittrend", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenGetWeAnalysisAppidWeeklyVisitTrendResultJson GetWeAnalysisAppidWeeklyVisitTrendAsync(WechatTypedRequest request) {
+    public async WechatWxOpenGetWeAnalysisAppidDailyVisitTrendResultJson GetWeAnalysisAppidWeeklyVisitTrendAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getweanalysisappidweeklyvisittrend", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenGetWeAnalysisAppidWeeklyVisitTrendResultJson result = Json.Deserialize<WechatWxOpenGetWeAnalysisAppidWeeklyVisitTrendResultJson>(raw.Data);
+        WechatWxOpenGetWeAnalysisAppidDailyVisitTrendResultJson result = Json.Deserialize<WechatWxOpenGetWeAnalysisAppidDailyVisitTrendResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatWxOpenGetWeAnalysisAppidWeeklyVisitTrendResultJson GetWeAnalysisAppidWeeklyVisitTrendAsync(string beginDate, string endDate) {
+    public async WechatWxOpenGetWeAnalysisAppidDailyVisitTrendResultJson GetWeAnalysisAppidWeeklyVisitTrendAsync(string beginDate, string endDate) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyString("begin_date", beginDate);
         req.BodyString("end_date", endDate);
@@ -69,15 +69,15 @@ public class WechatWxOpenDataCubeApi {
         return await this.client.RequestAsync("POST", "/datacube/getweanalysisappidweeklyvisittrend", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenGetWeAnalysisAppidMonthlyVisitTrendResultJson GetWeAnalysisAppidMonthlyVisitTrendAsync(WechatTypedRequest request) {
+    public async WechatWxOpenGetWeAnalysisAppidDailyVisitTrendResultJson GetWeAnalysisAppidMonthlyVisitTrendAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getweanalysisappidmonthlyvisittrend", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenGetWeAnalysisAppidMonthlyVisitTrendResultJson result = Json.Deserialize<WechatWxOpenGetWeAnalysisAppidMonthlyVisitTrendResultJson>(raw.Data);
+        WechatWxOpenGetWeAnalysisAppidDailyVisitTrendResultJson result = Json.Deserialize<WechatWxOpenGetWeAnalysisAppidDailyVisitTrendResultJson>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatWxOpenGetWeAnalysisAppidMonthlyVisitTrendResultJson GetWeAnalysisAppidMonthlyVisitTrendAsync(string beginDate, string endDate) {
+    public async WechatWxOpenGetWeAnalysisAppidDailyVisitTrendResultJson GetWeAnalysisAppidMonthlyVisitTrendAsync(string beginDate, string endDate) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyString("begin_date", beginDate);
         req.BodyString("end_date", endDate);

@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Work.External;
 using System;
 using Zan.Security.Cryptography;
 
@@ -6,7 +7,7 @@ namespace Zan.Sdk.Wechat.Work.ThirdPartyAuth;
 public class WechatWorkGetRegisterInfoResult {
     public string corpid;
     public WechatWorkContactSync contact_sync;
-    public WechatWorkAuthUserInfo auth_user_info;
+    public WechatWorkInvitor auth_user_info;
     public string state;
     public string Raw;
 }

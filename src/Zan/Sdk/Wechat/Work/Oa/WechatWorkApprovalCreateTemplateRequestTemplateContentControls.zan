@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkApprovalCreateTemplateRequestTemplateContentControls {
-    public WechatWorkApprovalCreateTemplateRequestTemplateContentControlsProperty property;
+    public WechatWorkGetTemplateDetailResultTemplateContentControlsProperty property;
     public WechatWorkApprovalCreateTemplateRequestTemplateContentControlsConfig config;
 }

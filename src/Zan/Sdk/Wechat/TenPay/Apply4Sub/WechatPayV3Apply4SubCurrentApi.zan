@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.TenPay.BrandApplyment;
 using System;
 using System.Text;
 using Zan.Json;
@@ -12,14 +13,14 @@ public class WechatPayV3Apply4SubCurrentApi {
     public WechatPayV3Apply4SubCurrentApi(WechatPayV3Client client) { this.client = client; }
 
     // POST /v3/applyment4sub/applyment/; C# 参数：Apply4SubCurrentApplymentRequestData 数据, int timeOut = Config.TIME_OUT
-    public async WechatPayApply4SubCurrentApplymentResultJson SubmitApplymentAsync(WechatTypedRequest request) {
+    public async WechatPayApply4SubjectApplicationResultJson SubmitApplymentAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         string reqPath = request.OverridePath();
         if (reqPath.Length == 0) {
             reqPath = "/v3/applyment4sub/applyment/";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayApply4SubCurrentApplymentResultJson result = Json.Deserialize<WechatPayApply4SubCurrentApplymentResultJson>(raw.Body);
+        WechatPayApply4SubjectApplicationResultJson result = Json.Deserialize<WechatPayApply4SubjectApplicationResultJson>(raw.Body);
         result.Raw = raw.Body;
         return result;
     }
@@ -142,14 +143,14 @@ public class WechatPayV3Apply4SubCurrentApi {
     }
 
     // POST /v3/merchant/media/upload; C# 参数：string fileName, Stream fileStream, int timeOut = Config.TIME_OUT
-    public async WechatPayApply4SubMediaUploadResultJson UploadFileAsync(WechatTypedRequest request, WechatMultipart multipart) {
+    public async WechatPayBrandMediaUploadResultJson UploadFileAsync(WechatTypedRequest request, WechatMultipart multipart) {
         if (request == null) { request = new WechatTypedRequest(); }
         string reqPath = request.OverridePath();
         if (reqPath.Length == 0) {
             reqPath = "/v3/merchant/media/upload";
         }
         WechatRawResponse raw = await this.client.RequestMultipartAsync("POST", reqPath, request.QueryText(), multipart);
-        WechatPayApply4SubMediaUploadResultJson result = Json.Deserialize<WechatPayApply4SubMediaUploadResultJson>(raw.Body);
+        WechatPayBrandMediaUploadResultJson result = Json.Deserialize<WechatPayBrandMediaUploadResultJson>(raw.Body);
         result.Raw = raw.Body;
         return result;
     }
@@ -159,14 +160,14 @@ public class WechatPayV3Apply4SubCurrentApi {
     }
 
     // POST /v3/merchant/media/video_upload; C# 参数：string fileName, Stream fileStream, int timeOut = Config.TIME_OUT
-    public async WechatPayApply4SubMediaUploadResultJson UploadVideoAsync(WechatTypedRequest request, WechatMultipart multipart) {
+    public async WechatPayBrandMediaUploadResultJson UploadVideoAsync(WechatTypedRequest request, WechatMultipart multipart) {
         if (request == null) { request = new WechatTypedRequest(); }
         string reqPath = request.OverridePath();
         if (reqPath.Length == 0) {
             reqPath = "/v3/merchant/media/video_upload";
         }
         WechatRawResponse raw = await this.client.RequestMultipartAsync("POST", reqPath, request.QueryText(), multipart);
-        WechatPayApply4SubMediaUploadResultJson result = Json.Deserialize<WechatPayApply4SubMediaUploadResultJson>(raw.Body);
+        WechatPayBrandMediaUploadResultJson result = Json.Deserialize<WechatPayBrandMediaUploadResultJson>(raw.Body);
         result.Raw = raw.Body;
         return result;
     }

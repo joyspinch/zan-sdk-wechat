@@ -1,8 +1,9 @@
+using Zan.Sdk.Wechat.TenPay.ProductCoupon;
 using System;
 
 namespace Zan.Sdk.Wechat.TenPay.Marketing;
 
 public class WechatPayMarketingCreateUniqueThresholdActivityRequestDataAvailablePeriods {
-    public List<WechatPayMarketingCreateUniqueThresholdActivityRequestDataAvailableTime> available_time;
+    public List<WechatPayProductCouponIrregularAvailablePeriod> available_time;
     public List<WechatPayMarketingCreateUniqueThresholdActivityRequestDataAvailableDayTime> available_day_time;
 }

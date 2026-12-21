@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Work.Asynchronous;
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
@@ -165,15 +166,15 @@ public class WechatWorkCorpgroupApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/corpgroup/corp/get_chain_corpinfo", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWorkImportChainContactResult ImportChainContactAsync(WechatTypedRequest request) {
+    public async WechatWorkAsynchronousJobId ImportChainContactAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/corpgroup/import_chain_contact", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkImportChainContactResult result = Json.Deserialize<WechatWorkImportChainContactResult>(raw.Data);
+        WechatWorkAsynchronousJobId result = Json.Deserialize<WechatWorkAsynchronousJobId>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatWorkImportChainContactResult ImportChainContactAsync(string chainId, string openid, string corpid) {
+    public async WechatWorkAsynchronousJobId ImportChainContactAsync(string chainId, string openid, string corpid) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyString("chain_id", chainId);
         req.BodyString("openid", openid);
@@ -338,11 +339,11 @@ public class WechatWorkCorpgroupApi {
         return raw;
     }
 
-    public async WechatResponse RuleModifyRuleAsync(string chainId, int ruleId, WechatWorkModifyRuleRequestRuleInfo ruleInfo) {
+    public async WechatResponse RuleModifyRuleAsync(string chainId, int ruleId, WechatWorkAddRuleRequestRuleInfo ruleInfo) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyString("chain_id", chainId);
         req.BodyInt("rule_id", ruleId);
-        req.BodyJson("rule_info", Json.Serialize<WechatWorkModifyRuleRequestRuleInfo>(ruleInfo));
+        req.BodyJson("rule_info", Json.Serialize<WechatWorkAddRuleRequestRuleInfo>(ruleInfo));
         return await this.RuleModifyRuleAsync(req);
     }
 

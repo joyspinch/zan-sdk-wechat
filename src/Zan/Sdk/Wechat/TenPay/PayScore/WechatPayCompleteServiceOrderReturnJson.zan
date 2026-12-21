@@ -12,11 +12,11 @@ public class WechatPayCompleteServiceOrderReturnJson {
     public string state;
     public string state_description;
     public long total_amount;
-    public List<WechatPayPayScoreReturnJsonCompleteServiceOrderReturnJsonPostPayments> post_payments;
-    public List<WechatPayPayScoreReturnJsonCompleteServiceOrderReturnJsonPostDiscounts> post_discounts;
-    public WechatPayPayScoreReturnJsonCompleteServiceOrderReturnJsonRiskFund risk_fund;
-    public WechatPayPayScoreReturnJsonCompleteServiceOrderReturnJsonTimeRange time_range;
-    public WechatPayPayScoreReturnJsonCompleteServiceOrderReturnJsonLocation location;
+    public List<WechatPayPayScoreReturnJsonQueryServiceOrderReturnJsonPostPayments> post_payments;
+    public List<WechatPayPayScoreReturnJsonQueryServiceOrderReturnJsonPostDiscounts> post_discounts;
+    public WechatPayPayScoreReturnJsonQueryServiceOrderReturnJsonRiskFund risk_fund;
+    public WechatPayPayScoreReturnJsonQueryServiceOrderReturnJsonTimeRange time_range;
+    public WechatPayPayScoreReturnJsonQueryServiceOrderReturnJsonLocation location;
     public string order_id;
     public bool need_collection;
     public WechatPayTenPayApiResultCode ResultCode;

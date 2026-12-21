@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.TenPay.PayScore;
 using System;
 using System.Text;
 using Zan.Json;
@@ -12,14 +13,14 @@ public class WechatPayV3SmartGuideApi {
     public WechatPayV3SmartGuideApi(WechatPayV3Client client) { this.client = client; }
 
     // POST /v3/smartguide/guides; C# 参数：RegisterSmartGuideRequestData 数据, int timeOut = Config.TIME_OUT
-    public async WechatPayRegisterSmartGuideReturnJson RegisterSmartGuideAsync(WechatTypedRequest request) {
+    public async WechatPayRegisterGuideReturnJson RegisterSmartGuideAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         string reqPath = request.OverridePath();
         if (reqPath.Length == 0) {
             reqPath = "/v3/smartguide/guides";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayRegisterSmartGuideReturnJson result = Json.Deserialize<WechatPayRegisterSmartGuideReturnJson>(raw.Body);
+        WechatPayRegisterGuideReturnJson result = Json.Deserialize<WechatPayRegisterGuideReturnJson>(raw.Body);
         result.Raw = raw.Body;
         return result;
     }
@@ -71,7 +72,7 @@ public class WechatPayV3SmartGuideApi {
     }
 
     // PATCH /v3/smartguide/guides/{数据.guide_id}; C# 参数：UpdateSmartGuideRequestData 数据, int timeOut = Config.TIME_OUT
-    public async WechatPayUpdateSmartGuideReturnJson UpdateSmartGuideAsync(WechatTypedRequest request) {
+    public async WechatPayRegisterGuideReturnJson UpdateSmartGuideAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         string reqPath = request.OverridePath();
         if (reqPath.Length == 0) {
@@ -79,7 +80,7 @@ public class WechatPayV3SmartGuideApi {
             reqPath = reqPath.Replace("{data.guide_id}", Encoding.UrlEncode(request.ValueText("guide_id")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("PATCH", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayUpdateSmartGuideReturnJson result = Json.Deserialize<WechatPayUpdateSmartGuideReturnJson>(raw.Body);
+        WechatPayRegisterGuideReturnJson result = Json.Deserialize<WechatPayRegisterGuideReturnJson>(raw.Body);
         result.Raw = raw.Body;
         return result;
     }

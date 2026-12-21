@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkGetApprovalDetailResultVacation {
-    public WechatWorkGetApprovalDetailResultVacationSelector selector;
-    public WechatWorkGetApprovalDetailResultVacationAttendance attendance;
+    public WechatWorkGetApprovalDetailResultSelector selector;
+    public WechatWorkGetApprovalDetailResultAttendance attendance;
 }

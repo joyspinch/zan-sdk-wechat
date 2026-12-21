@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Open.Sns;
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
@@ -12,15 +13,15 @@ public class WechatWxOpenSnsApi {
         this.client = client;
     }
 
-    public async WechatWxOpenJsCode2JsonResult JsCode2JsonAsync(WechatTypedRequest request) {
+    public async WechatOpenJsCode2JsonResult JsCode2JsonAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/sns/jscode2session", request.QueryText(), "", WechatCredentialKind.None);
-        WechatWxOpenJsCode2JsonResult result = Json.Deserialize<WechatWxOpenJsCode2JsonResult>(raw.Data);
+        WechatOpenJsCode2JsonResult result = Json.Deserialize<WechatOpenJsCode2JsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatWxOpenJsCode2JsonResult JsCode2JsonAsync(string appId, string secret, string jsCode, string grantType) {
+    public async WechatOpenJsCode2JsonResult JsCode2JsonAsync(string appId, string secret, string jsCode, string grantType) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.QueryString("appid", appId);
         req.QueryString("secret", secret);

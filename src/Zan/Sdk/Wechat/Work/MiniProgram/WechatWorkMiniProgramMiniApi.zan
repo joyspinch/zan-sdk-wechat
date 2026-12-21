@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Work.Corpgroup;
 using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
@@ -48,15 +49,15 @@ public class WechatWorkMiniProgramMiniApi {
         return await this.client.RequestAsync("GET", "/cgi-bin/service/miniprogram/jscode2session", query, "", WechatCredentialKind.SuiteAccessToken);
     }
 
-    public async WechatWorkTransferSessionResultJson TransferSessionAsync(WechatTypedRequest request) {
+    public async WechatWorkTransferSessionResult TransferSessionAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/miniprogram/transfer_session", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkTransferSessionResultJson result = Json.Deserialize<WechatWorkTransferSessionResultJson>(raw.Data);
+        WechatWorkTransferSessionResult result = Json.Deserialize<WechatWorkTransferSessionResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatWorkTransferSessionResultJson TransferSessionAsync(string userid, string sessionKey) {
+    public async WechatWorkTransferSessionResult TransferSessionAsync(string userid, string sessionKey) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyString("userid", userid);
         req.BodyString("session_key", sessionKey);

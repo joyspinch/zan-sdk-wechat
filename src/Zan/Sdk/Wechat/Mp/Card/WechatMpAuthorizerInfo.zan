@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Open.Component;
 using System;
 using Zan.Json;
 
@@ -6,8 +7,8 @@ namespace Zan.Sdk.Wechat.Mp.Card;
 public class WechatMpAuthorizerInfo {
     public string nick_name;
     public string head_img;
-    public WechatMpServiceTypeInfo service_type_info;
-    public WechatMpVerifyTypeInfo verify_type_info;
+    public WechatOpenStoreInfo service_type_info;
+    public WechatOpenStoreInfo verify_type_info;
     public string user_name;
     public string alias;
 }

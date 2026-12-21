@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.TenPay.Profitsharing;
 using System;
 using System.Text;
 using Zan.Json;
@@ -78,19 +79,19 @@ public class WechatPayV3EcommerceCrossBorderApi {
     }
 
     // GET /v3/funds-to-oversea/bill-download-url; C# 参数：EcommerceFundsToOverseaBillRequestData 数据, int timeOut = Config.TIME_OUT
-    public async WechatPayEcommerceFundsToOverseaBillResultJson QueryFundsToOverseaBillDownloadUrlAsync(WechatTypedRequest request) {
+    public async WechatPayQueryProfitsharingBillsReturnJson QueryFundsToOverseaBillDownloadUrlAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         string reqPath = request.OverridePath();
         if (reqPath.Length == 0) {
             reqPath = "/v3/funds-to-oversea/bill-download-url";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayEcommerceFundsToOverseaBillResultJson result = Json.Deserialize<WechatPayEcommerceFundsToOverseaBillResultJson>(raw.Body);
+        WechatPayQueryProfitsharingBillsReturnJson result = Json.Deserialize<WechatPayQueryProfitsharingBillsReturnJson>(raw.Body);
         result.Raw = raw.Body;
         return result;
     }
 
-    public async WechatPayEcommerceFundsToOverseaBillResultJson QueryFundsToOverseaBillDownloadUrlAsync(string billDate, string subMchid) {
+    public async WechatPayQueryProfitsharingBillsReturnJson QueryFundsToOverseaBillDownloadUrlAsync(string billDate, string subMchid) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.QueryString("bill_date", billDate);
         req.QueryString("sub_mchid", subMchid);

@@ -4,7 +4,7 @@ using Zan.Sdk.Wechat.Models.TenPay;
 namespace Zan.Sdk.Wechat.TenPay.Marketing;
 
 public class WechatPayBuildPartnershipsReturnJson {
-    public WechatPayMarketingReturnJsonBuildPartnershipsReturnJsonPartner partner;
+    public WechatPayMarketingBuildPartnershipsRequestDataPartner partner;
     public WechatPayMarketingReturnJsonBuildPartnershipsReturnJsonAuthorizedData authorized_data;
     public string state;
     public string build_time;

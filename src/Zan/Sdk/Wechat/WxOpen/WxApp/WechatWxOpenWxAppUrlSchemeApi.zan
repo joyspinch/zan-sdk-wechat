@@ -24,10 +24,10 @@ public class WechatWxOpenWxAppUrlSchemeApi {
         return await this.client.RequestAsync("POST", "/wxa/generatescheme", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatWxOpenGenerateNFCSchemeJsonResult GenerateNFCSchemeAsync(WechatTypedRequest request) {
+    public async WechatWxOpenGenerateSchemeJsonResult GenerateNFCSchemeAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/generatenfcscheme", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenGenerateNFCSchemeJsonResult result = Json.Deserialize<WechatWxOpenGenerateNFCSchemeJsonResult>(raw.Data);
+        WechatWxOpenGenerateSchemeJsonResult result = Json.Deserialize<WechatWxOpenGenerateSchemeJsonResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
