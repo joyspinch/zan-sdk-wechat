@@ -1,7 +1,8 @@
+using Zan.Sdk.Wechat.Mp.CV;
 using System;
 using Zan.Json;
 using Zan.Security.Cryptography;
 
 namespace Zan.Sdk.Wechat.Mp.NonTaxPay;
 
-public class WechatMpSpecialNonTaxBillResponse : WechatMpNonTaxDownloadBillJsonResult { public string Raw; }
+public class WechatMpSpecialNonTaxBillResponse : WechatMpMenuJsonResult { public string Raw; }

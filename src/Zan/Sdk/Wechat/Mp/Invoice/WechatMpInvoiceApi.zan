@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Mp.Media;
 using Zan.Sdk.Wechat.Mp.Card;
 using System;
 using Zan.Json;
@@ -398,10 +399,10 @@ public class WechatMpInvoiceApi {
         return await this.client.RequestAsync("POST", "/card/invoice/insert", query, jsonBody);
     }
 
-    public async WechatMpCardGetUrlResultJson GetUserTitleUrlAsync(WechatTypedRequest request) {
+    public async WechatMpUploadImgResult GetUserTitleUrlAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/card/invoice/biz/getusertitleurl", request.QueryText(), request.JsonBody());
-        WechatMpCardGetUrlResultJson result = Json.Deserialize<WechatMpCardGetUrlResultJson>(raw.Data);
+        WechatMpUploadImgResult result = Json.Deserialize<WechatMpUploadImgResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
@@ -410,15 +411,15 @@ public class WechatMpInvoiceApi {
         return await this.client.RequestAsync("POST", "/card/invoice/biz/getusertitleurl", query, jsonBody);
     }
 
-    public async WechatMpCardGetUrlResultJson GetSelectTitleUrlAsync(WechatTypedRequest request) {
+    public async WechatMpUploadImgResult GetSelectTitleUrlAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/card/invoice/biz/getselecttitleurl", request.QueryText(), request.JsonBody());
-        WechatMpCardGetUrlResultJson result = Json.Deserialize<WechatMpCardGetUrlResultJson>(raw.Data);
+        WechatMpUploadImgResult result = Json.Deserialize<WechatMpUploadImgResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatMpCardGetUrlResultJson GetSelectTitleUrlAsync(string attach, string bizName) {
+    public async WechatMpUploadImgResult GetSelectTitleUrlAsync(string attach, string bizName) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyString("attach", attach);
         req.BodyString("biz_name", bizName);

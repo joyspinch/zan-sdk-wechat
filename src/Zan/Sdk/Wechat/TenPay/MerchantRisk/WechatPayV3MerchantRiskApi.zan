@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.TenPay.Marketing;
 using Zan.Sdk.Wechat.Models.TenPay;
 using Zan.Sdk.Wechat.TenPay.ProductCoupon;
 using System;
@@ -54,19 +55,19 @@ public class WechatPayV3MerchantRiskApi {
     }
 
     // PUT /v3/merchant-risk-manage/violation-notifications; C# 参数：UpdateMerchantRiskNotifyUrlRequestData 数据, int timeOut = Config.TIME_OUT
-    public async WechatPayProductCouponNotifyConfigResultJson UpdateMerchantRiskNotifyUrlAsync(WechatTypedRequest request) {
+    public async WechatPaySetNotifyUrlReturnJson UpdateMerchantRiskNotifyUrlAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         string reqPath = request.OverridePath();
         if (reqPath.Length == 0) {
             reqPath = "/v3/merchant-risk-manage/violation-notifications";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("PUT", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayProductCouponNotifyConfigResultJson result = Json.Deserialize<WechatPayProductCouponNotifyConfigResultJson>(raw.Body);
+        WechatPaySetNotifyUrlReturnJson result = Json.Deserialize<WechatPaySetNotifyUrlReturnJson>(raw.Body);
         result.Raw = raw.Body;
         return result;
     }
 
-    public async WechatPayProductCouponNotifyConfigResultJson UpdateMerchantRiskNotifyUrlAsync(string notifyUrl) {
+    public async WechatPaySetNotifyUrlReturnJson UpdateMerchantRiskNotifyUrlAsync(string notifyUrl) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyString("notify_url", notifyUrl);
         return await this.UpdateMerchantRiskNotifyUrlAsync(req);

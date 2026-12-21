@@ -1,7 +1,8 @@
+using Zan.Sdk.Wechat.Work.Invoice;
 using System;
 
 namespace Zan.Sdk.Wechat.Mp.Invoice;
 
 public class WechatMpUserCard {
-    public WechatMpInvoicePlatformUserData invoice_user_data;
+    public WechatWorkInvoiceUserData invoice_user_data;
 }

@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.WxOpen.Template;
 using System;
 using Zan.Sdk.Wechat;
 using Zan.Sdk.Wechat.Models.Mp;
@@ -162,10 +163,10 @@ class Program {
         WechatOpenSpecialTemplateAddRequest addReq = new WechatOpenSpecialTemplateAddRequest();
         List<int> keywordIds = new List<int>(); keywordIds.Add(1);
         addReq.Id("AT0001").KeywordIdList(keywordIds);
-        WechatOpenSpecialTemplateAddResponse a9 = await api.AddAsync(addReq);
+        WechatWxOpenAddJsonResult a9 = await api.AddAsync(addReq);
         WechatOpenSpecialTemplateListRequest templateList = new WechatOpenSpecialTemplateListRequest();
         templateList.Offset(0).Count(10);
-        WechatOpenSpecialTemplateListResponse a10 = await api.ListAsync(templateList);
+        WechatOpenSpecialLibraryListResponse a10 = await api.ListAsync(templateList);
         WechatOpenSpecialTemplateDeleteRequest deleteReq = new WechatOpenSpecialTemplateDeleteRequest();
         deleteReq.TemplateId("template");
         WechatOpenSpecialOperationResponse a11 = await api.DelAsync(deleteReq);

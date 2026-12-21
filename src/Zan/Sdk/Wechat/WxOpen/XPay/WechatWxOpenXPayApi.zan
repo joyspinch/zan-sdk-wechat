@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Mp.Media;
 using Zan.Sdk.Wechat.Mp.Card;
 using Zan.Sdk.Wechat.Mp.NonTaxPay;
 using Zan.Sdk.Wechat.Open.Icp;
@@ -103,15 +104,15 @@ public class WechatWxOpenXPayApi {
         return await this.client.RequestAsync("POST", "/xpay/present_currency", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatMpCardGetUrlResultJson DownloadBillAsync(WechatTypedRequest request) {
+    public async WechatMpUploadImgResult DownloadBillAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/xpay/download_bill", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatMpCardGetUrlResultJson result = Json.Deserialize<WechatMpCardGetUrlResultJson>(raw.Data);
+        WechatMpUploadImgResult result = Json.Deserialize<WechatMpUploadImgResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatMpCardGetUrlResultJson DownloadBillAsync(long beginDs, long endDs) {
+    public async WechatMpUploadImgResult DownloadBillAsync(long beginDs, long endDs) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.QueryLong("begin_ds", beginDs);
         req.BodyLong("end_ds", endDs);
@@ -474,15 +475,15 @@ public class WechatWxOpenXPayApi {
         return await this.client.RequestAsync("POST", "/xpay/get_upload_file_sign", query, jsonBody, WechatCredentialKind.AccessToken);
     }
 
-    public async WechatMpCardGetUrlResultJson DownloadAdverfundsOrderAsync(WechatTypedRequest request) {
+    public async WechatMpUploadImgResult DownloadAdverfundsOrderAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/xpay/download_adverfunds_order", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatMpCardGetUrlResultJson result = Json.Deserialize<WechatMpCardGetUrlResultJson>(raw.Data);
+        WechatMpUploadImgResult result = Json.Deserialize<WechatMpUploadImgResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatMpCardGetUrlResultJson DownloadAdverfundsOrderAsync(string fundId, int env) {
+    public async WechatMpUploadImgResult DownloadAdverfundsOrderAsync(string fundId, int env) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyString("fund_id", fundId);
         req.BodyInt("env", env);

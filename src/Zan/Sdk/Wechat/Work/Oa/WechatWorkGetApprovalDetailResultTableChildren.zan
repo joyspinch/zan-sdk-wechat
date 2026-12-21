@@ -25,7 +25,7 @@ public class WechatWorkGetApprovalDetailResultTableChildValue {
 public class WechatWorkGetApprovalDetailResultTableChildContent {
     public string control;
     public string id;
-    public List<WechatWorkApplyEventRequestTextLang> title;
+    public List<WechatWorkData> title;
     public WechatWorkGetApprovalDetailResultTableChildValue value_;
 }
 

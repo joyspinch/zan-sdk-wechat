@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Mp.Media;
 using Zan.Sdk.Wechat.Mp.Wxa;
 using Zan.Sdk.Wechat.Mp.NewTmpl;
 using Zan.Sdk.Wechat.Mp.Card;
@@ -443,9 +444,9 @@ class Program {
         WechatWxOpenAddJsonResult r321 = await api25.ApprovalCopyTemplateAsync(req);
         WechatWxOpenAddJsonResult r322 = await api25.ApprovalCopyTemplateAsync("");
         WechatWxOpenAddJsonResult r323 = await api25.ApprovalCreateTemplateAsync(req);
-        WechatWxOpenAddJsonResult r324 = await api25.ApprovalCreateTemplateAsync(new List<WechatWorkApplyEventRequestTextLang>(), new WechatWorkApprovalCreateTemplateRequestTemplateContent());
+        WechatWxOpenAddJsonResult r324 = await api25.ApprovalCreateTemplateAsync(new List<WechatWorkData>(), new WechatWorkApprovalCreateTemplateRequestTemplateContent());
         WechatResponse r325 = await api25.ApprovalUpdateTemplateAsync(req);
-        WechatResponse r326 = await api25.ApprovalUpdateTemplateAsync("", new List<WechatWorkApplyEventRequestTextLang>(), new WechatWorkApprovalCreateTemplateRequestTemplateContent());
+        WechatResponse r326 = await api25.ApprovalUpdateTemplateAsync("", new List<WechatWorkData>(), new WechatWorkApprovalCreateTemplateRequestTemplateContent());
         WechatWorkOaDataOpenApi api26 = new WechatWorkOaDataOpenApi(client);
         WechatWorkGetCheckinOptionJsonResult r327 = await api26.GetCheckinOptionAsync(req);
         WechatWorkGetCheckinOptionJsonResult r328 = await api26.GetCheckinOptionAsync("", new List<string>());
@@ -520,8 +521,8 @@ class Program {
         WechatWorkGetAgentResult r392 = await api31.GetAgentAsync(req);
         WechatWorkGetAgentResult r393 = await api31.GetAgentAsync("", "", "", "");
         WechatResponse r394 = await api31.SetAgentAsync(req);
-        WechatWorkGetCorpTokenResult r395 = await api31.GetCorpTokenAsync(req);
-        WechatWorkGetCorpTokenResult r396 = await api31.GetCorpTokenAsync("", "", "");
+        WechatWorkGetTokenResult r395 = await api31.GetCorpTokenAsync(req);
+        WechatWorkGetTokenResult r396 = await api31.GetCorpTokenAsync("", "", "");
         WechatWorkGetAdminListResult r397 = await api31.GetAdminListAsync(req);
         WechatWorkGetAdminListResult r398 = await api31.GetAdminListAsync("", "");
         WechatWorkThirdPartyAuthThirdPartyAuthJsonThirdPartyAuthResultGetUserInfoResult r399 = await api31.GetUserInfoAsync(req);
@@ -822,8 +823,8 @@ class Program {
         WechatResponse r244 = await api18.UpdateCustomerServiceAsync(0L, 0);
         WechatResponse r245 = await api18.UpdateReplayAsync(req);
         WechatResponse r246 = await api18.UpdateReplayAsync(0L, 0);
-        WechatMpCardGetUrlResultJson r247 = await api18.GetGoodsVideoAsync(req);
-        WechatMpCardGetUrlResultJson r248 = await api18.GetGoodsVideoAsync(0L, 0L);
+        WechatMpUploadImgResult r247 = await api18.GetGoodsVideoAsync(req);
+        WechatMpUploadImgResult r248 = await api18.GetGoodsVideoAsync(0L, 0L);
         WechatResponse r249 = await api18.SetDefaultGoodsKeyAsync(req);
         WechatResponse r250 = await api18.SetDefaultGoodsKeyAsync(new List<string>());
         WechatWxOpenLiveBroadcastGoodsKeyJsonResult r251 = await api18.GetDefaultGoodsKeyAsync();
@@ -1269,8 +1270,8 @@ class Program {
         WechatResponse r653 = await api56.NotifyProvideGoodsAsync("", "", 0, "");
         WechatWxOpenPresentCurrencyJsonResult r654 = await api56.PresentCurrencyAsync(req);
         WechatWxOpenPresentCurrencyJsonResult r655 = await api56.PresentCurrencyAsync("", 0, "", 0);
-        WechatMpCardGetUrlResultJson r656 = await api56.DownloadBillAsync(req);
-        WechatMpCardGetUrlResultJson r657 = await api56.DownloadBillAsync(0L, 0L);
+        WechatMpUploadImgResult r656 = await api56.DownloadBillAsync(req);
+        WechatMpUploadImgResult r657 = await api56.DownloadBillAsync(0L, 0L);
         WechatWxOpenRefundOrderJsonResult r658 = await api56.RefundOrderAsync(req);
         WechatWxOpenCreateWithdrawOrderJsonResult r659 = await api56.CreateWithdrawOrderAsync(req);
         WechatWxOpenCreateWithdrawOrderJsonResult r660 = await api56.CreateWithdrawOrderAsync("", "", 0, "");
@@ -1306,8 +1307,8 @@ class Program {
         WechatResponse r690 = await api56.CompleteComplaintAsync("", 0, "");
         WechatWxOpenUploadVpFileJsonResult r691 = await api56.UploadVpFileAsync(req);
         WechatWxOpenGetUploadFileSignJsonResult r692 = await api56.GetUploadFileSignAsync(req);
-        WechatMpCardGetUrlResultJson r693 = await api56.DownloadAdverfundsOrderAsync(req);
-        WechatMpCardGetUrlResultJson r694 = await api56.DownloadAdverfundsOrderAsync("", 0);
+        WechatMpUploadImgResult r693 = await api56.DownloadAdverfundsOrderAsync(req);
+        WechatMpUploadImgResult r694 = await api56.DownloadAdverfundsOrderAsync("", 0);
         WechatWxOpenQueryDownloadOrderJsonResult r695 = await api56.QuerySubscribeContractAsync(req);
         WechatWxOpenQueryDownloadOrderJsonResult r696 = await api56.QuerySubscribeContractAsync("", "", "");
         WechatMpCardDeleteResultJson r697 = await api56.SendSubscribePrePaymentAsync(req);

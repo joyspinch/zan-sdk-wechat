@@ -80,21 +80,21 @@ class Program {
     static async void CompileWechatPayLegacyTenPayV3Api(WechatPayV2Client v2) {
         WechatTypedRequest req = new WechatTypedRequest();
         WechatPayLegacyTenPayV3Api api0 = new WechatPayLegacyTenPayV3Api(v2);
-        WechatPayLegacyTenPayV3ApiGetSignKeyResponse r0 = await api0.GetSignKeyAsync(new WechatPayLegacyTenPayV3ApiGetSignKeyRequest());
-        WechatRawResponse r1 = await api0.UnifiedorderAsync(new WechatPayLegacyTenPayV3ApiUnifiedorderRequest());
-        WechatPayLegacyTenPayV3ApiHtml5OrderResponse r2 = await api0.Html5OrderAsync(new WechatPayLegacyTenPayV3ApiHtml5OrderRequest());
-        WechatPayLegacyTenPayV3ApiRefundResponse r3 = await api0.RefundAsync(new WechatPayLegacyTenPayV3ApiRefundRequest());
-        WechatRawResponse r4 = await api0.OrderQueryAsync(new WechatPayLegacyTenPayV3ApiOrderQueryRequest());
-        WechatRawResponse r5 = await api0.CloseOrderAsync(new WechatPayLegacyTenPayV3ApiCloseOrderRequest());
-        WechatRawResponse r6 = await api0.ReverseAsync(new WechatPayLegacyTenPayV3ApiReverseRequest());
-        WechatRawResponse r7 = await api0.RefundQueryAsync(new WechatPayLegacyTenPayV3ApiRefundQueryRequest());
-        WechatRawResponse r8 = await api0.DownloadBillAsync(new WechatPayLegacyTenPayV3ApiDownloadBillRequest());
-        WechatRawResponse r9 = await api0.ShortUrlAsync(new WechatPayLegacyTenPayV3ApiShortUrlRequest());
-        WechatRawResponse r10 = await api0.MicroPayAsync(new WechatPayLegacyTenPayV3ApiMicroPayRequest());
-        WechatRawResponse r11 = await api0.TransfersAsync(new WechatPayLegacyTenPayV3ApiTransfersRequest());
-        WechatPayLegacyTenPayV3ApiPayToWorkerResponse r12 = await api0.PayToWorkerAsync(new WechatPayLegacyTenPayV3ApiPayToWorkerRequest());
-        WechatRawResponse r13 = await api0.GetTransferInfoAsync(new WechatPayLegacyTenPayV3ApiGetTransferInfoRequest());
-        WechatPayLegacyTenPayV3ApiQueryPayLogResponse r14 = await api0.QueryPayLogAsync(new WechatPayLegacyTenPayV3ApiQueryPayLogRequest());
+        WechatPayLegacyTenPayV3ApiGetSignKeyResponse r0 = await api0.GetSignKeyAsync(new WechatPayV2Request());
+        WechatRawResponse r1 = await api0.UnifiedorderAsync(new WechatPayV2Request());
+        WechatPayLegacyTenPayV3ApiHtml5OrderResponse r2 = await api0.Html5OrderAsync(new WechatPayV2Request());
+        WechatPayLegacyTenPayV3ApiRefundResponse r3 = await api0.RefundAsync(new WechatPayV2Request());
+        WechatRawResponse r4 = await api0.OrderQueryAsync(new WechatPayV2Request());
+        WechatRawResponse r5 = await api0.CloseOrderAsync(new WechatPayV2Request());
+        WechatRawResponse r6 = await api0.ReverseAsync(new WechatPayV2Request());
+        WechatRawResponse r7 = await api0.RefundQueryAsync(new WechatPayV2Request());
+        WechatRawResponse r8 = await api0.DownloadBillAsync(new WechatPayV2Request());
+        WechatRawResponse r9 = await api0.ShortUrlAsync(new WechatPayV2Request());
+        WechatRawResponse r10 = await api0.MicroPayAsync(new WechatPayV2Request());
+        WechatRawResponse r11 = await api0.TransfersAsync(new WechatPayV2Request());
+        WechatPayLegacyTenPayV3ApiPayToWorkerResponse r12 = await api0.PayToWorkerAsync(new WechatPayV2Request());
+        WechatRawResponse r13 = await api0.GetTransferInfoAsync(new WechatPayV2Request());
+        WechatPayLegacyTenPayV3ApiQueryPayLogResponse r14 = await api0.QueryPayLogAsync(new WechatPayV2Request());
     }
     static async void CompileWechatPayV3Modules(WechatPayV3Client v3) {
         WechatTypedRequest req = new WechatTypedRequest();
@@ -341,9 +341,9 @@ class Program {
         WechatPayReturnJsonBase r222 = await api17.CloseCombineTransactionsAsync(req);
         WechatPayReturnJsonBase r223 = await api17.CloseCombineTransactionsAsync("", new List<WechatPayCombineSubOrderInfo>());
         WechatPayV3EcommerceBillsApi api18 = new WechatPayV3EcommerceBillsApi(v3);
-        WechatPayEcommerceFundflowBillResultJson r224 = await api18.ApplyAllSubMerchantFundflowBillAsync(req);
-        WechatPayEcommerceFundflowBillResultJson r225 = await api18.ApplyAllSubMerchantFundflowBillAsync("", "", "", "");
-        WechatPayEcommerceFundflowBillResultJson r226 = await api18.ApplySingleSubMerchantFundflowBillAsync(req);
+        WechatPaySubmerchantBillReturnJson r224 = await api18.ApplyAllSubMerchantFundflowBillAsync(req);
+        WechatPaySubmerchantBillReturnJson r225 = await api18.ApplyAllSubMerchantFundflowBillAsync("", "", "", "");
+        WechatPaySubmerchantBillReturnJson r226 = await api18.ApplySingleSubMerchantFundflowBillAsync(req);
         WechatRawResponse r227 = await api18.DownloadEcommerceBillAsync(req);
         WechatRawResponse r228 = await api18.DownloadEcommerceBillAsync("");
         WechatPayV3EcommerceCrossBorderApi api19 = new WechatPayV3EcommerceCrossBorderApi(v3);
@@ -517,8 +517,8 @@ class Program {
         WechatPayCreateMerchantRiskNotifyUrlReturnJson r382 = await api33.CreateMerchantRiskNotifyUrlAsync(req);
         WechatPayCreateMerchantRiskNotifyUrlReturnJson r383 = await api33.CreateMerchantRiskNotifyUrlAsync("");
         WechatPayQueryMerchantRiskNotifyUrlReturnJson r384 = await api33.QueryMerchantRiskNotifyUrlAsync(req);
-        WechatPayProductCouponNotifyConfigResultJson r385 = await api33.UpdateMerchantRiskNotifyUrlAsync(req);
-        WechatPayProductCouponNotifyConfigResultJson r386 = await api33.UpdateMerchantRiskNotifyUrlAsync("");
+        WechatPaySetNotifyUrlReturnJson r385 = await api33.UpdateMerchantRiskNotifyUrlAsync(req);
+        WechatPaySetNotifyUrlReturnJson r386 = await api33.UpdateMerchantRiskNotifyUrlAsync("");
         WechatPayReturnJsonBase r387 = await api33.DeleteMerchantRiskNotifyUrlAsync(req);
         WechatPayV3ParkingReminderApi api34 = new WechatPayV3ParkingReminderApi(v3);
         WechatPayParkingLotApplicationSubmitResultJson r388 = await api34.SubmitApplicationAsync(req);
@@ -619,9 +619,9 @@ class Program {
         WechatPayProductCouponUserCouponBundleResultJson r481 = await api36.DeactivateUserCouponBundleAsync(req);
         WechatPayProductCouponUserCouponResultJson r482 = await api36.ReturnCouponAsync(req);
         WechatPayProductCouponUserCouponResultJson r483 = await api36.ReturnUserCouponAsync(req);
-        WechatPayProductCouponNotifyConfigResultJson r484 = await api36.QueryNotifyConfigAsync(req);
-        WechatPayProductCouponNotifyConfigResultJson r485 = await api36.SetNotifyConfigAsync(req);
-        WechatPayProductCouponNotifyConfigResultJson r486 = await api36.SetNotifyConfigAsync("");
+        WechatPaySetNotifyUrlReturnJson r484 = await api36.QueryNotifyConfigAsync(req);
+        WechatPaySetNotifyUrlReturnJson r485 = await api36.SetNotifyConfigAsync(req);
+        WechatPaySetNotifyUrlReturnJson r486 = await api36.SetNotifyConfigAsync("");
         WechatPayProductCouponImageGenerationTaskResultJson r487 = await api36.CreateImageGenerationTaskAsync(req);
         WechatPayProductCouponImageGenerationTaskResultJson r488 = await api36.QueryImageGenerationTaskAsync(req);
         WechatPayProductCouponImageGenerationTaskResultJson r489 = await api36.QueryImageGenerationTaskAsync("", "", "");

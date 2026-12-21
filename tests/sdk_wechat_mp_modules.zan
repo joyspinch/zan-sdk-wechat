@@ -196,8 +196,8 @@ class Program {
         WechatMpGetCardListResultJson r151 = await api4.GetCardListAsync("", "");
         WechatResponse r152 = await api4.ModifyStockAsync(req);
         WechatResponse r153 = await api4.ModifyStockAsync("", 0, 0);
-        WechatMpCardGetUrlResultJson r154 = await api4.GetCardUrlAsync(req);
-        WechatMpCardGetUrlResultJson r155 = await api4.GetCardUrlAsync("", "");
+        WechatMpUploadImgResult r154 = await api4.GetCardUrlAsync(req);
+        WechatMpUploadImgResult r155 = await api4.GetCardUrlAsync("", "");
         WechatMpGetActivateTempInfoResultJson r156 = await api4.GetActivateTempInfoAsync(req);
         WechatMpGetActivateTempInfoResultJson r157 = await api4.GetActivateTempInfoAsync("");
         WechatMpCardCreateResultJson r158 = await api4.AddGiftCardPageAsync(req);
@@ -207,8 +207,8 @@ class Program {
         WechatMpGetGiftCardPageListResultJson r162 = await api4.GetGiftCardPageListAsync();
         WechatMpDownGiftCardPageResultJson r163 = await api4.DownGiftCardPageAsync(req);
         WechatMpDownGiftCardPageResultJson r164 = await api4.DownGiftCardPageAsync("", false, false);
-        WechatMpCardGetUrlResultJson r165 = await api4.PayGiftCardAsync(req);
-        WechatMpCardGetUrlResultJson r166 = await api4.PayGiftCardAsync("");
+        WechatMpUploadImgResult r165 = await api4.PayGiftCardAsync(req);
+        WechatMpUploadImgResult r166 = await api4.PayGiftCardAsync("");
         WechatResponse r167 = await api4.BindToGiftCardAsync(req);
         WechatResponse r168 = await api4.BindToGiftCardAsync("", "");
         WechatResponse r169 = await api4.UploadWxaCodeAsync(req);
@@ -423,9 +423,9 @@ class Program {
         WechatMpGetPDFResultJson r368 = await api14.GetPdfAsync("");
         WechatMpInsertCardResultJson r369 = await api14.InsertCardToBagAsync(req);
         WechatMpInsertCardResultJson r370 = await api14.InsertCardToBagAsync("", "", "", new WechatMpCardExtInfo());
-        WechatMpCardGetUrlResultJson r371 = await api14.GetUserTitleUrlAsync(req);
-        WechatMpCardGetUrlResultJson r372 = await api14.GetSelectTitleUrlAsync(req);
-        WechatMpCardGetUrlResultJson r373 = await api14.GetSelectTitleUrlAsync("", "");
+        WechatMpUploadImgResult r371 = await api14.GetUserTitleUrlAsync(req);
+        WechatMpUploadImgResult r372 = await api14.GetSelectTitleUrlAsync(req);
+        WechatMpUploadImgResult r373 = await api14.GetSelectTitleUrlAsync("", "");
         WechatMpScanTitleResultJson r374 = await api14.ScanTitleAsync(req);
         WechatMpScanTitleResultJson r375 = await api14.ScanTitleAsync("");
         WechatMpMediaApi api15 = new WechatMpMediaApi(client);

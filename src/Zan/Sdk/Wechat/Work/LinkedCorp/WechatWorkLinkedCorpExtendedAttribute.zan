@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Mp.Card;
 using System;
 using Zan.Security.Cryptography;
 
@@ -7,5 +8,5 @@ public class WechatWorkLinkedCorpExtendedAttribute {
     public string name;
     public int type;
     public WechatWorkLinkedCorpTextAttribute text;
-    public WechatWorkLinkedCorpWebAttribute web;
+    public WechatMpCell web;
 }

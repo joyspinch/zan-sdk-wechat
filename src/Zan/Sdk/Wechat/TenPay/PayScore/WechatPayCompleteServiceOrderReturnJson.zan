@@ -13,7 +13,7 @@ public class WechatPayCompleteServiceOrderReturnJson {
     public string state_description;
     public long total_amount;
     public List<WechatPayPayScoreReturnJsonQueryServiceOrderReturnJsonPostPayments> post_payments;
-    public List<WechatPayPayScoreReturnJsonQueryServiceOrderReturnJsonPostDiscounts> post_discounts;
+    public List<WechatPayPayScoreReturnJsonQueryServiceOrderReturnJsonPostPayments> post_discounts;
     public WechatPayPayScoreReturnJsonQueryServiceOrderReturnJsonRiskFund risk_fund;
     public WechatPayPayScoreReturnJsonQueryServiceOrderReturnJsonTimeRange time_range;
     public WechatPayPayScoreReturnJsonQueryServiceOrderReturnJsonLocation location;

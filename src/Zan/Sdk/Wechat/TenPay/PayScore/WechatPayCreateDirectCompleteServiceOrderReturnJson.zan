@@ -13,7 +13,7 @@ public class WechatPayCreateDirectCompleteServiceOrderReturnJson {
     public string state;
     public string state_description;
     public List<WechatPayPayScoreReturnJsonQueryServiceOrderReturnJsonPostPayments> post_payments;
-    public List<WechatPayPayScoreReturnJsonQueryServiceOrderReturnJsonPostDiscounts> post_discounts;
+    public List<WechatPayPayScoreReturnJsonQueryServiceOrderReturnJsonPostPayments> post_discounts;
     public WechatPayPayScoreReturnJsonQueryServiceOrderReturnJsonTimeRange time_range;
     public WechatPayPayScoreReturnJsonQueryServiceOrderReturnJsonLocation location;
     public string attach;

@@ -6,6 +6,6 @@ namespace Zan.Sdk.Wechat.Work.Oa;
 public class WechatWorkGetApprovalDetailResultInfoApplyDataContents {
     public string control;
     public string id;
-    public List<WechatWorkApplyEventRequestTextLang> title;
+    public List<WechatWorkData> title;
     public WechatWorkGetApprovalDetailResultInfoApplyDataContentsValue value_;
 }

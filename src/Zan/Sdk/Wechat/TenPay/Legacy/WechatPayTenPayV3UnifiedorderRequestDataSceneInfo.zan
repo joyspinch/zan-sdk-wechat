@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.TenPay.BasePay;
 using System;
 using Zan.Json;
 using System.Text;
@@ -5,6 +6,6 @@ using System.Text;
 namespace Zan.Sdk.Wechat.TenPay.Legacy;
 
 public class WechatPayTenPayV3UnifiedorderRequestDataSceneInfo {
-    public WechatPayUniversalTenPayV3UnifiedorderRequestDataSceneInfoStoreInfo store_info;
+    public WechatPayBasePayTransactionsRequestDataStoreInfo store_info;
     public JsonValue h5_info;
 }

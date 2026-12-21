@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.TenPay.BasePay;
 using System;
 using System.Text;
 using Zan.Json;
@@ -12,19 +13,19 @@ public class WechatPayV3EcommerceBillsApi {
     public WechatPayV3EcommerceBillsApi(WechatPayV3Client client) { this.client = client; }
 
     // GET /v3/ecommerce/bill/fundflowbill; C# 参数：EcommerceAllSubMerchantFundflowBillRequestData 数据, int timeOut = Config.TIME_OUT
-    public async WechatPayEcommerceFundflowBillResultJson ApplyAllSubMerchantFundflowBillAsync(WechatTypedRequest request) {
+    public async WechatPaySubmerchantBillReturnJson ApplyAllSubMerchantFundflowBillAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         string reqPath = request.OverridePath();
         if (reqPath.Length == 0) {
             reqPath = "/v3/ecommerce/bill/fundflowbill";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayEcommerceFundflowBillResultJson result = Json.Deserialize<WechatPayEcommerceFundflowBillResultJson>(raw.Body);
+        WechatPaySubmerchantBillReturnJson result = Json.Deserialize<WechatPaySubmerchantBillReturnJson>(raw.Body);
         result.Raw = raw.Body;
         return result;
     }
 
-    public async WechatPayEcommerceFundflowBillResultJson ApplyAllSubMerchantFundflowBillAsync(string billDate, string accountType, string tarType, string algorithm) {
+    public async WechatPaySubmerchantBillReturnJson ApplyAllSubMerchantFundflowBillAsync(string billDate, string accountType, string tarType, string algorithm) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.QueryString("bill_date", billDate);
         req.QueryString("account_type", accountType);
@@ -38,14 +39,14 @@ public class WechatPayV3EcommerceBillsApi {
     }
 
     // GET /v3/bill/sub-merchant-fundflowbill; C# 参数：EcommerceSingleSubMerchantFundflowBillRequestData 数据, int timeOut = Config.TIME_OUT
-    public async WechatPayEcommerceFundflowBillResultJson ApplySingleSubMerchantFundflowBillAsync(WechatTypedRequest request) {
+    public async WechatPaySubmerchantBillReturnJson ApplySingleSubMerchantFundflowBillAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         string reqPath = request.OverridePath();
         if (reqPath.Length == 0) {
             reqPath = "/v3/bill/sub-merchant-fundflowbill";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayEcommerceFundflowBillResultJson result = Json.Deserialize<WechatPayEcommerceFundflowBillResultJson>(raw.Body);
+        WechatPaySubmerchantBillReturnJson result = Json.Deserialize<WechatPaySubmerchantBillReturnJson>(raw.Body);
         result.Raw = raw.Body;
         return result;
     }

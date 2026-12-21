@@ -138,9 +138,9 @@ public class WechatWorkOaApi {
         return result;
     }
 
-    public async WechatWxOpenAddJsonResult ApprovalCreateTemplateAsync(List<WechatWorkApplyEventRequestTextLang> templateName, WechatWorkApprovalCreateTemplateRequestTemplateContent templateContent) {
+    public async WechatWxOpenAddJsonResult ApprovalCreateTemplateAsync(List<WechatWorkData> templateName, WechatWorkApprovalCreateTemplateRequestTemplateContent templateContent) {
         WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("template_name", Json.Serialize<List<WechatWorkApplyEventRequestTextLang>>(templateName));
+        req.BodyJson("template_name", Json.Serialize<List<WechatWorkData>>(templateName));
         req.BodyJson("template_content", Json.Serialize<WechatWorkApprovalCreateTemplateRequestTemplateContent>(templateContent));
         return await this.ApprovalCreateTemplateAsync(req);
     }
@@ -155,10 +155,10 @@ public class WechatWorkOaApi {
         return raw;
     }
 
-    public async WechatResponse ApprovalUpdateTemplateAsync(string templateId, List<WechatWorkApplyEventRequestTextLang> templateName, WechatWorkApprovalCreateTemplateRequestTemplateContent templateContent) {
+    public async WechatResponse ApprovalUpdateTemplateAsync(string templateId, List<WechatWorkData> templateName, WechatWorkApprovalCreateTemplateRequestTemplateContent templateContent) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyString("template_id", templateId);
-        req.BodyJson("template_name", Json.Serialize<List<WechatWorkApplyEventRequestTextLang>>(templateName));
+        req.BodyJson("template_name", Json.Serialize<List<WechatWorkData>>(templateName));
         req.BodyJson("template_content", Json.Serialize<WechatWorkApprovalCreateTemplateRequestTemplateContent>(templateContent));
         return await this.ApprovalUpdateTemplateAsync(req);
     }

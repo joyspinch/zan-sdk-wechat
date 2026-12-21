@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.Work.Corpgroup;
 using Zan.Sdk.Wechat.Open.Component;
 using System;
 using Zan.Json;
@@ -139,15 +140,15 @@ public class WechatWorkThirdPartyAuthApi {
         return await this.client.RequestAsync("POST", "/cgi-bin/service/set_agent", query, jsonBody, WechatCredentialKind.SuiteAccessToken);
     }
 
-    public async WechatWorkGetCorpTokenResult GetCorpTokenAsync(WechatTypedRequest request) {
+    public async WechatWorkGetTokenResult GetCorpTokenAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/service/get_corp_token", request.QueryText(), request.JsonBody(), WechatCredentialKind.SuiteAccessToken);
-        WechatWorkGetCorpTokenResult result = Json.Deserialize<WechatWorkGetCorpTokenResult>(raw.Data);
+        WechatWorkGetTokenResult result = Json.Deserialize<WechatWorkGetTokenResult>(raw.Data);
         result.Raw = raw.Raw;
         return result;
     }
 
-    public async WechatWorkGetCorpTokenResult GetCorpTokenAsync(string suiteId, string authCorpId, string permanentCode) {
+    public async WechatWorkGetTokenResult GetCorpTokenAsync(string suiteId, string authCorpId, string permanentCode) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyString("suite_id", suiteId);
         req.BodyString("auth_corpid", authCorpId);

@@ -1,3 +1,4 @@
+using Zan.Sdk.Wechat.TenPay.Marketing;
 using System;
 using System.Text;
 using Zan.Json;
@@ -669,14 +670,14 @@ public class WechatPayV3ProductCouponApi {
     }
 
     // GET /v3/marketing/partner/product-coupon/notify-configs; C# 参数：int timeOut = Config.TIME_OUT
-    public async WechatPayProductCouponNotifyConfigResultJson QueryNotifyConfigAsync(WechatTypedRequest request) {
+    public async WechatPaySetNotifyUrlReturnJson QueryNotifyConfigAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         string reqPath = request.OverridePath();
         if (reqPath.Length == 0) {
             reqPath = "/v3/marketing/partner/product-coupon/notify-configs";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayProductCouponNotifyConfigResultJson result = Json.Deserialize<WechatPayProductCouponNotifyConfigResultJson>(raw.Body);
+        WechatPaySetNotifyUrlReturnJson result = Json.Deserialize<WechatPaySetNotifyUrlReturnJson>(raw.Body);
         result.Raw = raw.Body;
         return result;
     }
@@ -686,19 +687,19 @@ public class WechatPayV3ProductCouponApi {
     }
 
     // POST /v3/marketing/partner/product-coupon/notify-configs; C# 参数：ProductCouponNotifyConfigRequestData 数据, int timeOut = Config.TIME_OUT
-    public async WechatPayProductCouponNotifyConfigResultJson SetNotifyConfigAsync(WechatTypedRequest request) {
+    public async WechatPaySetNotifyUrlReturnJson SetNotifyConfigAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         string reqPath = request.OverridePath();
         if (reqPath.Length == 0) {
             reqPath = "/v3/marketing/partner/product-coupon/notify-configs";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayProductCouponNotifyConfigResultJson result = Json.Deserialize<WechatPayProductCouponNotifyConfigResultJson>(raw.Body);
+        WechatPaySetNotifyUrlReturnJson result = Json.Deserialize<WechatPaySetNotifyUrlReturnJson>(raw.Body);
         result.Raw = raw.Body;
         return result;
     }
 
-    public async WechatPayProductCouponNotifyConfigResultJson SetNotifyConfigAsync(string notifyUrl) {
+    public async WechatPaySetNotifyUrlReturnJson SetNotifyConfigAsync(string notifyUrl) {
         WechatTypedRequest req = new WechatTypedRequest();
         req.BodyString("notify_url", notifyUrl);
         return await this.SetNotifyConfigAsync(req);
