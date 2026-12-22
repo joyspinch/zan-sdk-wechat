@@ -20,9 +20,7 @@ public class WechatPayV3EcommerceCrossBorderApi {
             reqPath = "/v3/funds-to-oversea/transactions/{EscapeFundsToOverseaValue(transactionId)}/available_abroad_amounts";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayEcommerceFundsToOverseaAvailableAmountResultJson result = Json.Deserialize<WechatPayEcommerceFundsToOverseaAvailableAmountResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayEcommerceFundsToOverseaAvailableAmountResultJson>();
     }
 
     public async WechatPayEcommerceFundsToOverseaAvailableAmountResultJson QueryFundsToOverseaAvailableAmountAsync(string transactionId, string subMchId) {
@@ -44,9 +42,7 @@ public class WechatPayV3EcommerceCrossBorderApi {
             reqPath = "/v3/funds-to-oversea/orders";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayEcommerceFundsToOverseaOrderResultJson result = Json.Deserialize<WechatPayEcommerceFundsToOverseaOrderResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayEcommerceFundsToOverseaOrderResultJson>();
     }
 
     public async WechatRawResponse ApplyFundsToOverseaRawAsync(string path, string query, string jsonBody) {
@@ -61,9 +57,7 @@ public class WechatPayV3EcommerceCrossBorderApi {
             reqPath = "/v3/funds-to-oversea/orders/{EscapeFundsToOverseaValue(outOrderId)}";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayEcommerceFundsToOverseaOrderResultJson result = Json.Deserialize<WechatPayEcommerceFundsToOverseaOrderResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayEcommerceFundsToOverseaOrderResultJson>();
     }
 
     public async WechatPayEcommerceFundsToOverseaOrderResultJson QueryFundsToOverseaOrderAsync(string outOrderId, string subMchId, string transactionId) {
@@ -86,9 +80,7 @@ public class WechatPayV3EcommerceCrossBorderApi {
             reqPath = "/v3/funds-to-oversea/bill-download-url";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayQueryProfitsharingBillsReturnJson result = Json.Deserialize<WechatPayQueryProfitsharingBillsReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayQueryProfitsharingBillsReturnJson>();
     }
 
     public async WechatPayQueryProfitsharingBillsReturnJson QueryFundsToOverseaBillDownloadUrlAsync(string billDate, string subMchid) {

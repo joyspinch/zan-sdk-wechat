@@ -15,9 +15,7 @@ public class WechatOpenAccountApi {
     public async WechatOpenFastRegisterJsonResult FastRegisterAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/account/fastregister", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenFastRegisterJsonResult result = Json.Deserialize<WechatOpenFastRegisterJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenFastRegisterJsonResult>();
     }
 
     public async WechatOpenFastRegisterJsonResult FastRegisterAsync(string ticket) {
@@ -32,9 +30,7 @@ public class WechatOpenAccountApi {
 
     public async WechatOpenAccountBasicInfoJsonResult GetAccountBasicInfoAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/account/getaccountbasicinfo", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenAccountBasicInfoJsonResult result = Json.Deserialize<WechatOpenAccountBasicInfoJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenAccountBasicInfoJsonResult>();
     }
 
     public async WechatResponse GetAccountBasicInfoRawAsync(string query) {

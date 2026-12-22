@@ -15,10 +15,7 @@ public class WechatMpMediaSpecialApi {
         string query = "type=" + Encoding.UrlEncode(WechatMpSpecialProtocol.MediaType(mediaType));
         WechatResponse parsed = await this.client.UploadJsonAsync(
             "/cgi-bin/media/upload", query, form, WechatCredentialKind.AccessToken);
-        WechatMpUploadTemporaryMediaResult result =
-            Json.Deserialize<WechatMpUploadTemporaryMediaResult>(parsed.Data);
-        result.Raw = parsed.Raw;
-        return result;
+        return parsed.Bind<WechatMpUploadTemporaryMediaResult>();
     }
 
     public async WechatRawResponse GetAsync(string mediaId) {
@@ -40,10 +37,7 @@ public class WechatMpMediaSpecialApi {
         string query = "type=" + Encoding.UrlEncode(WechatMpSpecialProtocol.MediaType(mediaType));
         WechatResponse parsed = await this.client.UploadJsonAsync(
             "/cgi-bin/material/add_material", query, form, WechatCredentialKind.AccessToken);
-        WechatMpUploadForeverMediaResult result =
-            Json.Deserialize<WechatMpUploadForeverMediaResult>(parsed.Data);
-        result.Raw = parsed.Raw;
-        return result;
+        return parsed.Bind<WechatMpUploadForeverMediaResult>();
     }
 
     public async WechatMpUploadForeverMediaResult UploadForeverVideoAsync(
@@ -53,10 +47,7 @@ public class WechatMpMediaSpecialApi {
         form.AddField("description", WechatMpSpecialProtocol.VideoDescription(title, introduction));
         WechatResponse parsed = await this.client.UploadJsonAsync(
             "/cgi-bin/material/add_material", "type=video", form, WechatCredentialKind.AccessToken);
-        WechatMpUploadForeverMediaResult result =
-            Json.Deserialize<WechatMpUploadForeverMediaResult>(parsed.Data);
-        result.Raw = parsed.Raw;
-        return result;
+        return parsed.Bind<WechatMpUploadForeverMediaResult>();
     }
 
     public async WechatRawResponse GetForeverMediaAsync(string mediaId) {
@@ -76,10 +67,7 @@ public class WechatMpMediaSpecialApi {
         WechatMultipart form = WechatMultipart.ForFile("media", fileName, contentType, fileBytes);
         WechatResponse parsed = await this.client.UploadJsonAsync(
             "/cgi-bin/media/uploadimg", "", form, WechatCredentialKind.AccessToken);
-        WechatMpUploadImgResult result =
-            Json.Deserialize<WechatMpUploadImgResult>(parsed.Data);
-        result.Raw = parsed.Raw;
-        return result;
+        return parsed.Bind<WechatMpUploadImgResult>();
     }
 
     public async WechatMpSpecialOperationResponse AddVoiceAsync(
@@ -92,9 +80,6 @@ public class WechatMpMediaSpecialApi {
             "/cgi-bin/media/voice/addvoicetorecofortext", query,
             voiceBytes, contentType, WechatCredentialKind.AccessToken);
         WechatResponse parsed = raw.Json();
-        WechatMpSpecialOperationResponse result =
-            Json.Deserialize<WechatMpSpecialOperationResponse>(parsed.Data);
-        result.Raw = parsed.Raw;
-        return result;
+        return parsed.Bind<WechatMpSpecialOperationResponse>();
     }
 }

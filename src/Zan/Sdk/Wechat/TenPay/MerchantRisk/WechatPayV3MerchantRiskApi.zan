@@ -22,9 +22,7 @@ public class WechatPayV3MerchantRiskApi {
             reqPath = "/v3/merchant-risk-manage/violation-notifications";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayCreateMerchantRiskNotifyUrlReturnJson result = Json.Deserialize<WechatPayCreateMerchantRiskNotifyUrlReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayCreateMerchantRiskNotifyUrlReturnJson>();
     }
 
     public async WechatPayCreateMerchantRiskNotifyUrlReturnJson CreateMerchantRiskNotifyUrlAsync(string notifyUrl) {
@@ -45,9 +43,7 @@ public class WechatPayV3MerchantRiskApi {
             reqPath = "/v3/merchant-risk-manage/violation-notifications";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayQueryMerchantRiskNotifyUrlReturnJson result = Json.Deserialize<WechatPayQueryMerchantRiskNotifyUrlReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayQueryMerchantRiskNotifyUrlReturnJson>();
     }
 
     public async WechatRawResponse QueryMerchantRiskNotifyUrlRawAsync(string path, string query) {
@@ -62,9 +58,7 @@ public class WechatPayV3MerchantRiskApi {
             reqPath = "/v3/merchant-risk-manage/violation-notifications";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("PUT", reqPath, request.QueryText(), request.JsonBody());
-        WechatPaySetNotifyUrlReturnJson result = Json.Deserialize<WechatPaySetNotifyUrlReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPaySetNotifyUrlReturnJson>();
     }
 
     public async WechatPaySetNotifyUrlReturnJson UpdateMerchantRiskNotifyUrlAsync(string notifyUrl) {
@@ -85,9 +79,7 @@ public class WechatPayV3MerchantRiskApi {
             reqPath = "/v3/merchant-risk-manage/violation-notifications";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("DELETE", reqPath, request.QueryText(), "");
-        WechatPayReturnJsonBase result = Json.Deserialize<WechatPayReturnJsonBase>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayReturnJsonBase>();
     }
 
     public async WechatRawResponse DeleteMerchantRiskNotifyUrlRawAsync(string path, string query) {

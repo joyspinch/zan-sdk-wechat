@@ -14,9 +14,6 @@ public class WechatMpPoiSpecialApi {
         WechatMultipart form = WechatMultipart.ForFile("media", fileName, contentType, fileBytes);
         WechatResponse parsed = await this.client.UploadJsonAsync(
             "/cgi-bin/media/uploadimg", "", form, WechatCredentialKind.AccessToken);
-        WechatMpUploadImgResult result =
-            Json.Deserialize<WechatMpUploadImgResult>(parsed.Data);
-        result.Raw = parsed.Raw;
-        return result;
+        return parsed.Bind<WechatMpUploadImgResult>();
     }
 }

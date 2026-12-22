@@ -16,9 +16,7 @@ public class WechatWorkCustomerTagApi {
     public async WechatWorkExternalExternalJsonGetCorpTagListResult GetCustomerTagListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/externalcontact/get_corp_tag_list", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkExternalExternalJsonGetCorpTagListResult result = Json.Deserialize<WechatWorkExternalExternalJsonGetCorpTagListResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkExternalExternalJsonGetCorpTagListResult>();
     }
 
     public async WechatWorkExternalExternalJsonGetCorpTagListResult GetCustomerTagListAsync(string accessTokenOrAppkey) {
@@ -34,9 +32,7 @@ public class WechatWorkCustomerTagApi {
     public async WechatWorkAddCorpCustomerTagResult AddCorpCustomerTagAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/externalcontact/add_corp_tag", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkAddCorpCustomerTagResult result = Json.Deserialize<WechatWorkAddCorpCustomerTagResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkAddCorpCustomerTagResult>();
     }
 
     public async WechatResponse AddCorpCustomerTagRawAsync(string query, string jsonBody) {

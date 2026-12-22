@@ -14,9 +14,7 @@ public class WechatOpenWxOpenManagedOfficialAccountApi {
 
     public async WechatOpenWxaMpLinkGetJsonResult GetLinkMiniprogramAsync() {
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/wxopen/wxamplinkget", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenWxaMpLinkGetJsonResult result = Json.Deserialize<WechatOpenWxaMpLinkGetJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenWxaMpLinkGetJsonResult>();
     }
 
     public async WechatResponse GetLinkMiniprogramRawAsync(string query, string jsonBody) {
@@ -60,9 +58,7 @@ public class WechatOpenWxOpenManagedOfficialAccountApi {
     public async WechatOpenQrCodeJumpGetJsonResult GetAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/wxopen/qrcodejumpget", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenQrCodeJumpGetJsonResult result = Json.Deserialize<WechatOpenQrCodeJumpGetJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenQrCodeJumpGetJsonResult>();
     }
 
     public async WechatResponse GetRawAsync(string query, string jsonBody) {

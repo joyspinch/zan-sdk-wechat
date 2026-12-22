@@ -13,9 +13,6 @@ public class WechatMpShakeAroundSpecialApi {
         WechatMultipart form = WechatMultipart.ForFile("media", fileName, contentType, fileBytes);
         WechatResponse parsed = await this.client.UploadJsonAsync(
             "/shakearound/material/add", "", form, WechatCredentialKind.AccessToken);
-        WechatMpUploadImageResultJson result =
-            Json.Deserialize<WechatMpUploadImageResultJson>(parsed.Data);
-        result.Raw = parsed.Raw;
-        return result;
+        return parsed.Bind<WechatMpUploadImageResultJson>();
     }
 }

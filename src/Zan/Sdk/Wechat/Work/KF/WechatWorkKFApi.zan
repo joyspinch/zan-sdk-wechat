@@ -87,9 +87,7 @@ public class WechatWorkKFApi {
     public async WechatWorkGetKFListResult GetKFListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/kf/list", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWorkGetKFListResult result = Json.Deserialize<WechatWorkGetKFListResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkGetKFListResult>();
     }
 
     public async WechatWorkGetKFListResult GetKFListAsync(JsonValue type) {

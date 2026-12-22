@@ -20,9 +20,7 @@ public class WechatPayV3VehicleParkingApi {
             reqPath = "/v3/vehicle/parking/services/find";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayQueryServiceReturnJson result = Json.Deserialize<WechatPayQueryServiceReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayQueryServiceReturnJson>();
     }
 
     public async WechatPayQueryServiceReturnJson QueryServiceAsync(string appid, string plateNumber, string plateColor, string openid) {
@@ -46,9 +44,7 @@ public class WechatPayV3VehicleParkingApi {
             reqPath = "/v3/vehicle/parking/parkings";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayCreateParkingReturnJson result = Json.Deserialize<WechatPayCreateParkingReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayCreateParkingReturnJson>();
     }
 
     public async WechatRawResponse CreateParkingRawAsync(string path, string query, string jsonBody) {
@@ -63,9 +59,7 @@ public class WechatPayV3VehicleParkingApi {
             reqPath = "/v3/vehicle/transactions/parking";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayPayParkingReturnJson result = Json.Deserialize<WechatPayPayParkingReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayPayParkingReturnJson>();
     }
 
     public async WechatRawResponse PayParkingRawAsync(string path, string query, string jsonBody) {
@@ -81,9 +75,7 @@ public class WechatPayV3VehicleParkingApi {
             reqPath = reqPath.Replace("{out_trade_no}", Encoding.UrlEncode(request.ValueText("out_trade_no")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayQueryParkingReturnJson result = Json.Deserialize<WechatPayQueryParkingReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayQueryParkingReturnJson>();
     }
 
     public async WechatPayQueryParkingReturnJson QueryParkingAsync(string outTradeNo) {

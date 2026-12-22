@@ -20,9 +20,7 @@ public class WechatPayV3ComplaintApi {
             reqPath = "/v3/merchant-service/complaints-v2";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayQueryComplaintsReturnJson result = Json.Deserialize<WechatPayQueryComplaintsReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayQueryComplaintsReturnJson>();
     }
 
     public async WechatRawResponse QueryComplaintsRawAsync(string path, string query) {
@@ -38,9 +36,7 @@ public class WechatPayV3ComplaintApi {
             reqPath = reqPath.Replace("{complaint_id}", Encoding.UrlEncode(request.ValueText("complaint_id")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayQueryComplaintReturnJson result = Json.Deserialize<WechatPayQueryComplaintReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayQueryComplaintReturnJson>();
     }
 
     public async WechatPayQueryComplaintReturnJson QueryComplaintAsync(string complaintId) {
@@ -62,9 +58,7 @@ public class WechatPayV3ComplaintApi {
             reqPath = reqPath.Replace("{complaint_id}", Encoding.UrlEncode(request.ValueText("complaint_id")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayQueryNegotiationHistorysReturnJson result = Json.Deserialize<WechatPayQueryNegotiationHistorysReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayQueryNegotiationHistorysReturnJson>();
     }
 
     public async WechatPayQueryNegotiationHistorysReturnJson QueryNegotiationHistorysAsync(string complaintId, int limit, int offset) {
@@ -87,9 +81,7 @@ public class WechatPayV3ComplaintApi {
             reqPath = "/v3/merchant-service/complaint-notifications";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayQueryComplaintNotifyUrlReturnJson result = Json.Deserialize<WechatPayQueryComplaintNotifyUrlReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayQueryComplaintNotifyUrlReturnJson>();
     }
 
     public async WechatPayQueryComplaintNotifyUrlReturnJson CreateComplaintNotifyUrlAsync(string url) {
@@ -110,9 +102,7 @@ public class WechatPayV3ComplaintApi {
             reqPath = "/v3/merchant-service/complaint-notifications";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayQueryComplaintNotifyUrlReturnJson result = Json.Deserialize<WechatPayQueryComplaintNotifyUrlReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayQueryComplaintNotifyUrlReturnJson>();
     }
 
     public async WechatRawResponse QueryComplaintNotifyUrlRawAsync(string path, string query) {
@@ -127,9 +117,7 @@ public class WechatPayV3ComplaintApi {
             reqPath = "/v3/merchant-service/complaint-notifications";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayQueryComplaintNotifyUrlReturnJson result = Json.Deserialize<WechatPayQueryComplaintNotifyUrlReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayQueryComplaintNotifyUrlReturnJson>();
     }
 
     public async WechatPayQueryComplaintNotifyUrlReturnJson ModifyComplaintNotifyUrlAsync(string url) {
@@ -150,9 +138,7 @@ public class WechatPayV3ComplaintApi {
             reqPath = "/v3/merchant-service/complaint-notifications";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("DELETE", reqPath, request.QueryText(), "");
-        WechatPayReturnJsonBase result = Json.Deserialize<WechatPayReturnJsonBase>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayReturnJsonBase>();
     }
 
     public async WechatRawResponse DeleteComplaintNotifyUrlRawAsync(string path, string query) {
@@ -168,9 +154,7 @@ public class WechatPayV3ComplaintApi {
             reqPath = reqPath.Replace("{data.complaint_id}", Encoding.UrlEncode(request.ValueText("complaint_id")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayReturnJsonBase result = Json.Deserialize<WechatPayReturnJsonBase>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayReturnJsonBase>();
     }
 
     public async WechatPayReturnJsonBase ResponseAsync(string complaintId, string complaintedMchid, string responseContent, List<string> responseImages) {
@@ -195,9 +179,7 @@ public class WechatPayV3ComplaintApi {
             reqPath = reqPath.Replace("{data.complaint_id}", Encoding.UrlEncode(request.ValueText("complaint_id")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayReturnJsonBase result = Json.Deserialize<WechatPayReturnJsonBase>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayReturnJsonBase>();
     }
 
     public async WechatPayReturnJsonBase CompleteComplaintAsync(string complaintId, string complaintedMchid) {

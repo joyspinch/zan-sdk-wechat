@@ -134,20 +134,31 @@ public class WechatPayV2Request {
         return Buffer.GetString(buf, 0, totalLen);
     }
 
+    private Dictionary<string, string> ToSignDictionary() {
+        Dictionary<string, string> dict = new Dictionary<string, string>();
+        for (int i = 0; i < this.fields.Count; i = i + 1) {
+            WechatPayV2Field f = this.fields[i];
+            if (f.value != null && f.value.Length > 0 && f.name != "sign") {
+                dict[f.name] = f.value;
+            }
+        }
+        return dict;
+    }
+
     public string Sign(string merchantKey, string signType) {
         string mk = merchantKey == null ? "" : merchantKey;
         string st = (signType == null || signType.Length == 0) ? "MD5" : signType;
-        string source = this.Canonical(mk);
-        byte[] digest;
-        if (st == "HMAC-SHA256") {
-            digest = Hmac.Sha256Mac(mk, mk.Length, source, source.Length);
-            return Hex.Encode(digest, 32).ToUpperAscii();
-        }
-        if (st != "MD5") {
+        if (st != "MD5" && st != "HMAC-SHA256") {
             throw new ArgumentException("不支持的微信支付 V2 签名类型: " + st);
         }
-        digest = Md5.Hash(source, source.Length);
-        return Hex.Encode(digest, 16).ToUpperAscii();
+        if (mk.Length > 0) {
+            return Zan.Sdk.Core.SdkSign.SignQueryWithKey(this.ToSignDictionary(), mk, st == "HMAC-SHA256", true);
+        }
+        string source = this.Canonical(mk);
+        byte[] digest = st == "HMAC-SHA256"
+            ? Zan.Security.Cryptography.Hmac.Sha256Mac(mk, 0, source, source.Length)
+            : Zan.Security.Cryptography.Md5.Hash(source, source.Length);
+        return Zan.Sdk.Core.SdkSign.ToHex(digest, true);
     }
 
     public bool Verify(string merchantKey) {
@@ -168,8 +179,7 @@ public class WechatPayV2Request {
         }
         if (signType != "MD5" && signType != "HMAC-SHA256") { return false; }
         string expected = this.Sign(merchantKey, signType);
-        // 常数时间比较，防逐字节探测签名
-        return Jwt.FixedEquals(actual, actual.Length, expected, expected.Length);
+        return Zan.Sdk.Core.SdkSign.FixedTimeEquals(actual, expected);
     }
 
     public string ToSignedXml(WechatPayV2Config config) {

@@ -15,9 +15,7 @@ public class WechatOpenOpenApi {
     public async WechatOpenMpAPIsOpenJsonGetJsonResult CreateAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/open/create", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenMpAPIsOpenJsonGetJsonResult result = Json.Deserialize<WechatOpenMpAPIsOpenJsonGetJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenMpAPIsOpenJsonGetJsonResult>();
     }
 
     public async WechatOpenMpAPIsOpenJsonGetJsonResult CreateAsync(string appId) {
@@ -67,9 +65,7 @@ public class WechatOpenOpenApi {
     public async WechatOpenMpAPIsOpenJsonGetJsonResult GetAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/open/get", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenMpAPIsOpenJsonGetJsonResult result = Json.Deserialize<WechatOpenMpAPIsOpenJsonGetJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenMpAPIsOpenJsonGetJsonResult>();
     }
 
     public async WechatOpenMpAPIsOpenJsonGetJsonResult GetAsync(string appId) {

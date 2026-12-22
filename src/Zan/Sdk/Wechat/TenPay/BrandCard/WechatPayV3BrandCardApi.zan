@@ -19,9 +19,7 @@ public class WechatPayV3BrandCardApi {
             reqPath = "/v3/brand/card/card-configs";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayBrandCardConfigSubmitResultJson result = Json.Deserialize<WechatPayBrandCardConfigSubmitResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayBrandCardConfigSubmitResultJson>();
     }
 
     public async WechatRawResponse SubmitCardConfigRawAsync(string path, string query, string jsonBody) {
@@ -36,9 +34,7 @@ public class WechatPayV3BrandCardApi {
             reqPath = "/v3/brand/card/card-configs/publish";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayBrandCardConfigPublishResultJson result = Json.Deserialize<WechatPayBrandCardConfigPublishResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayBrandCardConfigPublishResultJson>();
     }
 
     public async WechatRawResponse PublishCardConfigRawAsync(string path, string query, string jsonBody) {
@@ -53,9 +49,7 @@ public class WechatPayV3BrandCardApi {
             reqPath = "/v3/brand/card/card-configs/cancel-applyment";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayBrandCardConfigApplymentResultJson result = Json.Deserialize<WechatPayBrandCardConfigApplymentResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayBrandCardConfigApplymentResultJson>();
     }
 
     public async WechatPayBrandCardConfigApplymentResultJson CancelCardConfigApplymentAsync(string businessCode, string applymentId, string brandId) {
@@ -78,9 +72,7 @@ public class WechatPayV3BrandCardApi {
             reqPath = "/v3/brand/card/card-configs";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayBrandCardConfigApplymentResultJson result = Json.Deserialize<WechatPayBrandCardConfigApplymentResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayBrandCardConfigApplymentResultJson>();
     }
 
     public async WechatPayBrandCardConfigApplymentResultJson QueryCardConfigApplymentAsync(string businessCode, string applymentId, string brandId) {
@@ -103,9 +95,7 @@ public class WechatPayV3BrandCardApi {
             reqPath = "/v3/brand/card/card-configs/preview-url";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayBrandCardConfigSubmitResultJson result = Json.Deserialize<WechatPayBrandCardConfigSubmitResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayBrandCardConfigSubmitResultJson>();
     }
 
     public async WechatPayBrandCardConfigSubmitResultJson GetCardPreviewUrlAsync(string businessCode, string applymentId, string brandId) {
@@ -128,9 +118,7 @@ public class WechatPayV3BrandCardApi {
             reqPath = "/v3/brand/card/card-links";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayBrandCardLinkResultJson result = Json.Deserialize<WechatPayBrandCardLinkResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayBrandCardLinkResultJson>();
     }
 
     public async WechatRawResponse AddCardLinkRawAsync(string path, string query, string jsonBody) {
@@ -145,9 +133,7 @@ public class WechatPayV3BrandCardApi {
             reqPath = "/v3/brand/card/card-links/unbind-card-link";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayBrandCardLinkResultJson result = Json.Deserialize<WechatPayBrandCardLinkResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayBrandCardLinkResultJson>();
     }
 
     public async WechatRawResponse UnbindCardLinkRawAsync(string path, string query, string jsonBody) {
@@ -162,9 +148,7 @@ public class WechatPayV3BrandCardApi {
             reqPath = "/v3/brand/card/card-links/cancel-applyment";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayBrandCardLinkCancelResultJson result = Json.Deserialize<WechatPayBrandCardLinkCancelResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayBrandCardLinkCancelResultJson>();
     }
 
     public async WechatPayBrandCardLinkCancelResultJson CancelCardLinkApplymentAsync(string businessCode, string brandId) {
@@ -186,9 +170,7 @@ public class WechatPayV3BrandCardApi {
             reqPath = "/v3/brand/card/card-links";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayBrandCardActiveLinksResultJson result = Json.Deserialize<WechatPayBrandCardActiveLinksResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayBrandCardActiveLinksResultJson>();
     }
 
     public async WechatPayBrandCardActiveLinksResultJson QueryActiveCardLinksAsync(string brandId, string paymentScene, int pageIndex, int pageSize) {
@@ -212,9 +194,7 @@ public class WechatPayV3BrandCardApi {
             reqPath = "/v3/brand/card/card-links/business-code/{EscapeBrandCardValue(businessCode)}";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayBrandCardLinkApplymentResultJson result = Json.Deserialize<WechatPayBrandCardLinkApplymentResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayBrandCardLinkApplymentResultJson>();
     }
 
     public async WechatPayBrandCardLinkApplymentResultJson QueryCardLinkApplymentByBusinessCodeAsync(string businessCode, string brandId) {

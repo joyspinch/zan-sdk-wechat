@@ -20,9 +20,7 @@ public class WechatPayV3BusinessCircleApi {
             reqPath = "/v3/businesscircle/points/notify";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayReturnJsonBase result = Json.Deserialize<WechatPayReturnJsonBase>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayReturnJsonBase>();
     }
 
     public async WechatRawResponse NotifyBusinessCirclePointsRawAsync(string path, string query, string jsonBody) {
@@ -38,9 +36,7 @@ public class WechatPayV3BusinessCircleApi {
             reqPath = reqPath.Replace("{openid}", Encoding.UrlEncode(request.ValueText("openid")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayQueryUserAuthorizationReturnJson result = Json.Deserialize<WechatPayQueryUserAuthorizationReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayQueryUserAuthorizationReturnJson>();
     }
 
     public async WechatPayQueryUserAuthorizationReturnJson QueryUserAuthorizationAsync(string appid, string openid) {

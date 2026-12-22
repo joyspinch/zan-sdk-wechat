@@ -30,9 +30,7 @@ public class WechatMpPoiApi {
     public async WechatMpGetStoreResultJson GetPoiAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/poi/getpoi", request.QueryText(), request.JsonBody());
-        WechatMpGetStoreResultJson result = Json.Deserialize<WechatMpGetStoreResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetStoreResultJson>();
     }
 
     public async WechatMpGetStoreResultJson GetPoiAsync(string poiId) {
@@ -48,9 +46,7 @@ public class WechatMpPoiApi {
     public async WechatMpPoiStoreJsonStoreResultJsonGetStoreListResultJson GetPoiListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/poi/getpoilist", request.QueryText(), request.JsonBody());
-        WechatMpPoiStoreJsonStoreResultJsonGetStoreListResultJson result = Json.Deserialize<WechatMpPoiStoreJsonStoreResultJsonGetStoreListResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpPoiStoreJsonStoreResultJsonGetStoreListResultJson>();
     }
 
     public async WechatMpPoiStoreJsonStoreResultJsonGetStoreListResultJson GetPoiListAsync(int begin, int limit) {
@@ -98,9 +94,7 @@ public class WechatMpPoiApi {
 
     public async WechatMpGetCategoryResult GetCategoryAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/poi/getwxcategory", "", "");
-        WechatMpGetCategoryResult result = Json.Deserialize<WechatMpGetCategoryResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetCategoryResult>();
     }
 
     public async WechatResponse GetCategoryRawAsync(string query) {

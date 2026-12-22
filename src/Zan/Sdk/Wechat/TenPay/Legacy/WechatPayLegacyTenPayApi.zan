@@ -35,9 +35,7 @@ public class WechatPayLegacyTenPayApi {
             reqPath = "/pay/orderquery";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayOrderqueryResult result = Json.Deserialize<WechatPayOrderqueryResult>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayOrderqueryResult>();
     }
 
     public async WechatRawResponse OrderqueryRawAsync(string path, string query, string jsonBody) {

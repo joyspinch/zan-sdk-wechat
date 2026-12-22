@@ -15,9 +15,7 @@ public class WechatWxOpenServiceMarketApi {
     public async WechatWxOpenServiceMarketInvokeJsonResult InvokeServiceAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/servicemarket", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenServiceMarketInvokeJsonResult result = Json.Deserialize<WechatWxOpenServiceMarketInvokeJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenServiceMarketInvokeJsonResult>();
     }
 
     public async WechatWxOpenServiceMarketInvokeJsonResult InvokeServiceAsync(JsonValue requestVal) {
@@ -33,9 +31,7 @@ public class WechatWxOpenServiceMarketApi {
     public async WechatWxOpenServiceMarketInvokeJsonResult RetrieveResultAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/servicemarketretrieve", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenServiceMarketInvokeJsonResult result = Json.Deserialize<WechatWxOpenServiceMarketInvokeJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenServiceMarketInvokeJsonResult>();
     }
 
     public async WechatWxOpenServiceMarketInvokeJsonResult RetrieveResultAsync(string requestId) {

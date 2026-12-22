@@ -299,8 +299,7 @@ for p in files:
             lines.append(f'        WechatResponse raw = await WechatMpRequest.GetAsync(this.client, "{entry["path"]}", {query});')
         else:
             lines.append(f'        WechatResponse raw = await WechatMpRequest.PostAsync(this.client, "{entry["path"]}", {query}, {body});')
-        lines += [f'        {resp} result = Json.Deserialize<{resp}>(raw.Data);',
-                  '        result.Raw = raw.Raw;', '        return result;', '    }', '']
+        lines += [f'        return raw.Bind<{resp}>();', '    }', '']
         raw_name = re.sub(r'Async$', 'RawAsync', entry['name'])
         if entry['verb'] == 'GET':
             lines += [f'    public async WechatResponse {raw_name}(string query) {{',

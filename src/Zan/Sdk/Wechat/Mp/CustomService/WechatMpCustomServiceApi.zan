@@ -14,9 +14,7 @@ public class WechatMpCustomServiceApi {
     public async WechatMpGetRecordResult GetRecordAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/customservice/msgrecord/getrecord", request.QueryText(), request.JsonBody());
-        WechatMpGetRecordResult result = Json.Deserialize<WechatMpGetRecordResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetRecordResult>();
     }
 
     public async WechatMpGetRecordResult GetRecordAsync(string startTime, string endTime, int pageSize, int pageIndex) {
@@ -34,9 +32,7 @@ public class WechatMpCustomServiceApi {
 
     public async WechatMpCustomInfoJson GetCustomBasicInfoAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/customservice/getkflist", "", "");
-        WechatMpCustomInfoJson result = Json.Deserialize<WechatMpCustomInfoJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpCustomInfoJson>();
     }
 
     public async WechatResponse GetCustomBasicInfoRawAsync(string query) {
@@ -45,9 +41,7 @@ public class WechatMpCustomServiceApi {
 
     public async WechatMpCustomOnlineJson GetCustomOnlineInfoAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/customservice/getonlinekflist", "", "");
-        WechatMpCustomOnlineJson result = Json.Deserialize<WechatMpCustomOnlineJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpCustomOnlineJson>();
     }
 
     public async WechatResponse GetCustomOnlineInfoRawAsync(string query) {
@@ -162,9 +156,7 @@ public class WechatMpCustomServiceApi {
     public async WechatMpGetSessionStateResultJson GetSessionStateAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/customservice/kfsession/getsession", request.QueryText(), "");
-        WechatMpGetSessionStateResultJson result = Json.Deserialize<WechatMpGetSessionStateResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetSessionStateResultJson>();
     }
 
     public async WechatMpGetSessionStateResultJson GetSessionStateAsync(string openId) {
@@ -180,9 +172,7 @@ public class WechatMpCustomServiceApi {
     public async WechatMpGetSessionListResultJson GetSessionListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/customservice/kfsession/getsessionlist", request.QueryText(), "");
-        WechatMpGetSessionListResultJson result = Json.Deserialize<WechatMpGetSessionListResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetSessionListResultJson>();
     }
 
     public async WechatMpGetSessionListResultJson GetSessionListAsync(string kfAccount) {
@@ -197,9 +187,7 @@ public class WechatMpCustomServiceApi {
 
     public async WechatMpGetWaitCaseResultJson GetWaitCaseAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/customservice/kfsession/getwaitcase", "", "");
-        WechatMpGetWaitCaseResultJson result = Json.Deserialize<WechatMpGetWaitCaseResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetWaitCaseResultJson>();
     }
 
     public async WechatResponse GetWaitCaseRawAsync(string query) {
@@ -209,9 +197,7 @@ public class WechatMpCustomServiceApi {
     public async WechatMpGetMsgListResultJson GetMsgListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/customservice/msgrecord/getmsglist", request.QueryText(), request.JsonBody());
-        WechatMpGetMsgListResultJson result = Json.Deserialize<WechatMpGetMsgListResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetMsgListResultJson>();
     }
 
     public async WechatMpGetMsgListResultJson GetMsgListAsync(string startTime, string endTime, long msgId, int number) {

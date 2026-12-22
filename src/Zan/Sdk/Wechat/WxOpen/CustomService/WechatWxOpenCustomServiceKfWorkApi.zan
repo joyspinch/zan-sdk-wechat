@@ -14,9 +14,7 @@ public class WechatWxOpenCustomServiceKfWorkApi {
 
     public async WechatWxOpenGetKfWorkBoundJsonResult GetBoundAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/customservice/work/get", "", "", WechatCredentialKind.AccessToken);
-        WechatWxOpenGetKfWorkBoundJsonResult result = Json.Deserialize<WechatWxOpenGetKfWorkBoundJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenGetKfWorkBoundJsonResult>();
     }
 
     public async WechatResponse GetBoundRawAsync(string query) {

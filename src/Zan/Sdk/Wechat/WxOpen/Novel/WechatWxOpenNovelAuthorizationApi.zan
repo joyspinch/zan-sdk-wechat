@@ -15,9 +15,7 @@ public class WechatWxOpenNovelAuthorizationApi {
     public async WechatWxOpenNovelAuthorizationJsonResult AddBookAuthorizationAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/book/addbookauth", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenNovelAuthorizationJsonResult result = Json.Deserialize<WechatWxOpenNovelAuthorizationJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenNovelAuthorizationJsonResult>();
     }
 
     public async WechatWxOpenNovelAuthorizationJsonResult AddBookAuthorizationAsync(List<WechatWxOpenNovelBookAuthorizationInput> books) {
@@ -33,9 +31,7 @@ public class WechatWxOpenNovelAuthorizationApi {
     public async WechatWxOpenNovelQueryBookAuthorizationJsonResult QueryBookAuthorizationAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/book/querybookauth", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenNovelQueryBookAuthorizationJsonResult result = Json.Deserialize<WechatWxOpenNovelQueryBookAuthorizationJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenNovelQueryBookAuthorizationJsonResult>();
     }
 
     public async WechatResponse QueryBookAuthorizationRawAsync(string query, string jsonBody) {
@@ -62,9 +58,7 @@ public class WechatWxOpenNovelAuthorizationApi {
     public async WechatWxOpenNovelAuthorizationJsonResult AddAppAuthorizationAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/book/addbookauthbyappid", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenNovelAuthorizationJsonResult result = Json.Deserialize<WechatWxOpenNovelAuthorizationJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenNovelAuthorizationJsonResult>();
     }
 
     public async WechatWxOpenNovelAuthorizationJsonResult AddAppAuthorizationAsync(List<WechatWxOpenNovelAppAuthorizationInput> infos) {
@@ -80,9 +74,7 @@ public class WechatWxOpenNovelAuthorizationApi {
     public async WechatWxOpenNovelQueryAppAuthorizationJsonResult QueryAppAuthorizationAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/book/querybookauthv2", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenNovelQueryAppAuthorizationJsonResult result = Json.Deserialize<WechatWxOpenNovelQueryAppAuthorizationJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenNovelQueryAppAuthorizationJsonResult>();
     }
 
     public async WechatResponse QueryAppAuthorizationRawAsync(string query, string jsonBody) {

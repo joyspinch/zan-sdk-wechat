@@ -15,9 +15,7 @@ public class WechatWxOpenChargeApi {
     public async WechatWxOpenUsageResultJson UsageAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/charge/usage/get", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWxOpenUsageResultJson result = Json.Deserialize<WechatWxOpenUsageResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenUsageResultJson>();
     }
 
     public async WechatWxOpenUsageResultJson UsageAsync(string spuId, int offset, int limit) {
@@ -35,9 +33,7 @@ public class WechatWxOpenChargeApi {
     public async WechatWxOpenGetRecentAverageResultJson GetRecentAverageAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/charge/usage/get_recent_average", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWxOpenGetRecentAverageResultJson result = Json.Deserialize<WechatWxOpenGetRecentAverageResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenGetRecentAverageResultJson>();
     }
 
     public async WechatWxOpenGetRecentAverageResultJson GetRecentAverageAsync(string spuId) {

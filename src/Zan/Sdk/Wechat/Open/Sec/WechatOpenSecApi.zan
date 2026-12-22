@@ -16,9 +16,7 @@ public class WechatOpenSecApi {
     public async WechatOpenReauthJsonResult WxaAuthAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/wxaauth", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenReauthJsonResult result = Json.Deserialize<WechatOpenReauthJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenReauthJsonResult>();
     }
 
     public async WechatResponse WxaAuthRawAsync(string query, string jsonBody) {
@@ -28,9 +26,7 @@ public class WechatOpenSecApi {
     public async WechatOpenQueryAuthJsonResult QueryAuthAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/queryauth", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenQueryAuthJsonResult result = Json.Deserialize<WechatOpenQueryAuthJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenQueryAuthJsonResult>();
     }
 
     public async WechatOpenQueryAuthJsonResult QueryAuthAsync(string taskid) {
@@ -46,9 +42,7 @@ public class WechatOpenSecApi {
     public async WechatOpenReauthJsonResult ReauthAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/reauth", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenReauthJsonResult result = Json.Deserialize<WechatOpenReauthJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenReauthJsonResult>();
     }
 
     public async WechatResponse ReauthRawAsync(string query, string jsonBody) {
@@ -57,9 +51,7 @@ public class WechatOpenSecApi {
 
     public async WechatOpenAuthIdentityTreeJsonResult AuthIdentityTreeAsync() {
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/authidentitytree", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenAuthIdentityTreeJsonResult result = Json.Deserialize<WechatOpenAuthIdentityTreeJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenAuthIdentityTreeJsonResult>();
     }
 
     public async WechatResponse AuthIdentityTreeRawAsync(string query, string jsonBody) {

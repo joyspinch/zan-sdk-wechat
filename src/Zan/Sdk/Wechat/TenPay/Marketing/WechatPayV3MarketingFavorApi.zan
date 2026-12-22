@@ -20,9 +20,7 @@ public class WechatPayV3MarketingFavorApi {
             reqPath = "/v3/marketing/favor/coupon-stocks";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayCreateStockReturnJson result = Json.Deserialize<WechatPayCreateStockReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayCreateStockReturnJson>();
     }
 
     public async WechatRawResponse CreateStockRawAsync(string path, string query, string jsonBody) {
@@ -38,9 +36,7 @@ public class WechatPayV3MarketingFavorApi {
             reqPath = reqPath.Replace("{stock_id}", Encoding.UrlEncode(request.ValueText("stock_id")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayStartStockReturnJson result = Json.Deserialize<WechatPayStartStockReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayStartStockReturnJson>();
     }
 
     public async WechatPayStartStockReturnJson StartStockAsync(string stockCreatorMchid, string stockId) {
@@ -63,9 +59,7 @@ public class WechatPayV3MarketingFavorApi {
             reqPath = reqPath.Replace("{openid}", Encoding.UrlEncode(request.ValueText("openid")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayDistributeStockReturnJson result = Json.Deserialize<WechatPayDistributeStockReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayDistributeStockReturnJson>();
     }
 
     public async WechatRawResponse DistributeStockRawAsync(string path, string query, string jsonBody) {
@@ -80,9 +74,7 @@ public class WechatPayV3MarketingFavorApi {
             reqPath = "/v3/marketing/favor/stocks/{stock_id}/pause";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayPauseStockReturnJson result = Json.Deserialize<WechatPayPauseStockReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayPauseStockReturnJson>();
     }
 
     public async WechatPayPauseStockReturnJson PauseStockAsync(string stockCreatorMchid) {
@@ -103,9 +95,7 @@ public class WechatPayV3MarketingFavorApi {
             reqPath = "/v3/marketing/favor/stocks/{stock_id}/restart";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayRestartStockReturnJson result = Json.Deserialize<WechatPayRestartStockReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayRestartStockReturnJson>();
     }
 
     public async WechatPayRestartStockReturnJson RestartStockAsync(string stockCreatorMchid) {
@@ -126,9 +116,7 @@ public class WechatPayV3MarketingFavorApi {
             reqPath = "/v3/marketing/favor/stocks";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayQueryStocksReturnJson result = Json.Deserialize<WechatPayQueryStocksReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayQueryStocksReturnJson>();
     }
 
     public async WechatRawResponse QueryStocksRawAsync(string path, string query) {
@@ -144,9 +132,7 @@ public class WechatPayV3MarketingFavorApi {
             reqPath = reqPath.Replace("{stock_id}", Encoding.UrlEncode(request.ValueText("stock_id")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayStockReturnJson result = Json.Deserialize<WechatPayStockReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayStockReturnJson>();
     }
 
     public async WechatPayStockReturnJson QueryStockAsync(string stockId, string stockCreatorMchid) {
@@ -169,9 +155,7 @@ public class WechatPayV3MarketingFavorApi {
             reqPath = reqPath.Replace("{stock_id}", Encoding.UrlEncode(request.ValueText("stock_id")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayQueryMerchantsReturnJson result = Json.Deserialize<WechatPayQueryMerchantsReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayQueryMerchantsReturnJson>();
     }
 
     public async WechatPayQueryMerchantsReturnJson QueryMerchantsStockAsync(long offset, long limit, string stockCreatorMchid, string stockId) {
@@ -196,9 +180,7 @@ public class WechatPayV3MarketingFavorApi {
             reqPath = reqPath.Replace("{stock_id}", Encoding.UrlEncode(request.ValueText("stock_id")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayQueryItemsReturnJson result = Json.Deserialize<WechatPayQueryItemsReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayQueryItemsReturnJson>();
     }
 
     public async WechatPayQueryItemsReturnJson QueryItemsAsync(long offset, long limit, string stockCreatorMchid, string stockId) {
@@ -223,9 +205,7 @@ public class WechatPayV3MarketingFavorApi {
             reqPath = reqPath.Replace("{openid}", Encoding.UrlEncode(request.ValueText("openid")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayQueryCouponsReturnJson result = Json.Deserialize<WechatPayQueryCouponsReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayQueryCouponsReturnJson>();
     }
 
     public async WechatRawResponse QueryCouponsRawAsync(string path, string query) {
@@ -242,9 +222,7 @@ public class WechatPayV3MarketingFavorApi {
             reqPath = reqPath.Replace("{coupon_id}", Encoding.UrlEncode(request.ValueText("coupon_id")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayMarketingReturnJsonQueryCouponReturnJson result = Json.Deserialize<WechatPayMarketingReturnJsonQueryCouponReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayMarketingReturnJsonQueryCouponReturnJson>();
     }
 
     public async WechatPayMarketingReturnJsonQueryCouponReturnJson QueryCouponAsync(string couponId, string appid, string openid) {
@@ -309,9 +287,7 @@ public class WechatPayV3MarketingFavorApi {
             reqPath = "/v3/marketing/favor/callbacks";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPaySetNotifyUrlReturnJson result = Json.Deserialize<WechatPaySetNotifyUrlReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPaySetNotifyUrlReturnJson>();
     }
 
     public async WechatPaySetNotifyUrlReturnJson SetNotifyUrlAsync(string mchid, string notifyUrl) {

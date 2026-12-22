@@ -15,9 +15,7 @@ public class WechatWorkMailListCurrentApi {
     public async WechatWorkGetJoinQrcodeResult GetJoinQrcodeAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/corp/get_join_qrcode", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWorkGetJoinQrcodeResult result = Json.Deserialize<WechatWorkGetJoinQrcodeResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkGetJoinQrcodeResult>();
     }
 
     public async WechatWorkGetJoinQrcodeResult GetJoinQrcodeAsync(int sizeType) {
@@ -33,9 +31,7 @@ public class WechatWorkMailListCurrentApi {
     public async WechatWorkGetDepartmentResult GetDepartmentAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/department/get", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWorkGetDepartmentResult result = Json.Deserialize<WechatWorkGetDepartmentResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkGetDepartmentResult>();
     }
 
     public async WechatWorkGetDepartmentResult GetDepartmentAsync(long id) {

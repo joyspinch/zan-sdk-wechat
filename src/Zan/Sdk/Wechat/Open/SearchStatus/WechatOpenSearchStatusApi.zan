@@ -15,9 +15,7 @@ public class WechatOpenSearchStatusApi {
 
     public async WechatOpenVisitStatusJsonResult GetWxaSearchStatusAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/getwxasearchstatus", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenVisitStatusJsonResult result = Json.Deserialize<WechatOpenVisitStatusJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenVisitStatusJsonResult>();
     }
 
     public async WechatResponse GetWxaSearchStatusRawAsync(string query) {

@@ -15,9 +15,7 @@ public class WechatWxOpenDataCubeApi {
     public async WechatWxOpenGetWeAnalysisAppidDailySummaryTrendResultJson GetWeAnalysisAppidDailySummaryTrendAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getweanalysisappiddailysummarytrend", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenGetWeAnalysisAppidDailySummaryTrendResultJson result = Json.Deserialize<WechatWxOpenGetWeAnalysisAppidDailySummaryTrendResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenGetWeAnalysisAppidDailySummaryTrendResultJson>();
     }
 
     public async WechatWxOpenGetWeAnalysisAppidDailySummaryTrendResultJson GetWeAnalysisAppidDailySummaryTrendAsync(string beginDate, string endDate) {
@@ -34,9 +32,7 @@ public class WechatWxOpenDataCubeApi {
     public async WechatWxOpenGetWeAnalysisAppidDailyVisitTrendResultJson GetWeAnalysisAppidDailyVisitTrendAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getweanalysisappiddailyvisittrend", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenGetWeAnalysisAppidDailyVisitTrendResultJson result = Json.Deserialize<WechatWxOpenGetWeAnalysisAppidDailyVisitTrendResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenGetWeAnalysisAppidDailyVisitTrendResultJson>();
     }
 
     public async WechatWxOpenGetWeAnalysisAppidDailyVisitTrendResultJson GetWeAnalysisAppidDailyVisitTrendAsync(string beginDate, string endDate) {
@@ -53,9 +49,7 @@ public class WechatWxOpenDataCubeApi {
     public async WechatWxOpenGetWeAnalysisAppidDailyVisitTrendResultJson GetWeAnalysisAppidWeeklyVisitTrendAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getweanalysisappidweeklyvisittrend", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenGetWeAnalysisAppidDailyVisitTrendResultJson result = Json.Deserialize<WechatWxOpenGetWeAnalysisAppidDailyVisitTrendResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenGetWeAnalysisAppidDailyVisitTrendResultJson>();
     }
 
     public async WechatWxOpenGetWeAnalysisAppidDailyVisitTrendResultJson GetWeAnalysisAppidWeeklyVisitTrendAsync(string beginDate, string endDate) {
@@ -72,9 +66,7 @@ public class WechatWxOpenDataCubeApi {
     public async WechatWxOpenGetWeAnalysisAppidDailyVisitTrendResultJson GetWeAnalysisAppidMonthlyVisitTrendAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getweanalysisappidmonthlyvisittrend", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenGetWeAnalysisAppidDailyVisitTrendResultJson result = Json.Deserialize<WechatWxOpenGetWeAnalysisAppidDailyVisitTrendResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenGetWeAnalysisAppidDailyVisitTrendResultJson>();
     }
 
     public async WechatWxOpenGetWeAnalysisAppidDailyVisitTrendResultJson GetWeAnalysisAppidMonthlyVisitTrendAsync(string beginDate, string endDate) {
@@ -91,9 +83,7 @@ public class WechatWxOpenDataCubeApi {
     public async WechatWxOpenGetWeAnalysisAppidVisitDistributionResultJson GetWeAnalysisAppidVisitDistributionAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getweanalysisappidvisitdistribution", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenGetWeAnalysisAppidVisitDistributionResultJson result = Json.Deserialize<WechatWxOpenGetWeAnalysisAppidVisitDistributionResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenGetWeAnalysisAppidVisitDistributionResultJson>();
     }
 
     public async WechatWxOpenGetWeAnalysisAppidVisitDistributionResultJson GetWeAnalysisAppidVisitDistributionAsync(string beginDate, string endDate) {
@@ -110,9 +100,7 @@ public class WechatWxOpenDataCubeApi {
     public async WechatWxOpenCommonGetWeAnalysisAppidRetainInfoResultJson GetWeAnalysisAppidDailyRetainInfoAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getweanalysisappiddailyretaininfo", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenCommonGetWeAnalysisAppidRetainInfoResultJson result = Json.Deserialize<WechatWxOpenCommonGetWeAnalysisAppidRetainInfoResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenCommonGetWeAnalysisAppidRetainInfoResultJson>();
     }
 
     public async WechatWxOpenCommonGetWeAnalysisAppidRetainInfoResultJson GetWeAnalysisAppidDailyRetainInfoAsync(string beginDate, string endDate) {
@@ -129,9 +117,7 @@ public class WechatWxOpenDataCubeApi {
     public async WechatWxOpenCommonGetWeAnalysisAppidRetainInfoResultJson GetWeAnalysisAppidWeeklyRetainInfoAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getweanalysisappidweeklyretaininfo", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenCommonGetWeAnalysisAppidRetainInfoResultJson result = Json.Deserialize<WechatWxOpenCommonGetWeAnalysisAppidRetainInfoResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenCommonGetWeAnalysisAppidRetainInfoResultJson>();
     }
 
     public async WechatWxOpenCommonGetWeAnalysisAppidRetainInfoResultJson GetWeAnalysisAppidWeeklyRetainInfoAsync(string beginDate, string endDate) {
@@ -148,9 +134,7 @@ public class WechatWxOpenDataCubeApi {
     public async WechatWxOpenCommonGetWeAnalysisAppidRetainInfoResultJson GetWeAnalysisAppidMonthlyRetainInfoAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getweanalysisappidmonthlyretaininfo", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenCommonGetWeAnalysisAppidRetainInfoResultJson result = Json.Deserialize<WechatWxOpenCommonGetWeAnalysisAppidRetainInfoResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenCommonGetWeAnalysisAppidRetainInfoResultJson>();
     }
 
     public async WechatWxOpenCommonGetWeAnalysisAppidRetainInfoResultJson GetWeAnalysisAppidMonthlyRetainInfoAsync(string beginDate, string endDate) {
@@ -167,9 +151,7 @@ public class WechatWxOpenDataCubeApi {
     public async WechatWxOpenGetWeAnalysisAppidVisitPageResultJson GetWeAnalysisAppidVisitPageAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getweanalysisappidvisitpage", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenGetWeAnalysisAppidVisitPageResultJson result = Json.Deserialize<WechatWxOpenGetWeAnalysisAppidVisitPageResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenGetWeAnalysisAppidVisitPageResultJson>();
     }
 
     public async WechatWxOpenGetWeAnalysisAppidVisitPageResultJson GetWeAnalysisAppidVisitPageAsync(string beginDate, string endDate) {
@@ -186,9 +168,7 @@ public class WechatWxOpenDataCubeApi {
     public async WechatWxOpenGetWeAnalysisAppidUserPortraitResultJson GetWeAnalysisAppidUserPortraitAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getweanalysisappiduserportrait", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenGetWeAnalysisAppidUserPortraitResultJson result = Json.Deserialize<WechatWxOpenGetWeAnalysisAppidUserPortraitResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenGetWeAnalysisAppidUserPortraitResultJson>();
     }
 
     public async WechatWxOpenGetWeAnalysisAppidUserPortraitResultJson GetWeAnalysisAppidUserPortraitAsync(string beginDate, string endDate) {
@@ -205,9 +185,7 @@ public class WechatWxOpenDataCubeApi {
     public async WechatWxOpenGetPerformanceDataJsonResult GetPerformanceDataAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/business/performance/boot", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenGetPerformanceDataJsonResult result = Json.Deserialize<WechatWxOpenGetPerformanceDataJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenGetPerformanceDataJsonResult>();
     }
 
     public async WechatWxOpenGetPerformanceDataJsonResult GetPerformanceDataAsync(long beginTimestamp, long endTimestamp, int module, List<WechatWxOpenPerformanceDataQuery> parameters) {

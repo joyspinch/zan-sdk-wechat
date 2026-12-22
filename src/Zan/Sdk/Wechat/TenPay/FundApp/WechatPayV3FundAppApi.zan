@@ -19,9 +19,7 @@ public class WechatPayV3FundAppApi {
             reqPath = "/v3/fund-app/mch-transfer/transfer-bills";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayTransferBillReturnJson result = Json.Deserialize<WechatPayTransferBillReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayTransferBillReturnJson>();
     }
 
     public async WechatRawResponse TransferBillRawAsync(string path, string query, string jsonBody) {
@@ -37,9 +35,7 @@ public class WechatPayV3FundAppApi {
             reqPath = reqPath.Replace("{data.out_bill_no}", Encoding.UrlEncode(request.ValueText("out_bill_no")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayCancelTransferReturnJson result = Json.Deserialize<WechatPayCancelTransferReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayCancelTransferReturnJson>();
     }
 
     public async WechatPayCancelTransferReturnJson CancelTransferAsync(string outBillNo) {
@@ -61,9 +57,7 @@ public class WechatPayV3FundAppApi {
             reqPath = reqPath.Replace("{data.out_bill_no}", Encoding.UrlEncode(request.ValueText("out_bill_no")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayQueryTransferReturnJson result = Json.Deserialize<WechatPayQueryTransferReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayQueryTransferReturnJson>();
     }
 
     public async WechatPayQueryTransferReturnJson QueryTransferByOutBillNoAsync(string outBillNo) {
@@ -85,9 +79,7 @@ public class WechatPayV3FundAppApi {
             reqPath = reqPath.Replace("{data.transfer_bill_no}", Encoding.UrlEncode(request.ValueText("transfer_bill_no")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayQueryTransferReturnJson result = Json.Deserialize<WechatPayQueryTransferReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayQueryTransferReturnJson>();
     }
 
     public async WechatPayQueryTransferReturnJson QueryTransferByBillNoAsync(string transferBillNo) {
@@ -108,9 +100,7 @@ public class WechatPayV3FundAppApi {
             reqPath = "/v3/fund-app/mch-transfer/elecsign/out-bill-no";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayApplyElecsignReturnJson result = Json.Deserialize<WechatPayApplyElecsignReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayApplyElecsignReturnJson>();
     }
 
     public async WechatPayApplyElecsignReturnJson ApplyElecsignByOutBillNoAsync(string outBillNo) {
@@ -132,9 +122,7 @@ public class WechatPayV3FundAppApi {
             reqPath = reqPath.Replace("{data.out_bill_no}", Encoding.UrlEncode(request.ValueText("out_bill_no")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayQueryElecsignReturnJson result = Json.Deserialize<WechatPayQueryElecsignReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayQueryElecsignReturnJson>();
     }
 
     public async WechatPayQueryElecsignReturnJson QueryElecsignByOutBillNoAsync(string outBillNo) {
@@ -155,9 +143,7 @@ public class WechatPayV3FundAppApi {
             reqPath = "/v3/fund-app/mch-transfer/elecsign/transfer-bill-no";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayApplyElecsignReturnJson result = Json.Deserialize<WechatPayApplyElecsignReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayApplyElecsignReturnJson>();
     }
 
     public async WechatPayApplyElecsignReturnJson ApplyElecsignByBillNoAsync(string transferBillNo) {
@@ -179,9 +165,7 @@ public class WechatPayV3FundAppApi {
             reqPath = reqPath.Replace("{data.transfer_bill_no}", Encoding.UrlEncode(request.ValueText("transfer_bill_no")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayQueryElecsignReturnJson result = Json.Deserialize<WechatPayQueryElecsignReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayQueryElecsignReturnJson>();
     }
 
     public async WechatPayQueryElecsignReturnJson QueryElecsignByBillNoAsync(string transferBillNo) {

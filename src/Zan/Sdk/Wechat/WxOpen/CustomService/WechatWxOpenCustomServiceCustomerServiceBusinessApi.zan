@@ -15,9 +15,7 @@ public class WechatWxOpenCustomServiceCustomerServiceBusinessApi {
     public async WechatWxOpenRegisterBusinessJsonResult RegisterAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/business/register", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenRegisterBusinessJsonResult result = Json.Deserialize<WechatWxOpenRegisterBusinessJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenRegisterBusinessJsonResult>();
     }
 
     public async WechatWxOpenRegisterBusinessJsonResult RegisterAsync(string accountName, string nickname, string iconMediaId, bool transferToCommonKf) {
@@ -54,9 +52,7 @@ public class WechatWxOpenCustomServiceCustomerServiceBusinessApi {
     public async WechatWxOpenGetBusinessJsonResult GetAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/business/get", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenGetBusinessJsonResult result = Json.Deserialize<WechatWxOpenGetBusinessJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenGetBusinessJsonResult>();
     }
 
     public async WechatWxOpenGetBusinessJsonResult GetAsync(string businessId, string accountName) {
@@ -73,9 +69,7 @@ public class WechatWxOpenCustomServiceCustomerServiceBusinessApi {
     public async WechatWxOpenListBusinessJsonResult ListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/business/list", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenListBusinessJsonResult result = Json.Deserialize<WechatWxOpenListBusinessJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenListBusinessJsonResult>();
     }
 
     public async WechatWxOpenListBusinessJsonResult ListAsync(int offset, int count) {

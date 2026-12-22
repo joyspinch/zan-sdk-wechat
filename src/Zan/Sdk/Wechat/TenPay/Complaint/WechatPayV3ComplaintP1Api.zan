@@ -22,9 +22,7 @@ public class WechatPayV3ComplaintP1Api {
             reqPath = reqPath.Replace("{escapedComplaintId}", Encoding.UrlEncode(request.ValueText("complaintId")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayReturnJsonBase result = Json.Deserialize<WechatPayReturnJsonBase>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayReturnJsonBase>();
     }
 
     public async WechatRawResponse UpdateRefundProgressRawAsync(string path, string query, string jsonBody) {
@@ -40,9 +38,7 @@ public class WechatPayV3ComplaintP1Api {
             reqPath = reqPath.Replace("{escapedComplaintId}", Encoding.UrlEncode(request.ValueText("complaintId")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayReturnJsonBase result = Json.Deserialize<WechatPayReturnJsonBase>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayReturnJsonBase>();
     }
 
     public async WechatPayReturnJsonBase ResponseImmediateServiceAsync(string complaintedMchid, WechatPayImmediateServiceMessage message, string idempotentId, string complaintId) {
@@ -66,9 +62,7 @@ public class WechatPayV3ComplaintP1Api {
             reqPath = "/v3/merchant-service/images/upload";
         }
         WechatRawResponse raw = await this.client.RequestMultipartAsync("POST", reqPath, request.QueryText(), multipart);
-        WechatPayBrandMediaUploadResultJson result = Json.Deserialize<WechatPayBrandMediaUploadResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayBrandMediaUploadResultJson>();
     }
 
     public async WechatRawResponse UploadImageRawAsync(string path, string query, WechatMultipart multipart) {

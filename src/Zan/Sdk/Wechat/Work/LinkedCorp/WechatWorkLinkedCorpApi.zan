@@ -15,9 +15,7 @@ public class WechatWorkLinkedCorpApi {
 
     public async WechatWorkLinkedCorpAgentPermissionListResult GetAgentPermissionListAsync() {
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/linkedcorp/agent/get_perm_list", "", "", WechatCredentialKind.AccessToken);
-        WechatWorkLinkedCorpAgentPermissionListResult result = Json.Deserialize<WechatWorkLinkedCorpAgentPermissionListResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkLinkedCorpAgentPermissionListResult>();
     }
 
     public async WechatResponse GetAgentPermissionListRawAsync(string query, string jsonBody) {
@@ -27,9 +25,7 @@ public class WechatWorkLinkedCorpApi {
     public async WechatWorkLinkedCorpUserGetResult GetUserAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/linkedcorp/user/get", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkLinkedCorpUserGetResult result = Json.Deserialize<WechatWorkLinkedCorpUserGetResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkLinkedCorpUserGetResult>();
     }
 
     public async WechatWorkLinkedCorpUserGetResult GetUserAsync(string userid) {
@@ -45,9 +41,7 @@ public class WechatWorkLinkedCorpApi {
     public async WechatWorkLinkedCorpSimpleUserListResult GetSimpleUserListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/linkedcorp/user/simplelist", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkLinkedCorpSimpleUserListResult result = Json.Deserialize<WechatWorkLinkedCorpSimpleUserListResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkLinkedCorpSimpleUserListResult>();
     }
 
     public async WechatWorkLinkedCorpSimpleUserListResult GetSimpleUserListAsync(string departmentId, bool fetchChild) {
@@ -64,9 +58,7 @@ public class WechatWorkLinkedCorpApi {
     public async WechatWorkLinkedCorpUserListResult GetUserListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/linkedcorp/user/list", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkLinkedCorpUserListResult result = Json.Deserialize<WechatWorkLinkedCorpUserListResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkLinkedCorpUserListResult>();
     }
 
     public async WechatWorkLinkedCorpUserListResult GetUserListAsync(string departmentId, bool fetchChild) {
@@ -83,9 +75,7 @@ public class WechatWorkLinkedCorpApi {
     public async WechatWorkLinkedCorpDepartmentListResult GetDepartmentListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/linkedcorp/department/list", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkLinkedCorpDepartmentListResult result = Json.Deserialize<WechatWorkLinkedCorpDepartmentListResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkLinkedCorpDepartmentListResult>();
     }
 
     public async WechatWorkLinkedCorpDepartmentListResult GetDepartmentListAsync(string departmentId) {

@@ -1,6 +1,9 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using Zan.Json;
 using Zan.Net.Http;
+using Zan.Sdk.Core;
 
 namespace Zan.Sdk.Wechat;
 
@@ -36,6 +39,27 @@ public class WechatRawResponse {
     }
 
     public bool IsSuccess() { return this.StatusCode >= 200 && this.StatusCode < 300; }
+
+    // 宽容绑定 JSON 响应体（如微信支付 V3）并自动回填模型上的 Raw 字段；空响应（204 No Content）返回带 Raw 的空实例。
+    public T Bind<T>() {
+        T result = (this.Body != null && this.Body.Length > 0)
+            ? Json.Bind<T>(this.Body)
+            : default(T);
+        if ((object)result == null) {
+            result = SdkEnvelope.BindObjectOrNew<T>(null);
+        }
+        if ((object)result != null && this.Body != null) {
+            TypeInfo ti = typeof(T);
+            int n = ti.FieldCount;
+            for (int i = 0; i < n; i = i + 1) {
+                if (ti.GetFieldName(i) == "Raw" && ti.GetFieldType(i) == "string") {
+                    ((object)result).SetFieldStringAt(i, this.Body);
+                    break;
+                }
+            }
+        }
+        return result;
+    }
 
     public string Header(string name) {
         if (this.Headers == null || name == null) { return ""; }

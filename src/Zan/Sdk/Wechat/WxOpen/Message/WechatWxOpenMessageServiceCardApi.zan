@@ -44,9 +44,7 @@ public class WechatWxOpenMessageServiceCardApi {
     public async WechatWxOpenGetUserNotifyJsonResult GetUserNotifyAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/get_user_notify", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenGetUserNotifyJsonResult result = Json.Deserialize<WechatWxOpenGetUserNotifyJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenGetUserNotifyJsonResult>();
     }
 
     public async WechatWxOpenGetUserNotifyJsonResult GetUserNotifyAsync(string openId, int notifyType, string notifyCode) {

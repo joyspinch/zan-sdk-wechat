@@ -20,9 +20,7 @@ public class WechatPayV3BasePayAbnormalRefundApi {
             reqPath = reqPath.Replace("{escapedRefundId}", Encoding.UrlEncode(request.ValueText("refundId")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayRefundReturnJson result = Json.Deserialize<WechatPayRefundReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayRefundReturnJson>();
     }
 
     public async WechatRawResponse ApplyAbnormalRefundRawAsync(string path, string query, string jsonBody) {
@@ -38,9 +36,7 @@ public class WechatPayV3BasePayAbnormalRefundApi {
             reqPath = reqPath.Replace("{escapedRefundId}", Encoding.UrlEncode(request.ValueText("refundId")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayRefundReturnJson result = Json.Deserialize<WechatPayRefundReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayRefundReturnJson>();
     }
 
     public async WechatRawResponse ApplyCombineAbnormalRefundRawAsync(string path, string query, string jsonBody) {

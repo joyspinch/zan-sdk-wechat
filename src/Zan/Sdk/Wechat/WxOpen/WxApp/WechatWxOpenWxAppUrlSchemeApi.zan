@@ -15,9 +15,7 @@ public class WechatWxOpenWxAppUrlSchemeApi {
     public async WechatWxOpenGenerateSchemeJsonResult GenerateSchemeAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/generatescheme", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenGenerateSchemeJsonResult result = Json.Deserialize<WechatWxOpenGenerateSchemeJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenGenerateSchemeJsonResult>();
     }
 
     public async WechatResponse GenerateSchemeRawAsync(string query, string jsonBody) {
@@ -27,9 +25,7 @@ public class WechatWxOpenWxAppUrlSchemeApi {
     public async WechatWxOpenGenerateSchemeJsonResult GenerateNFCSchemeAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/generatenfcscheme", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenGenerateSchemeJsonResult result = Json.Deserialize<WechatWxOpenGenerateSchemeJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenGenerateSchemeJsonResult>();
     }
 
     public async WechatResponse GenerateNFCSchemeRawAsync(string query, string jsonBody) {
@@ -39,9 +35,7 @@ public class WechatWxOpenWxAppUrlSchemeApi {
     public async WechatWxOpenQuerySchemeJsonResult QuerySchemeAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/queryscheme", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenQuerySchemeJsonResult result = Json.Deserialize<WechatWxOpenQuerySchemeJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenQuerySchemeJsonResult>();
     }
 
     public async WechatWxOpenQuerySchemeJsonResult QuerySchemeAsync(string scheme, int queryType) {

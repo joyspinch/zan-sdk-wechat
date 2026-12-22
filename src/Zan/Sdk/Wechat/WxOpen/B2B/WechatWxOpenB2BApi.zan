@@ -26,9 +26,7 @@ public class WechatWxOpenB2BApi {
     public async WechatWxOpenB2BBatchCreateRetailJsonResult BatchCreateRetailAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/business/batchcreateretail", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenB2BBatchCreateRetailJsonResult result = Json.Deserialize<WechatWxOpenB2BBatchCreateRetailJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenB2BBatchCreateRetailJsonResult>();
     }
 
     public async WechatWxOpenB2BBatchCreateRetailJsonResult BatchCreateRetailAsync(List<WechatWxOpenB2BRetailPreEntry> retailInfoList) {
@@ -44,9 +42,7 @@ public class WechatWxOpenB2BApi {
     public async WechatWxOpenB2BGetRetailInfoJsonResult GetRetailInfoAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/business/getretailinfo", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenB2BGetRetailInfoJsonResult result = Json.Deserialize<WechatWxOpenB2BGetRetailInfoJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenB2BGetRetailInfoJsonResult>();
     }
 
     public async WechatWxOpenB2BGetRetailInfoJsonResult GetRetailInfoAsync(string openid, string mobilePhone) {
@@ -63,9 +59,7 @@ public class WechatWxOpenB2BApi {
     public async WechatWxOpenB2BGetRetailOpenIdListJsonResult GetRetailOpenIdListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/business/getretailopenidlist", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenB2BGetRetailOpenIdListJsonResult result = Json.Deserialize<WechatWxOpenB2BGetRetailOpenIdListJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenB2BGetRetailOpenIdListJsonResult>();
     }
 
     public async WechatWxOpenB2BGetRetailOpenIdListJsonResult GetRetailOpenIdListAsync(int limit, string pageContext) {
@@ -100,9 +94,7 @@ public class WechatWxOpenB2BApi {
     public async WechatWxOpenB2BGetRetailMessageListJsonResult GetRetailMessageListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/business/getretailmessagelist", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenB2BGetRetailMessageListJsonResult result = Json.Deserialize<WechatWxOpenB2BGetRetailMessageListJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenB2BGetRetailMessageListJsonResult>();
     }
 
     public async WechatWxOpenB2BGetRetailMessageListJsonResult GetRetailMessageListAsync(int start, int offset, string beginDate, string endDate) {

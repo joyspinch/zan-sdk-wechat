@@ -15,9 +15,7 @@ public class WechatWxOpenMiniDramaAuditApi {
     public async WechatWxOpenMiniDramaAuditDramaJsonResult AuditDramaAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/vod/auditdrama", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenMiniDramaAuditDramaJsonResult result = Json.Deserialize<WechatWxOpenMiniDramaAuditDramaJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenMiniDramaAuditDramaJsonResult>();
     }
 
     public async WechatResponse AuditDramaRawAsync(string query, string jsonBody) {
@@ -27,9 +25,7 @@ public class WechatWxOpenMiniDramaAuditApi {
     public async WechatWxOpenMiniDramaListDramasJsonResult ListDramasAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/vod/listdramas", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenMiniDramaListDramasJsonResult result = Json.Deserialize<WechatWxOpenMiniDramaListDramasJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenMiniDramaListDramasJsonResult>();
     }
 
     public async WechatWxOpenMiniDramaListDramasJsonResult ListDramasAsync(int offset, int limit) {
@@ -46,9 +42,7 @@ public class WechatWxOpenMiniDramaAuditApi {
     public async WechatWxOpenMiniDramaGetDramaJsonResult GetDramaAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/vod/getdrama", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenMiniDramaGetDramaJsonResult result = Json.Deserialize<WechatWxOpenMiniDramaGetDramaJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenMiniDramaGetDramaJsonResult>();
     }
 
     public async WechatWxOpenMiniDramaGetDramaJsonResult GetDramaAsync(long dramaId) {
@@ -109,9 +103,7 @@ public class WechatWxOpenMiniDramaAuditApi {
     public async WechatWxOpenMiniDramaGetLatestAuditInfoJsonResult GetDramaLatestAuditInfoAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/vod/getdramalatestauditinfo", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenMiniDramaGetLatestAuditInfoJsonResult result = Json.Deserialize<WechatWxOpenMiniDramaGetLatestAuditInfoJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenMiniDramaGetLatestAuditInfoJsonResult>();
     }
 
     public async WechatWxOpenMiniDramaGetLatestAuditInfoJsonResult GetDramaLatestAuditInfoAsync(int auditType, long dramaId) {
@@ -128,9 +120,7 @@ public class WechatWxOpenMiniDramaAuditApi {
     public async WechatWxOpenMiniDramaGetCdnUsageDataJsonResult GetCdnUsageDataAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/vod/getcdnusagedata", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenMiniDramaGetCdnUsageDataJsonResult result = Json.Deserialize<WechatWxOpenMiniDramaGetCdnUsageDataJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenMiniDramaGetCdnUsageDataJsonResult>();
     }
 
     public async WechatWxOpenMiniDramaGetCdnUsageDataJsonResult GetCdnUsageDataAsync(long startTime, long endTime, string dataInterval, int queryType) {
@@ -149,9 +139,7 @@ public class WechatWxOpenMiniDramaAuditApi {
     public async WechatWxOpenMiniDramaGetCdnLogsJsonResult GetCdnLogsAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/vod/getcdnlogs", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenMiniDramaGetCdnLogsJsonResult result = Json.Deserialize<WechatWxOpenMiniDramaGetCdnLogsJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenMiniDramaGetCdnLogsJsonResult>();
     }
 
     public async WechatResponse GetCdnLogsRawAsync(string query, string jsonBody) {
@@ -161,9 +149,7 @@ public class WechatWxOpenMiniDramaAuditApi {
     public async WechatWxOpenMiniDramaListPackagesJsonResult ListPackagesAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/vod/listpackages", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenMiniDramaListPackagesJsonResult result = Json.Deserialize<WechatWxOpenMiniDramaListPackagesJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenMiniDramaListPackagesJsonResult>();
     }
 
     public async WechatWxOpenMiniDramaListPackagesJsonResult ListPackagesAsync(int status, int offset, int limit, int queryType) {

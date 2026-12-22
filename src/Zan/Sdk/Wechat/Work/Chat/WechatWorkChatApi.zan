@@ -15,9 +15,7 @@ public class WechatWorkChatApi {
     public async WechatWorkCreateChatResult CreateChatAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/appchat/create", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkCreateChatResult result = Json.Deserialize<WechatWorkCreateChatResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkCreateChatResult>();
     }
 
     public async WechatWorkCreateChatResult CreateChatAsync(string chatId, string name, string owner, List<string> userlist) {
@@ -36,9 +34,7 @@ public class WechatWorkChatApi {
     public async WechatWorkGetChatResult GetChatAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/appchat/get", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWorkGetChatResult result = Json.Deserialize<WechatWorkGetChatResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkGetChatResult>();
     }
 
     public async WechatWorkGetChatResult GetChatAsync(string chatId) {
@@ -157,9 +153,7 @@ public class WechatWorkChatApi {
     public async WechatWorkSetMuteResult SetMuteAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/chat/setmute", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkSetMuteResult result = Json.Deserialize<WechatWorkSetMuteResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkSetMuteResult>();
     }
 
     public async WechatWorkSetMuteResult SetMuteAsync(List<WechatWorkUserMute> userMuteList) {

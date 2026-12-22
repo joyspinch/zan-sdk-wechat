@@ -14,9 +14,7 @@ public class WechatMpCardStoreApi {
 
     public async WechatMpGetMerchantCategoryResult GetMerchantCategoryAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/get_merchant_category", "", "");
-        WechatMpGetMerchantCategoryResult result = Json.Deserialize<WechatMpGetMerchantCategoryResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetMerchantCategoryResult>();
     }
 
     public async WechatResponse GetMerchantCategoryRawAsync(string query) {
@@ -35,9 +33,7 @@ public class WechatMpCardStoreApi {
 
     public async WechatMpGetMerchantAuditInfoResultJson GetMerchantAuditInfoAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/get_merchant_audit_info", "", "");
-        WechatMpGetMerchantAuditInfoResultJson result = Json.Deserialize<WechatMpGetMerchantAuditInfoResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetMerchantAuditInfoResultJson>();
     }
 
     public async WechatResponse GetMerchantAuditInfoRawAsync(string query) {
@@ -63,9 +59,7 @@ public class WechatMpCardStoreApi {
 
     public async WechatMpGetDistrictResultJson GetDistrictAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/get_district", "", "");
-        WechatMpGetDistrictResultJson result = Json.Deserialize<WechatMpGetDistrictResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetDistrictResultJson>();
     }
 
     public async WechatResponse GetDistrictRawAsync(string query) {
@@ -75,9 +69,7 @@ public class WechatMpCardStoreApi {
     public async WechatMpSearchMapPoiResultJson SearchMapPoiAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/search_map_poi", request.QueryText(), request.JsonBody());
-        WechatMpSearchMapPoiResultJson result = Json.Deserialize<WechatMpSearchMapPoiResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpSearchMapPoiResultJson>();
     }
 
     public async WechatMpSearchMapPoiResultJson SearchMapPoiAsync(string districtId, string keyword) {
@@ -94,9 +86,7 @@ public class WechatMpCardStoreApi {
     public async WechatMpCreateMapPoiResultJson CreateMapPoiAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/create_map_poi", request.QueryText(), request.JsonBody());
-        WechatMpCreateMapPoiResultJson result = Json.Deserialize<WechatMpCreateMapPoiResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpCreateMapPoiResultJson>();
     }
 
     public async WechatResponse CreateMapPoiRawAsync(string query, string jsonBody) {
@@ -106,9 +96,7 @@ public class WechatMpCardStoreApi {
     public async WechatMpAddStoreResultJson AddStoreAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/add_store", request.QueryText(), request.JsonBody());
-        WechatMpAddStoreResultJson result = Json.Deserialize<WechatMpAddStoreResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpAddStoreResultJson>();
     }
 
     public async WechatResponse AddStoreRawAsync(string query, string jsonBody) {
@@ -118,9 +106,7 @@ public class WechatMpCardStoreApi {
     public async WechatMpUpdateStoreResultJson UpdateStoreAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/update_store", request.QueryText(), request.JsonBody());
-        WechatMpUpdateStoreResultJson result = Json.Deserialize<WechatMpUpdateStoreResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpUpdateStoreResultJson>();
     }
 
     public async WechatResponse UpdateStoreRawAsync(string query, string jsonBody) {
@@ -130,9 +116,7 @@ public class WechatMpCardStoreApi {
     public async WechatMpGetStoreInfoResultJson GetStoreInfoAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/get_store_info", request.QueryText(), request.JsonBody());
-        WechatMpGetStoreInfoResultJson result = Json.Deserialize<WechatMpGetStoreInfoResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetStoreInfoResultJson>();
     }
 
     public async WechatMpGetStoreInfoResultJson GetStoreInfoAsync(string poiId) {
@@ -148,9 +132,7 @@ public class WechatMpCardStoreApi {
     public async WechatMpCardStoreStoreResultJsonGetStoreListResultJson GetStoreListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/get_store_list", request.QueryText(), request.JsonBody());
-        WechatMpCardStoreStoreResultJsonGetStoreListResultJson result = Json.Deserialize<WechatMpCardStoreStoreResultJsonGetStoreListResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpCardStoreStoreResultJsonGetStoreListResultJson>();
     }
 
     public async WechatMpCardStoreStoreResultJsonGetStoreListResultJson GetStoreListAsync(int offset, int limit) {
@@ -183,9 +165,7 @@ public class WechatMpCardStoreApi {
     public async WechatMpCardCreateResultJson GetStoreCardAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/card/storewxa/get", request.QueryText(), request.JsonBody());
-        WechatMpCardCreateResultJson result = Json.Deserialize<WechatMpCardCreateResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpCardCreateResultJson>();
     }
 
     public async WechatMpCardCreateResultJson GetStoreCardAsync(string poiId) {

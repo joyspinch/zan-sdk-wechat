@@ -15,9 +15,7 @@ public class WechatWxOpenWxAppShortLinkApi {
     public async WechatWxOpenShortLinkGenerateResult GenerateAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/genwxashortlink", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenShortLinkGenerateResult result = Json.Deserialize<WechatWxOpenShortLinkGenerateResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenShortLinkGenerateResult>();
     }
 
     public async WechatWxOpenShortLinkGenerateResult GenerateAsync(string pageUrl, string pageTitle, bool isPermanent) {

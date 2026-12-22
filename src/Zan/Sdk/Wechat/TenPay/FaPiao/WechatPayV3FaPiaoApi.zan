@@ -20,9 +20,7 @@ public class WechatPayV3FaPiaoApi {
             reqPath = reqPath.Replace("{data.sub_mchid}", Encoding.UrlEncode(request.ValueText("sub_mchid")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayCheckFapiaoStatusReturnJson result = Json.Deserialize<WechatPayCheckFapiaoStatusReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayCheckFapiaoStatusReturnJson>();
     }
 
     public async WechatPayCheckFapiaoStatusReturnJson CheckSubMerchantFapiaoStatusAsync(string subMchid) {
@@ -43,9 +41,7 @@ public class WechatPayV3FaPiaoApi {
             reqPath = "/v3/new-tax-control-fapiao/card-template";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayCreateFapiaoCardTemplateReturnJson result = Json.Deserialize<WechatPayCreateFapiaoCardTemplateReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayCreateFapiaoCardTemplateReturnJson>();
     }
 
     public async WechatPayCreateFapiaoCardTemplateReturnJson CreateFapiaoCardTemplateAsync(string mchid, string templateName, string templateDescription, string invoiceType) {
@@ -70,9 +66,7 @@ public class WechatPayV3FaPiaoApi {
             reqPath = reqPath.Replace("{data.fapiao_apply_id}", Encoding.UrlEncode(request.ValueText("fapiao_apply_id")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayQueryFapiaoReturnJson result = Json.Deserialize<WechatPayQueryFapiaoReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayQueryFapiaoReturnJson>();
     }
 
     public async WechatPayQueryFapiaoReturnJson QueryFapiaoAsync(string fapiaoApplyId) {
@@ -93,9 +87,7 @@ public class WechatPayV3FaPiaoApi {
             reqPath = "/v3/new-tax-control-fapiao/user-title/title-url";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayGetTitleUrlReturnJson result = Json.Deserialize<WechatPayGetTitleUrlReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayGetTitleUrlReturnJson>();
     }
 
     public async WechatPayGetTitleUrlReturnJson GetTitleUrlAsync(string mchid, string openid, string redirectUrl) {
@@ -118,9 +110,7 @@ public class WechatPayV3FaPiaoApi {
             reqPath = "/v3/new-tax-control-fapiao/user-title";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayGetUserTitleReturnJson result = Json.Deserialize<WechatPayGetUserTitleReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayGetUserTitleReturnJson>();
     }
 
     public async WechatPayGetUserTitleReturnJson GetUserTitleAsync(string openid, string scene) {
@@ -143,9 +133,7 @@ public class WechatPayV3FaPiaoApi {
             reqPath = reqPath.Replace("{data.sub_mchid}", Encoding.UrlEncode(request.ValueText("sub_mchid")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayGetMerchantInfoReturnJson result = Json.Deserialize<WechatPayGetMerchantInfoReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayGetMerchantInfoReturnJson>();
     }
 
     public async WechatPayGetMerchantInfoReturnJson GetMerchantInfoAsync(string subMchid) {
@@ -166,9 +154,7 @@ public class WechatPayV3FaPiaoApi {
             reqPath = "/v3/new-tax-control-fapiao/fapiao-applications";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayCreateFapiaoReturnJson result = Json.Deserialize<WechatPayCreateFapiaoReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayCreateFapiaoReturnJson>();
     }
 
     public async WechatRawResponse CreateFapiaoRawAsync(string path, string query, string jsonBody) {
@@ -184,9 +170,7 @@ public class WechatPayV3FaPiaoApi {
             reqPath = reqPath.Replace("{data.fapiao_apply_id}", Encoding.UrlEncode(request.ValueText("fapiao_apply_id")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayReverseFapiaoReturnJson result = Json.Deserialize<WechatPayReverseFapiaoReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayReverseFapiaoReturnJson>();
     }
 
     public async WechatPayReverseFapiaoReturnJson ReverseFapiaoAsync(string fapiaoApplyId, string reverseReason) {
@@ -209,9 +193,7 @@ public class WechatPayV3FaPiaoApi {
             reqPath = reqPath.Replace("{data.fapiao_apply_id}", Encoding.UrlEncode(request.ValueText("fapiao_apply_id")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayGetFapiaoFileReturnJson result = Json.Deserialize<WechatPayGetFapiaoFileReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayGetFapiaoFileReturnJson>();
     }
 
     public async WechatPayGetFapiaoFileReturnJson GetFapiaoFileAsync(string fapiaoApplyId) {

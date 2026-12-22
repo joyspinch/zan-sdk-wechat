@@ -31,9 +31,7 @@ public class WechatWxOpenNovelReaderApi {
     public async WechatWxOpenNovelGetPreviewSettingJsonResult GetPreviewSettingAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/business/novelreader/getpreviewsetting", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenNovelGetPreviewSettingJsonResult result = Json.Deserialize<WechatWxOpenNovelGetPreviewSettingJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenNovelGetPreviewSettingJsonResult>();
     }
 
     public async WechatWxOpenNovelGetPreviewSettingJsonResult GetPreviewSettingAsync(string bookId) {

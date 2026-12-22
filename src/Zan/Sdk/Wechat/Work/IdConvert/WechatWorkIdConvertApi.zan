@@ -17,9 +17,7 @@ public class WechatWorkIdConvertApi {
     public async WechatMpCardDeleteResultJson UpgradeChatIdForNewCorpAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/idconvert/upgrade_chatid_for_new_corp", request.QueryText(), request.JsonBody(), WechatCredentialKind.SuiteAccessToken);
-        WechatMpCardDeleteResultJson result = Json.Deserialize<WechatMpCardDeleteResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpCardDeleteResultJson>();
     }
 
     public async WechatMpCardDeleteResultJson UpgradeChatIdForNewCorpAsync(WechatWorkWorkBenchListModel requestVal) {

@@ -20,9 +20,7 @@ public class WechatPayV3SmartGuideApi {
             reqPath = "/v3/smartguide/guides";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayRegisterGuideReturnJson result = Json.Deserialize<WechatPayRegisterGuideReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayRegisterGuideReturnJson>();
     }
 
     public async WechatRawResponse RegisterSmartGuideRawAsync(string path, string query, string jsonBody) {
@@ -38,9 +36,7 @@ public class WechatPayV3SmartGuideApi {
             reqPath = reqPath.Replace("{data.guide_id}", Encoding.UrlEncode(request.ValueText("guide_id")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayAssignSmartGuideReturnJson result = Json.Deserialize<WechatPayAssignSmartGuideReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayAssignSmartGuideReturnJson>();
     }
 
     public async WechatPayAssignSmartGuideReturnJson AssignSmartGuideAsync(string guideId, string outTradeNo) {
@@ -62,9 +58,7 @@ public class WechatPayV3SmartGuideApi {
             reqPath = "/v3/smartguide/guides";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayQuerySmartGuideReturnJson result = Json.Deserialize<WechatPayQuerySmartGuideReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayQuerySmartGuideReturnJson>();
     }
 
     public async WechatRawResponse QuerySmartGuideRawAsync(string path, string query) {
@@ -80,9 +74,7 @@ public class WechatPayV3SmartGuideApi {
             reqPath = reqPath.Replace("{data.guide_id}", Encoding.UrlEncode(request.ValueText("guide_id")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("PATCH", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayRegisterGuideReturnJson result = Json.Deserialize<WechatPayRegisterGuideReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayRegisterGuideReturnJson>();
     }
 
     public async WechatRawResponse UpdateSmartGuideRawAsync(string path, string query, string jsonBody) {

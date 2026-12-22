@@ -15,9 +15,7 @@ public class WechatWxOpenTcbIncrementApi {
     public async WechatWxOpenGetOpenDataJsonResult GetOpenDataAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/getopendata", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenGetOpenDataJsonResult result = Json.Deserialize<WechatWxOpenGetOpenDataJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenGetOpenDataJsonResult>();
     }
 
     public async WechatWxOpenGetOpenDataJsonResult GetOpenDataAsync(List<string> cloudIds) {

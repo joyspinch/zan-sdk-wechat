@@ -14,9 +14,7 @@ public class WechatMpGroupsApi {
     public async WechatMpCreateGroupResult CreateAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/groups/create", request.QueryText(), request.JsonBody());
-        WechatMpCreateGroupResult result = Json.Deserialize<WechatMpCreateGroupResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpCreateGroupResult>();
     }
 
     public async WechatMpCreateGroupResult CreateAsync(string name) {
@@ -31,9 +29,7 @@ public class WechatMpGroupsApi {
 
     public async WechatMpGroupsJson GetAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/groups/get", "", "");
-        WechatMpGroupsJson result = Json.Deserialize<WechatMpGroupsJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGroupsJson>();
     }
 
     public async WechatResponse GetRawAsync(string query) {
@@ -43,9 +39,7 @@ public class WechatMpGroupsApi {
     public async WechatMpGetGroupIdResult GetIdAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/groups/getid", request.QueryText(), request.JsonBody());
-        WechatMpGetGroupIdResult result = Json.Deserialize<WechatMpGetGroupIdResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetGroupIdResult>();
     }
 
     public async WechatMpGetGroupIdResult GetIdAsync(string openId) {

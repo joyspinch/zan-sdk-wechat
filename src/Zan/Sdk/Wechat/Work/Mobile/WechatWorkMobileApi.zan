@@ -15,9 +15,7 @@ public class WechatWorkMobileApi {
 
     public async WechatOpenJsApiTicketResult GetTicketAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/ticket/get", "", "", WechatCredentialKind.AccessToken);
-        WechatOpenJsApiTicketResult result = Json.Deserialize<WechatOpenJsApiTicketResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenJsApiTicketResult>();
     }
 
     public async WechatResponse GetTicketRawAsync(string query) {
@@ -26,9 +24,7 @@ public class WechatWorkMobileApi {
 
     public async WechatOpenJsApiTicketResult GetJsApiTicketAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/ticket/get", "", "", WechatCredentialKind.AccessToken);
-        WechatOpenJsApiTicketResult result = Json.Deserialize<WechatOpenJsApiTicketResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenJsApiTicketResult>();
     }
 
     public async WechatResponse GetJsApiTicketRawAsync(string query) {

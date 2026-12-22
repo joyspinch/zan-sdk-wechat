@@ -21,9 +21,7 @@ public class WechatPayV3ParkingReminderApi {
             reqPath = "/v3/parking/reminders/application";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayParkingLotApplicationSubmitResultJson result = Json.Deserialize<WechatPayParkingLotApplicationSubmitResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayParkingLotApplicationSubmitResultJson>();
     }
 
     public async WechatPayParkingLotApplicationSubmitResultJson SubmitApplicationAsync(WechatPayParkingLotApplicationData parkingLot) {
@@ -44,9 +42,7 @@ public class WechatPayV3ParkingReminderApi {
             reqPath = "/v3/parking/reminders/application/query";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayParkingLotApplicationResultJson result = Json.Deserialize<WechatPayParkingLotApplicationResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayParkingLotApplicationResultJson>();
     }
 
     public async WechatPayParkingLotApplicationResultJson QueryApplicationAsync(string parkingLotAuditNo, string outParkingLotId) {
@@ -68,9 +64,7 @@ public class WechatPayV3ParkingReminderApi {
             reqPath = "/v3/parking/reminders/applications";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayParkingLotApplicationListResultJson result = Json.Deserialize<WechatPayParkingLotApplicationListResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayParkingLotApplicationListResultJson>();
     }
 
     public async WechatPayParkingLotApplicationListResultJson QueryApplicationListAsync(string outParkingLotId, int offset, int limit) {
@@ -93,9 +87,7 @@ public class WechatPayV3ParkingReminderApi {
             reqPath = "/v3/parking/reminders/application/withdraw";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayReturnJsonBase result = Json.Deserialize<WechatPayReturnJsonBase>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayReturnJsonBase>();
     }
 
     public async WechatPayReturnJsonBase WithdrawApplicationAsync(string parkingLotAuditNo, string outParkingLotId) {
@@ -117,9 +109,7 @@ public class WechatPayV3ParkingReminderApi {
             reqPath = "/v3/parking/reminders/entry";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayParkingEntryResultJson result = Json.Deserialize<WechatPayParkingEntryResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayParkingEntryResultJson>();
     }
 
     public async WechatRawResponse SyncEntryRawAsync(string path, string query, string jsonBody) {
@@ -134,9 +124,7 @@ public class WechatPayV3ParkingReminderApi {
             reqPath = "/v3/parking/reminders/exit";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayReturnJsonBase result = Json.Deserialize<WechatPayReturnJsonBase>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayReturnJsonBase>();
     }
 
     public async WechatRawResponse SyncExitRawAsync(string path, string query, string jsonBody) {
@@ -151,9 +139,7 @@ public class WechatPayV3ParkingReminderApi {
             reqPath = "/v3/parking/reminders/payment";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayReturnJsonBase result = Json.Deserialize<WechatPayReturnJsonBase>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayReturnJsonBase>();
     }
 
     public async WechatRawResponse SyncPaymentRawAsync(string path, string query, string jsonBody) {
@@ -168,9 +154,7 @@ public class WechatPayV3ParkingReminderApi {
             reqPath = "/v3/parking/reminders/ext-payment";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayReturnJsonBase result = Json.Deserialize<WechatPayReturnJsonBase>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayReturnJsonBase>();
     }
 
     public async WechatRawResponse SyncExtensionPaymentRawAsync(string path, string query, string jsonBody) {
@@ -185,9 +169,7 @@ public class WechatPayV3ParkingReminderApi {
             reqPath = "/v3/parking/reminders/parking-lot";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayParkingLotInfoResultJson result = Json.Deserialize<WechatPayParkingLotInfoResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayParkingLotInfoResultJson>();
     }
 
     public async WechatPayParkingLotInfoResultJson QueryParkingLotAsync(string outParkingLotId, string wxParkingLotId) {
@@ -209,9 +191,7 @@ public class WechatPayV3ParkingReminderApi {
             reqPath = "/v3/parking/reminders/parking-fee";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayParkingFeeResultJson result = Json.Deserialize<WechatPayParkingFeeResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayParkingFeeResultJson>();
     }
 
     public async WechatPayParkingFeeResultJson QueryParkingFeeAsync(string outSerialNumber, string plateNumber, string outParkingId) {

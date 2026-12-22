@@ -398,10 +398,10 @@ def render_module(group, root, path, mode, index, models):
         elif entry['kind'] == 'download':
             lines += [f'    public async WechatRawResponse {entry["name"]}({req} request) {{', '        return await this.client.DownloadAsync(request.Path());', '    }', '']
         elif entry['kind'] == 'multipart':
-            lines += [f'    public async {resp} {entry["name"]}({req} request, WechatMultipart multipart) {{', f'        WechatRawResponse raw = await this.client.RequestMultipartAsync("{entry["verb"]}", request.Path(), request.QueryText(), multipart);', f'        {resp} result = Json.Deserialize<{resp}>(raw.Body);', '        result.Raw = raw.Body;', '        return result;', '    }', '']
+            lines += [f'    public async {resp} {entry["name"]}({req} request, WechatMultipart multipart) {{', f'        WechatRawResponse raw = await this.client.RequestMultipartAsync("{entry["verb"]}", request.Path(), request.QueryText(), multipart);', f'        return raw.Bind<{resp}>();', '    }', '']
         else:
             body = '""' if entry['verb'] in ('GET', 'DELETE') else 'request.JsonBody()'
-            lines += [f'    public async {resp} {entry["name"]}({req} request) {{', f'        WechatRawResponse raw = await this.client.RequestJsonAsync("{entry["verb"]}", request.Path(), request.QueryText(), {body});', f'        {resp} result = Json.Deserialize<{resp}>(raw.Body);', '        result.Raw = raw.Body;', '        return result;', '    }', '']
+            lines += [f'    public async {resp} {entry["name"]}({req} request) {{', f'        WechatRawResponse raw = await this.client.RequestJsonAsync("{entry["verb"]}", request.Path(), request.QueryText(), {body});', f'        return raw.Bind<{resp}>();', '    }', '']
         lines += raw_method_lines(entry, mode)
     lines.append('}')
     return cls, dom, entries, '\n'.join(lines) + '\n'

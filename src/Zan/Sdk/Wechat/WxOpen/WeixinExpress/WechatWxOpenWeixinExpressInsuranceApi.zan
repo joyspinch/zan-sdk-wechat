@@ -25,9 +25,7 @@ public class WechatWxOpenWeixinExpressInsuranceApi {
 
     public async WechatMpDraftSwitchResultJson QueryInsuranceFreightOpenStatusAsync() {
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/business/insurance_freight/query_open", "", "", WechatCredentialKind.AccessToken);
-        WechatMpDraftSwitchResultJson result = Json.Deserialize<WechatMpDraftSwitchResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpDraftSwitchResultJson>();
     }
 
     public async WechatResponse QueryInsuranceFreightOpenStatusRawAsync(string query, string jsonBody) {
@@ -37,9 +35,7 @@ public class WechatWxOpenWeixinExpressInsuranceApi {
     public async WechatWxOpenWeixinExpressInsuranceCreateOrderJsonResult CreateInsuranceFreightOrderAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/business/insurance_freight/createorder", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWeixinExpressInsuranceCreateOrderJsonResult result = Json.Deserialize<WechatWxOpenWeixinExpressInsuranceCreateOrderJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenWeixinExpressInsuranceCreateOrderJsonResult>();
     }
 
     public async WechatResponse CreateInsuranceFreightOrderRawAsync(string query, string jsonBody) {
@@ -49,9 +45,7 @@ public class WechatWxOpenWeixinExpressInsuranceApi {
     public async WechatWxOpenWeixinExpressInsuranceClaimJsonResult ClaimInsuranceFreightAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/business/insurance_freight/claim", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWeixinExpressInsuranceClaimJsonResult result = Json.Deserialize<WechatWxOpenWeixinExpressInsuranceClaimJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenWeixinExpressInsuranceClaimJsonResult>();
     }
 
     public async WechatWxOpenWeixinExpressInsuranceClaimJsonResult ClaimInsuranceFreightAsync(string openid, string orderNo, string refundDeliveryNo, string refundCompany) {
@@ -70,9 +64,7 @@ public class WechatWxOpenWeixinExpressInsuranceApi {
     public async WechatMpNonTaxMicroPayJsonResult CreateInsuranceChargeIdAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/business/insurance_freight/createchargeid", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatMpNonTaxMicroPayJsonResult result = Json.Deserialize<WechatMpNonTaxMicroPayJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpNonTaxMicroPayJsonResult>();
     }
 
     public async WechatMpNonTaxMicroPayJsonResult CreateInsuranceChargeIdAsync(long quota) {
@@ -88,9 +80,7 @@ public class WechatWxOpenWeixinExpressInsuranceApi {
     public async WechatWxOpenWeixinExpressInsuranceApplyPayJsonResult ApplyInsurancePayAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/business/insurance_freight/applypay", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWeixinExpressInsuranceApplyPayJsonResult result = Json.Deserialize<WechatWxOpenWeixinExpressInsuranceApplyPayJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenWeixinExpressInsuranceApplyPayJsonResult>();
     }
 
     public async WechatWxOpenWeixinExpressInsuranceApplyPayJsonResult ApplyInsurancePayAsync(string orderId) {
@@ -106,9 +96,7 @@ public class WechatWxOpenWeixinExpressInsuranceApi {
     public async WechatWxOpenWeixinExpressInsurancePayOrderListJsonResult GetInsurancePayOrderListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/business/insurance_freight/getpayorderlist", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWeixinExpressInsurancePayOrderListJsonResult result = Json.Deserialize<WechatWxOpenWeixinExpressInsurancePayOrderListJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenWeixinExpressInsurancePayOrderListJsonResult>();
     }
 
     public async WechatWxOpenWeixinExpressInsurancePayOrderListJsonResult GetInsurancePayOrderListAsync(List<int> statusList, int offset, int limit) {
@@ -135,9 +123,7 @@ public class WechatWxOpenWeixinExpressInsuranceApi {
     public async WechatWxOpenWeixinExpressInsuranceSummaryJsonResult GetInsuranceSummaryAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/business/insurance_freight/getsummary", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWeixinExpressInsuranceSummaryJsonResult result = Json.Deserialize<WechatWxOpenWeixinExpressInsuranceSummaryJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenWeixinExpressInsuranceSummaryJsonResult>();
     }
 
     public async WechatWxOpenWeixinExpressInsuranceSummaryJsonResult GetInsuranceSummaryAsync(long beginTime, long endTime) {
@@ -154,9 +140,7 @@ public class WechatWxOpenWeixinExpressInsuranceApi {
     public async WechatWxOpenWeixinExpressInsuranceOrderListJsonResult GetInsuranceOrderListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/business/insurance_freight/getorderlist", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWeixinExpressInsuranceOrderListJsonResult result = Json.Deserialize<WechatWxOpenWeixinExpressInsuranceOrderListJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenWeixinExpressInsuranceOrderListJsonResult>();
     }
 
     public async WechatResponse GetInsuranceOrderListRawAsync(string query, string jsonBody) {

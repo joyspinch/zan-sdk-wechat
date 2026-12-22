@@ -14,9 +14,7 @@ public class WechatWxOpenQrCodeJumpApi {
 
     public async WechatWxOpenGetJsonResult GetAsync() {
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/wxopen/qrcodejumpget", "", "", WechatCredentialKind.AccessToken);
-        WechatWxOpenGetJsonResult result = Json.Deserialize<WechatWxOpenGetJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenGetJsonResult>();
     }
 
     public async WechatResponse GetRawAsync(string query, string jsonBody) {
@@ -25,9 +23,7 @@ public class WechatWxOpenQrCodeJumpApi {
 
     public async WechatWxOpenDownloadJsonResult DownloadAsync() {
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/wxopen/qrcodejumpdownload", "", "", WechatCredentialKind.AccessToken);
-        WechatWxOpenDownloadJsonResult result = Json.Deserialize<WechatWxOpenDownloadJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenDownloadJsonResult>();
     }
 
     public async WechatResponse DownloadRawAsync(string query, string jsonBody) {

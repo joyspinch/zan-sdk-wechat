@@ -14,9 +14,7 @@ public class WechatMpMerchantOrderApi {
     public async WechatMpGetByIdOrderResult GetByIdOrderAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/order/getbyid", request.QueryText(), request.JsonBody());
-        WechatMpGetByIdOrderResult result = Json.Deserialize<WechatMpGetByIdOrderResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetByIdOrderResult>();
     }
 
     public async WechatMpGetByIdOrderResult GetByIdOrderAsync(string orderId) {
@@ -32,9 +30,7 @@ public class WechatMpMerchantOrderApi {
     public async WechatMpGetByFilterResult GetByFilterOrderAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/order/getbyfilter", request.QueryText(), request.JsonBody());
-        WechatMpGetByFilterResult result = Json.Deserialize<WechatMpGetByFilterResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetByFilterResult>();
     }
 
     public async WechatMpGetByFilterResult GetByFilterOrderAsync(int status, string beginTime, string endTime) {

@@ -18,10 +18,7 @@ public class WechatMpCvSpecialApi {
             parsed = await this.client.UploadJsonAsync(
                 "/cv/img/aicrop", query, form, WechatCredentialKind.AccessToken);
         }
-        WechatMpAiCropJsonResult result =
-            Json.Deserialize<WechatMpAiCropJsonResult>(parsed.Data);
-        result.Raw = parsed.Raw;
-        return result;
+        return parsed.Bind<WechatMpAiCropJsonResult>();
     }
 
     public async WechatMpAiCropJsonResult AiCropByFileAsync(
@@ -30,10 +27,7 @@ public class WechatMpCvSpecialApi {
         if (ratios.Length > 0) { form.AddField("ratios", ratios); }
         WechatResponse parsed = await this.client.UploadJsonAsync(
             "/cv/img/aicrop", "", form, WechatCredentialKind.AccessToken);
-        WechatMpAiCropJsonResult result =
-            Json.Deserialize<WechatMpAiCropJsonResult>(parsed.Data);
-        result.Raw = parsed.Raw;
-        return result;
+        return parsed.Bind<WechatMpAiCropJsonResult>();
     }
 
     public async WechatMpQrCodeJsonResult QrCodeByFileAsync(
@@ -41,10 +35,7 @@ public class WechatMpCvSpecialApi {
         WechatMultipart form = WechatMultipart.ForFile("img", fileName, contentType, fileBytes);
         WechatResponse parsed = await this.client.UploadJsonAsync(
             "/cv/img/qrcode", "", form, WechatCredentialKind.AccessToken);
-        WechatMpQrCodeJsonResult result =
-            Json.Deserialize<WechatMpQrCodeJsonResult>(parsed.Data);
-        result.Raw = parsed.Raw;
-        return result;
+        return parsed.Bind<WechatMpQrCodeJsonResult>();
     }
 
     public async WechatMpDrivingLicenseJsonResult DrivingLicenseByFileAsync(
@@ -52,9 +43,6 @@ public class WechatMpCvSpecialApi {
         WechatMultipart form = WechatMultipart.ForFile("img", fileName, contentType, fileBytes);
         WechatResponse parsed = await this.client.UploadJsonAsync(
             "/cv/ocr/drivinglicense", "", form, WechatCredentialKind.AccessToken);
-        WechatMpDrivingLicenseJsonResult result =
-            Json.Deserialize<WechatMpDrivingLicenseJsonResult>(parsed.Data);
-        result.Raw = parsed.Raw;
-        return result;
+        return parsed.Bind<WechatMpDrivingLicenseJsonResult>();
     }
 }

@@ -416,9 +416,7 @@ def generate_product(product, config):
                 query = '""'
                 body = '""'
             lines.append(f'        WechatResponse raw = await this.client.RequestAsync("{entry["verb"]}", "{entry["path"]}", {query}, {body}, {cred});')
-            lines.append(f'        {resp} result = Json.Deserialize<{resp}>(raw.Data);')
-            lines.append('        result.Raw = raw.Raw;')
-            lines.append('        return result;')
+            lines.append(f'        return raw.Bind<{resp}>();')
             lines.append('    }')
             lines.append('')
             raw_name = re.sub(r'Async$', 'RawAsync', entry['name'])

@@ -64,9 +64,7 @@ public class WechatOpenWxaEmbeddedApi {
     public async WechatOpenGetListJsonResult GetListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxaapi/wxaembedded/get_list", request.QueryText(), "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenGetListJsonResult result = Json.Deserialize<WechatOpenGetListJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenGetListJsonResult>();
     }
 
     public async WechatOpenGetListJsonResult GetListAsync(int start, int num) {
@@ -83,9 +81,7 @@ public class WechatOpenWxaEmbeddedApi {
     public async WechatOpenGetListJsonResult GetOwnListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxaapi/wxaembedded/get_own_list", request.QueryText(), "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenGetListJsonResult result = Json.Deserialize<WechatOpenGetListJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenGetListJsonResult>();
     }
 
     public async WechatOpenGetListJsonResult GetOwnListAsync(int start, int num) {

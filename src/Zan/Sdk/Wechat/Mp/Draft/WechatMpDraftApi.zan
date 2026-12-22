@@ -14,9 +14,7 @@ public class WechatMpDraftApi {
     public async WechatMpAddDraftResultJson AddDraftAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/draft/add", request.QueryText(), request.JsonBody());
-        WechatMpAddDraftResultJson result = Json.Deserialize<WechatMpAddDraftResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpAddDraftResultJson>();
     }
 
     public async WechatMpAddDraftResultJson AddDraftAsync(List<WechatMpDraftModel> draft) {
@@ -32,9 +30,7 @@ public class WechatMpDraftApi {
     public async WechatMpGetDraftResultJson GetDraftAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/draft/get", request.QueryText(), request.JsonBody());
-        WechatMpGetDraftResultJson result = Json.Deserialize<WechatMpGetDraftResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetDraftResultJson>();
     }
 
     public async WechatMpGetDraftResultJson GetDraftAsync(string mediaId) {
@@ -49,9 +45,7 @@ public class WechatMpDraftApi {
 
     public async WechatMpGetDraftCountResultJson GetDraftCountAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/draft/count", "", "");
-        WechatMpGetDraftCountResultJson result = Json.Deserialize<WechatMpGetDraftCountResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetDraftCountResultJson>();
     }
 
     public async WechatResponse GetDraftCountRawAsync(string query) {
@@ -87,9 +81,7 @@ public class WechatMpDraftApi {
     public async WechatMpDraftListResultJson GetDraftListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/draft/batchget", request.QueryText(), request.JsonBody());
-        WechatMpDraftListResultJson result = Json.Deserialize<WechatMpDraftListResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpDraftListResultJson>();
     }
 
     public async WechatMpDraftListResultJson GetDraftListAsync(int offset, int count, int noContent) {
@@ -107,9 +99,7 @@ public class WechatMpDraftApi {
     public async WechatMpDraftSwitchResultJson SwitchAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/draft/switch", request.QueryText(), request.JsonBody());
-        WechatMpDraftSwitchResultJson result = Json.Deserialize<WechatMpDraftSwitchResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpDraftSwitchResultJson>();
     }
 
     public async WechatMpDraftSwitchResultJson SwitchAsync(bool checkOnly) {

@@ -14,9 +14,7 @@ public class WechatMpMerchantGroupApi {
     public async WechatMpAddGroupResult AddGroupAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/group/add", request.QueryText(), request.JsonBody());
-        WechatMpAddGroupResult result = Json.Deserialize<WechatMpAddGroupResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpAddGroupResult>();
     }
 
     public async WechatMpAddGroupResult AddGroupAsync(WechatMpGroupDetail groupDetail) {
@@ -81,9 +79,7 @@ public class WechatMpMerchantGroupApi {
 
     public async WechatMpGetAllGroup GetAllGroupAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/merchant/group/getall", "", "");
-        WechatMpGetAllGroup result = Json.Deserialize<WechatMpGetAllGroup>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetAllGroup>();
     }
 
     public async WechatResponse GetAllGroupRawAsync(string query) {
@@ -93,9 +89,7 @@ public class WechatMpMerchantGroupApi {
     public async WechatMpGetByIdGroup GetByIdGroupAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/group/getbyid", request.QueryText(), request.JsonBody());
-        WechatMpGetByIdGroup result = Json.Deserialize<WechatMpGetByIdGroup>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetByIdGroup>();
     }
 
     public async WechatMpGetByIdGroup GetByIdGroupAsync(int groupId) {

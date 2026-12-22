@@ -20,9 +20,7 @@ public class WechatPayV3EcommerceBillsApi {
             reqPath = "/v3/ecommerce/bill/fundflowbill";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPaySubmerchantBillReturnJson result = Json.Deserialize<WechatPaySubmerchantBillReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPaySubmerchantBillReturnJson>();
     }
 
     public async WechatPaySubmerchantBillReturnJson ApplyAllSubMerchantFundflowBillAsync(string billDate, string accountType, string tarType, string algorithm) {
@@ -46,9 +44,7 @@ public class WechatPayV3EcommerceBillsApi {
             reqPath = "/v3/bill/sub-merchant-fundflowbill";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPaySubmerchantBillReturnJson result = Json.Deserialize<WechatPaySubmerchantBillReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPaySubmerchantBillReturnJson>();
     }
 
     public async WechatRawResponse ApplySingleSubMerchantFundflowBillRawAsync(string path, string query) {

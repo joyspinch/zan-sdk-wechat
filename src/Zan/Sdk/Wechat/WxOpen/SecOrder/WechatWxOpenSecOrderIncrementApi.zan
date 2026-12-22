@@ -48,9 +48,7 @@ public class WechatWxOpenSecOrderIncrementApi {
 
     public async WechatWxOpenFamousBrandStatusJsonResult GetFamousBrandApplyStatusAsync() {
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/famousbrand/get_status", "", "", WechatCredentialKind.AccessToken);
-        WechatWxOpenFamousBrandStatusJsonResult result = Json.Deserialize<WechatWxOpenFamousBrandStatusJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenFamousBrandStatusJsonResult>();
     }
 
     public async WechatResponse GetFamousBrandApplyStatusRawAsync(string query, string jsonBody) {

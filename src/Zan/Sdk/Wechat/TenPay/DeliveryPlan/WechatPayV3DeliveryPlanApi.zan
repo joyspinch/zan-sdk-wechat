@@ -20,9 +20,7 @@ public class WechatPayV3DeliveryPlanApi {
             reqPath = "/v3/marketing/partner/delivery-plan/delivery-plans";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayDeliveryPlanResultJson result = Json.Deserialize<WechatPayDeliveryPlanResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayDeliveryPlanResultJson>();
     }
 
     public async WechatRawResponse CreateDeliveryPlanRawAsync(string path, string query, string jsonBody) {
@@ -37,9 +35,7 @@ public class WechatPayV3DeliveryPlanApi {
             reqPath = "/v3/marketing/partner/delivery-plan/delivery-plans/{EscapeDeliveryPlanValue(brandId)}/delivery-plans";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayDeliveryPlanListResultJson result = Json.Deserialize<WechatPayDeliveryPlanListResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayDeliveryPlanListResultJson>();
     }
 
     public async WechatRawResponse QueryDeliveryPlansRawAsync(string path, string query) {
@@ -54,9 +50,7 @@ public class WechatPayV3DeliveryPlanApi {
             reqPath = "/v3/marketing/partner/delivery-plan/delivery-plans/{EscapeDeliveryPlanValue(planId)}";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("PATCH", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayDeliveryPlanResultJson result = Json.Deserialize<WechatPayDeliveryPlanResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayDeliveryPlanResultJson>();
     }
 
     public async WechatPayDeliveryPlanResultJson UpdateDeliveryPlanAsync(WechatPayDeliveryPlanModifyContent modifyContent, string outRequestNo, string planId) {
@@ -79,9 +73,7 @@ public class WechatPayV3DeliveryPlanApi {
             reqPath = "/v3/marketing/partner/delivery-plan/delivery-plans/{EscapeDeliveryPlanValue(planId)}/terminate";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayReturnJsonBase result = Json.Deserialize<WechatPayReturnJsonBase>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayReturnJsonBase>();
     }
 
     public async WechatPayReturnJsonBase TerminateDeliveryPlanAsync(string planId) {
@@ -102,9 +94,7 @@ public class WechatPayV3DeliveryPlanApi {
             reqPath = "/v3/marketing/partner/delivery-plan/{EscapeDeliveryPlanValue(serviceProviderMchId)}/notify-url";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayDeliveryPlanNotifyUrlResultJson result = Json.Deserialize<WechatPayDeliveryPlanNotifyUrlResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayDeliveryPlanNotifyUrlResultJson>();
     }
 
     public async WechatPayDeliveryPlanNotifyUrlResultJson SetDeliveryPlanNotifyUrlAsync(string notifyUrl, string serviceProviderMchId) {

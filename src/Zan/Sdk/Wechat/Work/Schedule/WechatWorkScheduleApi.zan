@@ -17,9 +17,7 @@ public class WechatWorkScheduleApi {
     public async WechatWorkAddScheduleJsonResult AddAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/oa/schedule/add", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkAddScheduleJsonResult result = Json.Deserialize<WechatWorkAddScheduleJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkAddScheduleJsonResult>();
     }
 
     public async WechatWorkAddScheduleJsonResult AddAsync(WechatWorkSchedule schedule, int agentid) {
@@ -46,9 +44,7 @@ public class WechatWorkScheduleApi {
     public async WechatWorkAddScheduleJsonResult UpdateRepeatAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/oa/schedule/update", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkAddScheduleJsonResult result = Json.Deserialize<WechatWorkAddScheduleJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkAddScheduleJsonResult>();
     }
 
     public async WechatWorkAddScheduleJsonResult UpdateRepeatAsync(int skipAttendees, int opMode, long opStartTime, WechatWorkScheduleUpdate schedule) {
@@ -85,9 +81,7 @@ public class WechatWorkScheduleApi {
     public async WechatWorkGetScheduleJsonResult GetAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/oa/schedule/get", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkGetScheduleJsonResult result = Json.Deserialize<WechatWorkGetScheduleJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkGetScheduleJsonResult>();
     }
 
     public async WechatWorkGetScheduleJsonResult GetAsync(List<string> scheduleIdList) {
@@ -103,9 +97,7 @@ public class WechatWorkScheduleApi {
     public async WechatWorkGetScheduleJsonResult GetByCalendarAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/oa/schedule/get_by_calendar", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkGetScheduleJsonResult result = Json.Deserialize<WechatWorkGetScheduleJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkGetScheduleJsonResult>();
     }
 
     public async WechatWorkGetScheduleJsonResult GetByCalendarAsync(string calId, int offset, int limit) {

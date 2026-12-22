@@ -14,9 +14,7 @@ public class WechatMpQrCodeApi {
     public async WechatMpCreateQrCodeResult CreateAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/qrcode/create", request.QueryText(), request.JsonBody());
-        WechatMpCreateQrCodeResult result = Json.Deserialize<WechatMpCreateQrCodeResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpCreateQrCodeResult>();
     }
 
     public async WechatMpCreateQrCodeResult CreateAsync(int expireSeconds, int sceneId) {

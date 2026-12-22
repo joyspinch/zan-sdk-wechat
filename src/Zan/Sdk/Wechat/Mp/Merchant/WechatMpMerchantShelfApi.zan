@@ -14,9 +14,7 @@ public class WechatMpMerchantShelfApi {
     public async WechatMpAddShelfResult AddShelvesAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/shelf/add", request.QueryText(), request.JsonBody());
-        WechatMpAddShelfResult result = Json.Deserialize<WechatMpAddShelfResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpAddShelfResult>();
     }
 
     public async WechatResponse AddShelvesRawAsync(string query, string jsonBody) {
@@ -51,9 +49,7 @@ public class WechatMpMerchantShelfApi {
 
     public async WechatMpGetAllShelfResult GetAllShelvesAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/merchant/shelf/getall", "", "");
-        WechatMpGetAllShelfResult result = Json.Deserialize<WechatMpGetAllShelfResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetAllShelfResult>();
     }
 
     public async WechatResponse GetAllShelvesRawAsync(string query) {
@@ -63,9 +59,7 @@ public class WechatMpMerchantShelfApi {
     public async WechatMpGetByIdShelfResult GetByIdShelvesAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/shelf/getbyid", request.QueryText(), request.JsonBody());
-        WechatMpGetByIdShelfResult result = Json.Deserialize<WechatMpGetByIdShelfResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetByIdShelfResult>();
     }
 
     public async WechatMpGetByIdShelfResult GetByIdShelvesAsync(int shelfId) {

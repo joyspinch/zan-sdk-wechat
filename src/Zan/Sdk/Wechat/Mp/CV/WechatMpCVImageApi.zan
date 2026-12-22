@@ -15,9 +15,7 @@ public class WechatMpCVImageApi {
     public async WechatMpQrCodeJsonResult QrCodeAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cv/img/qrcode", request.QueryText(), request.JsonBody());
-        WechatMpQrCodeJsonResult result = Json.Deserialize<WechatMpQrCodeJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpQrCodeJsonResult>();
     }
 
     public async WechatMpQrCodeJsonResult QrCodeAsync(string imgUrl) {

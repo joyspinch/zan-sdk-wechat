@@ -15,9 +15,7 @@ public class WechatOpenNickNameApi {
     public async WechatOpenSetNickNameJsonResult SetNickNameAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/setnickname", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenSetNickNameJsonResult result = Json.Deserialize<WechatOpenSetNickNameJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenSetNickNameJsonResult>();
     }
 
     public async WechatResponse SetNickNameRawAsync(string query, string jsonBody) {
@@ -27,9 +25,7 @@ public class WechatOpenNickNameApi {
     public async WechatOpenQueryNickNameJsonResult QueryNickNameAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/api_wxa_querynickname", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenQueryNickNameJsonResult result = Json.Deserialize<WechatOpenQueryNickNameJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenQueryNickNameJsonResult>();
     }
 
     public async WechatOpenQueryNickNameJsonResult QueryNickNameAsync(int auditId) {
@@ -45,9 +41,7 @@ public class WechatOpenNickNameApi {
     public async WechatOpenCheckWxVerifyNickNameJsonResult CheckWxVerifyNickNameAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/wxverify/checkwxverifynickname", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenCheckWxVerifyNickNameJsonResult result = Json.Deserialize<WechatOpenCheckWxVerifyNickNameJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenCheckWxVerifyNickNameJsonResult>();
     }
 
     public async WechatOpenCheckWxVerifyNickNameJsonResult CheckWxVerifyNickNameAsync(string nickName) {

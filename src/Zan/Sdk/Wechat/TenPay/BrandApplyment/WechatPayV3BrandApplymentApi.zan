@@ -19,9 +19,7 @@ public class WechatPayV3BrandApplymentApi {
             reqPath = "/v3/brand/applyments";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayBrandApplymentResultJson result = Json.Deserialize<WechatPayBrandApplymentResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayBrandApplymentResultJson>();
     }
 
     public async WechatRawResponse SubmitApplymentRawAsync(string path, string query, string jsonBody) {
@@ -37,9 +35,7 @@ public class WechatPayV3BrandApplymentApi {
             reqPath = reqPath.Replace("{Escape(businessCode)}", Encoding.UrlEncode(request.ValueText("businessCode")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayBrandApplymentQueryResultJson result = Json.Deserialize<WechatPayBrandApplymentQueryResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayBrandApplymentQueryResultJson>();
     }
 
     public async WechatPayBrandApplymentQueryResultJson QueryByBusinessCodeAsync(string businessCode) {
@@ -61,9 +57,7 @@ public class WechatPayV3BrandApplymentApi {
             reqPath = reqPath.Replace("{Escape(applymentId)}", Encoding.UrlEncode(request.ValueText("applymentId")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayBrandApplymentQueryResultJson result = Json.Deserialize<WechatPayBrandApplymentQueryResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayBrandApplymentQueryResultJson>();
     }
 
     public async WechatPayBrandApplymentQueryResultJson QueryByApplymentIdAsync(string applymentId) {
@@ -84,9 +78,7 @@ public class WechatPayV3BrandApplymentApi {
             reqPath = "/v3/brand/applyments/cancel-applyment";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayBrandApplymentResultJson result = Json.Deserialize<WechatPayBrandApplymentResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayBrandApplymentResultJson>();
     }
 
     public async WechatPayBrandApplymentResultJson CancelApplymentAsync(string businessCode, string applymentId) {
@@ -108,9 +100,7 @@ public class WechatPayV3BrandApplymentApi {
             reqPath = "/v3/merchant/media/upload";
         }
         WechatRawResponse raw = await this.client.RequestMultipartAsync("POST", reqPath, request.QueryText(), multipart);
-        WechatPayBrandMediaUploadResultJson result = Json.Deserialize<WechatPayBrandMediaUploadResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayBrandMediaUploadResultJson>();
     }
 
     public async WechatRawResponse UploadImageRawAsync(string path, string query, WechatMultipart multipart) {

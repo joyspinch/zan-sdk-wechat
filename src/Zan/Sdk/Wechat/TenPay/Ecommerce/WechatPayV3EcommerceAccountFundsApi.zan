@@ -20,9 +20,7 @@ public class WechatPayV3EcommerceAccountFundsApi {
             reqPath = "/v3/ecommerce/fund/balance/{EscapeAccountFundsValue(subMchId)}";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayEcommerceSubMerchantBalanceResultJson result = Json.Deserialize<WechatPayEcommerceSubMerchantBalanceResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayEcommerceSubMerchantBalanceResultJson>();
     }
 
     public async WechatPayEcommerceSubMerchantBalanceResultJson QuerySubMerchantBalanceAsync(string subMchId, string accountType) {
@@ -44,9 +42,7 @@ public class WechatPayV3EcommerceAccountFundsApi {
             reqPath = "/v3/ecommerce/fund/enddaybalance/{EscapeAccountFundsValue(subMchId)}";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayEcommerceSubMerchantBalanceResultJson result = Json.Deserialize<WechatPayEcommerceSubMerchantBalanceResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayEcommerceSubMerchantBalanceResultJson>();
     }
 
     public async WechatPayEcommerceSubMerchantBalanceResultJson QuerySubMerchantDayEndBalanceAsync(string subMchId, string date, string accountType) {
@@ -69,9 +65,7 @@ public class WechatPayV3EcommerceAccountFundsApi {
             reqPath = "/v3/merchant/fund/balance/{EscapeAccountFundsValue(accountType)}";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayEcommercePlatformBalanceResultJson result = Json.Deserialize<WechatPayEcommercePlatformBalanceResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayEcommercePlatformBalanceResultJson>();
     }
 
     public async WechatPayEcommercePlatformBalanceResultJson QueryPlatformBalanceAsync(string accountType) {
@@ -92,9 +86,7 @@ public class WechatPayV3EcommerceAccountFundsApi {
             reqPath = "/v3/merchant/fund/dayendbalance/{EscapeAccountFundsValue(accountType)}";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayEcommercePlatformBalanceResultJson result = Json.Deserialize<WechatPayEcommercePlatformBalanceResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayEcommercePlatformBalanceResultJson>();
     }
 
     public async WechatPayEcommercePlatformBalanceResultJson QueryPlatformDayEndBalanceAsync(string accountType, string date) {
@@ -116,9 +108,7 @@ public class WechatPayV3EcommerceAccountFundsApi {
             reqPath = "/v3/ecommerce/fund/withdraw";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayEcommerceSubMerchantWithdrawalApplyResultJson result = Json.Deserialize<WechatPayEcommerceSubMerchantWithdrawalApplyResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayEcommerceSubMerchantWithdrawalApplyResultJson>();
     }
 
     public async WechatRawResponse SubmitSubMerchantWithdrawalRawAsync(string path, string query, string jsonBody) {
@@ -133,9 +123,7 @@ public class WechatPayV3EcommerceAccountFundsApi {
             reqPath = "/v3/ecommerce/fund/withdraw/out-request-no/{EscapeAccountFundsValue(outRequestNo)}";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayEcommerceSubMerchantWithdrawalQueryResultJson result = Json.Deserialize<WechatPayEcommerceSubMerchantWithdrawalQueryResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayEcommerceSubMerchantWithdrawalQueryResultJson>();
     }
 
     public async WechatPayEcommerceSubMerchantWithdrawalQueryResultJson QuerySubMerchantWithdrawalByOutRequestNoAsync(string outRequestNo, string subMchId) {
@@ -157,9 +145,7 @@ public class WechatPayV3EcommerceAccountFundsApi {
             reqPath = "/v3/ecommerce/fund/withdraw/{EscapeAccountFundsValue(withdrawId)}";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayEcommerceSubMerchantWithdrawalQueryResultJson result = Json.Deserialize<WechatPayEcommerceSubMerchantWithdrawalQueryResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayEcommerceSubMerchantWithdrawalQueryResultJson>();
     }
 
     public async WechatPayEcommerceSubMerchantWithdrawalQueryResultJson QuerySubMerchantWithdrawalByWithdrawIdAsync(string withdrawId, string subMchId) {
@@ -181,9 +167,7 @@ public class WechatPayV3EcommerceAccountFundsApi {
             reqPath = "/v3/merchant/fund/withdraw";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayEcommercePlatformWithdrawalApplyResultJson result = Json.Deserialize<WechatPayEcommercePlatformWithdrawalApplyResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayEcommercePlatformWithdrawalApplyResultJson>();
     }
 
     public async WechatRawResponse SubmitPlatformWithdrawalRawAsync(string path, string query, string jsonBody) {
@@ -198,9 +182,7 @@ public class WechatPayV3EcommerceAccountFundsApi {
             reqPath = "/v3/merchant/fund/withdraw/out-request-no/{EscapeAccountFundsValue(outRequestNo)}";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayEcommercePlatformWithdrawalQueryResultJson result = Json.Deserialize<WechatPayEcommercePlatformWithdrawalQueryResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayEcommercePlatformWithdrawalQueryResultJson>();
     }
 
     public async WechatPayEcommercePlatformWithdrawalQueryResultJson QueryPlatformWithdrawalByOutRequestNoAsync(string outRequestNo) {
@@ -221,9 +203,7 @@ public class WechatPayV3EcommerceAccountFundsApi {
             reqPath = "/v3/merchant/fund/withdraw/withdraw-id/{EscapeAccountFundsValue(withdrawId)}";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayEcommercePlatformWithdrawalQueryResultJson result = Json.Deserialize<WechatPayEcommercePlatformWithdrawalQueryResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayEcommercePlatformWithdrawalQueryResultJson>();
     }
 
     public async WechatPayEcommercePlatformWithdrawalQueryResultJson QueryPlatformWithdrawalByWithdrawIdAsync(string withdrawId) {
@@ -244,9 +224,7 @@ public class WechatPayV3EcommerceAccountFundsApi {
             reqPath = "/v3/platsolution/ecommerce/withdraw/day-end-balance-withdraw";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayEcommerceSubMerchantDayEndWithdrawalResultJson result = Json.Deserialize<WechatPayEcommerceSubMerchantDayEndWithdrawalResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayEcommerceSubMerchantDayEndWithdrawalResultJson>();
     }
 
     public async WechatRawResponse SubmitSubMerchantDayEndWithdrawalRawAsync(string path, string query, string jsonBody) {
@@ -261,9 +239,7 @@ public class WechatPayV3EcommerceAccountFundsApi {
             reqPath = "/v3/platsolution/ecommerce/withdraw/day-end-balance-withdraw/out-request-no/{EscapeAccountFundsValue(outRequestNo)}";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayEcommerceSubMerchantDayEndWithdrawalResultJson result = Json.Deserialize<WechatPayEcommerceSubMerchantDayEndWithdrawalResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayEcommerceSubMerchantDayEndWithdrawalResultJson>();
     }
 
     public async WechatPayEcommerceSubMerchantDayEndWithdrawalResultJson QuerySubMerchantDayEndWithdrawalAsync(string outRequestNo, string subMchId) {
@@ -285,9 +261,7 @@ public class WechatPayV3EcommerceAccountFundsApi {
             reqPath = "/v3/merchant/fund/withdraw/bill-type/{EscapeAccountFundsValue(billType)}";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayQueryProfitsharingBillsReturnJson result = Json.Deserialize<WechatPayQueryProfitsharingBillsReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayQueryProfitsharingBillsReturnJson>();
     }
 
     public async WechatPayQueryProfitsharingBillsReturnJson QueryWithdrawalAbnormalBillAsync(string billType, string billDate, string tarType) {

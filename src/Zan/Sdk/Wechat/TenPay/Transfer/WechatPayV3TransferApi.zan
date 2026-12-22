@@ -19,9 +19,7 @@ public class WechatPayV3TransferApi {
             reqPath = "/v3/transfer/batches";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayBatchesReturnJson result = Json.Deserialize<WechatPayBatchesReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayBatchesReturnJson>();
     }
 
     public async WechatRawResponse BatchesRawAsync(string path, string query, string jsonBody) {

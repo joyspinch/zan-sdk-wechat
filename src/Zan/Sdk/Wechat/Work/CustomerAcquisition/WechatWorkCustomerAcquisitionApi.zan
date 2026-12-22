@@ -15,9 +15,7 @@ public class WechatWorkCustomerAcquisitionApi {
     public async WechatWorkGetCustomerAcquisitionLinkListResult GetLinkListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/externalcontact/customer_acquisition/list_link", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkGetCustomerAcquisitionLinkListResult result = Json.Deserialize<WechatWorkGetCustomerAcquisitionLinkListResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkGetCustomerAcquisitionLinkListResult>();
     }
 
     public async WechatWorkGetCustomerAcquisitionLinkListResult GetLinkListAsync(int limit, string cursor) {
@@ -34,9 +32,7 @@ public class WechatWorkCustomerAcquisitionApi {
     public async WechatWorkGetCustomerAcquisitionLinkDetailResult GetLinkDetailAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/externalcontact/customer_acquisition/get", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkGetCustomerAcquisitionLinkDetailResult result = Json.Deserialize<WechatWorkGetCustomerAcquisitionLinkDetailResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkGetCustomerAcquisitionLinkDetailResult>();
     }
 
     public async WechatWorkGetCustomerAcquisitionLinkDetailResult GetLinkDetailAsync(string linkId) {
@@ -52,9 +48,7 @@ public class WechatWorkCustomerAcquisitionApi {
     public async WechatWorkCreateCustomerAcquisitionLinkResult CreateLinkAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/externalcontact/customer_acquisition/create_link", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkCreateCustomerAcquisitionLinkResult result = Json.Deserialize<WechatWorkCreateCustomerAcquisitionLinkResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkCreateCustomerAcquisitionLinkResult>();
     }
 
     public async WechatWorkCreateCustomerAcquisitionLinkResult CreateLinkAsync(string linkName, WechatWorkCustomerAcquisitionRange range, bool skipVerify, WechatWorkCustomerAcquisitionPriority priorityOption) {
@@ -73,9 +67,7 @@ public class WechatWorkCustomerAcquisitionApi {
     public async WechatWorkCreateCustomerAcquisitionLinkResult ModifyLinkAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/externalcontact/customer_acquisition/update_link", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkCreateCustomerAcquisitionLinkResult result = Json.Deserialize<WechatWorkCreateCustomerAcquisitionLinkResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkCreateCustomerAcquisitionLinkResult>();
     }
 
     public async WechatResponse ModifyLinkRawAsync(string query, string jsonBody) {

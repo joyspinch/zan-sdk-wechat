@@ -1,10 +1,10 @@
 using System;
-using System.Collections.Generic;
+using Zan.Sdk.Core;
 using Zan.Security.Cryptography;
 
 namespace Zan.Sdk.Wechat;
 
-// 微信服务器 URL 接入签名校验（token/timestamp/nonce 字典序拼接后 SHA-1，fail-closed）。
+// 微信服务器 URL 接入签名校验（token/timestamp/nonce 字典序拼接后 SHA-1，委托 SdkSign 常量时间验签）。
 public class CheckSignature {
     public static string DefaultToken = "weixin";
 
@@ -12,8 +12,7 @@ public class CheckSignature {
         if (signature == null || signature.Length == 0 || token == null || token.Length == 0) { return false; }
         string expected = CheckSignature.GetSignature(timestamp, nonce, token);
         if (expected.Length == 0) { return false; }
-        // 常数时间比对，防逐字节探测。
-        return Jwt.FixedEquals(signature, signature.Length, expected, expected.Length);
+        return SdkSign.FixedTimeEquals(signature, expected);
     }
 
     public static string GetSignature(string timestamp, string nonce, string token) {
@@ -22,12 +21,16 @@ public class CheckSignature {
         string nc = nonce == null ? "" : nonce;
         string joined = CheckSignature.JoinSorted(token, ts, nc);
         byte[] digest = Sha1.Hash(joined, joined.Length);
-        return Hex.Encode(digest, 20);
+        return SdkSign.ToHex(digest, false);
     }
 
     private static string JoinSorted(string a, string b, string c) {
-        List<string> xs = new List<string>{ a, b, c };
-        xs.Sort();
-        return xs[0] + xs[1] + xs[2];
+        string x = a;
+        string y = b;
+        string z = c;
+        if (String.CompareOrdinal(x, y) > 0) { string t = x; x = y; y = t; }
+        if (String.CompareOrdinal(y, z) > 0) { string t = y; y = z; z = t; }
+        if (String.CompareOrdinal(x, y) > 0) { string t = x; x = y; y = t; }
+        return x + y + z;
     }
 }

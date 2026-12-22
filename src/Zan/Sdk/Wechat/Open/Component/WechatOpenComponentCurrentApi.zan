@@ -15,9 +15,7 @@ public class WechatOpenComponentCurrentApi {
     public async WechatOpenAuthorizerOptionInfoJsonResult GetAuthorizerOptionInfoAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/component/get_authorizer_option", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenAuthorizerOptionInfoJsonResult result = Json.Deserialize<WechatOpenAuthorizerOptionInfoJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenAuthorizerOptionInfoJsonResult>();
     }
 
     public async WechatOpenAuthorizerOptionInfoJsonResult GetAuthorizerOptionInfoAsync(string optionName) {

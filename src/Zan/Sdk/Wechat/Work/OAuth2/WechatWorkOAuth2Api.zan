@@ -16,9 +16,7 @@ public class WechatWorkOAuth2Api {
     public async WechatWorkOAuth2OAuth2ResultGetUserInfoResult GetUserIdAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/auth/getuserinfo", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWorkOAuth2OAuth2ResultGetUserInfoResult result = Json.Deserialize<WechatWorkOAuth2OAuth2ResultGetUserInfoResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkOAuth2OAuth2ResultGetUserInfoResult>();
     }
 
     public async WechatWorkOAuth2OAuth2ResultGetUserInfoResult GetUserIdAsync(string code, string agentId) {
@@ -35,9 +33,7 @@ public class WechatWorkOAuth2Api {
     public async WechatWorkGetUserDetailResult GetUserDetailAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/auth/getuserdetail", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkGetUserDetailResult result = Json.Deserialize<WechatWorkGetUserDetailResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkGetUserDetailResult>();
     }
 
     public async WechatWorkGetUserDetailResult GetUserDetailAsync(string userTicket) {

@@ -14,9 +14,7 @@ public class WechatMpUrlApi {
     public async WechatMpShortUrlResult ShortUrlAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/shorturl", request.QueryText(), request.JsonBody());
-        WechatMpShortUrlResult result = Json.Deserialize<WechatMpShortUrlResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpShortUrlResult>();
     }
 
     public async WechatMpShortUrlResult ShortUrlAsync(string action, string longUrl) {
@@ -33,9 +31,7 @@ public class WechatMpUrlApi {
     public async WechatMpGenerateShortenJsonResult GenerateShortenAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/shorten/gen", request.QueryText(), request.JsonBody());
-        WechatMpGenerateShortenJsonResult result = Json.Deserialize<WechatMpGenerateShortenJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGenerateShortenJsonResult>();
     }
 
     public async WechatMpGenerateShortenJsonResult GenerateShortenAsync(string longData, int expireSeconds) {
@@ -52,9 +48,7 @@ public class WechatMpUrlApi {
     public async WechatMpFetchShortenJsonResult FetchShortenAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/shorten/fetch", request.QueryText(), request.JsonBody());
-        WechatMpFetchShortenJsonResult result = Json.Deserialize<WechatMpFetchShortenJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpFetchShortenJsonResult>();
     }
 
     public async WechatMpFetchShortenJsonResult FetchShortenAsync(string shortKey) {

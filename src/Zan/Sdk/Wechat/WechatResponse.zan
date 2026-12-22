@@ -1,9 +1,11 @@
 using System;
 using Zan.Json;
+using Zan.Sdk.Core;
 
 namespace Zan.Sdk.Wechat;
 
 // 微信 JSON 响应；HTTP 非 2xx 或 errcode 非 0 一律抛 WechatException。
+// 提供零二次序列化的 Bind<T>() / BindSubKey<T>() 原语，直接从已解析的 Tape 槽位绑定强类型模型并自动回填 Raw。
 public class WechatResponse {
     public string Data;
     public string Raw;
@@ -13,6 +15,19 @@ public class WechatResponse {
         this.Data = data;
         this.Raw = raw;
         this.Value = v;
+    }
+
+    // 零二次序列化直接从已解析的 Value (JsonDoc Tape) 绑定强类型业务响应并自动回填 Raw 原文。
+    public T Bind<T>() {
+        return SdkEnvelope.BindObjectWithRaw<T, string>(this.Value, this.Raw);
+    }
+
+    // 提取顶层子对象键并零重解析绑定为 T（自动回填 Raw 原文，缺失时返回带 Raw 的空实例）。
+    public T BindSubKey<T>(string key) {
+        JsonValue? sub = (this.Value != null && this.Value.IsObject() && key != null && key.Length > 0)
+            ? this.Value.Get(key)
+            : null;
+        return SdkEnvelope.BindObjectWithRaw<T, string>(sub, this.Raw);
     }
 
     public static WechatResponse FromRaw(WechatRawResponse raw) {

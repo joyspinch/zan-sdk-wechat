@@ -19,9 +19,7 @@ public class WechatPayV3MarketingPartnershipsApi {
             reqPath = "/v3/marketing/partnerships/build";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayBuildPartnershipsReturnJson result = Json.Deserialize<WechatPayBuildPartnershipsReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayBuildPartnershipsReturnJson>();
     }
 
     public async WechatPayBuildPartnershipsReturnJson BuildPartnershipsAsync(WechatPayMarketingBuildPartnershipsRequestDataPartner partner, WechatPayMarketingBuildPartnershipsRequestDataAuthorizedData authorizedData) {
@@ -43,9 +41,7 @@ public class WechatPayV3MarketingPartnershipsApi {
             reqPath = "/v3/marketing/partnerships/terminate";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayTerminatePartnershipsReturnJson result = Json.Deserialize<WechatPayTerminatePartnershipsReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayTerminatePartnershipsReturnJson>();
     }
 
     public async WechatPayTerminatePartnershipsReturnJson TerminatePartnershipsAsync(WechatPayMarketingBuildPartnershipsRequestDataPartner partner, WechatPayMarketingBuildPartnershipsRequestDataAuthorizedData authorizedData) {
@@ -67,9 +63,7 @@ public class WechatPayV3MarketingPartnershipsApi {
             reqPath = "/v3/marketing/partnerships";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayQueryPartnershipsReturnJson result = Json.Deserialize<WechatPayQueryPartnershipsReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayQueryPartnershipsReturnJson>();
     }
 
     public async WechatPayQueryPartnershipsReturnJson QueryPartnershipsAsync(WechatPayMarketingBuildPartnershipsRequestDataPartner partner, WechatPayMarketingBuildPartnershipsRequestDataAuthorizedData authorizedData, long limit, long offset) {

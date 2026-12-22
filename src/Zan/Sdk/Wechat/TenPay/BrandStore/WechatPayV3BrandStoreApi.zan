@@ -20,9 +20,7 @@ public class WechatPayV3BrandStoreApi {
             reqPath = "/v3/store/brandstores";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayBrandStoreResultJson result = Json.Deserialize<WechatPayBrandStoreResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayBrandStoreResultJson>();
     }
 
     public async WechatPayBrandStoreResultJson CreateBrandStoreAsync(WechatPayBrandStoreBasics storeBasics, WechatPayBrandStoreAddress storeAddress, WechatPayBrandStoreBusiness storeBusiness) {
@@ -46,9 +44,7 @@ public class WechatPayV3BrandStoreApi {
             reqPath = reqPath.Replace("{value}", Encoding.UrlEncode(request.ValueText("storeId")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayBrandStoreResultJson result = Json.Deserialize<WechatPayBrandStoreResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayBrandStoreResultJson>();
     }
 
     public async WechatPayBrandStoreResultJson QueryBrandStoreAsync(string storeId) {
@@ -69,9 +65,7 @@ public class WechatPayV3BrandStoreApi {
             reqPath = "/v3/store/brandstores";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayBrandStoreListResultJson result = Json.Deserialize<WechatPayBrandStoreListResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayBrandStoreListResultJson>();
     }
 
     public async WechatPayBrandStoreListResultJson QueryBrandStoresAsync(string storeState, int offset, int limit) {
@@ -95,9 +89,7 @@ public class WechatPayV3BrandStoreApi {
             reqPath = reqPath.Replace("{value}", Encoding.UrlEncode(request.ValueText("storeId")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("PATCH", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayBrandStoreResultJson result = Json.Deserialize<WechatPayBrandStoreResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayBrandStoreResultJson>();
     }
 
     public async WechatPayBrandStoreResultJson UpdateBrandStoreAsync(WechatPayBrandStoreBasics storeBasics, WechatPayBrandStoreAddress storeAddress, WechatPayBrandStoreBusiness storeBusiness, string storeId) {
@@ -122,9 +114,7 @@ public class WechatPayV3BrandStoreApi {
             reqPath = reqPath.Replace("{value}", Encoding.UrlEncode(request.ValueText("storeId")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("DELETE", reqPath, request.QueryText(), "");
-        WechatPayReturnJsonBase result = Json.Deserialize<WechatPayReturnJsonBase>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayReturnJsonBase>();
     }
 
     public async WechatPayReturnJsonBase DeleteBrandStoreAsync(string storeId) {
@@ -146,9 +136,7 @@ public class WechatPayV3BrandStoreApi {
             reqPath = reqPath.Replace("{value}", Encoding.UrlEncode(request.ValueText("storeId")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayBrandStoreStateResultJson result = Json.Deserialize<WechatPayBrandStoreStateResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayBrandStoreStateResultJson>();
     }
 
     public async WechatPayBrandStoreStateResultJson CloseBrandStoreAsync(string storeId) {
@@ -170,9 +158,7 @@ public class WechatPayV3BrandStoreApi {
             reqPath = reqPath.Replace("{value}", Encoding.UrlEncode(request.ValueText("storeId")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayBrandStoreStateResultJson result = Json.Deserialize<WechatPayBrandStoreStateResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayBrandStoreStateResultJson>();
     }
 
     public async WechatPayBrandStoreStateResultJson ResumeBrandStoreAsync(string storeId) {
@@ -194,9 +180,7 @@ public class WechatPayV3BrandStoreApi {
             reqPath = reqPath.Replace("{value}", Encoding.UrlEncode(request.ValueText("storeId")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayBrandStoreBindRecipientResultJson result = Json.Deserialize<WechatPayBrandStoreBindRecipientResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayBrandStoreBindRecipientResultJson>();
     }
 
     public async WechatPayBrandStoreBindRecipientResultJson BindRecipientAsync(string mchid, string companyName, string storeId) {
@@ -220,9 +204,7 @@ public class WechatPayV3BrandStoreApi {
             reqPath = reqPath.Replace("{value}", Encoding.UrlEncode(request.ValueText("storeId")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayBrandStoreUnbindRecipientResultJson result = Json.Deserialize<WechatPayBrandStoreUnbindRecipientResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayBrandStoreUnbindRecipientResultJson>();
     }
 
     public async WechatPayBrandStoreUnbindRecipientResultJson UnbindRecipientAsync(string mchid, string storeId) {

@@ -20,9 +20,7 @@ public class WechatPayV3MarketingImageApi {
             reqPath = "/v3/marketing/favor/media/image-upload";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayBrandMemberCardImageUploadResultJson result = Json.Deserialize<WechatPayBrandMemberCardImageUploadResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayBrandMemberCardImageUploadResultJson>();
     }
 
     public async WechatPayBrandMemberCardImageUploadResultJson UploadImage(string file, WechatPayMeta meta) {

@@ -15,9 +15,6 @@ public class WechatMpMerchantSpecialApi {
             "filename=" + Encoding.UrlEncode(fileName), fileBytes, contentType,
             WechatCredentialKind.AccessToken);
         WechatResponse parsed = raw.Json();
-        WechatMpPictureResult result =
-            Json.Deserialize<WechatMpPictureResult>(parsed.Data);
-        result.Raw = parsed.Raw;
-        return result;
+        return parsed.Bind<WechatMpPictureResult>();
     }
 }

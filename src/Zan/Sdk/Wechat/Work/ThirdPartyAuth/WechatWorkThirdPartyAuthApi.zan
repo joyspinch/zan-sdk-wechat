@@ -18,9 +18,7 @@ public class WechatWorkThirdPartyAuthApi {
     public async WechatWorkGetSuiteTokenResult GetSuiteTokenAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/service/get_suite_token", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkGetSuiteTokenResult result = Json.Deserialize<WechatWorkGetSuiteTokenResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkGetSuiteTokenResult>();
     }
 
     public async WechatWorkGetSuiteTokenResult GetSuiteTokenAsync(string suiteId, string suiteSecret, string suiteTicket) {
@@ -38,9 +36,7 @@ public class WechatWorkThirdPartyAuthApi {
     public async WechatOpenPreAuthCodeResult GetPreAuthCodeAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/service/get_pre_auth_code", request.QueryText(), request.JsonBody(), WechatCredentialKind.SuiteAccessToken);
-        WechatOpenPreAuthCodeResult result = Json.Deserialize<WechatOpenPreAuthCodeResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenPreAuthCodeResult>();
     }
 
     public async WechatOpenPreAuthCodeResult GetPreAuthCodeAsync(string suiteId) {
@@ -73,9 +69,7 @@ public class WechatWorkThirdPartyAuthApi {
     public async WechatWorkGetPermanentCodeResult GetPermanentCodeAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/service/get_permanent_code", request.QueryText(), request.JsonBody(), WechatCredentialKind.SuiteAccessToken);
-        WechatWorkGetPermanentCodeResult result = Json.Deserialize<WechatWorkGetPermanentCodeResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkGetPermanentCodeResult>();
     }
 
     public async WechatWorkGetPermanentCodeResult GetPermanentCodeAsync(string suiteId, string authCode) {
@@ -92,9 +86,7 @@ public class WechatWorkThirdPartyAuthApi {
     public async WechatWorkGetAuthInfoResult GetAuthInfoAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/service/get_auth_info", request.QueryText(), request.JsonBody(), WechatCredentialKind.SuiteAccessToken);
-        WechatWorkGetAuthInfoResult result = Json.Deserialize<WechatWorkGetAuthInfoResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkGetAuthInfoResult>();
     }
 
     public async WechatWorkGetAuthInfoResult GetAuthInfoAsync(string suiteId, string authCorpId, string permanentCode) {
@@ -112,9 +104,7 @@ public class WechatWorkThirdPartyAuthApi {
     public async WechatWorkGetAgentResult GetAgentAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/service/get_agent", request.QueryText(), request.JsonBody(), WechatCredentialKind.SuiteAccessToken);
-        WechatWorkGetAgentResult result = Json.Deserialize<WechatWorkGetAgentResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkGetAgentResult>();
     }
 
     public async WechatWorkGetAgentResult GetAgentAsync(string suiteId, string authCorpId, string permanentCode, string agentId) {
@@ -143,9 +133,7 @@ public class WechatWorkThirdPartyAuthApi {
     public async WechatWorkGetTokenResult GetCorpTokenAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/service/get_corp_token", request.QueryText(), request.JsonBody(), WechatCredentialKind.SuiteAccessToken);
-        WechatWorkGetTokenResult result = Json.Deserialize<WechatWorkGetTokenResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkGetTokenResult>();
     }
 
     public async WechatWorkGetTokenResult GetCorpTokenAsync(string suiteId, string authCorpId, string permanentCode) {
@@ -163,9 +151,7 @@ public class WechatWorkThirdPartyAuthApi {
     public async WechatWorkGetAdminListResult GetAdminListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/service/get_admin_list", request.QueryText(), request.JsonBody(), WechatCredentialKind.SuiteAccessToken);
-        WechatWorkGetAdminListResult result = Json.Deserialize<WechatWorkGetAdminListResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkGetAdminListResult>();
     }
 
     public async WechatWorkGetAdminListResult GetAdminListAsync(string authCorpId, string agentId) {
@@ -182,9 +168,7 @@ public class WechatWorkThirdPartyAuthApi {
     public async WechatWorkThirdPartyAuthThirdPartyAuthJsonThirdPartyAuthResultGetUserInfoResult GetUserInfoAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/service/getuserinfo3rd", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWorkThirdPartyAuthThirdPartyAuthJsonThirdPartyAuthResultGetUserInfoResult result = Json.Deserialize<WechatWorkThirdPartyAuthThirdPartyAuthJsonThirdPartyAuthResultGetUserInfoResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkThirdPartyAuthThirdPartyAuthJsonThirdPartyAuthResultGetUserInfoResult>();
     }
 
     public async WechatWorkThirdPartyAuthThirdPartyAuthJsonThirdPartyAuthResultGetUserInfoResult GetUserInfoAsync(string suiteAccessToken, string code, string agentId, string authCorpId) {
@@ -203,9 +187,7 @@ public class WechatWorkThirdPartyAuthApi {
     public async WechatWorkGetUserInfoByTicketResult GetUserInfoByTicketAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/service/getuserdetail3rd", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkGetUserInfoByTicketResult result = Json.Deserialize<WechatWorkGetUserInfoByTicketResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkGetUserInfoByTicketResult>();
     }
 
     public async WechatWorkGetUserInfoByTicketResult GetUserInfoByTicketAsync(string userTicket) {
@@ -221,9 +203,7 @@ public class WechatWorkThirdPartyAuthApi {
     public async WechatWorkGetRegisterCodeResult GetRegisterCodeAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/service/get_register_code", request.QueryText(), request.JsonBody(), WechatCredentialKind.ProviderAccessToken);
-        WechatWorkGetRegisterCodeResult result = Json.Deserialize<WechatWorkGetRegisterCodeResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkGetRegisterCodeResult>();
     }
 
     public async WechatResponse GetRegisterCodeRawAsync(string query, string jsonBody) {
@@ -233,9 +213,7 @@ public class WechatWorkThirdPartyAuthApi {
     public async WechatWorkGetRegisterInfoResult GetRegisterInfoAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/service/get_register_info", request.QueryText(), request.JsonBody(), WechatCredentialKind.ProviderAccessToken);
-        WechatWorkGetRegisterInfoResult result = Json.Deserialize<WechatWorkGetRegisterInfoResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkGetRegisterInfoResult>();
     }
 
     public async WechatWorkGetRegisterInfoResult GetRegisterInfoAsync(string registerCode) {
@@ -251,9 +229,7 @@ public class WechatWorkThirdPartyAuthApi {
     public async WechatWorkSetScopeResult SetScopeAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/agent/set_scope", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWorkSetScopeResult result = Json.Deserialize<WechatWorkSetScopeResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkSetScopeResult>();
     }
 
     public async WechatResponse SetScopeRawAsync(string query) {

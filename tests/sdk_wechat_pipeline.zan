@@ -1,0 +1,88 @@
+using System;
+using System.Collections.Generic;
+using Zan.Sdk.Wechat;
+using Zan.Sdk.Wechat.Models.Mp;
+using Zan.Sdk.Wechat.Models.TenPay;
+using Zan.Sdk.Wechat.Models.Work;
+using Zan.Sdk.Wechat.TenPay;
+
+class Program {
+    static int failures = 0;
+
+    static void Check(bool cond, string msg) {
+        if (!cond) {
+            Console.WriteLine("FAIL: " + msg);
+            failures = failures + 1;
+        }
+    }
+
+    static void Main() {
+        // 1. WechatApiTransport.ForkSession 共享热连接池与配置变更写时分离验证
+        using (WechatApiTransport root = new WechatApiTransport("api.weixin.qq.com")) {
+            using (WechatApiTransport s1 = root.ForkSession()) {
+                using (WechatApiTransport s2 = root.ForkSession()) {
+                    Check((object)root.ConnectionPool == (object)s1.ConnectionPool, "s1 shares root pool");
+                    Check((object)root.ConnectionPool == (object)s2.ConnectionPool, "s2 shares root pool");
+                    s2.Timeout(12000);
+                    Check((object)root.ConnectionPool != (object)s2.ConnectionPool, "s2 detaches pool on Timeout CoW");
+                    Check((object)root.ConnectionPool == (object)s1.ConnectionPool, "s1 keeps root pool");
+                }
+            }
+        }
+
+        // 2. WechatResponse.Bind<T>() 零二次序列化 Tape 直绑与 Raw 自动回填验证
+        string cardJson = "{\"errcode\":0,\"errmsg\":\"ok\",\"card_id\":\"pFS7Fjg8kV1IdDz01r4SQwMkuCKc\"}";
+        WechatResponse cardRaw = WechatResponse.Parse(cardJson);
+        WechatMpCardCreateResultJson cardRes = cardRaw.Bind<WechatMpCardCreateResultJson>();
+        Check(cardRes.card_id == "pFS7Fjg8kV1IdDz01r4SQwMkuCKc" && cardRes.Raw == cardJson,
+            "WechatResponse.Bind populated card_id and Raw without second JSON parse");
+
+        // 3. WechatResponse.BindSubKey<T>() 消除三次解析与中间 .ToJson() 验证
+        string livingJson = "{\"errcode\":0,\"errmsg\":\"ok\",\"living_info\":{\"theme\":\"新品直播\",\"anchor_userid\":\"zhangsan\",\"living_start\":\"1700000000\",\"viewer_num\":\"128\"}}";
+        WechatResponse livingRaw = WechatResponse.Parse(livingJson);
+        WechatWorkGetUserLivingInfoResult livingRes =
+            livingRaw.BindSubKey<WechatWorkGetUserLivingInfoResult>("living_info");
+        Check(livingRes.theme == "新品直播" && livingRes.anchor_userid == "zhangsan"
+            && livingRes.viewer_num == 128 && livingRes.Raw == livingJson,
+            "WechatResponse.BindSubKey coerced string numbers and filled Raw");
+
+        // 4. WechatRawResponse.Bind<T>()（含非空 JSON 宽容转型与 204 空响应体兜底）
+        string v3Json = "{\"verify_sign_success\":\"true\"}";
+        WechatRawResponse v3Raw = new WechatRawResponse(200, "OK", "application/json", v3Json, new List<string>());
+        WechatPayReturnJsonBase v3Res = v3Raw.Bind<WechatPayReturnJsonBase>();
+        Check(v3Res.VerifySignSuccess == true && v3Res.Raw == v3Json,
+            "WechatRawResponse.Bind bound TenPay V3 result with snake_case & bool coercion");
+
+        WechatRawResponse emptyRaw = new WechatRawResponse(204, "No Content", "", "", new List<string>());
+        WechatPayReturnJsonBase emptyRes = emptyRaw.Bind<WechatPayReturnJsonBase>();
+        Check(emptyRes != null && emptyRes.Raw == "", "WechatRawResponse.Bind handles HTTP 204 empty body");
+
+        // 5. CheckSignature + WechatPayV2Request Sign/Verify (MD5 + HMAC-SHA256 + 防算法降级)
+        string sig = CheckSignature.GetSignature("1700000000", "nonce123", "tokenABC");
+        Check(CheckSignature.Check(sig, "1700000000", "nonce123", "tokenABC"), "CheckSignature valid");
+        Check(!CheckSignature.Check(sig, "1700000001", "nonce123", "tokenABC"), "CheckSignature invalid rejected");
+
+        WechatPayV2Request payReq = new WechatPayV2Request()
+            .Set("appid", "wx8888888888888888")
+            .Set("mch_id", "1900000109")
+            .Set("nonce_str", "5K8264ILTKCH16CQ2502SI8ZNMTM67VS")
+            .Set("total_fee", "100");
+        string md5Sign = payReq.Sign("192006250b4c09247ec02edce69f6a2d", "MD5");
+        payReq.Set("sign", md5Sign);
+        Check(payReq.Verify("192006250b4c09247ec02edce69f6a2d"), "WechatPayV2 MD5 verify");
+        payReq.Set("sign_type", "MD5");
+        Check(!payReq.VerifyWithDefaultSignType("192006250b4c09247ec02edce69f6a2d", "HMAC-SHA256"),
+            "WechatPayV2 blocks MD5 downgrade when HMAC-SHA256 configured");
+
+        string hmacSign = payReq.Set("sign_type", "HMAC-SHA256")
+            .Sign("192006250b4c09247ec02edce69f6a2d", "HMAC-SHA256");
+        payReq.Set("sign", hmacSign);
+        Check(payReq.VerifyWithDefaultSignType("192006250b4c09247ec02edce69f6a2d", "HMAC-SHA256"),
+            "WechatPayV2 HMAC-SHA256 verify");
+
+        if (failures > 0) {
+            Environment.Exit(1);
+        }
+        Console.WriteLine("sdk_wechat_pipeline_ok");
+    }
+}

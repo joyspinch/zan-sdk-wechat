@@ -14,9 +14,7 @@ public class WechatMpUserTagApi {
     public async WechatMpCreateTagResult CreateAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/tags/create", request.QueryText(), request.JsonBody());
-        WechatMpCreateTagResult result = Json.Deserialize<WechatMpCreateTagResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpCreateTagResult>();
     }
 
     public async WechatMpCreateTagResult CreateAsync(string name) {
@@ -31,9 +29,7 @@ public class WechatMpUserTagApi {
 
     public async WechatMpTagJson GetAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/tags/get", "", "");
-        WechatMpTagJson result = Json.Deserialize<WechatMpTagJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpTagJson>();
     }
 
     public async WechatResponse GetRawAsync(string query) {
@@ -110,9 +106,7 @@ public class WechatMpUserTagApi {
     public async WechatMpUserTagListResult UserTagListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/tags/getidlist", request.QueryText(), request.JsonBody());
-        WechatMpUserTagListResult result = Json.Deserialize<WechatMpUserTagListResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpUserTagListResult>();
     }
 
     public async WechatMpUserTagListResult UserTagListAsync(string openid) {

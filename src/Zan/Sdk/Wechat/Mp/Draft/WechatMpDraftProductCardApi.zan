@@ -14,9 +14,7 @@ public class WechatMpDraftProductCardApi {
     public async WechatMpProductCardInfoJsonResult GetProductCardInfoAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/channels/ec/service/product/getcardinfo", request.QueryText(), request.JsonBody());
-        WechatMpProductCardInfoJsonResult result = Json.Deserialize<WechatMpProductCardInfoJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpProductCardInfoJsonResult>();
     }
 
     public async WechatMpProductCardInfoJsonResult GetProductCardInfoAsync(string productId, int articleType, int cardType) {

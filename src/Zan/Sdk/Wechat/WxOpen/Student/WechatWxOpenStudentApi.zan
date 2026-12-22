@@ -15,9 +15,7 @@ public class WechatWxOpenStudentApi {
     public async WechatWxOpenQuickCheckStudentIdentityJsonResult QuickCheckStudentIdentityAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/intp/quickcheckstudentidentity", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenQuickCheckStudentIdentityJsonResult result = Json.Deserialize<WechatWxOpenQuickCheckStudentIdentityJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenQuickCheckStudentIdentityJsonResult>();
     }
 
     public async WechatWxOpenQuickCheckStudentIdentityJsonResult QuickCheckStudentIdentityAsync(string openid, string wxStudentcheckCode) {

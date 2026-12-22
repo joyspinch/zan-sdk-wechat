@@ -16,9 +16,7 @@ public class WechatMpTemplateMessageTemplateApi {
     public async WechatMpSendTemplateMessageResult SendTemplateMessageAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/template/send", request.QueryText(), request.JsonBody());
-        WechatMpSendTemplateMessageResult result = Json.Deserialize<WechatMpSendTemplateMessageResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpSendTemplateMessageResult>();
     }
 
     public async WechatResponse SendTemplateMessageRawAsync(string query, string jsonBody) {
@@ -44,9 +42,7 @@ public class WechatMpTemplateMessageTemplateApi {
 
     public async WechatMpGetIndustryJsonResult GetIndustryAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/template/get_industry", "", "");
-        WechatMpGetIndustryJsonResult result = Json.Deserialize<WechatMpGetIndustryJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetIndustryJsonResult>();
     }
 
     public async WechatResponse GetIndustryRawAsync(string query) {
@@ -56,9 +52,7 @@ public class WechatMpTemplateMessageTemplateApi {
     public async WechatWxOpenAddJsonResult AddTemplateAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/template/api_add_template", request.QueryText(), request.JsonBody());
-        WechatWxOpenAddJsonResult result = Json.Deserialize<WechatWxOpenAddJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenAddJsonResult>();
     }
 
     public async WechatWxOpenAddJsonResult AddTemplateAsync(string templateIdShort) {
@@ -73,9 +67,7 @@ public class WechatMpTemplateMessageTemplateApi {
 
     public async WechatMpGetPrivateTemplateJsonResult GetPrivateTemplateAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/template/get_all_private_template", "", "");
-        WechatMpGetPrivateTemplateJsonResult result = Json.Deserialize<WechatMpGetPrivateTemplateJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetPrivateTemplateJsonResult>();
     }
 
     public async WechatResponse GetPrivateTemplateRawAsync(string query) {
@@ -111,9 +103,7 @@ public class WechatMpTemplateMessageTemplateApi {
     public async WechatMpQueryBlockTemplateMessageResult QueryBlockTemplateMessageAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/queryblocktmplmsg", request.QueryText(), request.JsonBody());
-        WechatMpQueryBlockTemplateMessageResult result = Json.Deserialize<WechatMpQueryBlockTemplateMessageResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpQueryBlockTemplateMessageResult>();
     }
 
     public async WechatMpQueryBlockTemplateMessageResult QueryBlockTemplateMessageAsync(string templateMessageId, long largestId, int limit) {

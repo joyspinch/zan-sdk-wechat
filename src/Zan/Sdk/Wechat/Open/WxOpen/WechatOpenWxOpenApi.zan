@@ -14,9 +14,7 @@ public class WechatOpenWxOpenApi {
 
     public async WechatOpenCategoryListJsonResult GetAllCategoriesAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/wxopen/getallcategories", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenCategoryListJsonResult result = Json.Deserialize<WechatOpenCategoryListJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenCategoryListJsonResult>();
     }
 
     public async WechatResponse GetAllCategoriesRawAsync(string query) {
@@ -58,9 +56,7 @@ public class WechatOpenWxOpenApi {
 
     public async WechatOpenWxOpenAPIsGetCategoryJsonGetCategoryJsonResult GetCategoryAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/wxopen/getcategory", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenWxOpenAPIsGetCategoryJsonGetCategoryJsonResult result = Json.Deserialize<WechatOpenWxOpenAPIsGetCategoryJsonGetCategoryJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenWxOpenAPIsGetCategoryJsonGetCategoryJsonResult>();
     }
 
     public async WechatResponse GetCategoryRawAsync(string query) {
@@ -87,9 +83,7 @@ public class WechatOpenWxOpenApi {
 
     public async WechatOpenWxaMpLinkGetJsonResult WxaMpLinkGetAsync() {
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/wxopen/wxamplinkget", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenWxaMpLinkGetJsonResult result = Json.Deserialize<WechatOpenWxaMpLinkGetJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenWxaMpLinkGetJsonResult>();
     }
 
     public async WechatResponse WxaMpLinkGetRawAsync(string query, string jsonBody) {

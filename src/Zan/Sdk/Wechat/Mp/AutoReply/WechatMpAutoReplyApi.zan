@@ -13,9 +13,7 @@ public class WechatMpAutoReplyApi {
 
     public async WechatMpGetCurrentAutoreplyInfoResult GetCurrentAutoreplyInfoAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/get_current_autoreply_info", "", "");
-        WechatMpGetCurrentAutoreplyInfoResult result = Json.Deserialize<WechatMpGetCurrentAutoreplyInfoResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetCurrentAutoreplyInfoResult>();
     }
 
     public async WechatResponse GetCurrentAutoreplyInfoRawAsync(string query) {

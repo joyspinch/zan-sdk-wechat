@@ -16,9 +16,7 @@ public class WechatWxOpenLiveBroadcastRoleSubscriptionApi {
     public async WechatWxOpenLiveBroadcastRoleJsonResult AddRoleAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxaapi/broadcast/role/addrole", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenLiveBroadcastRoleJsonResult result = Json.Deserialize<WechatWxOpenLiveBroadcastRoleJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenLiveBroadcastRoleJsonResult>();
     }
 
     public async WechatWxOpenLiveBroadcastRoleJsonResult AddRoleAsync(string username, int role) {
@@ -52,9 +50,7 @@ public class WechatWxOpenLiveBroadcastRoleSubscriptionApi {
     public async WechatWxOpenLiveBroadcastRoleListJsonResult GetRoleListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxaapi/broadcast/role/getrolelist", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWxOpenLiveBroadcastRoleListJsonResult result = Json.Deserialize<WechatWxOpenLiveBroadcastRoleListJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenLiveBroadcastRoleListJsonResult>();
     }
 
     public async WechatWxOpenLiveBroadcastRoleListJsonResult GetRoleListAsync(int offset, int limit, string keyword) {
@@ -72,9 +68,7 @@ public class WechatWxOpenLiveBroadcastRoleSubscriptionApi {
     public async WechatWxOpenLiveBroadcastPushMessageJsonResult PushLiveStartMessageAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/business/push_message", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenLiveBroadcastPushMessageJsonResult result = Json.Deserialize<WechatWxOpenLiveBroadcastPushMessageJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenLiveBroadcastPushMessageJsonResult>();
     }
 
     public async WechatWxOpenLiveBroadcastPushMessageJsonResult PushLiveStartMessageAsync(long roomId, List<string> userOpenid) {
@@ -91,9 +85,7 @@ public class WechatWxOpenLiveBroadcastRoleSubscriptionApi {
     public async WechatWxOpenLiveBroadcastGetFollowersJsonResult GetFollowersAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/business/get_wxa_followers", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenLiveBroadcastGetFollowersJsonResult result = Json.Deserialize<WechatWxOpenLiveBroadcastGetFollowersJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenLiveBroadcastGetFollowersJsonResult>();
     }
 
     public async WechatWxOpenLiveBroadcastGetFollowersJsonResult GetFollowersAsync(int limit, long pageBreak) {

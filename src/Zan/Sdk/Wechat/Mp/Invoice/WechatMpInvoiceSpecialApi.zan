@@ -14,9 +14,6 @@ public class WechatMpInvoiceSpecialApi {
         WechatResponse parsed = await this.client.UploadJsonAsync(
             "/card/invoice/platform/setpdf", "", form,
             WechatCredentialKind.AccessToken);
-        WechatMpSetPDFResultJson result =
-            Json.Deserialize<WechatMpSetPDFResultJson>(parsed.Data);
-        result.Raw = parsed.Raw;
-        return result;
+        return parsed.Bind<WechatMpSetPDFResultJson>();
     }
 }

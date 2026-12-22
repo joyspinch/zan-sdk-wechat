@@ -14,9 +14,7 @@ public class WechatMpOneCodeApi {
     public async WechatMpApplyCodeQueryJsonResult ApplyCodeQueryAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/intp/marketcode/applycodequery", request.QueryText(), request.JsonBody());
-        WechatMpApplyCodeQueryJsonResult result = Json.Deserialize<WechatMpApplyCodeQueryJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpApplyCodeQueryJsonResult>();
     }
 
     public async WechatMpApplyCodeQueryJsonResult ApplyCodeQueryAsync(long applicationId, string isvApplicationId) {
@@ -33,9 +31,7 @@ public class WechatMpOneCodeApi {
     public async WechatMpApplyCodeDownloadJsonResult ApplyCodeDownloadAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/intp/marketcode/applycodedownload", request.QueryText(), request.JsonBody());
-        WechatMpApplyCodeDownloadJsonResult result = Json.Deserialize<WechatMpApplyCodeDownloadJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpApplyCodeDownloadJsonResult>();
     }
 
     public async WechatMpApplyCodeDownloadJsonResult ApplyCodeDownloadAsync(long applicationId, long codeStart, long codeEnd) {
@@ -63,9 +59,7 @@ public class WechatMpOneCodeApi {
     public async WechatMpTicketToCodeJsonResult CodeActiveQueryAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/intp/marketcode/codeactivequery", request.QueryText(), request.JsonBody());
-        WechatMpTicketToCodeJsonResult result = Json.Deserialize<WechatMpTicketToCodeJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpTicketToCodeJsonResult>();
     }
 
     public async WechatMpTicketToCodeJsonResult CodeActiveQueryAsync(long applicationId, long codeIndex, string codeUrl, string code) {
@@ -84,9 +78,7 @@ public class WechatMpOneCodeApi {
     public async WechatMpTicketToCodeJsonResult TicketToCodeAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/intp/marketcode/tickettocode", request.QueryText(), request.JsonBody());
-        WechatMpTicketToCodeJsonResult result = Json.Deserialize<WechatMpTicketToCodeJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpTicketToCodeJsonResult>();
     }
 
     public async WechatMpTicketToCodeJsonResult TicketToCodeAsync(string openid, string codeTicket) {
@@ -103,9 +95,7 @@ public class WechatMpOneCodeApi {
     public async WechatMpApplyCodeJsonResult ApplyCodeAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/intp/marketcode/applycode", request.QueryText(), request.JsonBody());
-        WechatMpApplyCodeJsonResult result = Json.Deserialize<WechatMpApplyCodeJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpApplyCodeJsonResult>();
     }
 
     public async WechatMpApplyCodeJsonResult ApplyCodeAsync(long codeCount, string isvApplicationId) {

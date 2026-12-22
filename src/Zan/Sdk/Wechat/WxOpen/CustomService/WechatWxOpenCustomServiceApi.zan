@@ -14,9 +14,7 @@ public class WechatWxOpenCustomServiceApi {
 
     public async WechatWxOpenGetKfListResultJson GetKfListAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/customservice/getkflist", "", "", WechatCredentialKind.AccessToken);
-        WechatWxOpenGetKfListResultJson result = Json.Deserialize<WechatWxOpenGetKfListResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenGetKfListResultJson>();
     }
 
     public async WechatResponse GetKfListRawAsync(string query) {
@@ -25,9 +23,7 @@ public class WechatWxOpenCustomServiceApi {
 
     public async WechatWxOpenGetOnlineKfListResultJson GetOnlineKfListAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/customservice/getonlinekflist", "", "", WechatCredentialKind.AccessToken);
-        WechatWxOpenGetOnlineKfListResultJson result = Json.Deserialize<WechatWxOpenGetOnlineKfListResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenGetOnlineKfListResultJson>();
     }
 
     public async WechatResponse GetOnlineKfListRawAsync(string query) {

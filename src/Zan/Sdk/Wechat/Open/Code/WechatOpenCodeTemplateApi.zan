@@ -14,9 +14,7 @@ public class WechatOpenCodeTemplateApi {
 
     public async WechatOpenGetTemplateDraftListResultJson GetTemplateDraftListAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/gettemplatedraftlist", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenGetTemplateDraftListResultJson result = Json.Deserialize<WechatOpenGetTemplateDraftListResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenGetTemplateDraftListResultJson>();
     }
 
     public async WechatResponse GetTemplateDraftListRawAsync(string query) {
@@ -25,9 +23,7 @@ public class WechatOpenCodeTemplateApi {
 
     public async WechatOpenGetTemplateListResultJson GetTemplateListAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/gettemplatelist", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenGetTemplateListResultJson result = Json.Deserialize<WechatOpenGetTemplateListResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenGetTemplateListResultJson>();
     }
 
     public async WechatResponse GetTemplateListRawAsync(string query) {

@@ -17,9 +17,7 @@ public class WechatWxOpenB2BMerchantApi {
     public async WechatWxOpenB2BRegisterMerchantJsonResult RegisterMerchantAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/retail/B2b/retailregistermch", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenB2BRegisterMerchantJsonResult result = Json.Deserialize<WechatWxOpenB2BRegisterMerchantJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenB2BRegisterMerchantJsonResult>();
     }
 
     public async WechatResponse RegisterMerchantRawAsync(string query, string jsonBody) {
@@ -29,9 +27,7 @@ public class WechatWxOpenB2BMerchantApi {
     public async WechatWxOpenUploadVpFileJsonResult UploadMerchantFileAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/retail/B2b/retailuploadmchfile", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenUploadVpFileJsonResult result = Json.Deserialize<WechatWxOpenUploadVpFileJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenUploadVpFileJsonResult>();
     }
 
     public async WechatWxOpenUploadVpFileJsonResult UploadMerchantFileAsync(string fileName, string file) {
@@ -48,9 +44,7 @@ public class WechatWxOpenB2BMerchantApi {
     public async WechatWxOpenB2BGetMerchantApplicationJsonResult GetMerchantApplicationAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/retail/B2b/retailgetmchorder", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenB2BGetMerchantApplicationJsonResult result = Json.Deserialize<WechatWxOpenB2BGetMerchantApplicationJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenB2BGetMerchantApplicationJsonResult>();
     }
 
     public async WechatWxOpenB2BGetMerchantApplicationJsonResult GetMerchantApplicationAsync(string outRegistrationId, int pageIndex, int pageSize) {
@@ -84,9 +78,7 @@ public class WechatWxOpenB2BMerchantApi {
     public async WechatWxOpenB2BCreateBankTransferLinkJsonResult CreateBankTransferLinkAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/retail/B2b/createwqflink", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenB2BCreateBankTransferLinkJsonResult result = Json.Deserialize<WechatWxOpenB2BCreateBankTransferLinkJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenB2BCreateBankTransferLinkJsonResult>();
     }
 
     public async WechatWxOpenB2BCreateBankTransferLinkJsonResult CreateBankTransferLinkAsync(string requestNo) {
@@ -101,9 +93,7 @@ public class WechatWxOpenB2BMerchantApi {
 
     public async WechatWxOpenB2BGetMerchantInfoJsonResult GetMerchantInfoAsync() {
         WechatResponse raw = await this.client.RequestAsync("POST", "/retail/B2b/getmchinfo", "", "", WechatCredentialKind.AccessToken);
-        WechatWxOpenB2BGetMerchantInfoJsonResult result = Json.Deserialize<WechatWxOpenB2BGetMerchantInfoJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenB2BGetMerchantInfoJsonResult>();
     }
 
     public async WechatResponse GetMerchantInfoRawAsync(string query, string jsonBody) {
@@ -130,9 +120,7 @@ public class WechatWxOpenB2BMerchantApi {
     public async WechatWxOpenB2BBankTransferFeeJsonResult UpdateBankTransferFeeAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/retail/B2b/updatewqfchargefee", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenB2BBankTransferFeeJsonResult result = Json.Deserialize<WechatWxOpenB2BBankTransferFeeJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenB2BBankTransferFeeJsonResult>();
     }
 
     public async WechatWxOpenB2BBankTransferFeeJsonResult UpdateBankTransferFeeAsync(string subMchid, int certifiedChargeFeeNumerator) {
@@ -149,9 +137,7 @@ public class WechatWxOpenB2BMerchantApi {
     public async WechatWxOpenB2BBankTransferFeeJsonResult GetBankTransferFeeAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/retail/B2b/getwqfchargefee", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenB2BBankTransferFeeJsonResult result = Json.Deserialize<WechatWxOpenB2BBankTransferFeeJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenB2BBankTransferFeeJsonResult>();
     }
 
     public async WechatWxOpenB2BBankTransferFeeJsonResult GetBankTransferFeeAsync(string subMchid) {

@@ -18,9 +18,7 @@ public class WechatWxOpenLiveBroadcastApi {
     public async WechatWxOpenLiveBroadcastCreateRoomJsonResult CreateRoomAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxaapi/broadcast/room/create", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenLiveBroadcastCreateRoomJsonResult result = Json.Deserialize<WechatWxOpenLiveBroadcastCreateRoomJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenLiveBroadcastCreateRoomJsonResult>();
     }
 
     public async WechatResponse CreateRoomRawAsync(string query, string jsonBody) {
@@ -30,9 +28,7 @@ public class WechatWxOpenLiveBroadcastApi {
     public async WechatWxOpenLiveBroadcastGetLiveInfoJsonResult GetLiveInfoAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/business/getliveinfo", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenLiveBroadcastGetLiveInfoJsonResult result = Json.Deserialize<WechatWxOpenLiveBroadcastGetLiveInfoJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenLiveBroadcastGetLiveInfoJsonResult>();
     }
 
     public async WechatWxOpenLiveBroadcastGetLiveInfoJsonResult GetLiveInfoAsync(int start, int limit, string action, long roomId) {
@@ -94,9 +90,7 @@ public class WechatWxOpenLiveBroadcastApi {
     public async WechatWxOpenLiveBroadcastPushUrlJsonResult GetPushUrlAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxaapi/broadcast/room/getpushurl", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWxOpenLiveBroadcastPushUrlJsonResult result = Json.Deserialize<WechatWxOpenLiveBroadcastPushUrlJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenLiveBroadcastPushUrlJsonResult>();
     }
 
     public async WechatWxOpenLiveBroadcastPushUrlJsonResult GetPushUrlAsync(long roomId) {
@@ -112,9 +106,7 @@ public class WechatWxOpenLiveBroadcastApi {
     public async WechatWxOpenLiveBroadcastSharedCodeJsonResult GetSharedCodeAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxaapi/broadcast/room/getsharedcode", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWxOpenLiveBroadcastSharedCodeJsonResult result = Json.Deserialize<WechatWxOpenLiveBroadcastSharedCodeJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenLiveBroadcastSharedCodeJsonResult>();
     }
 
     public async WechatWxOpenLiveBroadcastSharedCodeJsonResult GetSharedCodeAsync(long roomId, string customParams) {
@@ -131,9 +123,7 @@ public class WechatWxOpenLiveBroadcastApi {
     public async WechatWxOpenLiveBroadcastSubAnchorJsonResult GetSubAnchorAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxaapi/broadcast/room/getsubanchor", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWxOpenLiveBroadcastSubAnchorJsonResult result = Json.Deserialize<WechatWxOpenLiveBroadcastSubAnchorJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenLiveBroadcastSubAnchorJsonResult>();
     }
 
     public async WechatWxOpenLiveBroadcastSubAnchorJsonResult GetSubAnchorAsync(long roomId) {
@@ -286,9 +276,7 @@ public class WechatWxOpenLiveBroadcastApi {
     public async WechatWxOpenLiveBroadcastAssistantListJsonResult GetAssistantListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxaapi/broadcast/room/getassistantlist", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWxOpenLiveBroadcastAssistantListJsonResult result = Json.Deserialize<WechatWxOpenLiveBroadcastAssistantListJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenLiveBroadcastAssistantListJsonResult>();
     }
 
     public async WechatWxOpenLiveBroadcastAssistantListJsonResult GetAssistantListAsync(long roomId) {
@@ -406,9 +394,7 @@ public class WechatWxOpenLiveBroadcastApi {
     public async WechatMpUploadImgResult GetGoodsVideoAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxaapi/broadcast/goods/getVideo", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatMpUploadImgResult result = Json.Deserialize<WechatMpUploadImgResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpUploadImgResult>();
     }
 
     public async WechatMpUploadImgResult GetGoodsVideoAsync(long roomId, long goodsId) {
@@ -440,9 +426,7 @@ public class WechatWxOpenLiveBroadcastApi {
 
     public async WechatWxOpenLiveBroadcastGoodsKeyJsonResult GetDefaultGoodsKeyAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxaapi/broadcast/goods/getkey", "", "", WechatCredentialKind.AccessToken);
-        WechatWxOpenLiveBroadcastGoodsKeyJsonResult result = Json.Deserialize<WechatWxOpenLiveBroadcastGoodsKeyJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenLiveBroadcastGoodsKeyJsonResult>();
     }
 
     public async WechatResponse GetDefaultGoodsKeyRawAsync(string query) {

@@ -20,9 +20,7 @@ public class WechatPayV3MerchantGovernanceMerchantLimitationApi {
             reqPath = reqPath.Replace("{Escape(subMchId)}", Encoding.UrlEncode(request.ValueText("subMchId")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayMerchantLimitationResultJson result = Json.Deserialize<WechatPayMerchantLimitationResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayMerchantLimitationResultJson>();
     }
 
     public async WechatPayMerchantLimitationResultJson QuerySubMerchantLimitationAsync(string subMchId) {

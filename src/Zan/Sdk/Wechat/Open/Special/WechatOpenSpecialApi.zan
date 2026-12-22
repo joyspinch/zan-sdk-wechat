@@ -77,26 +77,22 @@ public class WechatOpenSpecialApi {
     public async WechatOpenSpecialLibraryListResponse LibraryListAsync(WechatOpenSpecialLibraryListRequest request) {
         WechatResponse raw = await this.client.RequestAsync("POST",
             "/cgi-bin/wxopen/template/library/list", "", request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenSpecialLibraryListResponse result = Json.Deserialize<WechatOpenSpecialLibraryListResponse>(raw.Raw);
-        result.Raw = raw.Raw; return result;
+        return raw.Bind<WechatOpenSpecialLibraryListResponse>();
     }
     public async WechatOpenSpecialLibraryGetResponse LibraryGetAsync(WechatOpenSpecialLibraryGetRequest request) {
         WechatResponse raw = await this.client.RequestAsync("POST",
             "/cgi-bin/wxopen/template/library/get", "", request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenSpecialLibraryGetResponse result = Json.Deserialize<WechatOpenSpecialLibraryGetResponse>(raw.Raw);
-        result.Raw = raw.Raw; return result;
+        return raw.Bind<WechatOpenSpecialLibraryGetResponse>();
     }
     public async WechatWxOpenAddJsonResult AddAsync(WechatOpenSpecialTemplateAddRequest request) {
         WechatResponse raw = await this.client.RequestAsync("POST",
             "/cgi-bin/wxopen/template/add", "", request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatWxOpenAddJsonResult result = Json.Deserialize<WechatWxOpenAddJsonResult>(raw.Raw);
-        result.Raw = raw.Raw; return result;
+        return raw.Bind<WechatWxOpenAddJsonResult>();
     }
     public async WechatOpenSpecialLibraryListResponse ListAsync(WechatOpenSpecialTemplateListRequest request) {
         WechatResponse raw = await this.client.RequestAsync("POST",
             "/cgi-bin/wxopen/template/list", "", request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenSpecialLibraryListResponse result = Json.Deserialize<WechatOpenSpecialLibraryListResponse>(raw.Raw);
-        result.Raw = raw.Raw; return result;
+        return raw.Bind<WechatOpenSpecialLibraryListResponse>();
     }
     public async WechatResponse DelAsync(WechatOpenSpecialTemplateDeleteRequest request) {
         return await this.client.RequestAsync("POST",

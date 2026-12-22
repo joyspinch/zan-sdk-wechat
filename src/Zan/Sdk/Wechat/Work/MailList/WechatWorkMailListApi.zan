@@ -26,9 +26,7 @@ public class WechatWorkMailListApi {
     public async WechatWorkGetMemberResult GetMemberAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/user/get", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWorkGetMemberResult result = Json.Deserialize<WechatWorkGetMemberResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkGetMemberResult>();
     }
 
     public async WechatWorkGetMemberResult GetMemberAsync(string userId) {
@@ -86,9 +84,7 @@ public class WechatWorkMailListApi {
     public async WechatWorkGetUseridResult GetUseridAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/user/getuserid", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkGetUseridResult result = Json.Deserialize<WechatWorkGetUseridResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkGetUseridResult>();
     }
 
     public async WechatWorkGetUseridResult GetUseridAsync(string mobile) {
@@ -104,9 +100,7 @@ public class WechatWorkMailListApi {
     public async WechatWorkGetUseridResult GetUseridByEmailAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/user/get_userid_by_email", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkGetUseridResult result = Json.Deserialize<WechatWorkGetUseridResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkGetUseridResult>();
     }
 
     public async WechatWorkGetUseridResult GetUseridByEmailAsync(string email, JsonValue emailType) {
@@ -123,9 +117,7 @@ public class WechatWorkMailListApi {
     public async WechatWorkGetMemberIdListResult GetMemberIdListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/user/list_id", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkGetMemberIdListResult result = Json.Deserialize<WechatWorkGetMemberIdListResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkGetMemberIdListResult>();
     }
 
     public async WechatWorkGetMemberIdListResult GetMemberIdListAsync(string cursor, int limit) {
@@ -142,9 +134,7 @@ public class WechatWorkMailListApi {
     public async WechatWorkGetDepartmentMemberResult GetDepartmentMemberAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/user/simplelist", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWorkGetDepartmentMemberResult result = Json.Deserialize<WechatWorkGetDepartmentMemberResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkGetDepartmentMemberResult>();
     }
 
     public async WechatWorkGetDepartmentMemberResult GetDepartmentMemberAsync(long departmentId, int fetchChild) {
@@ -161,9 +151,7 @@ public class WechatWorkMailListApi {
     public async WechatWorkGetDepartmentMemberInfoResult GetDepartmentMemberInfoAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/user/list", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWorkGetDepartmentMemberInfoResult result = Json.Deserialize<WechatWorkGetDepartmentMemberInfoResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkGetDepartmentMemberInfoResult>();
     }
 
     public async WechatWorkGetDepartmentMemberInfoResult GetDepartmentMemberInfoAsync(long departmentId, int fetchChild) {
@@ -180,9 +168,7 @@ public class WechatWorkMailListApi {
     public async WechatWorkCreateDepartmentResult CreateDepartmentAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/department/create", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkCreateDepartmentResult result = Json.Deserialize<WechatWorkCreateDepartmentResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkCreateDepartmentResult>();
     }
 
     public async WechatWorkCreateDepartmentResult CreateDepartmentAsync(string name, long parentId, long order, long id) {
@@ -236,9 +222,7 @@ public class WechatWorkMailListApi {
     public async WechatWorkGetDepartmentListResult GetDepartmentListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/department/list", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWorkGetDepartmentListResult result = Json.Deserialize<WechatWorkGetDepartmentListResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkGetDepartmentListResult>();
     }
 
     public async WechatWorkGetDepartmentListResult GetDepartmentListAsync(long id) {
@@ -254,9 +238,7 @@ public class WechatWorkMailListApi {
     public async WechatWorkGetDepartmentIdListResult GetDepartmentIdListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/department/simplelist", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWorkGetDepartmentIdListResult result = Json.Deserialize<WechatWorkGetDepartmentIdListResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkGetDepartmentIdListResult>();
     }
 
     public async WechatWorkGetDepartmentIdListResult GetDepartmentIdListAsync(long id) {
@@ -272,9 +254,7 @@ public class WechatWorkMailListApi {
     public async WechatWorkCreateTagResult CreateTagAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/tag/create", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkCreateTagResult result = Json.Deserialize<WechatWorkCreateTagResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkCreateTagResult>();
     }
 
     public async WechatWorkCreateTagResult CreateTagAsync(string tagName, int tagId) {
@@ -324,9 +304,7 @@ public class WechatWorkMailListApi {
     public async WechatWorkGetTagMemberResult GetTagMemberAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/tag/get", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWorkGetTagMemberResult result = Json.Deserialize<WechatWorkGetTagMemberResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkGetTagMemberResult>();
     }
 
     public async WechatWorkGetTagMemberResult GetTagMemberAsync(int tagId) {
@@ -342,9 +320,7 @@ public class WechatWorkMailListApi {
     public async WechatWorkAddTagMemberResult AddTagMemberAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/tag/addtagusers", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkAddTagMemberResult result = Json.Deserialize<WechatWorkAddTagMemberResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkAddTagMemberResult>();
     }
 
     public async WechatWorkAddTagMemberResult AddTagMemberAsync(int tagId, List<string> userList, List<long> partyList) {
@@ -362,9 +338,7 @@ public class WechatWorkMailListApi {
     public async WechatWorkDelTagMemberResult DelTagMemberAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/tag/deltagusers", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkDelTagMemberResult result = Json.Deserialize<WechatWorkDelTagMemberResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkDelTagMemberResult>();
     }
 
     public async WechatWorkDelTagMemberResult DelTagMemberAsync(int tagId, List<string> userList) {
@@ -380,9 +354,7 @@ public class WechatWorkMailListApi {
 
     public async WechatWorkGetTagListResult GetTagListAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/tag/list", "", "", WechatCredentialKind.AccessToken);
-        WechatWorkGetTagListResult result = Json.Deserialize<WechatWorkGetTagListResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkGetTagListResult>();
     }
 
     public async WechatResponse GetTagListRawAsync(string query) {
@@ -392,9 +364,7 @@ public class WechatWorkMailListApi {
     public async WechatWorkInviteMemberResult InviteMemberAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/invite/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkInviteMemberResult result = Json.Deserialize<WechatWorkInviteMemberResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkInviteMemberResult>();
     }
 
     public async WechatWorkInviteMemberResult InviteMemberAsync(string userId) {
@@ -410,9 +380,7 @@ public class WechatWorkMailListApi {
     public async WechatWorkLinkedCorpMassResult InviteAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/batch/invite", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkLinkedCorpMassResult result = Json.Deserialize<WechatWorkLinkedCorpMassResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkLinkedCorpMassResult>();
     }
 
     public async WechatWorkLinkedCorpMassResult InviteAsync(List<string> user, List<string> party, List<string> tag) {

@@ -15,9 +15,7 @@ public class WechatMpShakeAroundApi {
     public async WechatMpRegisterResultJson RegisterAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/shakearound/account/register", request.QueryText(), request.JsonBody());
-        WechatMpRegisterResultJson result = Json.Deserialize<WechatMpRegisterResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpRegisterResultJson>();
     }
 
     public async WechatResponse RegisterRawAsync(string query, string jsonBody) {
@@ -26,9 +24,7 @@ public class WechatMpShakeAroundApi {
 
     public async WechatMpGetAuditStatusResultJson GetAuditStatusAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/shakearound/account/auditstatus", "", "");
-        WechatMpGetAuditStatusResultJson result = Json.Deserialize<WechatMpGetAuditStatusResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetAuditStatusResultJson>();
     }
 
     public async WechatResponse GetAuditStatusRawAsync(string query) {
@@ -38,9 +34,7 @@ public class WechatMpShakeAroundApi {
     public async WechatMpDeviceApplyResultJson DeviceApplyAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/shakearound/device/applyid", request.QueryText(), request.JsonBody());
-        WechatMpDeviceApplyResultJson result = Json.Deserialize<WechatMpDeviceApplyResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpDeviceApplyResultJson>();
     }
 
     public async WechatMpDeviceApplyResultJson DeviceApplyAsync(int quantity, string applyReason, string comment, long poiId) {
@@ -59,9 +53,7 @@ public class WechatMpShakeAroundApi {
     public async WechatMpGetAuditStatusResultJson DeviceApplyStatusAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/shakearound/device/applystatus", request.QueryText(), request.JsonBody());
-        WechatMpGetAuditStatusResultJson result = Json.Deserialize<WechatMpGetAuditStatusResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetAuditStatusResultJson>();
     }
 
     public async WechatMpGetAuditStatusResultJson DeviceApplyStatusAsync(long appId) {
@@ -115,9 +107,7 @@ public class WechatMpShakeAroundApi {
     public async WechatMpDeviceSearchResultJson SearchDeviceByIdAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/shakearound/device/search", request.QueryText(), request.JsonBody());
-        WechatMpDeviceSearchResultJson result = Json.Deserialize<WechatMpDeviceSearchResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpDeviceSearchResultJson>();
     }
 
     public async WechatMpDeviceSearchResultJson SearchDeviceByIdAsync(List<WechatMpDeviceApplyDataDeviceIdentifiers> deviceIdentifiers) {
@@ -133,9 +123,7 @@ public class WechatMpShakeAroundApi {
     public async WechatMpDeviceSearchResultJson SearchDeviceByRangeAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/shakearound/device/search", request.QueryText(), request.JsonBody());
-        WechatMpDeviceSearchResultJson result = Json.Deserialize<WechatMpDeviceSearchResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpDeviceSearchResultJson>();
     }
 
     public async WechatMpDeviceSearchResultJson SearchDeviceByRangeAsync(int begin, int count) {
@@ -152,9 +140,7 @@ public class WechatMpShakeAroundApi {
     public async WechatMpDeviceSearchResultJson SearchDeviceByApplyIdAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/shakearound/device/search", request.QueryText(), request.JsonBody());
-        WechatMpDeviceSearchResultJson result = Json.Deserialize<WechatMpDeviceSearchResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpDeviceSearchResultJson>();
     }
 
     public async WechatMpDeviceSearchResultJson SearchDeviceByApplyIdAsync(long applyId, int begin, int count) {
@@ -172,9 +158,7 @@ public class WechatMpShakeAroundApi {
     public async WechatMpAddPageResultJson AddPageAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/shakearound/page/add", request.QueryText(), request.JsonBody());
-        WechatMpAddPageResultJson result = Json.Deserialize<WechatMpAddPageResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpAddPageResultJson>();
     }
 
     public async WechatResponse AddPageRawAsync(string query, string jsonBody) {
@@ -184,9 +168,7 @@ public class WechatMpShakeAroundApi {
     public async WechatMpAddPageResultJson UpdatePageAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/shakearound/page/update", request.QueryText(), request.JsonBody());
-        WechatMpAddPageResultJson result = Json.Deserialize<WechatMpAddPageResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpAddPageResultJson>();
     }
 
     public async WechatResponse UpdatePageRawAsync(string query, string jsonBody) {
@@ -196,9 +178,7 @@ public class WechatMpShakeAroundApi {
     public async WechatMpSearchPagesResultJson SearchPagesByPageIdAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/shakearound/page/search", request.QueryText(), request.JsonBody());
-        WechatMpSearchPagesResultJson result = Json.Deserialize<WechatMpSearchPagesResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpSearchPagesResultJson>();
     }
 
     public async WechatMpSearchPagesResultJson SearchPagesByPageIdAsync(List<long> pageIds) {
@@ -214,9 +194,7 @@ public class WechatMpShakeAroundApi {
     public async WechatMpSearchPagesResultJson SearchPagesByRangeAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/shakearound/page/search", request.QueryText(), request.JsonBody());
-        WechatMpSearchPagesResultJson result = Json.Deserialize<WechatMpSearchPagesResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpSearchPagesResultJson>();
     }
 
     public async WechatMpSearchPagesResultJson SearchPagesByRangeAsync(long lastSeen, int count) {
@@ -259,9 +237,7 @@ public class WechatMpShakeAroundApi {
     public async WechatMpRelationSearchResultJson RelationSearchAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/shakearound/relation/search", request.QueryText(), request.JsonBody());
-        WechatMpRelationSearchResultJson result = Json.Deserialize<WechatMpRelationSearchResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpRelationSearchResultJson>();
     }
 
     public async WechatMpRelationSearchResultJson RelationSearchAsync(long deviceId, string uuid, long major, long minor) {
@@ -280,9 +256,7 @@ public class WechatMpShakeAroundApi {
     public async WechatMpGetShakeInfoResultJson GetShakeInfoAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/shakearound/user/getshakeinfo", request.QueryText(), request.JsonBody());
-        WechatMpGetShakeInfoResultJson result = Json.Deserialize<WechatMpGetShakeInfoResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetShakeInfoResultJson>();
     }
 
     public async WechatMpGetShakeInfoResultJson GetShakeInfoAsync(string ticket, int needPoi) {
@@ -299,9 +273,7 @@ public class WechatMpShakeAroundApi {
     public async WechatMpStatisticsResultJson StatisticsByDeviceAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/shakearound/statistics/device", request.QueryText(), request.JsonBody());
-        WechatMpStatisticsResultJson result = Json.Deserialize<WechatMpStatisticsResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpStatisticsResultJson>();
     }
 
     public async WechatResponse StatisticsByDeviceRawAsync(string query, string jsonBody) {
@@ -311,9 +283,7 @@ public class WechatMpShakeAroundApi {
     public async WechatMpStatisticsResultJson StatisticsByPageAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/shakearound/statistics/page", request.QueryText(), request.JsonBody());
-        WechatMpStatisticsResultJson result = Json.Deserialize<WechatMpStatisticsResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpStatisticsResultJson>();
     }
 
     public async WechatMpStatisticsResultJson StatisticsByPageAsync(long pageId, long beginDate, long endDate) {
@@ -331,9 +301,7 @@ public class WechatMpShakeAroundApi {
     public async WechatMpDeviceListResultJson DeviceListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/shakearound/statistics/devicelist", request.QueryText(), request.JsonBody());
-        WechatMpDeviceListResultJson result = Json.Deserialize<WechatMpDeviceListResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpDeviceListResultJson>();
     }
 
     public async WechatMpDeviceListResultJson DeviceListAsync(long date, string pageIndex) {
@@ -350,9 +318,7 @@ public class WechatMpShakeAroundApi {
     public async WechatMpPageListResultJson PageListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/shakearound/statistics/pagelist", request.QueryText(), request.JsonBody());
-        WechatMpPageListResultJson result = Json.Deserialize<WechatMpPageListResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpPageListResultJson>();
     }
 
     public async WechatMpPageListResultJson PageListAsync(long date, int pageIndex) {
@@ -369,9 +335,7 @@ public class WechatMpShakeAroundApi {
     public async WechatMpGroupAddResultJson GroupAddAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/shakearound/device/group/add", request.QueryText(), request.JsonBody());
-        WechatMpGroupAddResultJson result = Json.Deserialize<WechatMpGroupAddResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGroupAddResultJson>();
     }
 
     public async WechatMpGroupAddResultJson GroupAddAsync(string groupName) {
@@ -387,9 +351,7 @@ public class WechatMpShakeAroundApi {
     public async WechatMpRegisterResultJson GroupUpdateAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/shakearound/device/group/update", request.QueryText(), request.JsonBody());
-        WechatMpRegisterResultJson result = Json.Deserialize<WechatMpRegisterResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpRegisterResultJson>();
     }
 
     public async WechatMpRegisterResultJson GroupUpdateAsync(string groupid, string groupName) {
@@ -406,9 +368,7 @@ public class WechatMpShakeAroundApi {
     public async WechatMpRegisterResultJson GroupDeleteAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/shakearound/device/group/delete", request.QueryText(), request.JsonBody());
-        WechatMpRegisterResultJson result = Json.Deserialize<WechatMpRegisterResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpRegisterResultJson>();
     }
 
     public async WechatMpRegisterResultJson GroupDeleteAsync(string groupId) {
@@ -424,9 +384,7 @@ public class WechatMpShakeAroundApi {
     public async WechatMpGroupGetListResultJson GroupGetListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/shakearound/device/group/getlist", request.QueryText(), request.JsonBody());
-        WechatMpGroupGetListResultJson result = Json.Deserialize<WechatMpGroupGetListResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGroupGetListResultJson>();
     }
 
     public async WechatMpGroupGetListResultJson GroupGetListAsync(int begin, int count) {
@@ -443,9 +401,7 @@ public class WechatMpShakeAroundApi {
     public async WechatMpGroupGetDetailResultJson GroupGetDetailAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/shakearound/device/group/getdetail", request.QueryText(), request.JsonBody());
-        WechatMpGroupGetDetailResultJson result = Json.Deserialize<WechatMpGroupGetDetailResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGroupGetDetailResultJson>();
     }
 
     public async WechatMpGroupGetDetailResultJson GroupGetDetailAsync(string groupId, int begin, int count) {
@@ -463,9 +419,7 @@ public class WechatMpShakeAroundApi {
     public async WechatMpRegisterResultJson GroupGetAdddeviceAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/shakearound/device/group/adddevice", request.QueryText(), request.JsonBody());
-        WechatMpRegisterResultJson result = Json.Deserialize<WechatMpRegisterResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpRegisterResultJson>();
     }
 
     public async WechatMpRegisterResultJson GroupGetAdddeviceAsync(string groupId, List<WechatMpDeviceApplyDataDeviceIdentifiers> deviceIdentifiers) {
@@ -482,9 +436,7 @@ public class WechatMpShakeAroundApi {
     public async WechatMpRegisterResultJson GroupDeleteDeviceAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/shakearound/device/group/deletedevice", request.QueryText(), request.JsonBody());
-        WechatMpRegisterResultJson result = Json.Deserialize<WechatMpRegisterResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpRegisterResultJson>();
     }
 
     public async WechatResponse GroupDeleteDeviceRawAsync(string query, string jsonBody) {
@@ -494,9 +446,7 @@ public class WechatMpShakeAroundApi {
     public async WechatMpAddLotteryInfoResultJson AddLotteryInfoAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/shakearound/lottery/addlotteryinfo", request.QueryText(), request.JsonBody());
-        WechatMpAddLotteryInfoResultJson result = Json.Deserialize<WechatMpAddLotteryInfoResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpAddLotteryInfoResultJson>();
     }
 
     public async WechatResponse AddLotteryInfoRawAsync(string query, string jsonBody) {
@@ -506,9 +456,7 @@ public class WechatMpShakeAroundApi {
     public async WechatMpSetPrizeBucketResultJson SetPrizeBucketAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/shakearound/lottery/setprizebucket", request.QueryText(), request.JsonBody());
-        WechatMpSetPrizeBucketResultJson result = Json.Deserialize<WechatMpSetPrizeBucketResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpSetPrizeBucketResultJson>();
     }
 
     public async WechatMpSetPrizeBucketResultJson SetPrizeBucketAsync(string ticket, string lotteryId, string mchid, string sponsorAppid) {
@@ -544,9 +492,7 @@ public class WechatMpShakeAroundApi {
     public async WechatMpQueryLotteryJsonResult QueryLotteryAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/shakearound/lottery/querylottery", request.QueryText(), "");
-        WechatMpQueryLotteryJsonResult result = Json.Deserialize<WechatMpQueryLotteryJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpQueryLotteryJsonResult>();
     }
 
     public async WechatMpQueryLotteryJsonResult QueryLotteryAsync(string lotteryId) {

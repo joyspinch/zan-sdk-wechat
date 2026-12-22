@@ -44,9 +44,7 @@ public class WechatOpenSecOrderApi {
     public async WechatOpenGetOrderJsonResult GetOrderAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/order/get_order", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenGetOrderJsonResult result = Json.Deserialize<WechatOpenGetOrderJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenGetOrderJsonResult>();
     }
 
     public async WechatOpenGetOrderJsonResult GetOrderAsync(string transactionId, string merchantId, string subMerchantId, string merchantTradeNo) {
@@ -65,9 +63,7 @@ public class WechatOpenSecOrderApi {
     public async WechatOpenGetOrderListJsonResult GetOrderListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/order/get_order_list", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenGetOrderListJsonResult result = Json.Deserialize<WechatOpenGetOrderListJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenGetOrderListJsonResult>();
     }
 
     public async WechatResponse GetOrderListRawAsync(string query, string jsonBody) {
@@ -103,9 +99,7 @@ public class WechatOpenSecOrderApi {
     public async WechatOpenIsTradeManagedJsonResult IsTradeManagedAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/order/is_trade_managed", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenIsTradeManagedJsonResult result = Json.Deserialize<WechatOpenIsTradeManagedJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenIsTradeManagedJsonResult>();
     }
 
     public async WechatOpenIsTradeManagedJsonResult IsTradeManagedAsync(string appid) {
@@ -121,9 +115,7 @@ public class WechatOpenSecOrderApi {
     public async WechatOpenIsTradeManagementConfirmationCompletedJsonResult IsTradeManagementConfirmationCompletedAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/order/is_trade_management_confirmation_completed", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenIsTradeManagementConfirmationCompletedJsonResult result = Json.Deserialize<WechatOpenIsTradeManagementConfirmationCompletedJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenIsTradeManagementConfirmationCompletedJsonResult>();
     }
 
     public async WechatOpenIsTradeManagementConfirmationCompletedJsonResult IsTradeManagementConfirmationCompletedAsync(string appid) {

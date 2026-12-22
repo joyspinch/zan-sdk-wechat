@@ -14,9 +14,7 @@ public class WechatMpMediaApi {
     public async WechatMpUploadTemporaryMediaResult UploadTemporaryNewsAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/media/uploadnews", request.QueryText(), request.JsonBody());
-        WechatMpUploadTemporaryMediaResult result = Json.Deserialize<WechatMpUploadTemporaryMediaResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpUploadTemporaryMediaResult>();
     }
 
     public async WechatMpUploadTemporaryMediaResult UploadTemporaryNewsAsync(List<WechatMpNewsModel> news) {
@@ -32,9 +30,7 @@ public class WechatMpMediaApi {
     public async WechatMpUploadForeverMediaResult UploadNewsAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/material/add_news", request.QueryText(), request.JsonBody());
-        WechatMpUploadForeverMediaResult result = Json.Deserialize<WechatMpUploadForeverMediaResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpUploadForeverMediaResult>();
     }
 
     public async WechatMpUploadForeverMediaResult UploadNewsAsync(List<WechatMpNewsModel> news) {
@@ -50,9 +46,7 @@ public class WechatMpMediaApi {
     public async WechatMpGetNewsResultJson GetForeverNewsAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/material/get_material", request.QueryText(), request.JsonBody());
-        WechatMpGetNewsResultJson result = Json.Deserialize<WechatMpGetNewsResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetNewsResultJson>();
     }
 
     public async WechatMpGetNewsResultJson GetForeverNewsAsync(string mediaId) {
@@ -68,9 +62,7 @@ public class WechatMpMediaApi {
     public async WechatMpGetForeverMediaVideoResultJson GetForeverVideoAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/material/get_material", request.QueryText(), request.JsonBody());
-        WechatMpGetForeverMediaVideoResultJson result = Json.Deserialize<WechatMpGetForeverMediaVideoResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetForeverMediaVideoResultJson>();
     }
 
     public async WechatMpGetForeverMediaVideoResultJson GetForeverVideoAsync(string mediaId) {
@@ -111,9 +103,7 @@ public class WechatMpMediaApi {
 
     public async WechatMpGetMediaCountResultJson GetMediaCountAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/material/get_materialcount", "", "");
-        WechatMpGetMediaCountResultJson result = Json.Deserialize<WechatMpGetMediaCountResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetMediaCountResultJson>();
     }
 
     public async WechatResponse GetMediaCountRawAsync(string query) {
@@ -123,9 +113,7 @@ public class WechatMpMediaApi {
     public async WechatMpMediaListNewsResult GetNewsMediaListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/material/batchget_material", request.QueryText(), request.JsonBody());
-        WechatMpMediaListNewsResult result = Json.Deserialize<WechatMpMediaListNewsResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpMediaListNewsResult>();
     }
 
     public async WechatMpMediaListNewsResult GetNewsMediaListAsync(int offset, int count) {
@@ -142,9 +130,7 @@ public class WechatMpMediaApi {
     public async WechatMpMediaListOthersResult GetOthersMediaListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/material/batchget_material", request.QueryText(), request.JsonBody());
-        WechatMpMediaListOthersResult result = Json.Deserialize<WechatMpMediaListOthersResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpMediaListOthersResult>();
     }
 
     public async WechatMpMediaListOthersResult GetOthersMediaListAsync(int type, int offset, int count) {
@@ -162,9 +148,7 @@ public class WechatMpMediaApi {
     public async WechatMpQueryRecoResultResultJson QueryRecoResultAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/media/voice/queryrecoresultfortext", request.QueryText(), request.JsonBody());
-        WechatMpQueryRecoResultResultJson result = Json.Deserialize<WechatMpQueryRecoResultResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpQueryRecoResultResultJson>();
     }
 
     public async WechatMpQueryRecoResultResultJson QueryRecoResultAsync(string voiceId, string lang) {
@@ -181,9 +165,7 @@ public class WechatMpMediaApi {
     public async WechatMpTranslateContentResultJson TranslateContentAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/media/voice/translatecontent", request.QueryText(), request.JsonBody());
-        WechatMpTranslateContentResultJson result = Json.Deserialize<WechatMpTranslateContentResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpTranslateContentResultJson>();
     }
 
     public async WechatMpTranslateContentResultJson TranslateContentAsync(string ifrom, string ito) {

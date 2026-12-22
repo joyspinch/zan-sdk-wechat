@@ -20,9 +20,7 @@ public class WechatPayV3MedicalInsuranceApi {
             reqPath = "/v3/med-ins/orders";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayMedicalInsuranceOrderResultJson result = Json.Deserialize<WechatPayMedicalInsuranceOrderResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayMedicalInsuranceOrderResultJson>();
     }
 
     public async WechatRawResponse CreateOrderRawAsync(string path, string query, string jsonBody) {
@@ -38,9 +36,7 @@ public class WechatPayV3MedicalInsuranceApi {
             reqPath = reqPath.Replace("{Escape(mixTradeNo)}", Encoding.UrlEncode(request.ValueText("mixTradeNo")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayMedicalInsuranceOrderResultJson result = Json.Deserialize<WechatPayMedicalInsuranceOrderResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayMedicalInsuranceOrderResultJson>();
     }
 
     public async WechatPayMedicalInsuranceOrderResultJson QueryOrderByMixTradeNoAsync(string mixTradeNo, string subMchId) {
@@ -63,9 +59,7 @@ public class WechatPayV3MedicalInsuranceApi {
             reqPath = reqPath.Replace("{Escape(outTradeNo)}", Encoding.UrlEncode(request.ValueText("outTradeNo")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayMedicalInsuranceOrderResultJson result = Json.Deserialize<WechatPayMedicalInsuranceOrderResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayMedicalInsuranceOrderResultJson>();
     }
 
     public async WechatPayMedicalInsuranceOrderResultJson QueryOrderByOutTradeNoAsync(string outTradeNo, string subMchId) {
@@ -87,9 +81,7 @@ public class WechatPayV3MedicalInsuranceApi {
             reqPath = "/v3/med-ins/refunds/notify{query}";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayReturnJsonBase result = Json.Deserialize<WechatPayReturnJsonBase>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayReturnJsonBase>();
     }
 
     public async WechatRawResponse NotifyRefundSuccessRawAsync(string path, string query, string jsonBody) {

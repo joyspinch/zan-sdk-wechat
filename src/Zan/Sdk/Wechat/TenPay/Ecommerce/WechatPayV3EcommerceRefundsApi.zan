@@ -19,9 +19,7 @@ public class WechatPayV3EcommerceRefundsApi {
             reqPath = "/v3/ecommerce/refunds/apply";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayEcommerceRefundResultJson result = Json.Deserialize<WechatPayEcommerceRefundResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayEcommerceRefundResultJson>();
     }
 
     public async WechatRawResponse ApplyEcommerceRefundRawAsync(string path, string query, string jsonBody) {
@@ -36,9 +34,7 @@ public class WechatPayV3EcommerceRefundsApi {
             reqPath = "/v3/ecommerce/refunds/id/{EscapeEcommerceRefundValue(refundId)}";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayEcommerceRefundResultJson result = Json.Deserialize<WechatPayEcommerceRefundResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayEcommerceRefundResultJson>();
     }
 
     public async WechatPayEcommerceRefundResultJson QueryEcommerceRefundByRefundIdAsync(string refundId, string subMchId) {
@@ -60,9 +56,7 @@ public class WechatPayV3EcommerceRefundsApi {
             reqPath = "/v3/ecommerce/refunds/out-refund-no/{EscapeEcommerceRefundValue(outRefundNo)}";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayEcommerceRefundResultJson result = Json.Deserialize<WechatPayEcommerceRefundResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayEcommerceRefundResultJson>();
     }
 
     public async WechatPayEcommerceRefundResultJson QueryEcommerceRefundByOutRefundNoAsync(string outRefundNo, string subMchId) {
@@ -84,9 +78,7 @@ public class WechatPayV3EcommerceRefundsApi {
             reqPath = "/v3/ecommerce/refunds/{EscapeEcommerceRefundValue(refundId)}/return-advance";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        WechatPayEcommerceRefundAdvanceReturnResultJson result = Json.Deserialize<WechatPayEcommerceRefundAdvanceReturnResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayEcommerceRefundAdvanceReturnResultJson>();
     }
 
     public async WechatPayEcommerceRefundAdvanceReturnResultJson QueryEcommerceRefundAdvanceReturnAsync(string refundId, string subMchId) {
@@ -108,9 +100,7 @@ public class WechatPayV3EcommerceRefundsApi {
             reqPath = "/v3/ecommerce/refunds/{EscapeEcommerceRefundValue(refundId)}/return-advance";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayEcommerceRefundAdvanceReturnResultJson result = Json.Deserialize<WechatPayEcommerceRefundAdvanceReturnResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayEcommerceRefundAdvanceReturnResultJson>();
     }
 
     public async WechatPayEcommerceRefundAdvanceReturnResultJson ReturnEcommerceRefundAdvanceAsync(string subMchid, string refundId) {
@@ -132,9 +122,7 @@ public class WechatPayV3EcommerceRefundsApi {
             reqPath = "/v3/ecommerce/refunds/{EscapeEcommerceRefundValue(refundId)}/apply-abnormal-refund";
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPayEcommerceRefundResultJson result = Json.Deserialize<WechatPayEcommerceRefundResultJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPayEcommerceRefundResultJson>();
     }
 
     public async WechatRawResponse ApplyEcommerceAbnormalRefundRawAsync(string path, string query, string jsonBody) {

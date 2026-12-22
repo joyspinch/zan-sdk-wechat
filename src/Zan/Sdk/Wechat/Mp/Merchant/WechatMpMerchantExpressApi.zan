@@ -14,9 +14,7 @@ public class WechatMpMerchantExpressApi {
     public async WechatMpAddExpressResult AddExpressAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/express/add", request.QueryText(), request.JsonBody());
-        WechatMpAddExpressResult result = Json.Deserialize<WechatMpAddExpressResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpAddExpressResult>();
     }
 
     public async WechatMpAddExpressResult AddExpressAsync(string deliveryTemplate) {
@@ -65,9 +63,7 @@ public class WechatMpMerchantExpressApi {
     public async WechatMpGetByIdExpressResult GetByIdExpressAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/express/getbyid", request.QueryText(), request.JsonBody());
-        WechatMpGetByIdExpressResult result = Json.Deserialize<WechatMpGetByIdExpressResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetByIdExpressResult>();
     }
 
     public async WechatMpGetByIdExpressResult GetByIdExpressAsync(int templateId) {
@@ -82,9 +78,7 @@ public class WechatMpMerchantExpressApi {
 
     public async WechatMpGetAllExpressResult GetAllExpressAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/merchant/express/getall", "", "");
-        WechatMpGetAllExpressResult result = Json.Deserialize<WechatMpGetAllExpressResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetAllExpressResult>();
     }
 
     public async WechatResponse GetAllExpressRawAsync(string query) {

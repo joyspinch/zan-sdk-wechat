@@ -15,9 +15,7 @@ public class WechatWorkAppApi {
     public async WechatWorkGetAppInfoResult GetAppInfoAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/agent/get", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        WechatWorkGetAppInfoResult result = Json.Deserialize<WechatWorkGetAppInfoResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkGetAppInfoResult>();
     }
 
     public async WechatWorkGetAppInfoResult GetAppInfoAsync(int agentId) {
@@ -42,9 +40,7 @@ public class WechatWorkAppApi {
 
     public async WechatWorkGetAppListResult GetAppListAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/agent/list", "", "", WechatCredentialKind.AccessToken);
-        WechatWorkGetAppListResult result = Json.Deserialize<WechatWorkGetAppListResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkGetAppListResult>();
     }
 
     public async WechatResponse GetAppListRawAsync(string query) {

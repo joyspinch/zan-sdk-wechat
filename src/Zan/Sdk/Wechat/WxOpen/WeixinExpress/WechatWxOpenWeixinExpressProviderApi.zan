@@ -15,9 +15,7 @@ public class WechatWxOpenWeixinExpressProviderApi {
     public async WechatWxOpenWeixinExpressUserBindingJsonResult QueryUserBindingAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/delivery/userquery", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWeixinExpressUserBindingJsonResult result = Json.Deserialize<WechatWxOpenWeixinExpressUserBindingJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenWeixinExpressUserBindingJsonResult>();
     }
 
     public async WechatWxOpenWeixinExpressUserBindingJsonResult QueryUserBindingAsync(string phone) {
@@ -33,9 +31,7 @@ public class WechatWxOpenWeixinExpressProviderApi {
     public async WechatWxOpenWeixinExpressUserBindingJsonResult NotifyPathAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/delivery/pathnotify", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWeixinExpressUserBindingJsonResult result = Json.Deserialize<WechatWxOpenWeixinExpressUserBindingJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenWeixinExpressUserBindingJsonResult>();
     }
 
     public async WechatResponse NotifyPathRawAsync(string query, string jsonBody) {

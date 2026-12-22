@@ -20,9 +20,7 @@ public class WechatPayV3MarketingCardApi {
             reqPath = reqPath.Replace("{data.card_id}", Encoding.UrlEncode(request.ValueText("card_id")));
         }
         WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        WechatPaySendCardReturnJson result = Json.Deserialize<WechatPaySendCardReturnJson>(raw.Body);
-        result.Raw = raw.Body;
-        return result;
+        return raw.Bind<WechatPaySendCardReturnJson>();
     }
 
     public async WechatRawResponse SendCardRawAsync(string path, string query, string jsonBody) {

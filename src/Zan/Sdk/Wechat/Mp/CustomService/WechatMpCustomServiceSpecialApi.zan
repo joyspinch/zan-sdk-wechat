@@ -15,9 +15,6 @@ public class WechatMpCustomServiceSpecialApi {
             "/customservice/kfaccount/uploadheadimg",
             "kf_account=" + Encoding.UrlEncode(kfAccount), form,
             WechatCredentialKind.AccessToken);
-        WechatMpSpecialOperationResponse result =
-            Json.Deserialize<WechatMpSpecialOperationResponse>(parsed.Data);
-        result.Raw = parsed.Raw;
-        return result;
+        return parsed.Bind<WechatMpSpecialOperationResponse>();
     }
 }

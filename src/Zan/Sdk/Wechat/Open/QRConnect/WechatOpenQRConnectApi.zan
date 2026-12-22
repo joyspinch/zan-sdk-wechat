@@ -16,9 +16,7 @@ public class WechatOpenQRConnectApi {
     public async WechatOpenQRConnectAccessTokenResult GetAccessTokenAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/sns/oauth2/access_token", request.QueryText(), "", WechatCredentialKind.None);
-        WechatOpenQRConnectAccessTokenResult result = Json.Deserialize<WechatOpenQRConnectAccessTokenResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenQRConnectAccessTokenResult>();
     }
 
     public async WechatOpenQRConnectAccessTokenResult GetAccessTokenAsync(string appId, string appSecret, string code, string grantType) {
@@ -37,9 +35,7 @@ public class WechatOpenQRConnectApi {
     public async WechatOpenRefreshAccessTokenResult RefreshTokenAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/sns/oauth2/refresh_token", request.QueryText(), "", WechatCredentialKind.None);
-        WechatOpenRefreshAccessTokenResult result = Json.Deserialize<WechatOpenRefreshAccessTokenResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenRefreshAccessTokenResult>();
     }
 
     public async WechatOpenRefreshAccessTokenResult RefreshTokenAsync(string appId, string refreshToken, string grantType) {
@@ -57,9 +53,7 @@ public class WechatOpenQRConnectApi {
     public async WechatOpenOAuthUserInfo GetUserInfoAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("GET", "/sns/userinfo", request.QueryText(), "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenOAuthUserInfo result = Json.Deserialize<WechatOpenOAuthUserInfo>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenOAuthUserInfo>();
     }
 
     public async WechatOpenOAuthUserInfo GetUserInfoAsync(string openId) {

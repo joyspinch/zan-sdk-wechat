@@ -14,9 +14,7 @@ public class WechatMpNonTaxPayApi {
     public async WechatMpNonTaxQueryFeeJsonResult QueryFeeAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/nontax/queryfee", request.QueryText(), request.JsonBody());
-        WechatMpNonTaxQueryFeeJsonResult result = Json.Deserialize<WechatMpNonTaxQueryFeeJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpNonTaxQueryFeeJsonResult>();
     }
 
     public async WechatResponse QueryFeeRawAsync(string query, string jsonBody) {
@@ -26,9 +24,7 @@ public class WechatMpNonTaxPayApi {
     public async WechatMpNonTaxQueryFeeJsonResult UnifiedOrderAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/nontax/unifiedorder", request.QueryText(), request.JsonBody());
-        WechatMpNonTaxQueryFeeJsonResult result = Json.Deserialize<WechatMpNonTaxQueryFeeJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpNonTaxQueryFeeJsonResult>();
     }
 
     public async WechatResponse UnifiedOrderRawAsync(string query, string jsonBody) {
@@ -91,9 +87,7 @@ public class WechatMpNonTaxPayApi {
     public async WechatMpNonTaxMicroPayJsonResult MicroPayAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/nontax/micropay", request.QueryText(), request.JsonBody());
-        WechatMpNonTaxMicroPayJsonResult result = Json.Deserialize<WechatMpNonTaxMicroPayJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpNonTaxMicroPayJsonResult>();
     }
 
     public async WechatResponse MicroPayRawAsync(string query, string jsonBody) {
@@ -103,9 +97,7 @@ public class WechatMpNonTaxPayApi {
     public async WechatMpNonTaxGetOrderListJsonResult GetOrderListAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/nontax/getorderlist", request.QueryText(), request.JsonBody());
-        WechatMpNonTaxGetOrderListJsonResult result = Json.Deserialize<WechatMpNonTaxGetOrderListJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpNonTaxGetOrderListJsonResult>();
     }
 
     public async WechatResponse GetOrderListRawAsync(string query, string jsonBody) {
@@ -115,9 +107,7 @@ public class WechatMpNonTaxPayApi {
     public async WechatMpNonTaxRefundJsonResult RefundAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/nontax/refund", request.QueryText(), request.JsonBody());
-        WechatMpNonTaxRefundJsonResult result = Json.Deserialize<WechatMpNonTaxRefundJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpNonTaxRefundJsonResult>();
     }
 
     public async WechatResponse RefundRawAsync(string query, string jsonBody) {
@@ -127,9 +117,7 @@ public class WechatMpNonTaxPayApi {
     public async WechatMpNonTaxGetOrderJsonResult GetOrderAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/nontax/getorder", request.QueryText(), request.JsonBody());
-        WechatMpNonTaxGetOrderJsonResult result = Json.Deserialize<WechatMpNonTaxGetOrderJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpNonTaxGetOrderJsonResult>();
     }
 
     public async WechatMpNonTaxGetOrderJsonResult GetOrderAsync(string appid, long serviceId, string orderId) {

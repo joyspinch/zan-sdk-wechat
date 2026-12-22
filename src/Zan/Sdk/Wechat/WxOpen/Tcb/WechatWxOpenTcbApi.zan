@@ -16,9 +16,7 @@ public class WechatWxOpenTcbApi {
     public async WechatWxOpenWxCloudFunctionJsonResult SendTemplateMessageAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/tcb/invokecloudfunction", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWxCloudFunctionJsonResult result = Json.Deserialize<WechatWxOpenWxCloudFunctionJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenWxCloudFunctionJsonResult>();
     }
 
     public async WechatWxOpenWxCloudFunctionJsonResult SendTemplateMessageAsync(string env, string name, JsonValue postBody) {
@@ -36,9 +34,7 @@ public class WechatWxOpenTcbApi {
     public async WechatWxOpenWxDatabaseMigrateJsonResult DatabaseMigrateImportAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/tcb/databasemigrateimport", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWxDatabaseMigrateJsonResult result = Json.Deserialize<WechatWxOpenWxDatabaseMigrateJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenWxDatabaseMigrateJsonResult>();
     }
 
     public async WechatResponse DatabaseMigrateImportRawAsync(string query, string jsonBody) {
@@ -48,9 +44,7 @@ public class WechatWxOpenTcbApi {
     public async WechatWxOpenWxDatabaseMigrateJsonResult DatabaseMigrateExportAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/tcb/databasemigrateexport", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWxDatabaseMigrateJsonResult result = Json.Deserialize<WechatWxOpenWxDatabaseMigrateJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenWxDatabaseMigrateJsonResult>();
     }
 
     public async WechatWxOpenWxDatabaseMigrateJsonResult DatabaseMigrateExportAsync(string env, string filePath, int fileType, string query) {
@@ -69,9 +63,7 @@ public class WechatWxOpenTcbApi {
     public async WechatWxOpenWxDatabaseMigrateQueryInfoJsonResult DatabaseMigrateQueryInfoAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/tcb/databasemigratequeryinfo", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWxDatabaseMigrateQueryInfoJsonResult result = Json.Deserialize<WechatWxOpenWxDatabaseMigrateQueryInfoJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenWxDatabaseMigrateQueryInfoJsonResult>();
     }
 
     public async WechatWxOpenWxDatabaseMigrateQueryInfoJsonResult DatabaseMigrateQueryInfoAsync(string env, int jobId) {
@@ -141,9 +133,7 @@ public class WechatWxOpenTcbApi {
     public async WechatWxOpenWxDatabaseCollectionJsonResult DatabaseCollectionGetAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/tcb/databasecollectionget", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWxDatabaseCollectionJsonResult result = Json.Deserialize<WechatWxOpenWxDatabaseCollectionJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenWxDatabaseCollectionJsonResult>();
     }
 
     public async WechatWxOpenWxDatabaseCollectionJsonResult DatabaseCollectionGetAsync(string env, int limit, int offset) {
@@ -161,9 +151,7 @@ public class WechatWxOpenTcbApi {
     public async WechatWxOpenWxDatabaseAddJsonResult DatabaseAddAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/tcb/databaseadd", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWxDatabaseAddJsonResult result = Json.Deserialize<WechatWxOpenWxDatabaseAddJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenWxDatabaseAddJsonResult>();
     }
 
     public async WechatWxOpenWxDatabaseAddJsonResult DatabaseAddAsync(string env, string query) {
@@ -180,9 +168,7 @@ public class WechatWxOpenTcbApi {
     public async WechatWxOpenWxDatabaseDeleteJsonResult DatabaseDeleteAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/tcb/databasedelete", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWxDatabaseDeleteJsonResult result = Json.Deserialize<WechatWxOpenWxDatabaseDeleteJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenWxDatabaseDeleteJsonResult>();
     }
 
     public async WechatWxOpenWxDatabaseDeleteJsonResult DatabaseDeleteAsync(string env, string query) {
@@ -199,9 +185,7 @@ public class WechatWxOpenTcbApi {
     public async WechatWxOpenWxDatabaseUpdateJsonResult DatabaseUpdateAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/tcb/databaseupdate", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWxDatabaseUpdateJsonResult result = Json.Deserialize<WechatWxOpenWxDatabaseUpdateJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenWxDatabaseUpdateJsonResult>();
     }
 
     public async WechatWxOpenWxDatabaseUpdateJsonResult DatabaseUpdateAsync(string env, string query) {
@@ -218,9 +202,7 @@ public class WechatWxOpenTcbApi {
     public async WechatWxOpenWxDatabaseQueryJsonResult DatabaseQueryAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/tcb/databasequery", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWxDatabaseQueryJsonResult result = Json.Deserialize<WechatWxOpenWxDatabaseQueryJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenWxDatabaseQueryJsonResult>();
     }
 
     public async WechatWxOpenWxDatabaseQueryJsonResult DatabaseQueryAsync(string env, string query) {
@@ -237,9 +219,7 @@ public class WechatWxOpenTcbApi {
     public async WechatWxOpenWxDatabaseAggregateJsonResult DatabaseAggregateAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/tcb/databaseaggregate", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWxDatabaseAggregateJsonResult result = Json.Deserialize<WechatWxOpenWxDatabaseAggregateJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenWxDatabaseAggregateJsonResult>();
     }
 
     public async WechatWxOpenWxDatabaseAggregateJsonResult DatabaseAggregateAsync(string env, string query) {
@@ -256,9 +236,7 @@ public class WechatWxOpenTcbApi {
     public async WechatMpGetDepositCountResultJson DatabaseCountAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/tcb/databasecount", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatMpGetDepositCountResultJson result = Json.Deserialize<WechatMpGetDepositCountResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetDepositCountResultJson>();
     }
 
     public async WechatMpGetDepositCountResultJson DatabaseCountAsync(string env, string query) {
@@ -275,9 +253,7 @@ public class WechatWxOpenTcbApi {
     public async WechatWxOpenWxUploadFileJsonResult UploadFileAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/tcb/uploadfile", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWxUploadFileJsonResult result = Json.Deserialize<WechatWxOpenWxUploadFileJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenWxUploadFileJsonResult>();
     }
 
     public async WechatWxOpenWxUploadFileJsonResult UploadFileAsync(string env, string path) {
@@ -294,9 +270,7 @@ public class WechatWxOpenTcbApi {
     public async WechatWxOpenWxDownloadFileJsonResult BatchDownloadFileAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/tcb/batchdownloadfile", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWxDownloadFileJsonResult result = Json.Deserialize<WechatWxOpenWxDownloadFileJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenWxDownloadFileJsonResult>();
     }
 
     public async WechatWxOpenWxDownloadFileJsonResult BatchDownloadFileAsync(string env, List<WechatWxOpenFileItem> fileList) {
@@ -313,9 +287,7 @@ public class WechatWxOpenTcbApi {
     public async WechatWxOpenWxDeleteFileJsonResult BatchDeleteFileAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/tcb/batchdeletefile", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWxDeleteFileJsonResult result = Json.Deserialize<WechatWxOpenWxDeleteFileJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenWxDeleteFileJsonResult>();
     }
 
     public async WechatWxOpenWxDeleteFileJsonResult BatchDeleteFileAsync(string env, List<string> fileidList) {
@@ -332,9 +304,7 @@ public class WechatWxOpenTcbApi {
     public async WechatWxOpenWxQcloudTokenJsonResult GetQcloudTokenAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/tcb/getqcloudtoken", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWxOpenWxQcloudTokenJsonResult result = Json.Deserialize<WechatWxOpenWxQcloudTokenJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWxOpenWxQcloudTokenJsonResult>();
     }
 
     public async WechatWxOpenWxQcloudTokenJsonResult GetQcloudTokenAsync(int lifespan) {

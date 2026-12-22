@@ -17,9 +17,7 @@ public class WechatOpenP1Api {
     public async WechatOpenFetchDataSettingJsonResult SetPreFetchDataSettingAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/fetchdatasetting", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenFetchDataSettingJsonResult result = Json.Deserialize<WechatOpenFetchDataSettingJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenFetchDataSettingJsonResult>();
     }
 
     public async WechatResponse SetPreFetchDataSettingRawAsync(string query, string jsonBody) {
@@ -29,9 +27,7 @@ public class WechatOpenP1Api {
     public async WechatOpenFetchDataSettingJsonResult SetPeriodFetchDataSettingAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/fetchdatasetting", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenFetchDataSettingJsonResult result = Json.Deserialize<WechatOpenFetchDataSettingJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenFetchDataSettingJsonResult>();
     }
 
     public async WechatResponse SetPeriodFetchDataSettingRawAsync(string query, string jsonBody) {
@@ -40,9 +36,7 @@ public class WechatOpenP1Api {
 
     public async WechatOpenBindOpenAccountJsonResult GetBindOpenAccountAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/open/have", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenBindOpenAccountJsonResult result = Json.Deserialize<WechatOpenBindOpenAccountJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenBindOpenAccountJsonResult>();
     }
 
     public async WechatResponse GetBindOpenAccountRawAsync(string query) {
@@ -51,9 +45,7 @@ public class WechatOpenP1Api {
 
     public async WechatOpenSameEntityJsonResult GetBindOpenAccountEntityAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/open/sameentity", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenSameEntityJsonResult result = Json.Deserialize<WechatOpenSameEntityJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenSameEntityJsonResult>();
     }
 
     public async WechatResponse GetBindOpenAccountEntityRawAsync(string query) {
@@ -62,9 +54,7 @@ public class WechatOpenP1Api {
 
     public async WechatMpGetCategoryJsonResult GetSettingCategoriesAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/wxopen/getcategory", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatMpGetCategoryJsonResult result = Json.Deserialize<WechatMpGetCategoryJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatMpGetCategoryJsonResult>();
     }
 
     public async WechatResponse GetSettingCategoriesRawAsync(string query) {
@@ -74,9 +64,7 @@ public class WechatOpenP1Api {
     public async WechatOpenCategoriesByTypeJsonResult GetCategoriesByTypeAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/wxopen/getcategoriesbytype", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenCategoriesByTypeJsonResult result = Json.Deserialize<WechatOpenCategoriesByTypeJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenCategoriesByTypeJsonResult>();
     }
 
     public async WechatOpenCategoriesByTypeJsonResult GetCategoriesByTypeAsync(int verifyType) {
@@ -91,9 +79,7 @@ public class WechatOpenP1Api {
 
     public async WechatOpenGetCategoryResultJson GetCategoryNamesAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/get_category", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenGetCategoryResultJson result = Json.Deserialize<WechatOpenGetCategoryResultJson>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenGetCategoryResultJson>();
     }
 
     public async WechatResponse GetCategoryNamesRawAsync(string query) {
@@ -102,9 +88,7 @@ public class WechatOpenP1Api {
 
     public async WechatOpenVisitStatusJsonResult GetVisitStatusAsync() {
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/getvisitstatus", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenVisitStatusJsonResult result = Json.Deserialize<WechatOpenVisitStatusJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenVisitStatusJsonResult>();
     }
 
     public async WechatResponse GetVisitStatusRawAsync(string query, string jsonBody) {
@@ -113,9 +97,7 @@ public class WechatOpenP1Api {
 
     public async WechatOpenCodePrivacyInfoJsonResult GetCodePrivacyInfoAsync() {
         WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/security/get_code_privacy_info", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenCodePrivacyInfoJsonResult result = Json.Deserialize<WechatOpenCodePrivacyInfoJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenCodePrivacyInfoJsonResult>();
     }
 
     public async WechatResponse GetCodePrivacyInfoRawAsync(string query) {
@@ -125,9 +107,7 @@ public class WechatOpenP1Api {
     public async WechatOpenSubmitAuthAndIcpJsonResult SubmitAuthAndIcpAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/submit_auth_and_icp", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenSubmitAuthAndIcpJsonResult result = Json.Deserialize<WechatOpenSubmitAuthAndIcpJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenSubmitAuthAndIcpJsonResult>();
     }
 
     public async WechatResponse SubmitAuthAndIcpRawAsync(string query, string jsonBody) {
@@ -137,9 +117,7 @@ public class WechatOpenP1Api {
     public async WechatOpenQueryAuthAndIcpJsonResult QueryAuthAndIcpAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/query_auth_and_icp", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        WechatOpenQueryAuthAndIcpJsonResult result = Json.Deserialize<WechatOpenQueryAuthAndIcpJsonResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatOpenQueryAuthAndIcpJsonResult>();
     }
 
     public async WechatOpenQueryAuthAndIcpJsonResult QueryAuthAndIcpAsync(string procedureId) {

@@ -17,9 +17,7 @@ public class WechatWorkMassApi {
     public async WechatWorkMassResult SendTextAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkMassResult result = Json.Deserialize<WechatWorkMassResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkMassResult>();
     }
 
     public async WechatResponse SendTextRawAsync(string query, string jsonBody) {
@@ -29,9 +27,7 @@ public class WechatWorkMassApi {
     public async WechatWorkMassResult SendImageAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkMassResult result = Json.Deserialize<WechatWorkMassResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkMassResult>();
     }
 
     public async WechatResponse SendImageRawAsync(string query, string jsonBody) {
@@ -41,9 +37,7 @@ public class WechatWorkMassApi {
     public async WechatWorkMassResult SendVoiceAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkMassResult result = Json.Deserialize<WechatWorkMassResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkMassResult>();
     }
 
     public async WechatResponse SendVoiceRawAsync(string query, string jsonBody) {
@@ -53,9 +47,7 @@ public class WechatWorkMassApi {
     public async WechatWorkMassResult SendVideoAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkMassResult result = Json.Deserialize<WechatWorkMassResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkMassResult>();
     }
 
     public async WechatResponse SendVideoRawAsync(string query, string jsonBody) {
@@ -65,9 +57,7 @@ public class WechatWorkMassApi {
     public async WechatWorkMassResult SendFileAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkMassResult result = Json.Deserialize<WechatWorkMassResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkMassResult>();
     }
 
     public async WechatResponse SendFileRawAsync(string query, string jsonBody) {
@@ -77,9 +67,7 @@ public class WechatWorkMassApi {
     public async WechatWorkMassResult SendNewsAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkMassResult result = Json.Deserialize<WechatWorkMassResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkMassResult>();
     }
 
     public async WechatResponse SendNewsRawAsync(string query, string jsonBody) {
@@ -89,9 +77,7 @@ public class WechatWorkMassApi {
     public async WechatWorkMassResult SendMpNewsAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkMassResult result = Json.Deserialize<WechatWorkMassResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkMassResult>();
     }
 
     public async WechatResponse SendMpNewsRawAsync(string query, string jsonBody) {
@@ -101,9 +87,7 @@ public class WechatWorkMassApi {
     public async WechatWorkMassResult SendTextCardAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkMassResult result = Json.Deserialize<WechatWorkMassResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkMassResult>();
     }
 
     public async WechatResponse SendTextCardRawAsync(string query, string jsonBody) {
@@ -113,9 +97,7 @@ public class WechatWorkMassApi {
     public async WechatWorkMassResult SendMarkdownAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkMassResult result = Json.Deserialize<WechatWorkMassResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkMassResult>();
     }
 
     public async WechatResponse SendMarkdownRawAsync(string query, string jsonBody) {
@@ -125,9 +107,7 @@ public class WechatWorkMassApi {
     public async WechatWorkMassResult SendMiniNoticeCardAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkMassResult result = Json.Deserialize<WechatWorkMassResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkMassResult>();
     }
 
     public async WechatResponse SendMiniNoticeCardRawAsync(string query, string jsonBody) {
@@ -137,9 +117,7 @@ public class WechatWorkMassApi {
     public async WechatWorkMassResult SendTaskCardAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkMassResult result = Json.Deserialize<WechatWorkMassResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkMassResult>();
     }
 
     public async WechatResponse SendTaskCardRawAsync(string query, string jsonBody) {
@@ -149,9 +127,7 @@ public class WechatWorkMassApi {
     public async WechatWorkMassResult SendTemplateCardAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkMassResult result = Json.Deserialize<WechatWorkMassResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkMassResult>();
     }
 
     public async WechatResponse SendTemplateCardRawAsync(string query, string jsonBody) {
@@ -161,9 +137,7 @@ public class WechatWorkMassApi {
     public async WechatWorkMassResult UpdateTemplateCardAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/update_template_card", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkMassResult result = Json.Deserialize<WechatWorkMassResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkMassResult>();
     }
 
     public async WechatResponse UpdateTemplateCardRawAsync(string query, string jsonBody) {
@@ -173,9 +147,7 @@ public class WechatWorkMassApi {
     public async WechatWorkSetMuteResult UpdateTaskCardAsync(WechatTypedRequest request) {
         if (request == null) { request = new WechatTypedRequest(); }
         WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/update_taskcard", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        WechatWorkSetMuteResult result = Json.Deserialize<WechatWorkSetMuteResult>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return raw.Bind<WechatWorkSetMuteResult>();
     }
 
     public async WechatResponse UpdateTaskCardRawAsync(string query, string jsonBody) {
