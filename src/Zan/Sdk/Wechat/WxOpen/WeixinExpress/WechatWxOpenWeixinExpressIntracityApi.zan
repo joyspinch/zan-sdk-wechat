@@ -22,9 +22,7 @@ public class WechatWxOpenWeixinExpressIntracityApi {
     }
 
     public async WechatWxOpenWeixinExpressIntracityCreateStoreJsonResult IntracityCreateStoreAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/intracity/createstore", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenWeixinExpressIntracityCreateStoreJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenWeixinExpressIntracityCreateStoreJsonResult>("POST", "/cgi-bin/express/intracity/createstore", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse IntracityCreateStoreRawAsync(string query, string jsonBody) {
@@ -32,16 +30,11 @@ public class WechatWxOpenWeixinExpressIntracityApi {
     }
 
     public async WechatWxOpenWeixinExpressIntracityQueryStoreJsonResult IntracityQueryStoreAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/intracity/querystore", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenWeixinExpressIntracityQueryStoreJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenWeixinExpressIntracityQueryStoreJsonResult>("POST", "/cgi-bin/express/intracity/querystore", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenWeixinExpressIntracityQueryStoreJsonResult IntracityQueryStoreAsync(string wxStoreId, string outStoreId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("wx_store_id", wxStoreId);
-        req.BodyString("out_store_id", outStoreId);
-        return await this.IntracityQueryStoreAsync(req);
+        return await this.IntracityQueryStoreAsync(new WechatTypedRequest().BodyString("wx_store_id", wxStoreId).BodyString("out_store_id", outStoreId));
     }
 
     public async WechatResponse IntracityQueryStoreRawAsync(string query, string jsonBody) {
@@ -49,16 +42,11 @@ public class WechatWxOpenWeixinExpressIntracityApi {
     }
 
     public async WechatResponse IntracityUpdateStoreAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/intracity/updatestore", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/express/intracity/updatestore", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse IntracityUpdateStoreAsync(WechatWxOpenWeixinExpressIntracityStoreKey keys, WechatWxOpenWeixinExpressIntracityStoreUpdateContent content) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("keys", Json.Serialize<WechatWxOpenWeixinExpressIntracityStoreKey>(keys));
-        req.BodyJson("content", Json.Serialize<WechatWxOpenWeixinExpressIntracityStoreUpdateContent>(content));
-        return await this.IntracityUpdateStoreAsync(req);
+        return await this.IntracityUpdateStoreAsync(new WechatTypedRequest().BodyJson("keys", Json.Serialize<WechatWxOpenWeixinExpressIntracityStoreKey>(keys)).BodyJson("content", Json.Serialize<WechatWxOpenWeixinExpressIntracityStoreUpdateContent>(content)));
     }
 
     public async WechatResponse IntracityUpdateStoreRawAsync(string query, string jsonBody) {
@@ -66,18 +54,11 @@ public class WechatWxOpenWeixinExpressIntracityApi {
     }
 
     public async WechatWxOpenWeixinExpressIntracityStoreChargeJsonResult IntracityStoreChargeAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/intracity/storecharge", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenWeixinExpressIntracityStoreChargeJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenWeixinExpressIntracityStoreChargeJsonResult>("POST", "/cgi-bin/express/intracity/storecharge", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenWeixinExpressIntracityStoreChargeJsonResult IntracityStoreChargeAsync(string wxStoreId, string serviceTransId, long amount, string payMode) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("wx_store_id", wxStoreId);
-        req.BodyString("service_trans_id", serviceTransId);
-        req.BodyLong("amount", amount);
-        req.BodyString("pay_mode", payMode);
-        return await this.IntracityStoreChargeAsync(req);
+        return await this.IntracityStoreChargeAsync(new WechatTypedRequest().BodyString("wx_store_id", wxStoreId).BodyString("service_trans_id", serviceTransId).BodyLong("amount", amount).BodyString("pay_mode", payMode));
     }
 
     public async WechatResponse IntracityStoreChargeRawAsync(string query, string jsonBody) {
@@ -85,17 +66,11 @@ public class WechatWxOpenWeixinExpressIntracityApi {
     }
 
     public async WechatWxOpenWeixinExpressIntracityStoreRefundJsonResult IntracityStoreRefundAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/intracity/storerefund", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenWeixinExpressIntracityStoreRefundJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenWeixinExpressIntracityStoreRefundJsonResult>("POST", "/cgi-bin/express/intracity/storerefund", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenWeixinExpressIntracityStoreRefundJsonResult IntracityStoreRefundAsync(string wxStoreId, string payMode, string serviceTransId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("wx_store_id", wxStoreId);
-        req.BodyString("pay_mode", payMode);
-        req.BodyString("service_trans_id", serviceTransId);
-        return await this.IntracityStoreRefundAsync(req);
+        return await this.IntracityStoreRefundAsync(new WechatTypedRequest().BodyString("wx_store_id", wxStoreId).BodyString("pay_mode", payMode).BodyString("service_trans_id", serviceTransId));
     }
 
     public async WechatResponse IntracityStoreRefundRawAsync(string query, string jsonBody) {
@@ -103,9 +78,7 @@ public class WechatWxOpenWeixinExpressIntracityApi {
     }
 
     public async WechatWxOpenWeixinExpressIntracityQueryFlowJsonResult IntracityQueryFlowAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/intracity/queryflow", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenWeixinExpressIntracityQueryFlowJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenWeixinExpressIntracityQueryFlowJsonResult>("POST", "/cgi-bin/express/intracity/queryflow", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse IntracityQueryFlowRawAsync(string query, string jsonBody) {
@@ -113,17 +86,11 @@ public class WechatWxOpenWeixinExpressIntracityApi {
     }
 
     public async WechatWxOpenWeixinExpressIntracityBalanceQueryJsonResult IntracityBalanceQueryAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/intracity/balancequery", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenWeixinExpressIntracityBalanceQueryJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenWeixinExpressIntracityBalanceQueryJsonResult>("POST", "/cgi-bin/express/intracity/balancequery", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenWeixinExpressIntracityBalanceQueryJsonResult IntracityBalanceQueryAsync(string wxStoreId, string serviceTransId, string payMode) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("wx_store_id", wxStoreId);
-        req.BodyString("service_trans_id", serviceTransId);
-        req.BodyString("pay_mode", payMode);
-        return await this.IntracityBalanceQueryAsync(req);
+        return await this.IntracityBalanceQueryAsync(new WechatTypedRequest().BodyString("wx_store_id", wxStoreId).BodyString("service_trans_id", serviceTransId).BodyString("pay_mode", payMode));
     }
 
     public async WechatResponse IntracityBalanceQueryRawAsync(string query, string jsonBody) {
@@ -131,9 +98,7 @@ public class WechatWxOpenWeixinExpressIntracityApi {
     }
 
     public async WechatWxOpenWeixinExpressIntracityPreAddOrderJsonResult IntracityPreAddOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/intracity/preaddorder", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenWeixinExpressIntracityPreAddOrderJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenWeixinExpressIntracityPreAddOrderJsonResult>("POST", "/cgi-bin/express/intracity/preaddorder", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse IntracityPreAddOrderRawAsync(string query, string jsonBody) {
@@ -141,9 +106,7 @@ public class WechatWxOpenWeixinExpressIntracityApi {
     }
 
     public async WechatWxOpenWeixinExpressIntracityAddOrderJsonResult IntracityAddOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/intracity/addorder", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenWeixinExpressIntracityAddOrderJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenWeixinExpressIntracityAddOrderJsonResult>("POST", "/cgi-bin/express/intracity/addorder", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse IntracityAddOrderRawAsync(string query, string jsonBody) {
@@ -151,17 +114,11 @@ public class WechatWxOpenWeixinExpressIntracityApi {
     }
 
     public async WechatWxOpenWeixinExpressIntracityQueryOrderJsonResult IntracityQueryOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/intracity/queryorder", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenWeixinExpressIntracityQueryOrderJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenWeixinExpressIntracityQueryOrderJsonResult>("POST", "/cgi-bin/express/intracity/queryorder", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenWeixinExpressIntracityQueryOrderJsonResult IntracityQueryOrderAsync(string wxStoreId, string storeOrderId, string wxOrderId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("wx_store_id", wxStoreId);
-        req.BodyString("store_order_id", storeOrderId);
-        req.BodyString("wx_order_id", wxOrderId);
-        return await this.IntracityQueryOrderAsync(req);
+        return await this.IntracityQueryOrderAsync(new WechatTypedRequest().BodyString("wx_store_id", wxStoreId).BodyString("store_order_id", storeOrderId).BodyString("wx_order_id", wxOrderId));
     }
 
     public async WechatResponse IntracityQueryOrderRawAsync(string query, string jsonBody) {
@@ -169,9 +126,7 @@ public class WechatWxOpenWeixinExpressIntracityApi {
     }
 
     public async WechatWxOpenWeixinExpressIntracityCancelOrderJsonResult IntracityCancelOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/intracity/cancelorder", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenWeixinExpressIntracityCancelOrderJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenWeixinExpressIntracityCancelOrderJsonResult>("POST", "/cgi-bin/express/intracity/cancelorder", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse IntracityCancelOrderRawAsync(string query, string jsonBody) {
@@ -179,16 +134,11 @@ public class WechatWxOpenWeixinExpressIntracityApi {
     }
 
     public async WechatResponse IntracitySetPayModeAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/intracity/setpaymode", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/express/intracity/setpaymode", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse IntracitySetPayModeAsync(string appid, string payMode) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("appid", appid);
-        req.BodyString("pay_mode", payMode);
-        return await this.IntracitySetPayModeAsync(req);
+        return await this.IntracitySetPayModeAsync(new WechatTypedRequest().BodyString("appid", appid).BodyString("pay_mode", payMode));
     }
 
     public async WechatResponse IntracitySetPayModeRawAsync(string query, string jsonBody) {
@@ -196,15 +146,11 @@ public class WechatWxOpenWeixinExpressIntracityApi {
     }
 
     public async WechatWxOpenWeixinExpressIntracityGetPayModeJsonResult IntracityGetPayModeAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/intracity/getpaymode", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenWeixinExpressIntracityGetPayModeJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenWeixinExpressIntracityGetPayModeJsonResult>("POST", "/cgi-bin/express/intracity/getpaymode", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenWeixinExpressIntracityGetPayModeJsonResult IntracityGetPayModeAsync(string appid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("appid", appid);
-        return await this.IntracityGetPayModeAsync(req);
+        return await this.IntracityGetPayModeAsync(new WechatTypedRequest().BodyString("appid", appid));
     }
 
     public async WechatResponse IntracityGetPayModeRawAsync(string query, string jsonBody) {
@@ -212,15 +158,11 @@ public class WechatWxOpenWeixinExpressIntracityApi {
     }
 
     public async WechatWxOpenWeixinExpressIntracityGetCityJsonResult IntracityGetCityAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/intracity/getcity", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenWeixinExpressIntracityGetCityJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenWeixinExpressIntracityGetCityJsonResult>("POST", "/cgi-bin/express/intracity/getcity", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenWeixinExpressIntracityGetCityJsonResult IntracityGetCityAsync(string serviceTransId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("service_trans_id", serviceTransId);
-        return await this.IntracityGetCityAsync(req);
+        return await this.IntracityGetCityAsync(new WechatTypedRequest().BodyString("service_trans_id", serviceTransId));
     }
 
     public async WechatResponse IntracityGetCityRawAsync(string query, string jsonBody) {
@@ -228,18 +170,11 @@ public class WechatWxOpenWeixinExpressIntracityApi {
     }
 
     public async WechatResponse IntracityMockNotifyAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/intracity/mocknotify", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/express/intracity/mocknotify", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse IntracityMockNotifyAsync(string wxOrderId, string wxStoreId, string storeOrderId, int orderStatus) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("wx_order_id", wxOrderId);
-        req.BodyString("wx_store_id", wxStoreId);
-        req.BodyString("store_order_id", storeOrderId);
-        req.BodyInt("order_status", orderStatus);
-        return await this.IntracityMockNotifyAsync(req);
+        return await this.IntracityMockNotifyAsync(new WechatTypedRequest().BodyString("wx_order_id", wxOrderId).BodyString("wx_store_id", wxStoreId).BodyString("store_order_id", storeOrderId).BodyInt("order_status", orderStatus));
     }
 
     public async WechatResponse IntracityMockNotifyRawAsync(string query, string jsonBody) {

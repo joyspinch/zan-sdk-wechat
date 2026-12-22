@@ -13,15 +13,11 @@ public class WechatWxOpenWxAppGenerateSchemeApi {
     }
 
     public async WechatResponse SubmitPagesAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/search/wxaapi_submitpages", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxa/search/wxaapi_submitpages", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SubmitPagesAsync(List<WechatWxOpenPage> pages) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("pages", Json.Serialize<List<WechatWxOpenPage>>(pages));
-        return await this.SubmitPagesAsync(req);
+        return await this.SubmitPagesAsync(new WechatTypedRequest().BodyJson("pages", Json.Serialize<List<WechatWxOpenPage>>(pages)));
     }
 
     public async WechatResponse SubmitPagesRawAsync(string query, string jsonBody) {

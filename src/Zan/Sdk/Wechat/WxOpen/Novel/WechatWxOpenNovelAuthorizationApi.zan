@@ -13,15 +13,11 @@ public class WechatWxOpenNovelAuthorizationApi {
     }
 
     public async WechatWxOpenNovelAuthorizationJsonResult AddBookAuthorizationAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/book/addbookauth", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenNovelAuthorizationJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenNovelAuthorizationJsonResult>("POST", "/wxa/book/addbookauth", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenNovelAuthorizationJsonResult AddBookAuthorizationAsync(List<WechatWxOpenNovelBookAuthorizationInput> books) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("books", Json.Serialize<List<WechatWxOpenNovelBookAuthorizationInput>>(books));
-        return await this.AddBookAuthorizationAsync(req);
+        return await this.AddBookAuthorizationAsync(new WechatTypedRequest().BodyJson("books", Json.Serialize<List<WechatWxOpenNovelBookAuthorizationInput>>(books)));
     }
 
     public async WechatResponse AddBookAuthorizationRawAsync(string query, string jsonBody) {
@@ -29,9 +25,7 @@ public class WechatWxOpenNovelAuthorizationApi {
     }
 
     public async WechatWxOpenNovelQueryBookAuthorizationJsonResult QueryBookAuthorizationAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/book/querybookauth", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenNovelQueryBookAuthorizationJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenNovelQueryBookAuthorizationJsonResult>("POST", "/wxa/book/querybookauth", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse QueryBookAuthorizationRawAsync(string query, string jsonBody) {
@@ -39,16 +33,11 @@ public class WechatWxOpenNovelAuthorizationApi {
     }
 
     public async WechatResponse DeleteBookAuthorizationAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/book/delbookauth", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxa/book/delbookauth", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse DeleteBookAuthorizationAsync(string bookId, string granteeAppid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("book_id", bookId);
-        req.BodyString("grantee_appid", granteeAppid);
-        return await this.DeleteBookAuthorizationAsync(req);
+        return await this.DeleteBookAuthorizationAsync(new WechatTypedRequest().BodyString("book_id", bookId).BodyString("grantee_appid", granteeAppid));
     }
 
     public async WechatResponse DeleteBookAuthorizationRawAsync(string query, string jsonBody) {
@@ -56,15 +45,11 @@ public class WechatWxOpenNovelAuthorizationApi {
     }
 
     public async WechatWxOpenNovelAuthorizationJsonResult AddAppAuthorizationAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/book/addbookauthbyappid", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenNovelAuthorizationJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenNovelAuthorizationJsonResult>("POST", "/wxa/book/addbookauthbyappid", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenNovelAuthorizationJsonResult AddAppAuthorizationAsync(List<WechatWxOpenNovelAppAuthorizationInput> infos) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("infos", Json.Serialize<List<WechatWxOpenNovelAppAuthorizationInput>>(infos));
-        return await this.AddAppAuthorizationAsync(req);
+        return await this.AddAppAuthorizationAsync(new WechatTypedRequest().BodyJson("infos", Json.Serialize<List<WechatWxOpenNovelAppAuthorizationInput>>(infos)));
     }
 
     public async WechatResponse AddAppAuthorizationRawAsync(string query, string jsonBody) {
@@ -72,9 +57,7 @@ public class WechatWxOpenNovelAuthorizationApi {
     }
 
     public async WechatWxOpenNovelQueryAppAuthorizationJsonResult QueryAppAuthorizationAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/book/querybookauthv2", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenNovelQueryAppAuthorizationJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenNovelQueryAppAuthorizationJsonResult>("POST", "/wxa/book/querybookauthv2", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse QueryAppAuthorizationRawAsync(string query, string jsonBody) {
@@ -82,15 +65,11 @@ public class WechatWxOpenNovelAuthorizationApi {
     }
 
     public async WechatResponse DeleteAppAuthorizationAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/book/delbookauthbyappid", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxa/book/delbookauthbyappid", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse DeleteAppAuthorizationAsync(string granteeAppid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("grantee_appid", granteeAppid);
-        return await this.DeleteAppAuthorizationAsync(req);
+        return await this.DeleteAppAuthorizationAsync(new WechatTypedRequest().BodyString("grantee_appid", granteeAppid));
     }
 
     public async WechatResponse DeleteAppAuthorizationRawAsync(string query, string jsonBody) {

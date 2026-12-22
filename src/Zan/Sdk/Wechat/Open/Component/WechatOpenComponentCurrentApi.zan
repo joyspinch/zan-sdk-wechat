@@ -13,15 +13,11 @@ public class WechatOpenComponentCurrentApi {
     }
 
     public async WechatOpenAuthorizerOptionInfoJsonResult GetAuthorizerOptionInfoAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/component/get_authorizer_option", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatOpenAuthorizerOptionInfoJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatOpenAuthorizerOptionInfoJsonResult>("POST", "/cgi-bin/component/get_authorizer_option", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatOpenAuthorizerOptionInfoJsonResult GetAuthorizerOptionInfoAsync(string optionName) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("option_name", optionName);
-        return await this.GetAuthorizerOptionInfoAsync(req);
+        return await this.GetAuthorizerOptionInfoAsync(new WechatTypedRequest().BodyString("option_name", optionName));
     }
 
     public async WechatResponse GetAuthorizerOptionInfoRawAsync(string query, string jsonBody) {
@@ -29,16 +25,11 @@ public class WechatOpenComponentCurrentApi {
     }
 
     public async WechatResponse SetAuthorizerOptionInfoAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/component/set_authorizer_option", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/component/set_authorizer_option", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse SetAuthorizerOptionInfoAsync(string optionName, string optionValue) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("option_name", optionName);
-        req.BodyString("option_value", optionValue);
-        return await this.SetAuthorizerOptionInfoAsync(req);
+        return await this.SetAuthorizerOptionInfoAsync(new WechatTypedRequest().BodyString("option_name", optionName).BodyString("option_value", optionValue));
     }
 
     public async WechatResponse SetAuthorizerOptionInfoRawAsync(string query, string jsonBody) {

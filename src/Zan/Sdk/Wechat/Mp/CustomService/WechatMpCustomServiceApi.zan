@@ -12,18 +12,11 @@ public class WechatMpCustomServiceApi {
     }
 
     public async WechatMpGetRecordResult GetRecordAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/customservice/msgrecord/getrecord", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpGetRecordResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpGetRecordResult>("POST", "/customservice/msgrecord/getrecord", request);
     }
 
     public async WechatMpGetRecordResult GetRecordAsync(string startTime, string endTime, int pageSize, int pageIndex) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("starttime", startTime);
-        req.BodyString("endtime", endTime);
-        req.BodyInt("pagesize", pageSize);
-        req.BodyInt("pageindex", pageIndex);
-        return await this.GetRecordAsync(req);
+        return await this.GetRecordAsync(new WechatTypedRequest().BodyString("starttime", startTime).BodyString("endtime", endTime).BodyInt("pagesize", pageSize).BodyInt("pageindex", pageIndex));
     }
 
     public async WechatResponse GetRecordRawAsync(string query, string jsonBody) {
@@ -31,8 +24,7 @@ public class WechatMpCustomServiceApi {
     }
 
     public async WechatMpCustomInfoJson GetCustomBasicInfoAsync() {
-        WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/customservice/getkflist", "", "");
-        return raw.Bind<WechatMpCustomInfoJson>();
+        return await this.client.ExecuteBindAsync<WechatMpCustomInfoJson>("GET", "/cgi-bin/customservice/getkflist");
     }
 
     public async WechatResponse GetCustomBasicInfoRawAsync(string query) {
@@ -40,8 +32,7 @@ public class WechatMpCustomServiceApi {
     }
 
     public async WechatMpCustomOnlineJson GetCustomOnlineInfoAsync() {
-        WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/customservice/getonlinekflist", "", "");
-        return raw.Bind<WechatMpCustomOnlineJson>();
+        return await this.client.ExecuteBindAsync<WechatMpCustomOnlineJson>("GET", "/cgi-bin/customservice/getonlinekflist");
     }
 
     public async WechatResponse GetCustomOnlineInfoRawAsync(string query) {
@@ -49,17 +40,11 @@ public class WechatMpCustomServiceApi {
     }
 
     public async WechatResponse AddCustomAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/customservice/kfaccount/add", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/customservice/kfaccount/add", request);
     }
 
     public async WechatResponse AddCustomAsync(string kfAccount, string nickName, string passWord) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("kf_account", kfAccount);
-        req.BodyString("nickname", nickName);
-        req.BodyString("password", passWord);
-        return await this.AddCustomAsync(req);
+        return await this.AddCustomAsync(new WechatTypedRequest().BodyString("kf_account", kfAccount).BodyString("nickname", nickName).BodyString("password", passWord));
     }
 
     public async WechatResponse AddCustomRawAsync(string query, string jsonBody) {
@@ -67,16 +52,11 @@ public class WechatMpCustomServiceApi {
     }
 
     public async WechatResponse InviteWorkerAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/customservice/kfaccount/inviteworker", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/customservice/kfaccount/inviteworker", request);
     }
 
     public async WechatResponse InviteWorkerAsync(string kfAccount, string inviteWx) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("kf_account", kfAccount);
-        req.BodyString("invite_wx", inviteWx);
-        return await this.InviteWorkerAsync(req);
+        return await this.InviteWorkerAsync(new WechatTypedRequest().BodyString("kf_account", kfAccount).BodyString("invite_wx", inviteWx));
     }
 
     public async WechatResponse InviteWorkerRawAsync(string query, string jsonBody) {
@@ -84,17 +64,11 @@ public class WechatMpCustomServiceApi {
     }
 
     public async WechatResponse UpdateCustomAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/customservice/kfaccount/update", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/customservice/kfaccount/update", request);
     }
 
     public async WechatResponse UpdateCustomAsync(string kfAccount, string nickName, string passWord) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("kf_account", kfAccount);
-        req.BodyString("nickname", nickName);
-        req.BodyString("password", passWord);
-        return await this.UpdateCustomAsync(req);
+        return await this.UpdateCustomAsync(new WechatTypedRequest().BodyString("kf_account", kfAccount).BodyString("nickname", nickName).BodyString("password", passWord));
     }
 
     public async WechatResponse UpdateCustomRawAsync(string query, string jsonBody) {
@@ -102,15 +76,11 @@ public class WechatMpCustomServiceApi {
     }
 
     public async WechatResponse DeleteCustomAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("GET", "/customservice/kfaccount/del", request.QueryText(), "");
-        return raw;
+        return await this.client.ExecuteTypedAsync("GET", "/customservice/kfaccount/del", request);
     }
 
     public async WechatResponse DeleteCustomAsync(string kfAccount) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("kf_account", kfAccount);
-        return await this.DeleteCustomAsync(req);
+        return await this.DeleteCustomAsync(new WechatTypedRequest().QueryString("kf_account", kfAccount));
     }
 
     public async WechatResponse DeleteCustomRawAsync(string query) {
@@ -118,17 +88,11 @@ public class WechatMpCustomServiceApi {
     }
 
     public async WechatResponse CreateSessionAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/customservice/kfsession/create", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/customservice/kfsession/create", request);
     }
 
     public async WechatResponse CreateSessionAsync(string openId, string kfAccount, string text) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("openid", openId);
-        req.BodyString("kf_account", kfAccount);
-        req.BodyString("text", text);
-        return await this.CreateSessionAsync(req);
+        return await this.CreateSessionAsync(new WechatTypedRequest().BodyString("openid", openId).BodyString("kf_account", kfAccount).BodyString("text", text));
     }
 
     public async WechatResponse CreateSessionRawAsync(string query, string jsonBody) {
@@ -136,17 +100,11 @@ public class WechatMpCustomServiceApi {
     }
 
     public async WechatResponse CloseSessionAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/customservice/kfsession/close", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/customservice/kfsession/close", request);
     }
 
     public async WechatResponse CloseSessionAsync(string openId, string kfAccount, string text) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("openid", openId);
-        req.BodyString("kf_account", kfAccount);
-        req.BodyString("text", text);
-        return await this.CloseSessionAsync(req);
+        return await this.CloseSessionAsync(new WechatTypedRequest().BodyString("openid", openId).BodyString("kf_account", kfAccount).BodyString("text", text));
     }
 
     public async WechatResponse CloseSessionRawAsync(string query, string jsonBody) {
@@ -154,15 +112,11 @@ public class WechatMpCustomServiceApi {
     }
 
     public async WechatMpGetSessionStateResultJson GetSessionStateAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("GET", "/customservice/kfsession/getsession", request.QueryText(), "");
-        return raw.Bind<WechatMpGetSessionStateResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpGetSessionStateResultJson>("GET", "/customservice/kfsession/getsession", request);
     }
 
     public async WechatMpGetSessionStateResultJson GetSessionStateAsync(string openId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("openid", openId);
-        return await this.GetSessionStateAsync(req);
+        return await this.GetSessionStateAsync(new WechatTypedRequest().QueryString("openid", openId));
     }
 
     public async WechatResponse GetSessionStateRawAsync(string query) {
@@ -170,15 +124,11 @@ public class WechatMpCustomServiceApi {
     }
 
     public async WechatMpGetSessionListResultJson GetSessionListAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("GET", "/customservice/kfsession/getsessionlist", request.QueryText(), "");
-        return raw.Bind<WechatMpGetSessionListResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpGetSessionListResultJson>("GET", "/customservice/kfsession/getsessionlist", request);
     }
 
     public async WechatMpGetSessionListResultJson GetSessionListAsync(string kfAccount) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("kf_account", kfAccount);
-        return await this.GetSessionListAsync(req);
+        return await this.GetSessionListAsync(new WechatTypedRequest().QueryString("kf_account", kfAccount));
     }
 
     public async WechatResponse GetSessionListRawAsync(string query) {
@@ -186,8 +136,7 @@ public class WechatMpCustomServiceApi {
     }
 
     public async WechatMpGetWaitCaseResultJson GetWaitCaseAsync() {
-        WechatResponse raw = await this.client.RequestAsync("GET", "/customservice/kfsession/getwaitcase", "", "");
-        return raw.Bind<WechatMpGetWaitCaseResultJson>();
+        return await this.client.ExecuteBindAsync<WechatMpGetWaitCaseResultJson>("GET", "/customservice/kfsession/getwaitcase");
     }
 
     public async WechatResponse GetWaitCaseRawAsync(string query) {
@@ -195,18 +144,11 @@ public class WechatMpCustomServiceApi {
     }
 
     public async WechatMpGetMsgListResultJson GetMsgListAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/customservice/msgrecord/getmsglist", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpGetMsgListResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpGetMsgListResultJson>("POST", "/customservice/msgrecord/getmsglist", request);
     }
 
     public async WechatMpGetMsgListResultJson GetMsgListAsync(string startTime, string endTime, long msgId, int number) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("starttime", startTime);
-        req.BodyString("endtime", endTime);
-        req.BodyLong("msgid", msgId);
-        req.BodyInt("number", number);
-        return await this.GetMsgListAsync(req);
+        return await this.GetMsgListAsync(new WechatTypedRequest().BodyString("starttime", startTime).BodyString("endtime", endTime).BodyLong("msgid", msgId).BodyInt("number", number));
     }
 
     public async WechatResponse GetMsgListRawAsync(string query, string jsonBody) {

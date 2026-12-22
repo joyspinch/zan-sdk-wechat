@@ -14,9 +14,7 @@ public class WechatWxOpenImmediateDeliveryProviderApi {
     }
 
     public async WechatWxOpenExpressJsonResult UpdateOrderStatusAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/local/delivery/update_order", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenExpressJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenExpressJsonResult>("POST", "/cgi-bin/express/local/delivery/update_order", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse UpdateOrderStatusRawAsync(string query, string jsonBody) {

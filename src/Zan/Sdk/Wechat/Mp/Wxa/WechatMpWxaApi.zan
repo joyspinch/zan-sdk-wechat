@@ -12,8 +12,7 @@ public class WechatMpWxaApi {
     }
 
     public async WechatMpGetMerchantCategoryResult GetMerchantCategoryResultAsync() {
-        WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/get_merchant_category", "", "");
-        return raw.Bind<WechatMpGetMerchantCategoryResult>();
+        return await this.client.ExecuteBindAsync<WechatMpGetMerchantCategoryResult>("GET", "/wxa/get_merchant_category");
     }
 
     public async WechatResponse GetMerchantCategoryResultRawAsync(string query) {
@@ -21,9 +20,7 @@ public class WechatMpWxaApi {
     }
 
     public async WechatResponse ApplyMerchantGetMerchantCategoryResultAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/apply_merchant", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxa/apply_merchant", request);
     }
 
     public async WechatResponse ApplyMerchantGetMerchantCategoryResultRawAsync(string query, string jsonBody) {
@@ -31,8 +28,7 @@ public class WechatMpWxaApi {
     }
 
     public async WechatMpGetMerchantAuditInfoJson GetMerchantAuditInfoAsync() {
-        WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/get_merchant_audit_info", "", "");
-        return raw.Bind<WechatMpGetMerchantAuditInfoJson>();
+        return await this.client.ExecuteBindAsync<WechatMpGetMerchantAuditInfoJson>("GET", "/wxa/get_merchant_audit_info");
     }
 
     public async WechatResponse GetMerchantAuditInfoRawAsync(string query) {
@@ -40,16 +36,11 @@ public class WechatMpWxaApi {
     }
 
     public async WechatResponse ModifyMerchantAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/modify_merchant", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxa/modify_merchant", request);
     }
 
     public async WechatResponse ModifyMerchantAsync(string headimgMediaid, string intro) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("headimg_mediaid", headimgMediaid);
-        req.BodyString("intro", intro);
-        return await this.ModifyMerchantAsync(req);
+        return await this.ModifyMerchantAsync(new WechatTypedRequest().BodyString("headimg_mediaid", headimgMediaid).BodyString("intro", intro));
     }
 
     public async WechatResponse ModifyMerchantRawAsync(string query, string jsonBody) {
@@ -57,8 +48,7 @@ public class WechatMpWxaApi {
     }
 
     public async WechatMpDistrictResultJson GetDistrictAsync() {
-        WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/get_district", "", "");
-        return raw.Bind<WechatMpDistrictResultJson>();
+        return await this.client.ExecuteBindAsync<WechatMpDistrictResultJson>("GET", "/wxa/get_district");
     }
 
     public async WechatResponse GetDistrictRawAsync(string query) {
@@ -66,16 +56,11 @@ public class WechatMpWxaApi {
     }
 
     public async WechatMpSearchMapPoiJson SearchMapPoiAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/search_map_poi", request.QueryText(), "");
-        return raw.Bind<WechatMpSearchMapPoiJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpSearchMapPoiJson>("GET", "/wxa/search_map_poi", request);
     }
 
     public async WechatMpSearchMapPoiJson SearchMapPoiAsync(int districtid, string keyword) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryInt("districtid", districtid);
-        req.QueryString("keyword", keyword);
-        return await this.SearchMapPoiAsync(req);
+        return await this.SearchMapPoiAsync(new WechatTypedRequest().QueryInt("districtid", districtid).QueryString("keyword", keyword));
     }
 
     public async WechatResponse SearchMapPoiRawAsync(string query) {
@@ -83,9 +68,7 @@ public class WechatMpWxaApi {
     }
 
     public async WechatMpAddStoreJsonResult AddstoreAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/add_store", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpAddStoreJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpAddStoreJsonResult>("POST", "/wxa/add_store", request);
     }
 
     public async WechatResponse AddstoreRawAsync(string query, string jsonBody) {
@@ -93,9 +76,7 @@ public class WechatMpWxaApi {
     }
 
     public async WechatMpCreateMapPoiJsonResult CreateMapPoiAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/create_map_poi", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpCreateMapPoiJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpCreateMapPoiJsonResult>("POST", "/wxa/create_map_poi", request);
     }
 
     public async WechatResponse CreateMapPoiRawAsync(string query, string jsonBody) {
@@ -103,9 +84,7 @@ public class WechatMpWxaApi {
     }
 
     public async WechatMpUpdateStoreJsonResult UpdateStoreAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/update_store", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpUpdateStoreJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpUpdateStoreJsonResult>("POST", "/wxa/update_store", request);
     }
 
     public async WechatResponse UpdateStoreRawAsync(string query, string jsonBody) {
@@ -113,15 +92,11 @@ public class WechatMpWxaApi {
     }
 
     public async WechatMpStoreJsonResult GetStoreInfoAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/get_store_info", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpStoreJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpStoreJsonResult>("POST", "/wxa/get_store_info", request);
     }
 
     public async WechatMpStoreJsonResult GetStoreInfoAsync(string poiId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("poi_id", poiId);
-        return await this.GetStoreInfoAsync(req);
+        return await this.GetStoreInfoAsync(new WechatTypedRequest().BodyString("poi_id", poiId));
     }
 
     public async WechatResponse GetStoreInfoRawAsync(string query, string jsonBody) {
@@ -129,15 +104,11 @@ public class WechatMpWxaApi {
     }
 
     public async WechatResponse DeleteStoreAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/del_store", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxa/del_store", request);
     }
 
     public async WechatResponse DeleteStoreAsync(string poiId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("poi_id", poiId);
-        return await this.DeleteStoreAsync(req);
+        return await this.DeleteStoreAsync(new WechatTypedRequest().BodyString("poi_id", poiId));
     }
 
     public async WechatResponse DeleteStoreRawAsync(string query, string jsonBody) {

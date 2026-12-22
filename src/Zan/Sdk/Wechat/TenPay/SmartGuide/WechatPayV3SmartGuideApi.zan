@@ -14,13 +14,7 @@ public class WechatPayV3SmartGuideApi {
 
     // POST /v3/smartguide/guides; C# 参数：RegisterSmartGuideRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayRegisterGuideReturnJson RegisterSmartGuideAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/smartguide/guides";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayRegisterGuideReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayRegisterGuideReturnJson>("POST", "/v3/smartguide/guides", request);
     }
 
     public async WechatRawResponse RegisterSmartGuideRawAsync(string path, string query, string jsonBody) {
@@ -29,21 +23,11 @@ public class WechatPayV3SmartGuideApi {
 
     // POST /v3/smartguide/guides/{数据.guide_id}/assign; C# 参数：AssignSmartGuideRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayAssignSmartGuideReturnJson AssignSmartGuideAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/smartguide/guides/{data.guide_id}/assign";
-            reqPath = reqPath.Replace("{data.guide_id}", Encoding.UrlEncode(request.ValueText("guide_id")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayAssignSmartGuideReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayAssignSmartGuideReturnJson>("POST", "/v3/smartguide/guides/{guide_id}/assign", request);
     }
 
     public async WechatPayAssignSmartGuideReturnJson AssignSmartGuideAsync(string guideId, string outTradeNo) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.PathString("guide_id", guideId);
-        req.BodyString("out_trade_no", outTradeNo);
-        return await this.AssignSmartGuideAsync(req);
+        return await this.AssignSmartGuideAsync(new WechatTypedRequest().PathString("guide_id", guideId).BodyString("out_trade_no", outTradeNo));
     }
 
     public async WechatRawResponse AssignSmartGuideRawAsync(string path, string query, string jsonBody) {
@@ -52,13 +36,7 @@ public class WechatPayV3SmartGuideApi {
 
     // GET /v3/smartguide/guides; C# 参数：QuerySmartGuideRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayQuerySmartGuideReturnJson QuerySmartGuideAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/smartguide/guides";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayQuerySmartGuideReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayQuerySmartGuideReturnJson>("GET", "/v3/smartguide/guides", request);
     }
 
     public async WechatRawResponse QuerySmartGuideRawAsync(string path, string query) {
@@ -67,14 +45,7 @@ public class WechatPayV3SmartGuideApi {
 
     // PATCH /v3/smartguide/guides/{数据.guide_id}; C# 参数：UpdateSmartGuideRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayRegisterGuideReturnJson UpdateSmartGuideAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/smartguide/guides/{data.guide_id}";
-            reqPath = reqPath.Replace("{data.guide_id}", Encoding.UrlEncode(request.ValueText("guide_id")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("PATCH", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayRegisterGuideReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayRegisterGuideReturnJson>("PATCH", "/v3/smartguide/guides/{guide_id}", request);
     }
 
     public async WechatRawResponse UpdateSmartGuideRawAsync(string path, string query, string jsonBody) {

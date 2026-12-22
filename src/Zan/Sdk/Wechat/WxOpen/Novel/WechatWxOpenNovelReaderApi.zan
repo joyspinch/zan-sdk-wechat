@@ -13,15 +13,11 @@ public class WechatWxOpenNovelReaderApi {
     }
 
     public async WechatResponse SetPreviewSettingAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/business/novelreader/setpreviewsetting", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxa/business/novelreader/setpreviewsetting", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SetPreviewSettingAsync(WechatWxOpenNovelPreviewSetting setting) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("setting", Json.Serialize<WechatWxOpenNovelPreviewSetting>(setting));
-        return await this.SetPreviewSettingAsync(req);
+        return await this.SetPreviewSettingAsync(new WechatTypedRequest().BodyJson("setting", Json.Serialize<WechatWxOpenNovelPreviewSetting>(setting)));
     }
 
     public async WechatResponse SetPreviewSettingRawAsync(string query, string jsonBody) {
@@ -29,15 +25,11 @@ public class WechatWxOpenNovelReaderApi {
     }
 
     public async WechatWxOpenNovelGetPreviewSettingJsonResult GetPreviewSettingAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/business/novelreader/getpreviewsetting", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenNovelGetPreviewSettingJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenNovelGetPreviewSettingJsonResult>("POST", "/wxa/business/novelreader/getpreviewsetting", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenNovelGetPreviewSettingJsonResult GetPreviewSettingAsync(string bookId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("book_id", bookId);
-        return await this.GetPreviewSettingAsync(req);
+        return await this.GetPreviewSettingAsync(new WechatTypedRequest().BodyString("book_id", bookId));
     }
 
     public async WechatResponse GetPreviewSettingRawAsync(string query, string jsonBody) {
@@ -45,16 +37,11 @@ public class WechatWxOpenNovelReaderApi {
     }
 
     public async WechatResponse SetRecommendedNovelsAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/business/novelreader/setrecmdnovel", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxa/business/novelreader/setrecmdnovel", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SetRecommendedNovelsAsync(int recmdType, List<string> bookIdList) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("recmd_type", recmdType);
-        req.BodyStrings("book_id_list", bookIdList);
-        return await this.SetRecommendedNovelsAsync(req);
+        return await this.SetRecommendedNovelsAsync(new WechatTypedRequest().BodyInt("recmd_type", recmdType).BodyStrings("book_id_list", bookIdList));
     }
 
     public async WechatResponse SetRecommendedNovelsRawAsync(string query, string jsonBody) {

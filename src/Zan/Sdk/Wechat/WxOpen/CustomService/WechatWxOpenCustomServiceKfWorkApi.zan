@@ -13,8 +13,7 @@ public class WechatWxOpenCustomServiceKfWorkApi {
     }
 
     public async WechatWxOpenGetKfWorkBoundJsonResult GetBoundAsync() {
-        WechatResponse raw = await this.client.RequestAsync("GET", "/customservice/work/get", "", "", WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenGetKfWorkBoundJsonResult>();
+        return await this.client.ExecuteBindAsync<WechatWxOpenGetKfWorkBoundJsonResult>("GET", "/customservice/work/get", WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse GetBoundRawAsync(string query) {
@@ -22,15 +21,11 @@ public class WechatWxOpenCustomServiceKfWorkApi {
     }
 
     public async WechatResponse BindAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/customservice/work/bind", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/customservice/work/bind", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse BindAsync(string corpId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("corpid", corpId);
-        return await this.BindAsync(req);
+        return await this.BindAsync(new WechatTypedRequest().BodyString("corpid", corpId));
     }
 
     public async WechatResponse BindRawAsync(string query, string jsonBody) {
@@ -38,15 +33,11 @@ public class WechatWxOpenCustomServiceKfWorkApi {
     }
 
     public async WechatResponse UnbindAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/customservice/work/unbind", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/customservice/work/unbind", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse UnbindAsync(string corpId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("corpid", corpId);
-        return await this.UnbindAsync(req);
+        return await this.UnbindAsync(new WechatTypedRequest().BodyString("corpid", corpId));
     }
 
     public async WechatResponse UnbindRawAsync(string query, string jsonBody) {

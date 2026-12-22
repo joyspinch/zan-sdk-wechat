@@ -13,15 +13,11 @@ public class WechatWxOpenServiceMarketApi {
     }
 
     public async WechatWxOpenServiceMarketInvokeJsonResult InvokeServiceAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/servicemarket", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenServiceMarketInvokeJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenServiceMarketInvokeJsonResult>("POST", "/wxa/servicemarket", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenServiceMarketInvokeJsonResult InvokeServiceAsync(JsonValue requestVal) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyValue("request", requestVal);
-        return await this.InvokeServiceAsync(req);
+        return await this.InvokeServiceAsync(new WechatTypedRequest().BodyValue("request", requestVal));
     }
 
     public async WechatResponse InvokeServiceRawAsync(string query, string jsonBody) {
@@ -29,15 +25,11 @@ public class WechatWxOpenServiceMarketApi {
     }
 
     public async WechatWxOpenServiceMarketInvokeJsonResult RetrieveResultAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/servicemarketretrieve", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenServiceMarketInvokeJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenServiceMarketInvokeJsonResult>("POST", "/wxa/servicemarketretrieve", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenServiceMarketInvokeJsonResult RetrieveResultAsync(string requestId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("request_id", requestId);
-        return await this.RetrieveResultAsync(req);
+        return await this.RetrieveResultAsync(new WechatTypedRequest().BodyString("request_id", requestId));
     }
 
     public async WechatResponse RetrieveResultRawAsync(string query, string jsonBody) {

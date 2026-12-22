@@ -12,9 +12,7 @@ public class WechatMpGroupMessageApi {
     }
 
     public async WechatMpSendResult SendGroupMessageByGroupIdAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/mass/sendall", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpSendResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpSendResult>("POST", "/cgi-bin/message/mass/sendall", request);
     }
 
     public async WechatResponse SendGroupMessageByGroupIdRawAsync(string query, string jsonBody) {
@@ -22,9 +20,7 @@ public class WechatMpGroupMessageApi {
     }
 
     public async WechatMpSendResult SendGroupMessageByTagIdAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/mass/sendall", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpSendResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpSendResult>("POST", "/cgi-bin/message/mass/sendall", request);
     }
 
     public async WechatResponse SendGroupMessageByTagIdRawAsync(string query, string jsonBody) {
@@ -32,18 +28,11 @@ public class WechatMpGroupMessageApi {
     }
 
     public async WechatMpSendResult SendGroupMessageByOpenIdAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/mass/send", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpSendResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpSendResult>("POST", "/cgi-bin/message/mass/send", request);
     }
 
     public async WechatMpSendResult SendGroupMessageByOpenIdAsync(int type, string valueVal, string clientmsgid, List<string> openIds) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("type", type);
-        req.BodyString("value", valueVal);
-        req.BodyString("clientmsgid", clientmsgid);
-        req.BodyStrings("openIds", openIds);
-        return await this.SendGroupMessageByOpenIdAsync(req);
+        return await this.SendGroupMessageByOpenIdAsync(new WechatTypedRequest().BodyInt("type", type).BodyString("value", valueVal).BodyString("clientmsgid", clientmsgid).BodyStrings("openIds", openIds));
     }
 
     public async WechatResponse SendGroupMessageByOpenIdRawAsync(string query, string jsonBody) {
@@ -51,9 +40,7 @@ public class WechatMpGroupMessageApi {
     }
 
     public async WechatMpSendResult SendVideoGroupMessageByOpenIdAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/mass/send", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpSendResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpSendResult>("POST", "/cgi-bin/message/mass/send", request);
     }
 
     public async WechatResponse SendVideoGroupMessageByOpenIdRawAsync(string query, string jsonBody) {
@@ -61,16 +48,11 @@ public class WechatMpGroupMessageApi {
     }
 
     public async WechatResponse DeleteSendMessageAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/mass/delete", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/message/mass/delete", request);
     }
 
     public async WechatResponse DeleteSendMessageAsync(string msgId, int articleIdx) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("msg_id", msgId);
-        req.BodyInt("article_idx", articleIdx);
-        return await this.DeleteSendMessageAsync(req);
+        return await this.DeleteSendMessageAsync(new WechatTypedRequest().BodyString("msg_id", msgId).BodyInt("article_idx", articleIdx));
     }
 
     public async WechatResponse DeleteSendMessageRawAsync(string query, string jsonBody) {
@@ -78,18 +60,11 @@ public class WechatMpGroupMessageApi {
     }
 
     public async WechatMpSendResult SendGroupMessagePreviewAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/mass/preview", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpSendResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpSendResult>("POST", "/cgi-bin/message/mass/preview", request);
     }
 
     public async WechatMpSendResult SendGroupMessagePreviewAsync(int type, string valueVal, string openId, string wxName) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("type", type);
-        req.BodyString("value", valueVal);
-        req.BodyString("openId", openId);
-        req.BodyString("wxName", wxName);
-        return await this.SendGroupMessagePreviewAsync(req);
+        return await this.SendGroupMessagePreviewAsync(new WechatTypedRequest().BodyInt("type", type).BodyString("value", valueVal).BodyString("openId", openId).BodyString("wxName", wxName));
     }
 
     public async WechatResponse SendGroupMessagePreviewRawAsync(string query, string jsonBody) {
@@ -97,9 +72,7 @@ public class WechatMpGroupMessageApi {
     }
 
     public async WechatMpSendResult WxCardGroupMessagePreviewAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/mass/preview", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpSendResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpSendResult>("POST", "/cgi-bin/message/mass/preview", request);
     }
 
     public async WechatResponse WxCardGroupMessagePreviewRawAsync(string query, string jsonBody) {
@@ -107,15 +80,11 @@ public class WechatMpGroupMessageApi {
     }
 
     public async WechatMpGetSendResult GetGroupMessageResultAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/mass/get", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpGetSendResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpGetSendResult>("POST", "/cgi-bin/message/mass/get", request);
     }
 
     public async WechatMpGetSendResult GetGroupMessageResultAsync(string msgId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("msg_id", msgId);
-        return await this.GetGroupMessageResultAsync(req);
+        return await this.GetGroupMessageResultAsync(new WechatTypedRequest().BodyString("msg_id", msgId));
     }
 
     public async WechatResponse GetGroupMessageResultRawAsync(string query, string jsonBody) {
@@ -123,17 +92,11 @@ public class WechatMpGroupMessageApi {
     }
 
     public async WechatMpVideoMediaIdResult GetVideoMediaIdResultAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/media/uploadvideo", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpVideoMediaIdResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpVideoMediaIdResult>("POST", "/cgi-bin/media/uploadvideo", request);
     }
 
     public async WechatMpVideoMediaIdResult GetVideoMediaIdResultAsync(string mediaId, string title, string description) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("media_id", mediaId);
-        req.BodyString("title", title);
-        req.BodyString("description", description);
-        return await this.GetVideoMediaIdResultAsync(req);
+        return await this.GetVideoMediaIdResultAsync(new WechatTypedRequest().BodyString("media_id", mediaId).BodyString("title", title).BodyString("description", description));
     }
 
     public async WechatResponse GetVideoMediaIdResultRawAsync(string query, string jsonBody) {
@@ -141,8 +104,7 @@ public class WechatMpGroupMessageApi {
     }
 
     public async WechatMpGetSpeedResult GetSendSpeedAsync() {
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/mass/speed/get", "", "");
-        return raw.Bind<WechatMpGetSpeedResult>();
+        return await this.client.ExecuteBindAsync<WechatMpGetSpeedResult>("POST", "/cgi-bin/message/mass/speed/get");
     }
 
     public async WechatResponse GetSendSpeedRawAsync(string query, string jsonBody) {
@@ -150,15 +112,11 @@ public class WechatMpGroupMessageApi {
     }
 
     public async WechatResponse SetSendSpeedAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/mass/speed/set", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/message/mass/speed/set", request);
     }
 
     public async WechatResponse SetSendSpeedAsync(int speed) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("speed", speed);
-        return await this.SetSendSpeedAsync(req);
+        return await this.SetSendSpeedAsync(new WechatTypedRequest().BodyInt("speed", speed));
     }
 
     public async WechatResponse SetSendSpeedRawAsync(string query, string jsonBody) {

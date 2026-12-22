@@ -13,20 +13,11 @@ public class WechatPayV3MerchantGovernanceMerchantLimitationApi {
 
     // GET /v3/mch-operation-manage/merchant-limitations/sub-mchid/{Escape(subMchId)}; C# 参数：string subMchId, int timeOut = Config.TIME_OUT
     public async WechatPayMerchantLimitationResultJson QuerySubMerchantLimitationAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/mch-operation-manage/merchant-limitations/sub-mchid/{Escape(subMchId)}";
-            reqPath = reqPath.Replace("{Escape(subMchId)}", Encoding.UrlEncode(request.ValueText("subMchId")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayMerchantLimitationResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayMerchantLimitationResultJson>("GET", "/v3/mch-operation-manage/merchant-limitations/sub-mchid/{subMchId}", request);
     }
 
     public async WechatPayMerchantLimitationResultJson QuerySubMerchantLimitationAsync(string subMchId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.PathString("subMchId", subMchId);
-        return await this.QuerySubMerchantLimitationAsync(req);
+        return await this.QuerySubMerchantLimitationAsync(new WechatTypedRequest().PathString("subMchId", subMchId));
     }
 
     public async WechatRawResponse QuerySubMerchantLimitationRawAsync(string path, string query) {

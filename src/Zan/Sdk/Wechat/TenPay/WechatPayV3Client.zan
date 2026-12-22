@@ -447,4 +447,17 @@ public class WechatPayV3Client {
         this.SetPlatformPublicKey(serial, pem);
         return 1;
     }
+
+    public async WechatRawResponse ExecuteTypedRawAsync(string method, string pathTemplate,
+                                                        WechatTypedRequest request) {
+        WechatTypedRequest req = request == null ? new WechatTypedRequest() : request;
+        return await this.RequestJsonAsync(method, req.ResolvePath(pathTemplate),
+            req.QueryText(), req.BodyForVerb(method));
+    }
+
+    public async T ExecuteTypedBindAsync<T>(string method, string pathTemplate,
+                                            WechatTypedRequest request) {
+        WechatRawResponse raw = await this.ExecuteTypedRawAsync(method, pathTemplate, request);
+        return raw.Bind<T>();
+    }
 }

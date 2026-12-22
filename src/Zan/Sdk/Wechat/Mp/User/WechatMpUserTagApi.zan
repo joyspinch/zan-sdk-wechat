@@ -12,15 +12,11 @@ public class WechatMpUserTagApi {
     }
 
     public async WechatMpCreateTagResult CreateAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/tags/create", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpCreateTagResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpCreateTagResult>("POST", "/cgi-bin/tags/create", request);
     }
 
     public async WechatMpCreateTagResult CreateAsync(string name) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("tag", name);
-        return await this.CreateAsync(req);
+        return await this.CreateAsync(new WechatTypedRequest().BodyString("tag", name));
     }
 
     public async WechatResponse CreateRawAsync(string query, string jsonBody) {
@@ -28,8 +24,7 @@ public class WechatMpUserTagApi {
     }
 
     public async WechatMpTagJson GetAsync() {
-        WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/tags/get", "", "");
-        return raw.Bind<WechatMpTagJson>();
+        return await this.client.ExecuteBindAsync<WechatMpTagJson>("GET", "/cgi-bin/tags/get");
     }
 
     public async WechatResponse GetRawAsync(string query) {
@@ -37,16 +32,11 @@ public class WechatMpUserTagApi {
     }
 
     public async WechatResponse UpdateAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/tags/update", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/tags/update", request);
     }
 
     public async WechatResponse UpdateAsync(int id, string name) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("id", id);
-        req.BodyString("name", name);
-        return await this.UpdateAsync(req);
+        return await this.UpdateAsync(new WechatTypedRequest().BodyInt("id", id).BodyString("name", name));
     }
 
     public async WechatResponse UpdateRawAsync(string query, string jsonBody) {
@@ -54,15 +44,11 @@ public class WechatMpUserTagApi {
     }
 
     public async WechatResponse DeleteAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/tags/delete", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/tags/delete", request);
     }
 
     public async WechatResponse DeleteAsync(int id) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("tag", id);
-        return await this.DeleteAsync(req);
+        return await this.DeleteAsync(new WechatTypedRequest().BodyInt("tag", id));
     }
 
     public async WechatResponse DeleteRawAsync(string query, string jsonBody) {
@@ -70,16 +56,11 @@ public class WechatMpUserTagApi {
     }
 
     public async WechatResponse BatchTaggingAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/tags/members/batchtagging", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/tags/members/batchtagging", request);
     }
 
     public async WechatResponse BatchTaggingAsync(List<string> openidList, int tagid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyStrings("openid_list", openidList);
-        req.BodyInt("tagid", tagid);
-        return await this.BatchTaggingAsync(req);
+        return await this.BatchTaggingAsync(new WechatTypedRequest().BodyStrings("openid_list", openidList).BodyInt("tagid", tagid));
     }
 
     public async WechatResponse BatchTaggingRawAsync(string query, string jsonBody) {
@@ -87,16 +68,11 @@ public class WechatMpUserTagApi {
     }
 
     public async WechatResponse BatchUntaggingAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/tags/members/batchuntagging", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/tags/members/batchuntagging", request);
     }
 
     public async WechatResponse BatchUntaggingAsync(List<string> openidList, int tagid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyStrings("openid_list", openidList);
-        req.BodyInt("tagid", tagid);
-        return await this.BatchUntaggingAsync(req);
+        return await this.BatchUntaggingAsync(new WechatTypedRequest().BodyStrings("openid_list", openidList).BodyInt("tagid", tagid));
     }
 
     public async WechatResponse BatchUntaggingRawAsync(string query, string jsonBody) {
@@ -104,15 +80,11 @@ public class WechatMpUserTagApi {
     }
 
     public async WechatMpUserTagListResult UserTagListAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/tags/getidlist", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpUserTagListResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpUserTagListResult>("POST", "/cgi-bin/tags/getidlist", request);
     }
 
     public async WechatMpUserTagListResult UserTagListAsync(string openid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("openid", openid);
-        return await this.UserTagListAsync(req);
+        return await this.UserTagListAsync(new WechatTypedRequest().BodyString("openid", openid));
     }
 
     public async WechatResponse UserTagListRawAsync(string query, string jsonBody) {

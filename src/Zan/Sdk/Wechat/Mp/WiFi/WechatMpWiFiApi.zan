@@ -12,16 +12,11 @@ public class WechatMpWiFiApi {
     }
 
     public async WechatMpWiFiShopListJsonResult ShopListAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/bizwifi/shop/list", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpWiFiShopListJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpWiFiShopListJsonResult>("POST", "/bizwifi/shop/list", request);
     }
 
     public async WechatMpWiFiShopListJsonResult ShopListAsync(int pageIndex, int pageSize) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("pageindex", pageIndex);
-        req.BodyInt("pagesize", pageSize);
-        return await this.ShopListAsync(req);
+        return await this.ShopListAsync(new WechatTypedRequest().BodyInt("pageindex", pageIndex).BodyInt("pagesize", pageSize));
     }
 
     public async WechatResponse ShopListRawAsync(string query, string jsonBody) {
@@ -29,17 +24,11 @@ public class WechatMpWiFiApi {
     }
 
     public async WechatMpWiFiShopGetJsonResult ShopGetAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/bizwifi/shop/get", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpWiFiShopGetJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpWiFiShopGetJsonResult>("POST", "/bizwifi/shop/get", request);
     }
 
     public async WechatMpWiFiShopGetJsonResult ShopGetAsync(long shopId, int pageindex, int pagesize) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyLong("shop_id", shopId);
-        req.BodyInt("pageindex", pageindex);
-        req.BodyInt("pagesize", pagesize);
-        return await this.ShopGetAsync(req);
+        return await this.ShopGetAsync(new WechatTypedRequest().BodyLong("shop_id", shopId).BodyInt("pageindex", pageindex).BodyInt("pagesize", pagesize));
     }
 
     public async WechatResponse ShopGetRawAsync(string query, string jsonBody) {
@@ -47,17 +36,11 @@ public class WechatMpWiFiApi {
     }
 
     public async WechatResponse ShopUpdateAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/bizwifi/shop/update", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/bizwifi/shop/update", request);
     }
 
     public async WechatResponse ShopUpdateAsync(long shopId, string oldSsid, string ssid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyLong("shop_id", shopId);
-        req.BodyString("old_ssid", oldSsid);
-        req.BodyString("ssid", ssid);
-        return await this.ShopUpdateAsync(req);
+        return await this.ShopUpdateAsync(new WechatTypedRequest().BodyLong("shop_id", shopId).BodyString("old_ssid", oldSsid).BodyString("ssid", ssid));
     }
 
     public async WechatResponse ShopUpdateRawAsync(string query, string jsonBody) {
@@ -65,16 +48,11 @@ public class WechatMpWiFiApi {
     }
 
     public async WechatResponse ShopCleanAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/bizwifi/shop/clean", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/bizwifi/shop/clean", request);
     }
 
     public async WechatResponse ShopCleanAsync(long shopId, string ssid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyLong("shop_id", shopId);
-        req.BodyString("ssid", ssid);
-        return await this.ShopCleanAsync(req);
+        return await this.ShopCleanAsync(new WechatTypedRequest().BodyLong("shop_id", shopId).BodyString("ssid", ssid));
     }
 
     public async WechatResponse ShopCleanRawAsync(string query, string jsonBody) {
@@ -82,17 +60,11 @@ public class WechatMpWiFiApi {
     }
 
     public async WechatResponse AddDeviceAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/bizwifi/device/add", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/bizwifi/device/add", request);
     }
 
     public async WechatResponse AddDeviceAsync(long shopId, string ssid, string password) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyLong("shop_id", shopId);
-        req.BodyString("ssid", ssid);
-        req.BodyString("password", password);
-        return await this.AddDeviceAsync(req);
+        return await this.AddDeviceAsync(new WechatTypedRequest().BodyLong("shop_id", shopId).BodyString("ssid", ssid).BodyString("password", password));
     }
 
     public async WechatResponse AddDeviceRawAsync(string query, string jsonBody) {
@@ -100,17 +72,11 @@ public class WechatMpWiFiApi {
     }
 
     public async WechatMpWiFiRegisterJsonResult WifeRegisterAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/bizwifi/apportal/register", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpWiFiRegisterJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpWiFiRegisterJsonResult>("POST", "/bizwifi/apportal/register", request);
     }
 
     public async WechatMpWiFiRegisterJsonResult WifeRegisterAsync(long shopId, string ssid, string reset) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyLong("shop_id", shopId);
-        req.BodyString("ssid", ssid);
-        req.BodyString("reset", reset);
-        return await this.WifeRegisterAsync(req);
+        return await this.WifeRegisterAsync(new WechatTypedRequest().BodyLong("shop_id", shopId).BodyString("ssid", ssid).BodyString("reset", reset));
     }
 
     public async WechatResponse WifeRegisterRawAsync(string query, string jsonBody) {
@@ -118,17 +84,11 @@ public class WechatMpWiFiApi {
     }
 
     public async WechatMpGetDeviceListResult GetDeviceListAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/bizwifi/device/list", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpGetDeviceListResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpGetDeviceListResult>("POST", "/bizwifi/device/list", request);
     }
 
     public async WechatMpGetDeviceListResult GetDeviceListAsync(int pageIndex, int pageSize, long shopId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("pageindex", pageIndex);
-        req.BodyInt("pagesize", pageSize);
-        req.BodyLong("shop_id", shopId);
-        return await this.GetDeviceListAsync(req);
+        return await this.GetDeviceListAsync(new WechatTypedRequest().BodyInt("pageindex", pageIndex).BodyInt("pagesize", pageSize).BodyLong("shop_id", shopId));
     }
 
     public async WechatResponse GetDeviceListRawAsync(string query, string jsonBody) {
@@ -136,15 +96,11 @@ public class WechatMpWiFiApi {
     }
 
     public async WechatResponse DeleteDeviceAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/bizwifi/device/delete", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/bizwifi/device/delete", request);
     }
 
     public async WechatResponse DeleteDeviceAsync(string bssid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("bssid", bssid);
-        return await this.DeleteDeviceAsync(req);
+        return await this.DeleteDeviceAsync(new WechatTypedRequest().BodyString("bssid", bssid));
     }
 
     public async WechatResponse DeleteDeviceRawAsync(string query, string jsonBody) {
@@ -152,16 +108,11 @@ public class WechatMpWiFiApi {
     }
 
     public async WechatMpGetQrcodeResult GetQrcodeAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/bizwifi/qrcode/get", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpGetQrcodeResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpGetQrcodeResult>("POST", "/bizwifi/qrcode/get", request);
     }
 
     public async WechatMpGetQrcodeResult GetQrcodeAsync(long shopId, int imgId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyLong("shop_id", shopId);
-        req.BodyInt("img_id", imgId);
-        return await this.GetQrcodeAsync(req);
+        return await this.GetQrcodeAsync(new WechatTypedRequest().BodyLong("shop_id", shopId).BodyInt("img_id", imgId));
     }
 
     public async WechatResponse GetQrcodeRawAsync(string query, string jsonBody) {
@@ -169,16 +120,11 @@ public class WechatMpWiFiApi {
     }
 
     public async WechatResponse SetHomePageAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/bizwifi/homepage/set", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/bizwifi/homepage/set", request);
     }
 
     public async WechatResponse SetHomePageAsync(long shopId, string url) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyLong("shop_id", shopId);
-        req.BodyString("@struct", url);
-        return await this.SetHomePageAsync(req);
+        return await this.SetHomePageAsync(new WechatTypedRequest().BodyLong("shop_id", shopId).BodyString("@struct", url));
     }
 
     public async WechatResponse SetHomePageRawAsync(string query, string jsonBody) {
@@ -186,15 +132,11 @@ public class WechatMpWiFiApi {
     }
 
     public async WechatMpGetHomePageResult GetHomePageaAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/bizwifi/homepage/get", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpGetHomePageResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpGetHomePageResult>("POST", "/bizwifi/homepage/get", request);
     }
 
     public async WechatMpGetHomePageResult GetHomePageaAsync(long shopId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyLong("shop_id", shopId);
-        return await this.GetHomePageaAsync(req);
+        return await this.GetHomePageaAsync(new WechatTypedRequest().BodyLong("shop_id", shopId));
     }
 
     public async WechatResponse GetHomePageaRawAsync(string query, string jsonBody) {
@@ -202,16 +144,11 @@ public class WechatMpWiFiApi {
     }
 
     public async WechatResponse SetBarAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/bizwifi/bar/set", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/bizwifi/bar/set", request);
     }
 
     public async WechatResponse SetBarAsync(long shopId, int barType) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyLong("shop_id", shopId);
-        req.BodyInt("bar_type", barType);
-        return await this.SetBarAsync(req);
+        return await this.SetBarAsync(new WechatTypedRequest().BodyLong("shop_id", shopId).BodyInt("bar_type", barType));
     }
 
     public async WechatResponse SetBarRawAsync(string query, string jsonBody) {
@@ -219,16 +156,11 @@ public class WechatMpWiFiApi {
     }
 
     public async WechatResponse SetFinishpageAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/bizwifi/finishpage/set", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/bizwifi/finishpage/set", request);
     }
 
     public async WechatResponse SetFinishpageAsync(long shopId, string finishPageUrl) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyLong("shop_id", shopId);
-        req.BodyString("finishpage_url", finishPageUrl);
-        return await this.SetFinishpageAsync(req);
+        return await this.SetFinishpageAsync(new WechatTypedRequest().BodyLong("shop_id", shopId).BodyString("finishpage_url", finishPageUrl));
     }
 
     public async WechatResponse SetFinishpageRawAsync(string query, string jsonBody) {
@@ -236,17 +168,11 @@ public class WechatMpWiFiApi {
     }
 
     public async WechatMpGetStatisticsResult GetStatisticsAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/bizwifi/statistics/list", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpGetStatisticsResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpGetStatisticsResult>("POST", "/bizwifi/statistics/list", request);
     }
 
     public async WechatMpGetStatisticsResult GetStatisticsAsync(string beginDate, string endDate, long shopId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("begin_date", beginDate);
-        req.BodyString("end_date", endDate);
-        req.BodyLong("shop_id", shopId);
-        return await this.GetStatisticsAsync(req);
+        return await this.GetStatisticsAsync(new WechatTypedRequest().BodyString("begin_date", beginDate).BodyString("end_date", endDate).BodyLong("shop_id", shopId));
     }
 
     public async WechatResponse GetStatisticsRawAsync(string query, string jsonBody) {
@@ -254,9 +180,7 @@ public class WechatMpWiFiApi {
     }
 
     public async WechatResponse SetCouponPutAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/bizwifi/couponput/set", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/bizwifi/couponput/set", request);
     }
 
     public async WechatResponse SetCouponPutRawAsync(string query, string jsonBody) {
@@ -264,15 +188,11 @@ public class WechatMpWiFiApi {
     }
 
     public async WechatMpWiFiGetCouponPutJsonResult GetCouponPutAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/bizwifi/couponput/get", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpWiFiGetCouponPutJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpWiFiGetCouponPutJsonResult>("POST", "/bizwifi/couponput/get", request);
     }
 
     public async WechatMpWiFiGetCouponPutJsonResult GetCouponPutAsync(long shopId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyLong("shop_id", shopId);
-        return await this.GetCouponPutAsync(req);
+        return await this.GetCouponPutAsync(new WechatTypedRequest().BodyLong("shop_id", shopId));
     }
 
     public async WechatResponse GetCouponPutRawAsync(string query, string jsonBody) {
@@ -280,8 +200,7 @@ public class WechatMpWiFiApi {
     }
 
     public async WechatMpWiFiConnectUrlResultJson GetConnectUrlAsync() {
-        WechatResponse raw = await this.client.RequestAsync("GET", "/bizwifi/account/get_connecturl", "", "");
-        return raw.Bind<WechatMpWiFiConnectUrlResultJson>();
+        return await this.client.ExecuteBindAsync<WechatMpWiFiConnectUrlResultJson>("GET", "/bizwifi/account/get_connecturl");
     }
 
     public async WechatResponse GetConnectUrlRawAsync(string query) {
@@ -289,15 +208,11 @@ public class WechatMpWiFiApi {
     }
 
     public async WechatMpWiFiOpenPluginTokenJsonResult OpenPluginTokenAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("GET", "/bizwifi/openplugin/token", request.QueryText(), "");
-        return raw.Bind<WechatMpWiFiOpenPluginTokenJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpWiFiOpenPluginTokenJsonResult>("GET", "/bizwifi/openplugin/token", request);
     }
 
     public async WechatMpWiFiOpenPluginTokenJsonResult OpenPluginTokenAsync(string callBackUrl) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("callBackUrl", callBackUrl);
-        return await this.OpenPluginTokenAsync(req);
+        return await this.OpenPluginTokenAsync(new WechatTypedRequest().QueryString("callBackUrl", callBackUrl));
     }
 
     public async WechatResponse OpenPluginTokenRawAsync(string query) {

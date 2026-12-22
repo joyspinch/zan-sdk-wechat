@@ -13,19 +13,11 @@ public class WechatPayV3MerchantGovernanceInactiveMerchantVerificationApi {
 
     // POST /v3/compliance/inactive-merchant-identity-verification/merchants; C# 参数：InactiveMerchantVerificationRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayInactiveMerchantVerificationSubmitResultJson StartVerificationAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/compliance/inactive-merchant-identity-verification/merchants";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayInactiveMerchantVerificationSubmitResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayInactiveMerchantVerificationSubmitResultJson>("POST", "/v3/compliance/inactive-merchant-identity-verification/merchants", request);
     }
 
     public async WechatPayInactiveMerchantVerificationSubmitResultJson StartVerificationAsync(string subMchid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("sub_mchid", subMchid);
-        return await this.StartVerificationAsync(req);
+        return await this.StartVerificationAsync(new WechatTypedRequest().BodyString("sub_mchid", subMchid));
     }
 
     public async WechatRawResponse StartVerificationRawAsync(string path, string query, string jsonBody) {
@@ -34,22 +26,11 @@ public class WechatPayV3MerchantGovernanceInactiveMerchantVerificationApi {
 
     // GET /v3/compliance/inactive-merchant-identity-verification/merchants/{Escape(subMchId)}/verifications/{Escape(verificationId)}; C# 参数：string subMchId, string verificationId, int timeOut = Config.TIME_OUT
     public async WechatPayInactiveMerchantVerificationResultJson QueryVerificationAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/compliance/inactive-merchant-identity-verification/merchants/{Escape(subMchId)}/verifications/{Escape(verificationId)}";
-            reqPath = reqPath.Replace("{Escape(subMchId)}", Encoding.UrlEncode(request.ValueText("subMchId")));
-            reqPath = reqPath.Replace("{Escape(verificationId)}", Encoding.UrlEncode(request.ValueText("verificationId")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayInactiveMerchantVerificationResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayInactiveMerchantVerificationResultJson>("GET", "/v3/compliance/inactive-merchant-identity-verification/merchants/{subMchId}/verifications/{verificationId}", request);
     }
 
     public async WechatPayInactiveMerchantVerificationResultJson QueryVerificationAsync(string subMchId, string verificationId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.PathString("subMchId", subMchId);
-        req.PathString("verificationId", verificationId);
-        return await this.QueryVerificationAsync(req);
+        return await this.QueryVerificationAsync(new WechatTypedRequest().PathString("subMchId", subMchId).PathString("verificationId", verificationId));
     }
 
     public async WechatRawResponse QueryVerificationRawAsync(string path, string query) {

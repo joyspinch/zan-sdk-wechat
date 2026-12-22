@@ -13,9 +13,7 @@ public class WechatOpenSecOrderApi {
     }
 
     public async WechatResponse UploadShippingInfoAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/order/upload_shipping_info", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxa/sec/order/upload_shipping_info", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse UploadShippingInfoRawAsync(string query, string jsonBody) {
@@ -23,18 +21,11 @@ public class WechatOpenSecOrderApi {
     }
 
     public async WechatResponse UploadCombinedShippingInfoAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/order/upload_combined_shipping_info", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxa/sec/order/upload_combined_shipping_info", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse UploadCombinedShippingInfoAsync(WechatOpenOrderKey orderKey, List<WechatOpenUploadCombinedShippingInfoSubOrder> subOrders, string uploadTime, WechatOpenPayer payer) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("order_key", Json.Serialize<WechatOpenOrderKey>(orderKey));
-        req.BodyJson("sub_orders", Json.Serialize<List<WechatOpenUploadCombinedShippingInfoSubOrder>>(subOrders));
-        req.BodyString("upload_time", uploadTime);
-        req.BodyJson("payer", Json.Serialize<WechatOpenPayer>(payer));
-        return await this.UploadCombinedShippingInfoAsync(req);
+        return await this.UploadCombinedShippingInfoAsync(new WechatTypedRequest().BodyJson("order_key", Json.Serialize<WechatOpenOrderKey>(orderKey)).BodyJson("sub_orders", Json.Serialize<List<WechatOpenUploadCombinedShippingInfoSubOrder>>(subOrders)).BodyString("upload_time", uploadTime).BodyJson("payer", Json.Serialize<WechatOpenPayer>(payer)));
     }
 
     public async WechatResponse UploadCombinedShippingInfoRawAsync(string query, string jsonBody) {
@@ -42,18 +33,11 @@ public class WechatOpenSecOrderApi {
     }
 
     public async WechatOpenGetOrderJsonResult GetOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/order/get_order", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatOpenGetOrderJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatOpenGetOrderJsonResult>("POST", "/wxa/sec/order/get_order", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatOpenGetOrderJsonResult GetOrderAsync(string transactionId, string merchantId, string subMerchantId, string merchantTradeNo) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("transaction_id", transactionId);
-        req.BodyString("merchant_id", merchantId);
-        req.BodyString("sub_merchant_id", subMerchantId);
-        req.BodyString("merchant_trade_no", merchantTradeNo);
-        return await this.GetOrderAsync(req);
+        return await this.GetOrderAsync(new WechatTypedRequest().BodyString("transaction_id", transactionId).BodyString("merchant_id", merchantId).BodyString("sub_merchant_id", subMerchantId).BodyString("merchant_trade_no", merchantTradeNo));
     }
 
     public async WechatResponse GetOrderRawAsync(string query, string jsonBody) {
@@ -61,9 +45,7 @@ public class WechatOpenSecOrderApi {
     }
 
     public async WechatOpenGetOrderListJsonResult GetOrderListAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/order/get_order_list", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatOpenGetOrderListJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatOpenGetOrderListJsonResult>("POST", "/wxa/sec/order/get_order_list", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse GetOrderListRawAsync(string query, string jsonBody) {
@@ -71,9 +53,7 @@ public class WechatOpenSecOrderApi {
     }
 
     public async WechatResponse NotifyConfirmReceiveAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/order/notify_confirm_receive", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxa/sec/order/notify_confirm_receive", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse NotifyConfirmReceiveRawAsync(string query, string jsonBody) {
@@ -81,15 +61,11 @@ public class WechatOpenSecOrderApi {
     }
 
     public async WechatResponse SetMsgJumpPathAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/order/set_msg_jump_path", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxa/sec/order/set_msg_jump_path", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse SetMsgJumpPathAsync(string path) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("path", path);
-        return await this.SetMsgJumpPathAsync(req);
+        return await this.SetMsgJumpPathAsync(new WechatTypedRequest().BodyString("path", path));
     }
 
     public async WechatResponse SetMsgJumpPathRawAsync(string query, string jsonBody) {
@@ -97,15 +73,11 @@ public class WechatOpenSecOrderApi {
     }
 
     public async WechatOpenIsTradeManagedJsonResult IsTradeManagedAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/order/is_trade_managed", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatOpenIsTradeManagedJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatOpenIsTradeManagedJsonResult>("POST", "/wxa/sec/order/is_trade_managed", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatOpenIsTradeManagedJsonResult IsTradeManagedAsync(string appid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("appid", appid);
-        return await this.IsTradeManagedAsync(req);
+        return await this.IsTradeManagedAsync(new WechatTypedRequest().BodyString("appid", appid));
     }
 
     public async WechatResponse IsTradeManagedRawAsync(string query, string jsonBody) {
@@ -113,15 +85,11 @@ public class WechatOpenSecOrderApi {
     }
 
     public async WechatOpenIsTradeManagementConfirmationCompletedJsonResult IsTradeManagementConfirmationCompletedAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/order/is_trade_management_confirmation_completed", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatOpenIsTradeManagementConfirmationCompletedJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatOpenIsTradeManagementConfirmationCompletedJsonResult>("POST", "/wxa/sec/order/is_trade_management_confirmation_completed", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatOpenIsTradeManagementConfirmationCompletedJsonResult IsTradeManagementConfirmationCompletedAsync(string appid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("appid", appid);
-        return await this.IsTradeManagementConfirmationCompletedAsync(req);
+        return await this.IsTradeManagementConfirmationCompletedAsync(new WechatTypedRequest().BodyString("appid", appid));
     }
 
     public async WechatResponse IsTradeManagementConfirmationCompletedRawAsync(string query, string jsonBody) {

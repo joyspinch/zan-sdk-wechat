@@ -13,18 +13,11 @@ public class WechatOpenSnsApi {
     }
 
     public async WechatOpenJsCode2JsonResult JsCode2JsonAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("GET", "/sns/component/jscode2session", request.QueryText(), "", WechatCredentialKind.ComponentAccessToken);
-        return raw.Bind<WechatOpenJsCode2JsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatOpenJsCode2JsonResult>("GET", "/sns/component/jscode2session", request, WechatCredentialKind.ComponentAccessToken);
     }
 
     public async WechatOpenJsCode2JsonResult JsCode2JsonAsync(string appId, string componentAppId, string jsCode, string grantType) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("appid", appId);
-        req.QueryString("component_appid", componentAppId);
-        req.QueryString("js_code", jsCode);
-        req.QueryString("grant_type", grantType);
-        return await this.JsCode2JsonAsync(req);
+        return await this.JsCode2JsonAsync(new WechatTypedRequest().QueryString("appid", appId).QueryString("component_appid", componentAppId).QueryString("js_code", jsCode).QueryString("grant_type", grantType));
     }
 
     public async WechatResponse JsCode2JsonRawAsync(string query) {

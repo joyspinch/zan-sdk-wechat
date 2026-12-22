@@ -13,9 +13,7 @@ public class WechatOpenModifyDomainApi {
     }
 
     public async WechatOpenWxaAPIsModifyDomainModifyDomainJsonModifyDomainResultJson ModifyDomainAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/modify_domain", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatOpenWxaAPIsModifyDomainModifyDomainJsonModifyDomainResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatOpenWxaAPIsModifyDomainModifyDomainJsonModifyDomainResultJson>("POST", "/wxa/modify_domain", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse ModifyDomainRawAsync(string query, string jsonBody) {

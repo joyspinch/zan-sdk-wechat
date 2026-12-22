@@ -13,18 +13,11 @@ public class WechatWxOpenDeliveryProviderApi {
     }
 
     public async WechatResponse UpdateBusinessAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/delivery/service/business/update", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/express/delivery/service/business/update", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse UpdateBusinessAsync(string shopAppId, string bizId, int resultCode, string resultMsg) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("shop_app_id", shopAppId);
-        req.BodyString("biz_id", bizId);
-        req.BodyInt("result_code", resultCode);
-        req.BodyString("result_msg", resultMsg);
-        return await this.UpdateBusinessAsync(req);
+        return await this.UpdateBusinessAsync(new WechatTypedRequest().BodyString("shop_app_id", shopAppId).BodyString("biz_id", bizId).BodyInt("result_code", resultCode).BodyString("result_msg", resultMsg));
     }
 
     public async WechatResponse UpdateBusinessRawAsync(string query, string jsonBody) {
@@ -32,9 +25,7 @@ public class WechatWxOpenDeliveryProviderApi {
     }
 
     public async WechatResponse UpdatePathAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/delivery/path/update", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/express/delivery/path/update", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse UpdatePathRawAsync(string query, string jsonBody) {
@@ -42,18 +33,11 @@ public class WechatWxOpenDeliveryProviderApi {
     }
 
     public async WechatWxOpenDeliveryProviderPreviewTemplateJsonResult PreviewTemplateAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/delivery/template/preview", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenDeliveryProviderPreviewTemplateJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenDeliveryProviderPreviewTemplateJsonResult>("POST", "/cgi-bin/express/delivery/template/preview", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenDeliveryProviderPreviewTemplateJsonResult PreviewTemplateAsync(string waybillId, string waybillTemplate, string waybillData, WechatWxOpenDeliveryDeliveryJsonAddOrderModel custom) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("waybill_id", waybillId);
-        req.BodyString("waybill_template", waybillTemplate);
-        req.BodyString("waybill_data", waybillData);
-        req.BodyJson("custom", Json.Serialize<WechatWxOpenDeliveryDeliveryJsonAddOrderModel>(custom));
-        return await this.PreviewTemplateAsync(req);
+        return await this.PreviewTemplateAsync(new WechatTypedRequest().BodyString("waybill_id", waybillId).BodyString("waybill_template", waybillTemplate).BodyString("waybill_data", waybillData).BodyJson("custom", Json.Serialize<WechatWxOpenDeliveryDeliveryJsonAddOrderModel>(custom)));
     }
 
     public async WechatResponse PreviewTemplateRawAsync(string query, string jsonBody) {
@@ -61,16 +45,11 @@ public class WechatWxOpenDeliveryProviderApi {
     }
 
     public async WechatWxOpenDeliveryProviderGetContactJsonResult GetContactAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/delivery/contact/get", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenDeliveryProviderGetContactJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenDeliveryProviderGetContactJsonResult>("POST", "/cgi-bin/express/delivery/contact/get", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenDeliveryProviderGetContactJsonResult GetContactAsync(string token, string waybillId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("token", token);
-        req.BodyString("waybill_id", waybillId);
-        return await this.GetContactAsync(req);
+        return await this.GetContactAsync(new WechatTypedRequest().BodyString("token", token).BodyString("waybill_id", waybillId));
     }
 
     public async WechatResponse GetContactRawAsync(string query, string jsonBody) {
@@ -78,16 +57,11 @@ public class WechatWxOpenDeliveryProviderApi {
     }
 
     public async WechatResponse CancelOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/delivery/single_waybill/cancel_order", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/express/delivery/single_waybill/cancel_order", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse CancelOrderAsync(string token, string reason) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("token", token);
-        req.BodyString("reason", reason);
-        return await this.CancelOrderAsync(req);
+        return await this.CancelOrderAsync(new WechatTypedRequest().BodyString("token", token).BodyString("reason", reason));
     }
 
     public async WechatResponse CancelOrderRawAsync(string query, string jsonBody) {
@@ -95,9 +69,7 @@ public class WechatWxOpenDeliveryProviderApi {
     }
 
     public async WechatResponse UpdateOrderFeeAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/delivery/single_waybill/fee", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/express/delivery/single_waybill/fee", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse UpdateOrderFeeRawAsync(string query, string jsonBody) {
@@ -105,16 +77,11 @@ public class WechatWxOpenDeliveryProviderApi {
     }
 
     public async WechatResponse RefundOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/delivery/single_waybill/refund_order", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/express/delivery/single_waybill/refund_order", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse RefundOrderAsync(string token, long fee) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("token", token);
-        req.BodyLong("fee", fee);
-        return await this.RefundOrderAsync(req);
+        return await this.RefundOrderAsync(new WechatTypedRequest().BodyString("token", token).BodyLong("fee", fee));
     }
 
     public async WechatResponse RefundOrderRawAsync(string query, string jsonBody) {
@@ -122,18 +89,11 @@ public class WechatWxOpenDeliveryProviderApi {
     }
 
     public async WechatResponse UpdateComplaintResultAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/delivery/scatter/update_complaint_result", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/express/delivery/scatter/update_complaint_result", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse UpdateComplaintResultAsync(string token, string waybillId, string resultVal, string desc) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("token", token);
-        req.BodyString("waybill_id", waybillId);
-        req.BodyString("result", resultVal);
-        req.BodyString("desc", desc);
-        return await this.UpdateComplaintResultAsync(req);
+        return await this.UpdateComplaintResultAsync(new WechatTypedRequest().BodyString("token", token).BodyString("waybill_id", waybillId).BodyString("result", resultVal).BodyString("desc", desc));
     }
 
     public async WechatResponse UpdateComplaintResultRawAsync(string query, string jsonBody) {
@@ -141,9 +101,7 @@ public class WechatWxOpenDeliveryProviderApi {
     }
 
     public async WechatResponse UpdateOrderStatusAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/express/delivery/single_waybill/update", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/express/delivery/single_waybill/update", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse UpdateOrderStatusRawAsync(string query, string jsonBody) {

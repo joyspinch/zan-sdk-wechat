@@ -13,9 +13,7 @@ public class WechatWxOpenCityServiceApi {
     }
 
     public async WechatWxOpenCityServiceGetServicePathJsonResult GetServicePathAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cityservice/getservicepath", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenCityServiceGetServicePathJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenCityServiceGetServicePathJsonResult>("POST", "/cityservice/getservicepath", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse GetServicePathRawAsync(string query, string jsonBody) {
@@ -23,15 +21,11 @@ public class WechatWxOpenCityServiceApi {
     }
 
     public async WechatWxOpenCityServiceSendMessageDataJsonResult SendMessageDataAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cityservice/sendmsgdata", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenCityServiceSendMessageDataJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenCityServiceSendMessageDataJsonResult>("POST", "/cityservice/sendmsgdata", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenCityServiceSendMessageDataJsonResult SendMessageDataAsync(JsonValue requestVal) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyValue("request", requestVal);
-        return await this.SendMessageDataAsync(req);
+        return await this.SendMessageDataAsync(new WechatTypedRequest().BodyValue("request", requestVal));
     }
 
     public async WechatResponse SendMessageDataRawAsync(string query, string jsonBody) {
@@ -39,9 +33,7 @@ public class WechatWxOpenCityServiceApi {
     }
 
     public async WechatWxOpenCityServiceCheckRealNameJsonResult CheckRealNameAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/intp/realname/checkrealnameinfo", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenCityServiceCheckRealNameJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenCityServiceCheckRealNameJsonResult>("POST", "/intp/realname/checkrealnameinfo", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse CheckRealNameRawAsync(string query, string jsonBody) {
@@ -49,15 +41,11 @@ public class WechatWxOpenCityServiceApi {
     }
 
     public async WechatWxOpenCityServiceBusinessViewJsonResult GetBusinessViewAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/intp/transportcode/getbusinessview", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenCityServiceBusinessViewJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenCityServiceBusinessViewJsonResult>("POST", "/intp/transportcode/getbusinessview", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenCityServiceBusinessViewJsonResult GetBusinessViewAsync(int pathType) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("path_type", pathType);
-        return await this.GetBusinessViewAsync(req);
+        return await this.GetBusinessViewAsync(new WechatTypedRequest().BodyInt("path_type", pathType));
     }
 
     public async WechatResponse GetBusinessViewRawAsync(string query, string jsonBody) {
@@ -65,15 +53,11 @@ public class WechatWxOpenCityServiceApi {
     }
 
     public async WechatResponse SendMedicalMessageAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cityservice/sendchannelmsg", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cityservice/sendchannelmsg", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SendMedicalMessageAsync(JsonValue requestVal) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyValue("request", requestVal);
-        return await this.SendMedicalMessageAsync(req);
+        return await this.SendMedicalMessageAsync(new WechatTypedRequest().BodyValue("request", requestVal));
     }
 
     public async WechatResponse SendMedicalMessageRawAsync(string query, string jsonBody) {
@@ -81,17 +65,11 @@ public class WechatWxOpenCityServiceApi {
     }
 
     public async WechatWxOpenCityServiceGetMedicalRealNameJsonResult GetMedicalRealNameAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cityservice/getmedrealname", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenCityServiceGetMedicalRealNameJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenCityServiceGetMedicalRealNameJsonResult>("POST", "/cityservice/getmedrealname", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenCityServiceGetMedicalRealNameJsonResult GetMedicalRealNameAsync(string appId, string openId, string wxmedAuthcode) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("app_id", appId);
-        req.BodyString("open_id", openId);
-        req.BodyString("wxmed_authcode", wxmedAuthcode);
-        return await this.GetMedicalRealNameAsync(req);
+        return await this.GetMedicalRealNameAsync(new WechatTypedRequest().BodyString("app_id", appId).BodyString("open_id", openId).BodyString("wxmed_authcode", wxmedAuthcode));
     }
 
     public async WechatResponse GetMedicalRealNameRawAsync(string query, string jsonBody) {
@@ -99,16 +77,11 @@ public class WechatWxOpenCityServiceApi {
     }
 
     public async WechatWxOpenCityServiceGetMessageRelationJsonResult GetMessageRelationAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cityservice/getmsgrelation", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenCityServiceGetMessageRelationJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenCityServiceGetMessageRelationJsonResult>("POST", "/cityservice/getmsgrelation", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenCityServiceGetMessageRelationJsonResult GetMessageRelationAsync(int businessId, string openId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("business_id", businessId);
-        req.BodyString("open_id", openId);
-        return await this.GetMessageRelationAsync(req);
+        return await this.GetMessageRelationAsync(new WechatTypedRequest().BodyInt("business_id", businessId).BodyString("open_id", openId));
     }
 
     public async WechatResponse GetMessageRelationRawAsync(string query, string jsonBody) {
@@ -116,16 +89,11 @@ public class WechatWxOpenCityServiceApi {
     }
 
     public async WechatWxOpenCityServiceGetHospitalNoticeListJsonResult GetHospitalNoticeListAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/intp/eldermedical/gethospnoticelist", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenCityServiceGetHospitalNoticeListJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenCityServiceGetHospitalNoticeListJsonResult>("POST", "/intp/eldermedical/gethospnoticelist", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenCityServiceGetHospitalNoticeListJsonResult GetHospitalNoticeListAsync(string appId, int noticeType) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("app_id", appId);
-        req.BodyInt("notice_type", noticeType);
-        return await this.GetHospitalNoticeListAsync(req);
+        return await this.GetHospitalNoticeListAsync(new WechatTypedRequest().BodyString("app_id", appId).BodyInt("notice_type", noticeType));
     }
 
     public async WechatResponse GetHospitalNoticeListRawAsync(string query, string jsonBody) {
@@ -133,9 +101,7 @@ public class WechatWxOpenCityServiceApi {
     }
 
     public async WechatWxOpenCityServiceNoticeIdJsonResult SetHospitalNoticePreviewAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/intp/eldermedical/previewhopsnotice", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenCityServiceNoticeIdJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenCityServiceNoticeIdJsonResult>("POST", "/intp/eldermedical/previewhopsnotice", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SetHospitalNoticePreviewRawAsync(string query, string jsonBody) {
@@ -143,17 +109,11 @@ public class WechatWxOpenCityServiceApi {
     }
 
     public async WechatWxOpenCityServiceNoticeIdJsonResult PublishHospitalNoticeAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/intp/eldermedical/publichopsnotice", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenCityServiceNoticeIdJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenCityServiceNoticeIdJsonResult>("POST", "/intp/eldermedical/publichopsnotice", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenCityServiceNoticeIdJsonResult PublishHospitalNoticeAsync(string appId, int noticeType, long noticeId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("app_id", appId);
-        req.BodyInt("notice_type", noticeType);
-        req.BodyLong("notice_id", noticeId);
-        return await this.PublishHospitalNoticeAsync(req);
+        return await this.PublishHospitalNoticeAsync(new WechatTypedRequest().BodyString("app_id", appId).BodyInt("notice_type", noticeType).BodyLong("notice_id", noticeId));
     }
 
     public async WechatResponse PublishHospitalNoticeRawAsync(string query, string jsonBody) {
@@ -161,18 +121,11 @@ public class WechatWxOpenCityServiceApi {
     }
 
     public async WechatWxOpenCityServiceNoticeIdJsonResult SetHospitalNoticeAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/intp/eldermedical/sethopsnotice", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenCityServiceNoticeIdJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenCityServiceNoticeIdJsonResult>("POST", "/intp/eldermedical/sethopsnotice", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenCityServiceNoticeIdJsonResult SetHospitalNoticeAsync(string appId, int noticeType, string noticeContent, long noticeId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("app_id", appId);
-        req.BodyInt("notice_type", noticeType);
-        req.BodyString("notice_content", noticeContent);
-        req.BodyLong("notice_id", noticeId);
-        return await this.SetHospitalNoticeAsync(req);
+        return await this.SetHospitalNoticeAsync(new WechatTypedRequest().BodyString("app_id", appId).BodyInt("notice_type", noticeType).BodyString("notice_content", noticeContent).BodyLong("notice_id", noticeId));
     }
 
     public async WechatResponse SetHospitalNoticeRawAsync(string query, string jsonBody) {

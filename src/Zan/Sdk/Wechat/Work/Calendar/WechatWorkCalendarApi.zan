@@ -14,16 +14,11 @@ public class WechatWorkCalendarApi {
     }
 
     public async WechatWorkAddCalendarJsonResult AddAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/oa/calendar/add", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkAddCalendarJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkAddCalendarJsonResult>("POST", "/cgi-bin/oa/calendar/add", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWorkAddCalendarJsonResult AddAsync(WechatWorkCalendar calendar, int agentid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("calendar", Json.Serialize<WechatWorkCalendar>(calendar));
-        req.BodyInt("agentid", agentid);
-        return await this.AddAsync(req);
+        return await this.AddAsync(new WechatTypedRequest().BodyJson("calendar", Json.Serialize<WechatWorkCalendar>(calendar)).BodyInt("agentid", agentid));
     }
 
     public async WechatResponse AddRawAsync(string query, string jsonBody) {
@@ -31,16 +26,11 @@ public class WechatWorkCalendarApi {
     }
 
     public async WechatResponse UpdateAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/oa/calendar/update", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/oa/calendar/update", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse UpdateAsync(int skipPublicRange, WechatWorkCalendarResult calendar) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("skip_public_range", skipPublicRange);
-        req.BodyJson("calendar", Json.Serialize<WechatWorkCalendarResult>(calendar));
-        return await this.UpdateAsync(req);
+        return await this.UpdateAsync(new WechatTypedRequest().BodyInt("skip_public_range", skipPublicRange).BodyJson("calendar", Json.Serialize<WechatWorkCalendarResult>(calendar)));
     }
 
     public async WechatResponse UpdateRawAsync(string query, string jsonBody) {
@@ -48,15 +38,11 @@ public class WechatWorkCalendarApi {
     }
 
     public async WechatWorkGetCalendarJsonResult GetAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/oa/calendar/get", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkGetCalendarJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkGetCalendarJsonResult>("POST", "/cgi-bin/oa/calendar/get", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWorkGetCalendarJsonResult GetAsync(List<string> calIdList) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyStrings("cal_id_list", calIdList);
-        return await this.GetAsync(req);
+        return await this.GetAsync(new WechatTypedRequest().BodyStrings("cal_id_list", calIdList));
     }
 
     public async WechatResponse GetRawAsync(string query, string jsonBody) {
@@ -64,15 +50,11 @@ public class WechatWorkCalendarApi {
     }
 
     public async WechatResponse DelAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/oa/calendar/del", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/oa/calendar/del", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse DelAsync(string calId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("cal_id", calId);
-        return await this.DelAsync(req);
+        return await this.DelAsync(new WechatTypedRequest().BodyString("cal_id", calId));
     }
 
     public async WechatResponse DelRawAsync(string query, string jsonBody) {

@@ -13,9 +13,7 @@ public class WechatMpSemanticApi {
     }
 
     public async WechatResponse SemanticSendAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/semantic/semproxy/search", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/semantic/semproxy/search", request);
     }
 
     public async WechatResponse SemanticSendRawAsync(string query, string jsonBody) {

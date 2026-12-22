@@ -13,17 +13,11 @@ public class WechatWxOpenChargeApi {
     }
 
     public async WechatWxOpenUsageResultJson UsageAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/charge/usage/get", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenUsageResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenUsageResultJson>("GET", "/wxa/charge/usage/get", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenUsageResultJson UsageAsync(string spuId, int offset, int limit) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("spuId", spuId);
-        req.QueryInt("offset", offset);
-        req.QueryInt("limit", limit);
-        return await this.UsageAsync(req);
+        return await this.UsageAsync(new WechatTypedRequest().QueryString("spuId", spuId).QueryInt("offset", offset).QueryInt("limit", limit));
     }
 
     public async WechatResponse UsageRawAsync(string query) {
@@ -31,15 +25,11 @@ public class WechatWxOpenChargeApi {
     }
 
     public async WechatWxOpenGetRecentAverageResultJson GetRecentAverageAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/charge/usage/get_recent_average", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenGetRecentAverageResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenGetRecentAverageResultJson>("GET", "/wxa/charge/usage/get_recent_average", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenGetRecentAverageResultJson GetRecentAverageAsync(string spuId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("spuId", spuId);
-        return await this.GetRecentAverageAsync(req);
+        return await this.GetRecentAverageAsync(new WechatTypedRequest().QueryString("spuId", spuId));
     }
 
     public async WechatResponse GetRecentAverageRawAsync(string query) {

@@ -14,22 +14,11 @@ public class WechatPayV3VehicleParkingApi {
 
     // GET /v3/vehicle/parking/services/find?appid={appid}&plate_number={plate_number}&plate_color={plate_color}&openid={openid}; C# 参数：string appid, string plate_number, string plate_color, string openid, int timeOut = Config.TIME_OUT
     public async WechatPayQueryServiceReturnJson QueryServiceAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/vehicle/parking/services/find";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayQueryServiceReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayQueryServiceReturnJson>("GET", "/v3/vehicle/parking/services/find", request);
     }
 
     public async WechatPayQueryServiceReturnJson QueryServiceAsync(string appid, string plateNumber, string plateColor, string openid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("appid", appid);
-        req.QueryString("plate_number", plateNumber);
-        req.QueryString("plate_color", plateColor);
-        req.QueryString("openid", openid);
-        return await this.QueryServiceAsync(req);
+        return await this.QueryServiceAsync(new WechatTypedRequest().QueryString("appid", appid).QueryString("plate_number", plateNumber).QueryString("plate_color", plateColor).QueryString("openid", openid));
     }
 
     public async WechatRawResponse QueryServiceRawAsync(string path, string query) {
@@ -38,13 +27,7 @@ public class WechatPayV3VehicleParkingApi {
 
     // POST /v3/vehicle/parking/parkings; C# 参数：CreateParkingRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayCreateParkingReturnJson CreateParkingAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/vehicle/parking/parkings";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayCreateParkingReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayCreateParkingReturnJson>("POST", "/v3/vehicle/parking/parkings", request);
     }
 
     public async WechatRawResponse CreateParkingRawAsync(string path, string query, string jsonBody) {
@@ -53,13 +36,7 @@ public class WechatPayV3VehicleParkingApi {
 
     // POST /v3/vehicle/transactions/parking; C# 参数：PayParkingRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayPayParkingReturnJson PayParkingAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/vehicle/transactions/parking";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayPayParkingReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayPayParkingReturnJson>("POST", "/v3/vehicle/transactions/parking", request);
     }
 
     public async WechatRawResponse PayParkingRawAsync(string path, string query, string jsonBody) {
@@ -68,20 +45,11 @@ public class WechatPayV3VehicleParkingApi {
 
     // GET /v3/vehicle/transactions/out-trade-no/{out_trade_no}; C# 参数：string out_trade_no, int timeOut = Config.TIME_OUT
     public async WechatPayQueryParkingReturnJson QueryParkingAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/vehicle/transactions/out-trade-no/{out_trade_no}";
-            reqPath = reqPath.Replace("{out_trade_no}", Encoding.UrlEncode(request.ValueText("out_trade_no")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayQueryParkingReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayQueryParkingReturnJson>("GET", "/v3/vehicle/transactions/out-trade-no/{out_trade_no}", request);
     }
 
     public async WechatPayQueryParkingReturnJson QueryParkingAsync(string outTradeNo) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.PathString("out_trade_no", outTradeNo);
-        return await this.QueryParkingAsync(req);
+        return await this.QueryParkingAsync(new WechatTypedRequest().PathString("out_trade_no", outTradeNo));
     }
 
     public async WechatRawResponse QueryParkingRawAsync(string path, string query) {

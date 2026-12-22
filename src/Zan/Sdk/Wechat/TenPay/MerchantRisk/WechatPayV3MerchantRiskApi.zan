@@ -16,19 +16,11 @@ public class WechatPayV3MerchantRiskApi {
 
     // POST /v3/merchant-risk-manage/violation-notifications; C# 参数：CreateMerchantRiskNotifyUrlRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayCreateMerchantRiskNotifyUrlReturnJson CreateMerchantRiskNotifyUrlAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/merchant-risk-manage/violation-notifications";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayCreateMerchantRiskNotifyUrlReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayCreateMerchantRiskNotifyUrlReturnJson>("POST", "/v3/merchant-risk-manage/violation-notifications", request);
     }
 
     public async WechatPayCreateMerchantRiskNotifyUrlReturnJson CreateMerchantRiskNotifyUrlAsync(string notifyUrl) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("notify_url", notifyUrl);
-        return await this.CreateMerchantRiskNotifyUrlAsync(req);
+        return await this.CreateMerchantRiskNotifyUrlAsync(new WechatTypedRequest().BodyString("notify_url", notifyUrl));
     }
 
     public async WechatRawResponse CreateMerchantRiskNotifyUrlRawAsync(string path, string query, string jsonBody) {
@@ -37,13 +29,7 @@ public class WechatPayV3MerchantRiskApi {
 
     // GET /v3/merchant-risk-manage/violation-notifications; C# 参数：int timeOut = Config.TIME_OUT
     public async WechatPayQueryMerchantRiskNotifyUrlReturnJson QueryMerchantRiskNotifyUrlAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/merchant-risk-manage/violation-notifications";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayQueryMerchantRiskNotifyUrlReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayQueryMerchantRiskNotifyUrlReturnJson>("GET", "/v3/merchant-risk-manage/violation-notifications", request);
     }
 
     public async WechatRawResponse QueryMerchantRiskNotifyUrlRawAsync(string path, string query) {
@@ -52,19 +38,11 @@ public class WechatPayV3MerchantRiskApi {
 
     // PUT /v3/merchant-risk-manage/violation-notifications; C# 参数：UpdateMerchantRiskNotifyUrlRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPaySetNotifyUrlReturnJson UpdateMerchantRiskNotifyUrlAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/merchant-risk-manage/violation-notifications";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("PUT", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPaySetNotifyUrlReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPaySetNotifyUrlReturnJson>("PUT", "/v3/merchant-risk-manage/violation-notifications", request);
     }
 
     public async WechatPaySetNotifyUrlReturnJson UpdateMerchantRiskNotifyUrlAsync(string notifyUrl) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("notify_url", notifyUrl);
-        return await this.UpdateMerchantRiskNotifyUrlAsync(req);
+        return await this.UpdateMerchantRiskNotifyUrlAsync(new WechatTypedRequest().BodyString("notify_url", notifyUrl));
     }
 
     public async WechatRawResponse UpdateMerchantRiskNotifyUrlRawAsync(string path, string query, string jsonBody) {
@@ -73,13 +51,7 @@ public class WechatPayV3MerchantRiskApi {
 
     // DELETE /v3/merchant-risk-manage/violation-notifications; C# 参数：int timeOut = Config.TIME_OUT
     public async WechatPayReturnJsonBase DeleteMerchantRiskNotifyUrlAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/merchant-risk-manage/violation-notifications";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("DELETE", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayReturnJsonBase>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayReturnJsonBase>("DELETE", "/v3/merchant-risk-manage/violation-notifications", request);
     }
 
     public async WechatRawResponse DeleteMerchantRiskNotifyUrlRawAsync(string path, string query) {

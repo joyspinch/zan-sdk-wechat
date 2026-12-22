@@ -14,15 +14,11 @@ public class WechatWorkMiniProgramMiniApi {
     }
 
     public async WechatWorkLoginCheckResultJson LoginCheckAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/miniprogram/jscode2session", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkLoginCheckResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkLoginCheckResultJson>("GET", "/cgi-bin/miniprogram/jscode2session", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWorkLoginCheckResultJson LoginCheckAsync(string code) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("code", code);
-        return await this.LoginCheckAsync(req);
+        return await this.LoginCheckAsync(new WechatTypedRequest().QueryString("code", code));
     }
 
     public async WechatResponse LoginCheckRawAsync(string query) {
@@ -30,15 +26,11 @@ public class WechatWorkMiniProgramMiniApi {
     }
 
     public async WechatWorkLoginCheckResultJson ThirdLoginCheckAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/service/miniprogram/jscode2session", request.QueryText(), "", WechatCredentialKind.SuiteAccessToken);
-        return raw.Bind<WechatWorkLoginCheckResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkLoginCheckResultJson>("GET", "/cgi-bin/service/miniprogram/jscode2session", request, WechatCredentialKind.SuiteAccessToken);
     }
 
     public async WechatWorkLoginCheckResultJson ThirdLoginCheckAsync(string code) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("code", code);
-        return await this.ThirdLoginCheckAsync(req);
+        return await this.ThirdLoginCheckAsync(new WechatTypedRequest().QueryString("code", code));
     }
 
     public async WechatResponse ThirdLoginCheckRawAsync(string query) {
@@ -46,16 +38,11 @@ public class WechatWorkMiniProgramMiniApi {
     }
 
     public async WechatWorkTransferSessionResult TransferSessionAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/miniprogram/transfer_session", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkTransferSessionResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkTransferSessionResult>("POST", "/cgi-bin/miniprogram/transfer_session", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWorkTransferSessionResult TransferSessionAsync(string userid, string sessionKey) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("userid", userid);
-        req.BodyString("session_key", sessionKey);
-        return await this.TransferSessionAsync(req);
+        return await this.TransferSessionAsync(new WechatTypedRequest().BodyString("userid", userid).BodyString("session_key", sessionKey));
     }
 
     public async WechatResponse TransferSessionRawAsync(string query, string jsonBody) {

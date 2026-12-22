@@ -58,4 +58,23 @@ public class WechatPayLegacyMpClient {
         string target = this.BuildTarget(path, query);
         return await this.transport.RequestMultipartAsync(method, target, multipart);
     }
+
+    public async WechatRawResponse ExecuteTypedRawAsync(string method, string pathTemplate,
+                                                        WechatTypedRequest request) {
+        WechatTypedRequest req = request == null ? new WechatTypedRequest() : request;
+        return await this.RequestJsonAsync(method, req.ResolvePath(pathTemplate),
+            req.QueryText(), req.BodyForVerb(method));
+    }
+
+    public async WechatResponse ExecuteTypedAsync(string method, string pathTemplate,
+                                                  WechatTypedRequest request) {
+        WechatRawResponse raw = await this.ExecuteTypedRawAsync(method, pathTemplate, request);
+        return WechatResponse.Parse(raw.Body);
+    }
+
+    public async T ExecuteTypedBindAsync<T>(string method, string pathTemplate,
+                                            WechatTypedRequest request) {
+        WechatResponse parsed = await this.ExecuteTypedAsync(method, pathTemplate, request);
+        return parsed.Bind<T>();
+    }
 }

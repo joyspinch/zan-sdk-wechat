@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using Zan.Sdk.Wechat;
+using Zan.Sdk.Wechat.Mp.Card;
+using Zan.Sdk.Wechat.Work.Living;
 using Zan.Sdk.Wechat.Models.Mp;
 using Zan.Sdk.Wechat.Models.TenPay;
 using Zan.Sdk.Wechat.Models.Work;

@@ -13,9 +13,7 @@ public class WechatWxOpenMessageServiceCardApi {
     }
 
     public async WechatResponse SetUserNotifyAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/set_user_notify", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxa/set_user_notify", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SetUserNotifyRawAsync(string query, string jsonBody) {
@@ -23,18 +21,11 @@ public class WechatWxOpenMessageServiceCardApi {
     }
 
     public async WechatResponse SetUserNotifyExtAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/set_user_notifyext", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxa/set_user_notifyext", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SetUserNotifyExtAsync(string openId, int notifyType, string notifyCode, string extJson) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("openid", openId);
-        req.BodyInt("notify_type", notifyType);
-        req.BodyString("notify_code", notifyCode);
-        req.BodyString("ext_json", extJson);
-        return await this.SetUserNotifyExtAsync(req);
+        return await this.SetUserNotifyExtAsync(new WechatTypedRequest().BodyString("openid", openId).BodyInt("notify_type", notifyType).BodyString("notify_code", notifyCode).BodyString("ext_json", extJson));
     }
 
     public async WechatResponse SetUserNotifyExtRawAsync(string query, string jsonBody) {
@@ -42,17 +33,11 @@ public class WechatWxOpenMessageServiceCardApi {
     }
 
     public async WechatWxOpenGetUserNotifyJsonResult GetUserNotifyAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/get_user_notify", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenGetUserNotifyJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenGetUserNotifyJsonResult>("POST", "/wxa/get_user_notify", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenGetUserNotifyJsonResult GetUserNotifyAsync(string openId, int notifyType, string notifyCode) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("openid", openId);
-        req.BodyInt("notify_type", notifyType);
-        req.BodyString("notify_code", notifyCode);
-        return await this.GetUserNotifyAsync(req);
+        return await this.GetUserNotifyAsync(new WechatTypedRequest().BodyString("openid", openId).BodyInt("notify_type", notifyType).BodyString("notify_code", notifyCode));
     }
 
     public async WechatResponse GetUserNotifyRawAsync(string query, string jsonBody) {

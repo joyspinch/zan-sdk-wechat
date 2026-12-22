@@ -13,13 +13,7 @@ public class WechatPayV3EcommerceRefundsApi {
 
     // POST /v3/ecommerce/refunds/apply; C# 参数：EcommerceRefundRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayEcommerceRefundResultJson ApplyEcommerceRefundAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/ecommerce/refunds/apply";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayEcommerceRefundResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayEcommerceRefundResultJson>("POST", "/v3/ecommerce/refunds/apply", request);
     }
 
     public async WechatRawResponse ApplyEcommerceRefundRawAsync(string path, string query, string jsonBody) {
@@ -38,10 +32,7 @@ public class WechatPayV3EcommerceRefundsApi {
     }
 
     public async WechatPayEcommerceRefundResultJson QueryEcommerceRefundByRefundIdAsync(string refundId, string subMchId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("refundId", refundId);
-        req.QueryString("subMchId", subMchId);
-        return await this.QueryEcommerceRefundByRefundIdAsync(req);
+        return await this.QueryEcommerceRefundByRefundIdAsync(new WechatTypedRequest().QueryString("refundId", refundId).QueryString("subMchId", subMchId));
     }
 
     public async WechatRawResponse QueryEcommerceRefundByRefundIdRawAsync(string path, string query) {
@@ -60,10 +51,7 @@ public class WechatPayV3EcommerceRefundsApi {
     }
 
     public async WechatPayEcommerceRefundResultJson QueryEcommerceRefundByOutRefundNoAsync(string outRefundNo, string subMchId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("outRefundNo", outRefundNo);
-        req.QueryString("subMchId", subMchId);
-        return await this.QueryEcommerceRefundByOutRefundNoAsync(req);
+        return await this.QueryEcommerceRefundByOutRefundNoAsync(new WechatTypedRequest().QueryString("outRefundNo", outRefundNo).QueryString("subMchId", subMchId));
     }
 
     public async WechatRawResponse QueryEcommerceRefundByOutRefundNoRawAsync(string path, string query) {
@@ -82,10 +70,7 @@ public class WechatPayV3EcommerceRefundsApi {
     }
 
     public async WechatPayEcommerceRefundAdvanceReturnResultJson QueryEcommerceRefundAdvanceReturnAsync(string refundId, string subMchId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("refundId", refundId);
-        req.QueryString("subMchId", subMchId);
-        return await this.QueryEcommerceRefundAdvanceReturnAsync(req);
+        return await this.QueryEcommerceRefundAdvanceReturnAsync(new WechatTypedRequest().QueryString("refundId", refundId).QueryString("subMchId", subMchId));
     }
 
     public async WechatRawResponse QueryEcommerceRefundAdvanceReturnRawAsync(string path, string query) {
@@ -104,10 +89,7 @@ public class WechatPayV3EcommerceRefundsApi {
     }
 
     public async WechatPayEcommerceRefundAdvanceReturnResultJson ReturnEcommerceRefundAdvanceAsync(string subMchid, string refundId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("sub_mchid", subMchid);
-        req.BodyString("refundId", refundId);
-        return await this.ReturnEcommerceRefundAdvanceAsync(req);
+        return await this.ReturnEcommerceRefundAdvanceAsync(new WechatTypedRequest().BodyString("sub_mchid", subMchid).BodyString("refundId", refundId));
     }
 
     public async WechatRawResponse ReturnEcommerceRefundAdvanceRawAsync(string path, string query, string jsonBody) {

@@ -13,16 +13,11 @@ public class WechatWxOpenMiniDramaPlayerApi {
     }
 
     public async WechatResponse SetPlayerDramaRecommendedSwitchAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxadrama/setplayerdramarecmdswitch", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxadrama/setplayerdramarecmdswitch", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SetPlayerDramaRecommendedSwitchAsync(int entryType, bool switchStatus) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("entry_type", entryType);
-        req.BodyBool("switch_status", switchStatus);
-        return await this.SetPlayerDramaRecommendedSwitchAsync(req);
+        return await this.SetPlayerDramaRecommendedSwitchAsync(new WechatTypedRequest().BodyInt("entry_type", entryType).BodyBool("switch_status", switchStatus));
     }
 
     public async WechatResponse SetPlayerDramaRecommendedSwitchRawAsync(string query, string jsonBody) {
@@ -30,15 +25,11 @@ public class WechatWxOpenMiniDramaPlayerApi {
     }
 
     public async WechatResponse SetFlushDramaAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxadrama/developersetflushdrama", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxadrama/developersetflushdrama", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SetFlushDramaAsync(List<WechatWxOpenMiniDramaFlushDramaItem> list) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("list", Json.Serialize<List<WechatWxOpenMiniDramaFlushDramaItem>>(list));
-        return await this.SetFlushDramaAsync(req);
+        return await this.SetFlushDramaAsync(new WechatTypedRequest().BodyJson("list", Json.Serialize<List<WechatWxOpenMiniDramaFlushDramaItem>>(list)));
     }
 
     public async WechatResponse SetFlushDramaRawAsync(string query, string jsonBody) {
@@ -46,18 +37,11 @@ public class WechatWxOpenMiniDramaPlayerApi {
     }
 
     public async WechatResponse SetRecommendedDramaAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxadrama/developersetrecmddrama", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxadrama/developersetrecmddrama", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SetRecommendedDramaAsync(int entryType, List<WechatWxOpenMiniDramaPlayerDramaIdentity> list, string srcAppid, string dramaId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("entry_type", entryType);
-        req.BodyJson("list", Json.Serialize<List<WechatWxOpenMiniDramaPlayerDramaIdentity>>(list));
-        req.BodyString("src_appid", srcAppid);
-        req.BodyString("drama_id", dramaId);
-        return await this.SetRecommendedDramaAsync(req);
+        return await this.SetRecommendedDramaAsync(new WechatTypedRequest().BodyInt("entry_type", entryType).BodyJson("list", Json.Serialize<List<WechatWxOpenMiniDramaPlayerDramaIdentity>>(list)).BodyString("src_appid", srcAppid).BodyString("drama_id", dramaId));
     }
 
     public async WechatResponse SetRecommendedDramaRawAsync(string query, string jsonBody) {
@@ -65,15 +49,11 @@ public class WechatWxOpenMiniDramaPlayerApi {
     }
 
     public async WechatResponse PublishDramaAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxadrama/developerpublishdrama", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxadrama/developerpublishdrama", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse PublishDramaAsync(List<WechatWxOpenMiniDramaPublishDramaItem> list) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("list", Json.Serialize<List<WechatWxOpenMiniDramaPublishDramaItem>>(list));
-        return await this.PublishDramaAsync(req);
+        return await this.PublishDramaAsync(new WechatTypedRequest().BodyJson("list", Json.Serialize<List<WechatWxOpenMiniDramaPublishDramaItem>>(list)));
     }
 
     public async WechatResponse PublishDramaRawAsync(string query, string jsonBody) {
@@ -81,8 +61,7 @@ public class WechatWxOpenMiniDramaPlayerApi {
     }
 
     public async WechatWxOpenMiniDramaGetPublishedDramaJsonResult GetPublishedDramaAsync() {
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxadrama/developergetpublisheddrama", "", "", WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenMiniDramaGetPublishedDramaJsonResult>();
+        return await this.client.ExecuteBindAsync<WechatWxOpenMiniDramaGetPublishedDramaJsonResult>("POST", "/wxadrama/developergetpublisheddrama", WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse GetPublishedDramaRawAsync(string query, string jsonBody) {
@@ -90,15 +69,11 @@ public class WechatWxOpenMiniDramaPlayerApi {
     }
 
     public async WechatResponse SetMonetizationAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxadrama/developersetiaadrama", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxadrama/developersetiaadrama", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SetMonetizationAsync(List<WechatWxOpenMiniDramaMonetizationItem> list) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("list", Json.Serialize<List<WechatWxOpenMiniDramaMonetizationItem>>(list));
-        return await this.SetMonetizationAsync(req);
+        return await this.SetMonetizationAsync(new WechatTypedRequest().BodyJson("list", Json.Serialize<List<WechatWxOpenMiniDramaMonetizationItem>>(list)));
     }
 
     public async WechatResponse SetMonetizationRawAsync(string query, string jsonBody) {
@@ -106,15 +81,11 @@ public class WechatWxOpenMiniDramaPlayerApi {
     }
 
     public async WechatWxOpenMiniDramaGetMonetizationJsonResult GetMonetizationAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxadrama/developergetiaadrama", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenMiniDramaGetMonetizationJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenMiniDramaGetMonetizationJsonResult>("POST", "/wxadrama/developergetiaadrama", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenMiniDramaGetMonetizationJsonResult GetMonetizationAsync(List<WechatWxOpenMiniDramaPlayerDramaIdentity> list) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("list", Json.Serialize<List<WechatWxOpenMiniDramaPlayerDramaIdentity>>(list));
-        return await this.GetMonetizationAsync(req);
+        return await this.GetMonetizationAsync(new WechatTypedRequest().BodyJson("list", Json.Serialize<List<WechatWxOpenMiniDramaPlayerDramaIdentity>>(list)));
     }
 
     public async WechatResponse GetMonetizationRawAsync(string query, string jsonBody) {
@@ -122,16 +93,11 @@ public class WechatWxOpenMiniDramaPlayerApi {
     }
 
     public async WechatWxOpenMiniDramaPromotionJsonResult BatchProcessPromotionAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxadrama/batchprocessdramapromotion", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenMiniDramaPromotionJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenMiniDramaPromotionJsonResult>("POST", "/wxadrama/batchprocessdramapromotion", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenMiniDramaPromotionJsonResult BatchProcessPromotionAsync(int actionType, List<WechatWxOpenMiniDramaPlayerDramaIdentity> list) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("action_type", actionType);
-        req.BodyJson("list", Json.Serialize<List<WechatWxOpenMiniDramaPlayerDramaIdentity>>(list));
-        return await this.BatchProcessPromotionAsync(req);
+        return await this.BatchProcessPromotionAsync(new WechatTypedRequest().BodyInt("action_type", actionType).BodyJson("list", Json.Serialize<List<WechatWxOpenMiniDramaPlayerDramaIdentity>>(list)));
     }
 
     public async WechatResponse BatchProcessPromotionRawAsync(string query, string jsonBody) {
@@ -139,15 +105,11 @@ public class WechatWxOpenMiniDramaPlayerApi {
     }
 
     public async WechatWxOpenMiniDramaGetFinderEventJsonResult GetFinderEventAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxadrama/getfinderevent", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenMiniDramaGetFinderEventJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenMiniDramaGetFinderEventJsonResult>("POST", "/wxadrama/getfinderevent", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenMiniDramaGetFinderEventJsonResult GetFinderEventAsync(List<string> eventIdList) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyStrings("event_id_list", eventIdList);
-        return await this.GetFinderEventAsync(req);
+        return await this.GetFinderEventAsync(new WechatTypedRequest().BodyStrings("event_id_list", eventIdList));
     }
 
     public async WechatResponse GetFinderEventRawAsync(string query, string jsonBody) {

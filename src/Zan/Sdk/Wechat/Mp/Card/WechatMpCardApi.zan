@@ -15,15 +15,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpCardCreateResultJson CreateCardAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/create", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpCardCreateResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpCardCreateResultJson>("POST", "/card/create", request);
     }
 
     public async WechatMpCardCreateResultJson CreateCardAsync(WechatMpCardBaseInfoBase baseInfo) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("base_info", Json.Serialize<WechatMpCardBaseInfoBase>(baseInfo));
-        return await this.CreateCardAsync(req);
+        return await this.CreateCardAsync(new WechatTypedRequest().BodyJson("base_info", Json.Serialize<WechatMpCardBaseInfoBase>(baseInfo)));
     }
 
     public async WechatResponse CreateCardRawAsync(string query, string jsonBody) {
@@ -31,8 +27,7 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpPayActiveResultJson PayActiveAsync() {
-        WechatResponse raw = await this.client.RequestAsync("GET", "/card/pay/activate", "", "");
-        return raw.Bind<WechatMpPayActiveResultJson>();
+        return await this.client.ExecuteBindAsync<WechatMpPayActiveResultJson>("GET", "/card/pay/activate");
     }
 
     public async WechatResponse PayActiveRawAsync(string query) {
@@ -40,16 +35,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpGetpayPriceResultJson GetpayPriceAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/pay/getpayprice", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpGetpayPriceResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpGetpayPriceResultJson>("POST", "/card/pay/getpayprice", request);
     }
 
     public async WechatMpGetpayPriceResultJson GetpayPriceAsync(string cardId, int quantity) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("card_id", cardId);
-        req.BodyInt("quantity", quantity);
-        return await this.GetpayPriceAsync(req);
+        return await this.GetpayPriceAsync(new WechatTypedRequest().BodyString("card_id", cardId).BodyInt("quantity", quantity));
     }
 
     public async WechatResponse GetpayPriceRawAsync(string query, string jsonBody) {
@@ -57,8 +47,7 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpGetCoinsInfoResultJson GetCoinsInfoAsync() {
-        WechatResponse raw = await this.client.RequestAsync("GET", "/card/pay/getcoinsinfo", "", "");
-        return raw.Bind<WechatMpGetCoinsInfoResultJson>();
+        return await this.client.ExecuteBindAsync<WechatMpGetCoinsInfoResultJson>("GET", "/card/pay/getcoinsinfo");
     }
 
     public async WechatResponse GetCoinsInfoRawAsync(string query) {
@@ -66,17 +55,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatResponse PayConfirmAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/pay/confirm", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/card/pay/confirm", request);
     }
 
     public async WechatResponse PayConfirmAsync(string cardId, int quantity, string orderId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("card_id", cardId);
-        req.BodyInt("quantity", quantity);
-        req.BodyString("order_id", orderId);
-        return await this.PayConfirmAsync(req);
+        return await this.PayConfirmAsync(new WechatTypedRequest().BodyString("card_id", cardId).BodyInt("quantity", quantity).BodyString("order_id", orderId));
     }
 
     public async WechatResponse PayConfirmRawAsync(string query, string jsonBody) {
@@ -84,15 +67,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpPayRechargeResultJson PayRechargeAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/pay/recharge", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpPayRechargeResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpPayRechargeResultJson>("POST", "/card/pay/recharge", request);
     }
 
     public async WechatMpPayRechargeResultJson PayRechargeAsync(int coinCount) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("coin_count", coinCount);
-        return await this.PayRechargeAsync(req);
+        return await this.PayRechargeAsync(new WechatTypedRequest().BodyInt("coin_count", coinCount));
     }
 
     public async WechatResponse PayRechargeRawAsync(string query, string jsonBody) {
@@ -100,15 +79,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpPayGetOrderResultJson PayGetOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/pay/getorder", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpPayGetOrderResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpPayGetOrderResultJson>("POST", "/card/pay/getorder", request);
     }
 
     public async WechatMpPayGetOrderResultJson PayGetOrderAsync(int orderId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("order_id", orderId);
-        return await this.PayGetOrderAsync(req);
+        return await this.PayGetOrderAsync(new WechatTypedRequest().BodyInt("order_id", orderId));
     }
 
     public async WechatResponse PayGetOrderRawAsync(string query, string jsonBody) {
@@ -116,9 +91,7 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpGetOrderListResultJson GetOrderListAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/pay/getorderlist", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpGetOrderListResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpGetOrderListResultJson>("POST", "/card/pay/getorderlist", request);
     }
 
     public async WechatResponse GetOrderListRawAsync(string query, string jsonBody) {
@@ -126,18 +99,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpCreateQRResultJson CreateQRAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/qrcode/create", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpCreateQRResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpCreateQRResultJson>("POST", "/card/qrcode/create", request);
     }
 
     public async WechatMpCreateQRResultJson CreateQRAsync(string cardId, string code, string openId, string outerId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("card_id", cardId);
-        req.BodyString("code", code);
-        req.BodyString("openid", openId);
-        req.BodyString("outer_id", outerId);
-        return await this.CreateQRAsync(req);
+        return await this.CreateQRAsync(new WechatTypedRequest().BodyString("card_id", cardId).BodyString("code", code).BodyString("openid", openId).BodyString("outer_id", outerId));
     }
 
     public async WechatResponse CreateQRRawAsync(string query, string jsonBody) {
@@ -145,9 +111,7 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpShelfCreateResultJson ShelfCreateAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/landingpage/create", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpShelfCreateResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpShelfCreateResultJson>("POST", "/card/landingpage/create", request);
     }
 
     public async WechatResponse ShelfCreateRawAsync(string query, string jsonBody) {
@@ -155,16 +119,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatResponse CodeDepositAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/code/deposit", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/card/code/deposit", request);
     }
 
     public async WechatResponse CodeDepositAsync(string cardId, List<string> codeList) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("card_id", cardId);
-        req.BodyStrings("code", codeList);
-        return await this.CodeDepositAsync(req);
+        return await this.CodeDepositAsync(new WechatTypedRequest().BodyString("card_id", cardId).BodyStrings("code", codeList));
     }
 
     public async WechatResponse CodeDepositRawAsync(string query, string jsonBody) {
@@ -172,15 +131,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpGetDepositCountResultJson GetDepositCountAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/code/getdepositcount", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpGetDepositCountResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpGetDepositCountResultJson>("POST", "/card/code/getdepositcount", request);
     }
 
     public async WechatMpGetDepositCountResultJson GetDepositCountAsync(string cardId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("card_id", cardId);
-        return await this.GetDepositCountAsync(req);
+        return await this.GetDepositCountAsync(new WechatTypedRequest().BodyString("card_id", cardId));
     }
 
     public async WechatResponse GetDepositCountRawAsync(string query, string jsonBody) {
@@ -188,16 +143,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpCheckCodeResultJson CheckCodeAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/code/checkcode", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpCheckCodeResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpCheckCodeResultJson>("POST", "/card/code/checkcode", request);
     }
 
     public async WechatMpCheckCodeResultJson CheckCodeAsync(string cardId, List<string> codeList) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("card_id", cardId);
-        req.BodyStrings("code", codeList);
-        return await this.CheckCodeAsync(req);
+        return await this.CheckCodeAsync(new WechatTypedRequest().BodyString("card_id", cardId).BodyStrings("code", codeList));
     }
 
     public async WechatResponse CheckCodeRawAsync(string query, string jsonBody) {
@@ -205,15 +155,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpMenuJsonResult GetHtmlAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/mpnews/gethtml", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpMenuJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpMenuJsonResult>("POST", "/card/mpnews/gethtml", request);
     }
 
     public async WechatMpMenuJsonResult GetHtmlAsync(string cardId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("card_id", cardId);
-        return await this.GetHtmlAsync(req);
+        return await this.GetHtmlAsync(new WechatTypedRequest().BodyString("card_id", cardId));
     }
 
     public async WechatResponse GetHtmlRawAsync(string query, string jsonBody) {
@@ -221,18 +167,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatResponse CodeMarkAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/code/mark", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/card/code/mark", request);
     }
 
     public async WechatResponse CodeMarkAsync(string code, string cardId, string openId, string isMark) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("code", code);
-        req.BodyString("card_id", cardId);
-        req.BodyString("openid", openId);
-        req.BodyString("is_mark", isMark);
-        return await this.CodeMarkAsync(req);
+        return await this.CodeMarkAsync(new WechatTypedRequest().BodyString("code", code).BodyString("card_id", cardId).BodyString("openid", openId).BodyString("is_mark", isMark));
     }
 
     public async WechatResponse CodeMarkRawAsync(string query, string jsonBody) {
@@ -240,16 +179,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpCardConsumeResultJson CardConsumeAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/code/consume", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpCardConsumeResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpCardConsumeResultJson>("POST", "/card/code/consume", request);
     }
 
     public async WechatMpCardConsumeResultJson CardConsumeAsync(string code, string cardId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("code", code);
-        req.BodyString("card_id", cardId);
-        return await this.CardConsumeAsync(req);
+        return await this.CardConsumeAsync(new WechatTypedRequest().BodyString("code", code).BodyString("card_id", cardId));
     }
 
     public async WechatResponse CardConsumeRawAsync(string query, string jsonBody) {
@@ -257,15 +191,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpCardDecryptResultJson CardDecryptAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/code/decrypt", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpCardDecryptResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpCardDecryptResultJson>("POST", "/card/code/decrypt", request);
     }
 
     public async WechatMpCardDecryptResultJson CardDecryptAsync(string encryptCode) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("encrypt_code", encryptCode);
-        return await this.CardDecryptAsync(req);
+        return await this.CardDecryptAsync(new WechatTypedRequest().BodyString("encrypt_code", encryptCode));
     }
 
     public async WechatResponse CardDecryptRawAsync(string query, string jsonBody) {
@@ -273,15 +203,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpCardDeleteResultJson CardDeleteAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/delete", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpCardDeleteResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpCardDeleteResultJson>("POST", "/card/delete", request);
     }
 
     public async WechatMpCardDeleteResultJson CardDeleteAsync(string cardId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("card_id", cardId);
-        return await this.CardDeleteAsync(req);
+        return await this.CardDeleteAsync(new WechatTypedRequest().BodyString("card_id", cardId));
     }
 
     public async WechatResponse CardDeleteRawAsync(string query, string jsonBody) {
@@ -289,16 +215,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpCardGetResultJson CardGetAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/code/get", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpCardGetResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpCardGetResultJson>("POST", "/card/code/get", request);
     }
 
     public async WechatMpCardGetResultJson CardGetAsync(string code, string cardId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("code", code);
-        req.BodyString("card_id", cardId);
-        return await this.CardGetAsync(req);
+        return await this.CardGetAsync(new WechatTypedRequest().BodyString("code", code).BodyString("card_id", cardId));
     }
 
     public async WechatResponse CardGetRawAsync(string query, string jsonBody) {
@@ -306,17 +227,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpCardBatchGetResultJson CardBatchGetAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/batchget", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpCardBatchGetResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpCardBatchGetResultJson>("POST", "/card/batchget", request);
     }
 
     public async WechatMpCardBatchGetResultJson CardBatchGetAsync(int offset, int count, List<string> statusList) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("offset", offset);
-        req.BodyInt("count", count);
-        req.BodyStrings("status_list", statusList);
-        return await this.CardBatchGetAsync(req);
+        return await this.CardBatchGetAsync(new WechatTypedRequest().BodyInt("offset", offset).BodyInt("count", count).BodyStrings("status_list", statusList));
     }
 
     public async WechatResponse CardBatchGetRawAsync(string query, string jsonBody) {
@@ -324,15 +239,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpCardDetailGetResultJson CardDetailGetAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/get", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpCardDetailGetResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpCardDetailGetResultJson>("POST", "/card/get", request);
     }
 
     public async WechatMpCardDetailGetResultJson CardDetailGetAsync(string cardId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("card_id", cardId);
-        return await this.CardDetailGetAsync(req);
+        return await this.CardDetailGetAsync(new WechatTypedRequest().BodyString("card_id", cardId));
     }
 
     public async WechatResponse CardDetailGetRawAsync(string query, string jsonBody) {
@@ -340,17 +251,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatResponse CardChangeCodeAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/code/update", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/card/code/update", request);
     }
 
     public async WechatResponse CardChangeCodeAsync(string code, string cardId, string newCode) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("code", code);
-        req.BodyString("card_id", cardId);
-        req.BodyString("new_code", newCode);
-        return await this.CardChangeCodeAsync(req);
+        return await this.CardChangeCodeAsync(new WechatTypedRequest().BodyString("code", code).BodyString("card_id", cardId).BodyString("new_code", newCode));
     }
 
     public async WechatResponse CardChangeCodeRawAsync(string query, string jsonBody) {
@@ -358,16 +263,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatResponse CardUnavailableAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/code/unavailable", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/card/code/unavailable", request);
     }
 
     public async WechatResponse CardUnavailableAsync(string code, string cardId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("code", code);
-        req.BodyString("card_id", cardId);
-        return await this.CardUnavailableAsync(req);
+        return await this.CardUnavailableAsync(new WechatTypedRequest().BodyString("code", code).BodyString("card_id", cardId));
     }
 
     public async WechatResponse CardUnavailableRawAsync(string query, string jsonBody) {
@@ -375,17 +275,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpGetCardBizuinInfoResultJson GetCardBizuinInfoAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getcardbizuininfo", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpGetCardBizuinInfoResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpGetCardBizuinInfoResultJson>("POST", "/datacube/getcardbizuininfo", request);
     }
 
     public async WechatMpGetCardBizuinInfoResultJson GetCardBizuinInfoAsync(string beginDate, string endDate, int condSource) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("begin_date", beginDate);
-        req.BodyString("end_date", endDate);
-        req.BodyInt("cond_source", condSource);
-        return await this.GetCardBizuinInfoAsync(req);
+        return await this.GetCardBizuinInfoAsync(new WechatTypedRequest().BodyString("begin_date", beginDate).BodyString("end_date", endDate).BodyInt("cond_source", condSource));
     }
 
     public async WechatResponse GetCardBizuinInfoRawAsync(string query, string jsonBody) {
@@ -393,18 +287,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpGetCardInfoResultJson GetCardInfoAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getcardcardinfo", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpGetCardInfoResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpGetCardInfoResultJson>("POST", "/datacube/getcardcardinfo", request);
     }
 
     public async WechatMpGetCardInfoResultJson GetCardInfoAsync(string beginDate, string endDate, int condSource, string cardId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("begin_date", beginDate);
-        req.BodyString("end_date", endDate);
-        req.BodyInt("cond_source", condSource);
-        req.BodyString("card_id", cardId);
-        return await this.GetCardInfoAsync(req);
+        return await this.GetCardInfoAsync(new WechatTypedRequest().BodyString("begin_date", beginDate).BodyString("end_date", endDate).BodyInt("cond_source", condSource).BodyString("card_id", cardId));
     }
 
     public async WechatResponse GetCardInfoRawAsync(string query, string jsonBody) {
@@ -412,17 +299,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpGetCardMemberCardInfoResultJson GetCardMemberCardInfoAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getcardmembercardinfo", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpGetCardMemberCardInfoResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpGetCardMemberCardInfoResultJson>("POST", "/datacube/getcardmembercardinfo", request);
     }
 
     public async WechatMpGetCardMemberCardInfoResultJson GetCardMemberCardInfoAsync(string beginDate, string endDate, int condSource) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("begin_date", beginDate);
-        req.BodyString("end_date", endDate);
-        req.BodyInt("cond_source", condSource);
-        return await this.GetCardMemberCardInfoAsync(req);
+        return await this.GetCardMemberCardInfoAsync(new WechatTypedRequest().BodyString("begin_date", beginDate).BodyString("end_date", endDate).BodyInt("cond_source", condSource));
     }
 
     public async WechatResponse GetCardMemberCardInfoRawAsync(string query, string jsonBody) {
@@ -430,17 +311,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpGetCardMemberCardDetailResultJson GetCardMemberCardDetailAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/datacube/getcardmembercarddetail", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpGetCardMemberCardDetailResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpGetCardMemberCardDetailResultJson>("POST", "/datacube/getcardmembercarddetail", request);
     }
 
     public async WechatMpGetCardMemberCardDetailResultJson GetCardMemberCardDetailAsync(string beginDate, string endDate, string cardId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("begin_date", beginDate);
-        req.BodyString("end_date", endDate);
-        req.BodyString("card_id", cardId);
-        return await this.GetCardMemberCardDetailAsync(req);
+        return await this.GetCardMemberCardDetailAsync(new WechatTypedRequest().BodyString("begin_date", beginDate).BodyString("end_date", endDate).BodyString("card_id", cardId));
     }
 
     public async WechatResponse GetCardMemberCardDetailRawAsync(string query, string jsonBody) {
@@ -448,17 +323,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatResponse CardUpdateAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/update", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/card/update", request);
     }
 
     public async WechatResponse CardUpdateAsync(int cardType, JsonValue data, string cardId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("cardType", cardType);
-        req.BodyValue("data", data);
-        req.BodyString("cardId", cardId);
-        return await this.CardUpdateAsync(req);
+        return await this.CardUpdateAsync(new WechatTypedRequest().BodyInt("cardType", cardType).BodyValue("data", data).BodyString("cardId", cardId));
     }
 
     public async WechatResponse CardUpdateRawAsync(string query, string jsonBody) {
@@ -466,16 +335,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatResponse AuthoritySetAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/testwhitelist/set", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/card/testwhitelist/set", request);
     }
 
     public async WechatResponse AuthoritySetAsync(List<string> openIds, List<string> userNames) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyStrings("openid", openIds);
-        req.BodyStrings("username", userNames);
-        return await this.AuthoritySetAsync(req);
+        return await this.AuthoritySetAsync(new WechatTypedRequest().BodyStrings("openid", openIds).BodyStrings("username", userNames));
     }
 
     public async WechatResponse AuthoritySetRawAsync(string query, string jsonBody) {
@@ -483,9 +347,7 @@ public class WechatMpCardApi {
     }
 
     public async WechatResponse MemberCardActivateAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/membercard/activate", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/card/membercard/activate", request);
     }
 
     public async WechatResponse MemberCardActivateRawAsync(string query, string jsonBody) {
@@ -493,17 +355,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatResponse ActivateUserFormSetAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/membercard/activateuserform/set", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/card/membercard/activateuserform/set", request);
     }
 
     public async WechatResponse ActivateUserFormSetAsync(string cardId, WechatMpBaseForm requiredForm, WechatMpBaseForm optionalForm) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("card_id", cardId);
-        req.BodyJson("required_form", Json.Serialize<WechatMpBaseForm>(requiredForm));
-        req.BodyJson("optional_form", Json.Serialize<WechatMpBaseForm>(optionalForm));
-        return await this.ActivateUserFormSetAsync(req);
+        return await this.ActivateUserFormSetAsync(new WechatTypedRequest().BodyString("card_id", cardId).BodyJson("required_form", Json.Serialize<WechatMpBaseForm>(requiredForm)).BodyJson("optional_form", Json.Serialize<WechatMpBaseForm>(optionalForm)));
     }
 
     public async WechatResponse ActivateUserFormSetRawAsync(string query, string jsonBody) {
@@ -511,16 +367,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpUserinfoGetResult UserinfoGetAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/membercard/userinfo/get", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpUserinfoGetResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpUserinfoGetResult>("POST", "/card/membercard/userinfo/get", request);
     }
 
     public async WechatMpUserinfoGetResult UserinfoGetAsync(string cardId, string code) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("card_id", cardId);
-        req.BodyString("code", code);
-        return await this.UserinfoGetAsync(req);
+        return await this.UserinfoGetAsync(new WechatTypedRequest().BodyString("card_id", cardId).BodyString("code", code));
     }
 
     public async WechatResponse UserinfoGetRawAsync(string query, string jsonBody) {
@@ -528,18 +379,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatResponse RecommendSetAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/update", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/card/update", request);
     }
 
     public async WechatResponse RecommendSetAsync(long endTime, string cardId, string text, string url) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyLong("end_time", endTime);
-        req.BodyString("card_id", cardId);
-        req.BodyString("text", text);
-        req.BodyString("url", url);
-        return await this.RecommendSetAsync(req);
+        return await this.RecommendSetAsync(new WechatTypedRequest().BodyLong("end_time", endTime).BodyString("card_id", cardId).BodyString("text", text).BodyString("url", url));
     }
 
     public async WechatResponse RecommendSetRawAsync(string query, string jsonBody) {
@@ -547,16 +391,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatResponse PayCellSetAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/paycell/set", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/card/paycell/set", request);
     }
 
     public async WechatResponse PayCellSetAsync(string cardId, bool isOpen) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("card_id", cardId);
-        req.BodyBool("is_open", isOpen);
-        return await this.PayCellSetAsync(req);
+        return await this.PayCellSetAsync(new WechatTypedRequest().BodyString("card_id", cardId).BodyBool("is_open", isOpen));
     }
 
     public async WechatResponse PayCellSetRawAsync(string query, string jsonBody) {
@@ -564,16 +403,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatResponse SelfConsumecellSetAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/selfconsumecell/set", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/card/selfconsumecell/set", request);
     }
 
     public async WechatResponse SelfConsumecellSetAsync(string cardId, bool isOpen) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("card_id", cardId);
-        req.BodyBool("is_open", isOpen);
-        return await this.SelfConsumecellSetAsync(req);
+        return await this.SelfConsumecellSetAsync(new WechatTypedRequest().BodyString("card_id", cardId).BodyBool("is_open", isOpen));
     }
 
     public async WechatResponse SelfConsumecellSetRawAsync(string query, string jsonBody) {
@@ -581,9 +415,7 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpUpdateUserResultJson UpdateUserAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/membercard/updateuser", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpUpdateUserResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpUpdateUserResultJson>("POST", "/card/membercard/updateuser", request);
     }
 
     public async WechatResponse UpdateUserRawAsync(string query, string jsonBody) {
@@ -591,9 +423,7 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpMemberCardDealResultJson MemberCardDealAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/membercard/updateuser", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpMemberCardDealResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpMemberCardDealResultJson>("POST", "/card/membercard/updateuser", request);
     }
 
     public async WechatResponse MemberCardDealRawAsync(string query, string jsonBody) {
@@ -601,9 +431,7 @@ public class WechatMpCardApi {
     }
 
     public async WechatResponse MovieCardUpdateAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/movieticket/updateuser", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/card/movieticket/updateuser", request);
     }
 
     public async WechatResponse MovieCardUpdateRawAsync(string query, string jsonBody) {
@@ -611,9 +439,7 @@ public class WechatMpCardApi {
     }
 
     public async WechatResponse BoardingPassCheckInAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/boardingpass/checkin", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/card/boardingpass/checkin", request);
     }
 
     public async WechatResponse BoardingPassCheckInRawAsync(string query, string jsonBody) {
@@ -621,17 +447,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatResponse UpdateUserBalanceAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/luckymoney/updateuserbalance", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/card/luckymoney/updateuserbalance", request);
     }
 
     public async WechatResponse UpdateUserBalanceAsync(string code, string cardId, double balance) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("code", code);
-        req.BodyString("card_id", cardId);
-        req.BodyDouble("balance", balance);
-        return await this.UpdateUserBalanceAsync(req);
+        return await this.UpdateUserBalanceAsync(new WechatTypedRequest().BodyString("code", code).BodyString("card_id", cardId).BodyDouble("balance", balance));
     }
 
     public async WechatResponse UpdateUserBalanceRawAsync(string query, string jsonBody) {
@@ -639,9 +459,7 @@ public class WechatMpCardApi {
     }
 
     public async WechatResponse UpdateMeetingTicketAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/meetingticket/updateuser", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/card/meetingticket/updateuser", request);
     }
 
     public async WechatResponse UpdateMeetingTicketRawAsync(string query, string jsonBody) {
@@ -649,9 +467,7 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpSubmerChantSubmitJsonResult SubmerChantSubmitAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/submerchant/submit", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpSubmerChantSubmitJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpSubmerChantSubmitJsonResult>("POST", "/card/submerchant/submit", request);
     }
 
     public async WechatResponse SubmerChantSubmitRawAsync(string query, string jsonBody) {
@@ -659,8 +475,7 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpGetApplyProtocolJsonResult GetApplyProtocolAsync() {
-        WechatResponse raw = await this.client.RequestAsync("GET", "/card/getapplyprotocol", "", "");
-        return raw.Bind<WechatMpGetApplyProtocolJsonResult>();
+        return await this.client.ExecuteBindAsync<WechatMpGetApplyProtocolJsonResult>("GET", "/card/getapplyprotocol");
     }
 
     public async WechatResponse GetApplyProtocolRawAsync(string query) {
@@ -668,15 +483,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpGetCardMerchantJsonResult GetCardMerchantAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/component/get_card_merchant", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpGetCardMerchantJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpGetCardMerchantJsonResult>("POST", "/cgi-bin/component/get_card_merchant", request);
     }
 
     public async WechatMpGetCardMerchantJsonResult GetCardMerchantAsync(string appid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("appid", appid);
-        return await this.GetCardMerchantAsync(req);
+        return await this.GetCardMerchantAsync(new WechatTypedRequest().BodyString("appid", appid));
     }
 
     public async WechatResponse GetCardMerchantRawAsync(string query, string jsonBody) {
@@ -684,15 +495,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpBatchGetCardMerchantJsonResult BatchGetCardMerchantAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/component/batchget_card_merchant", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpBatchGetCardMerchantJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpBatchGetCardMerchantJsonResult>("POST", "/cgi-bin/component/batchget_card_merchant", request);
     }
 
     public async WechatMpBatchGetCardMerchantJsonResult BatchGetCardMerchantAsync(string nextGet) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("next_get", nextGet);
-        return await this.BatchGetCardMerchantAsync(req);
+        return await this.BatchGetCardMerchantAsync(new WechatTypedRequest().BodyString("next_get", nextGet));
     }
 
     public async WechatResponse BatchGetCardMerchantRawAsync(string query, string jsonBody) {
@@ -700,9 +507,7 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpSubmerChantSubmitJsonResult SubmerChantUpdateAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/submerchant/update", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpSubmerChantSubmitJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpSubmerChantSubmitJsonResult>("POST", "/card/submerchant/update", request);
     }
 
     public async WechatResponse SubmerChantUpdateRawAsync(string query, string jsonBody) {
@@ -710,15 +515,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpSubmerChantSubmitJsonResult SubmerChantGetAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/submerchant/get", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpSubmerChantSubmitJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpSubmerChantSubmitJsonResult>("POST", "/card/submerchant/get", request);
     }
 
     public async WechatMpSubmerChantSubmitJsonResult SubmerChantGetAsync(string merchantId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("merchant_id", merchantId);
-        return await this.SubmerChantGetAsync(req);
+        return await this.SubmerChantGetAsync(new WechatTypedRequest().BodyString("merchant_id", merchantId));
     }
 
     public async WechatResponse SubmerChantGetRawAsync(string query, string jsonBody) {
@@ -726,17 +527,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpSubmerChantBatchGetJsonResult SubmerChantBatchGetAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/submerchant/batchget", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpSubmerChantBatchGetJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpSubmerChantBatchGetJsonResult>("POST", "/card/submerchant/batchget", request);
     }
 
     public async WechatMpSubmerChantBatchGetJsonResult SubmerChantBatchGetAsync(string beginId, int limit, string status) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("begin_id", beginId);
-        req.BodyInt("limit", limit);
-        req.BodyString("status", status);
-        return await this.SubmerChantBatchGetAsync(req);
+        return await this.SubmerChantBatchGetAsync(new WechatTypedRequest().BodyString("begin_id", beginId).BodyInt("limit", limit).BodyString("status", status));
     }
 
     public async WechatResponse SubmerChantBatchGetRawAsync(string query, string jsonBody) {
@@ -744,18 +539,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatResponse AgentQualificationAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/component/upload_card_agent_qualification", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/component/upload_card_agent_qualification", request);
     }
 
     public async WechatResponse AgentQualificationAsync(string registerCapital, string businessLicenseMediaid, string taxRegistRationCertificateMediaid, string lastQuarterTaxListingMediaid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("register_capital", registerCapital);
-        req.BodyString("business_license_media_id", businessLicenseMediaid);
-        req.BodyString("tax_registration_certificate_media_id", taxRegistRationCertificateMediaid);
-        req.BodyString("last_quarter_tax_listing_media_id", lastQuarterTaxListingMediaid);
-        return await this.AgentQualificationAsync(req);
+        return await this.AgentQualificationAsync(new WechatTypedRequest().BodyString("register_capital", registerCapital).BodyString("business_license_media_id", businessLicenseMediaid).BodyString("tax_registration_certificate_media_id", taxRegistRationCertificateMediaid).BodyString("last_quarter_tax_listing_media_id", lastQuarterTaxListingMediaid));
     }
 
     public async WechatResponse AgentQualificationRawAsync(string query, string jsonBody) {
@@ -763,8 +551,7 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpCheckQualificationJsonResult CheckAgentQualificationAsync() {
-        WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/component/check_card_agent_qualification", "", "");
-        return raw.Bind<WechatMpCheckQualificationJsonResult>();
+        return await this.client.ExecuteBindAsync<WechatMpCheckQualificationJsonResult>("GET", "/cgi-bin/component/check_card_agent_qualification");
     }
 
     public async WechatResponse CheckAgentQualificationRawAsync(string query) {
@@ -772,9 +559,7 @@ public class WechatMpCardApi {
     }
 
     public async WechatResponse MerchantQualificationAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/component/upload_card_merchant_qualification", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/component/upload_card_merchant_qualification", request);
     }
 
     public async WechatResponse MerchantQualificationRawAsync(string query, string jsonBody) {
@@ -782,15 +567,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpCheckQualificationJsonResult CheckMerchantQualificationAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/component/check_card_merchant_qualification", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpCheckQualificationJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpCheckQualificationJsonResult>("POST", "/cgi-bin/component/check_card_merchant_qualification", request);
     }
 
     public async WechatMpCheckQualificationJsonResult CheckMerchantQualificationAsync(string appid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("appid", appid);
-        return await this.CheckMerchantQualificationAsync(req);
+        return await this.CheckMerchantQualificationAsync(new WechatTypedRequest().BodyString("appid", appid));
     }
 
     public async WechatResponse CheckMerchantQualificationRawAsync(string query, string jsonBody) {
@@ -798,16 +579,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpGetCardListResultJson GetCardListAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/user/getcardlist", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpGetCardListResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpGetCardListResultJson>("POST", "/card/user/getcardlist", request);
     }
 
     public async WechatMpGetCardListResultJson GetCardListAsync(string openId, string cardId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("openid", openId);
-        req.BodyString("card_id", cardId);
-        return await this.GetCardListAsync(req);
+        return await this.GetCardListAsync(new WechatTypedRequest().BodyString("openid", openId).BodyString("card_id", cardId));
     }
 
     public async WechatResponse GetCardListRawAsync(string query, string jsonBody) {
@@ -815,17 +591,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatResponse ModifyStockAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/modifystock", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/card/modifystock", request);
     }
 
     public async WechatResponse ModifyStockAsync(string cardId, int increaseStockValue, int reduceStockValue) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("card_id", cardId);
-        req.BodyInt("increase_stock_value", increaseStockValue);
-        req.BodyInt("reduce_stock_value", reduceStockValue);
-        return await this.ModifyStockAsync(req);
+        return await this.ModifyStockAsync(new WechatTypedRequest().BodyString("card_id", cardId).BodyInt("increase_stock_value", increaseStockValue).BodyInt("reduce_stock_value", reduceStockValue));
     }
 
     public async WechatResponse ModifyStockRawAsync(string query, string jsonBody) {
@@ -833,16 +603,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpUploadImgResult GetCardUrlAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/membercard/activate/geturl", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpUploadImgResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpUploadImgResult>("POST", "/card/membercard/activate/geturl", request);
     }
 
     public async WechatMpUploadImgResult GetCardUrlAsync(string cardId, string outerStr) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("card_id", cardId);
-        req.BodyString("outer_str", outerStr);
-        return await this.GetCardUrlAsync(req);
+        return await this.GetCardUrlAsync(new WechatTypedRequest().BodyString("card_id", cardId).BodyString("outer_str", outerStr));
     }
 
     public async WechatResponse GetCardUrlRawAsync(string query, string jsonBody) {
@@ -850,15 +615,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpGetActivateTempInfoResultJson GetActivateTempInfoAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/membercard/activatetempinfo/get", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpGetActivateTempInfoResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpGetActivateTempInfoResultJson>("POST", "/card/membercard/activatetempinfo/get", request);
     }
 
     public async WechatMpGetActivateTempInfoResultJson GetActivateTempInfoAsync(string activateTicket) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("activate_ticket", activateTicket);
-        return await this.GetActivateTempInfoAsync(req);
+        return await this.GetActivateTempInfoAsync(new WechatTypedRequest().BodyString("activate_ticket", activateTicket));
     }
 
     public async WechatResponse GetActivateTempInfoRawAsync(string query, string jsonBody) {
@@ -866,9 +627,7 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpCardCreateResultJson AddGiftCardPageAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/giftcard/page/add", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpCardCreateResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpCardCreateResultJson>("POST", "/card/giftcard/page/add", request);
     }
 
     public async WechatResponse AddGiftCardPageRawAsync(string query, string jsonBody) {
@@ -876,15 +635,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpGetGiftCardPageInfoResultJson GetGiftCardPageInfoAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/giftcard/page/get", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpGetGiftCardPageInfoResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpGetGiftCardPageInfoResultJson>("POST", "/card/giftcard/page/get", request);
     }
 
     public async WechatMpGetGiftCardPageInfoResultJson GetGiftCardPageInfoAsync(string pageId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("page_id", pageId);
-        return await this.GetGiftCardPageInfoAsync(req);
+        return await this.GetGiftCardPageInfoAsync(new WechatTypedRequest().BodyString("page_id", pageId));
     }
 
     public async WechatResponse GetGiftCardPageInfoRawAsync(string query, string jsonBody) {
@@ -892,9 +647,7 @@ public class WechatMpCardApi {
     }
 
     public async WechatResponse UpdateGiftCardPageAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/giftcard/page/add", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/card/giftcard/page/add", request);
     }
 
     public async WechatResponse UpdateGiftCardPageRawAsync(string query, string jsonBody) {
@@ -902,8 +655,7 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpGetGiftCardPageListResultJson GetGiftCardPageListAsync() {
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/giftcard/page/batchget", "", "");
-        return raw.Bind<WechatMpGetGiftCardPageListResultJson>();
+        return await this.client.ExecuteBindAsync<WechatMpGetGiftCardPageListResultJson>("POST", "/card/giftcard/page/batchget");
     }
 
     public async WechatResponse GetGiftCardPageListRawAsync(string query, string jsonBody) {
@@ -911,17 +663,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpDownGiftCardPageResultJson DownGiftCardPageAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/giftcard/maintain/set", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpDownGiftCardPageResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpDownGiftCardPageResultJson>("POST", "/card/giftcard/maintain/set", request);
     }
 
     public async WechatMpDownGiftCardPageResultJson DownGiftCardPageAsync(string pageId, bool all, bool maintain) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("page_id", pageId);
-        req.BodyBool("all", all);
-        req.BodyBool("maintain", maintain);
-        return await this.DownGiftCardPageAsync(req);
+        return await this.DownGiftCardPageAsync(new WechatTypedRequest().BodyString("page_id", pageId).BodyBool("all", all).BodyBool("maintain", maintain));
     }
 
     public async WechatResponse DownGiftCardPageRawAsync(string query, string jsonBody) {
@@ -929,15 +675,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpUploadImgResult PayGiftCardAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/giftcard/pay/whitelist/add", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpUploadImgResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpUploadImgResult>("POST", "/card/giftcard/pay/whitelist/add", request);
     }
 
     public async WechatMpUploadImgResult PayGiftCardAsync(string subId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("sub_mch_id", subId);
-        return await this.PayGiftCardAsync(req);
+        return await this.PayGiftCardAsync(new WechatTypedRequest().BodyString("sub_mch_id", subId));
     }
 
     public async WechatResponse PayGiftCardRawAsync(string query, string jsonBody) {
@@ -945,16 +687,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatResponse BindToGiftCardAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/giftcard/pay/submch/bind", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/card/giftcard/pay/submch/bind", request);
     }
 
     public async WechatResponse BindToGiftCardAsync(string subId, string wxaAppId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("sub_mch_id", subId);
-        req.BodyString("wxa_appid", wxaAppId);
-        return await this.BindToGiftCardAsync(req);
+        return await this.BindToGiftCardAsync(new WechatTypedRequest().BodyString("sub_mch_id", subId).BodyString("wxa_appid", wxaAppId));
     }
 
     public async WechatResponse BindToGiftCardRawAsync(string query, string jsonBody) {
@@ -962,16 +699,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatResponse UploadWxaCodeAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/giftcard/pay/wxa/set", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/card/giftcard/pay/wxa/set", request);
     }
 
     public async WechatResponse UploadWxaCodeAsync(string wxaAppId, string pageId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("wxa_appid", wxaAppId);
-        req.BodyString("page_id", pageId);
-        return await this.UploadWxaCodeAsync(req);
+        return await this.UploadWxaCodeAsync(new WechatTypedRequest().BodyString("wxa_appid", wxaAppId).BodyString("page_id", pageId));
     }
 
     public async WechatResponse UploadWxaCodeRawAsync(string query, string jsonBody) {
@@ -979,15 +711,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpGiftCardOrderItemResultJson GetGiftCardOrderInfoAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/giftcard/order/get", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpGiftCardOrderItemResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpGiftCardOrderItemResultJson>("POST", "/card/giftcard/order/get", request);
     }
 
     public async WechatMpGiftCardOrderItemResultJson GetGiftCardOrderInfoAsync(string orderId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("order_id", orderId);
-        return await this.GetGiftCardOrderInfoAsync(req);
+        return await this.GetGiftCardOrderInfoAsync(new WechatTypedRequest().BodyString("order_id", orderId));
     }
 
     public async WechatResponse GetGiftCardOrderInfoRawAsync(string query, string jsonBody) {
@@ -995,9 +723,7 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpGiftCardOrderListResultJson GetGiftCardOrderListInfoAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/giftcard/order/batchget", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpGiftCardOrderListResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpGiftCardOrderListResultJson>("POST", "/card/giftcard/order/batchget", request);
     }
 
     public async WechatResponse GetGiftCardOrderListInfoRawAsync(string query, string jsonBody) {
@@ -1005,9 +731,7 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpUpdateUserResultJson UpdateUserGiftCardAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/generalcard/updateuser", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpUpdateUserResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpUpdateUserResultJson>("POST", "/card/generalcard/updateuser", request);
     }
 
     public async WechatResponse UpdateUserGiftCardRawAsync(string query, string jsonBody) {
@@ -1015,15 +739,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatResponse RefundAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/giftcard/order/refund", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/card/giftcard/order/refund", request);
     }
 
     public async WechatResponse RefundAsync(string orderId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("order_id", orderId);
-        return await this.RefundAsync(req);
+        return await this.RefundAsync(new WechatTypedRequest().BodyString("order_id", orderId));
     }
 
     public async WechatResponse RefundRawAsync(string query, string jsonBody) {
@@ -1031,15 +751,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpAddCardAfterPayResultJson AddCardAfterPayAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/paygiftcard/add", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpAddCardAfterPayResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpAddCardAfterPayResultJson>("POST", "/card/paygiftcard/add", request);
     }
 
     public async WechatMpAddCardAfterPayResultJson AddCardAfterPayAsync(WechatMpRuleInfo ruleInfo) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("rule_info", Json.Serialize<WechatMpRuleInfo>(ruleInfo));
-        return await this.AddCardAfterPayAsync(req);
+        return await this.AddCardAfterPayAsync(new WechatTypedRequest().BodyJson("rule_info", Json.Serialize<WechatMpRuleInfo>(ruleInfo)));
     }
 
     public async WechatResponse AddCardAfterPayRawAsync(string query, string jsonBody) {
@@ -1047,15 +763,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatResponse DeleteAfterPayRuleAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/paygiftcard/delete", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/card/paygiftcard/delete", request);
     }
 
     public async WechatResponse DeleteAfterPayRuleAsync(string ruleId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("rule_id", ruleId);
-        return await this.DeleteAfterPayRuleAsync(req);
+        return await this.DeleteAfterPayRuleAsync(new WechatTypedRequest().BodyString("rule_id", ruleId));
     }
 
     public async WechatResponse DeleteAfterPayRuleRawAsync(string query, string jsonBody) {
@@ -1063,15 +775,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpAfterPayGetByIdResultJson AfterPayGetByIdAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/paygiftcard/getbyid", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpAfterPayGetByIdResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpAfterPayGetByIdResultJson>("POST", "/card/paygiftcard/getbyid", request);
     }
 
     public async WechatMpAfterPayGetByIdResultJson AfterPayGetByIdAsync(string ruleId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("rule_id", ruleId);
-        return await this.AfterPayGetByIdAsync(req);
+        return await this.AfterPayGetByIdAsync(new WechatTypedRequest().BodyString("rule_id", ruleId));
     }
 
     public async WechatResponse AfterPayGetByIdRawAsync(string query, string jsonBody) {
@@ -1079,18 +787,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpAfterPayBatchGetResultJson AfterPayBatchGetAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/paygiftcard/batchget", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpAfterPayBatchGetResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpAfterPayBatchGetResultJson>("POST", "/card/paygiftcard/batchget", request);
     }
 
     public async WechatMpAfterPayBatchGetResultJson AfterPayBatchGetAsync(string type, bool effective, int offset, int count) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("type", type);
-        req.BodyBool("effective", effective);
-        req.BodyInt("offset", offset);
-        req.BodyInt("count", count);
-        return await this.AfterPayBatchGetAsync(req);
+        return await this.AfterPayBatchGetAsync(new WechatTypedRequest().BodyString("type", type).BodyBool("effective", effective).BodyInt("offset", offset).BodyInt("count", count));
     }
 
     public async WechatResponse AfterPayBatchGetRawAsync(string query, string jsonBody) {
@@ -1098,9 +799,7 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpAddPayMemberRuleResultJson AddPayMemberRuleAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/paygiftmembercard/add", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpAddPayMemberRuleResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpAddPayMemberRuleResultJson>("POST", "/card/paygiftmembercard/add", request);
     }
 
     public async WechatResponse AddPayMemberRuleRawAsync(string query, string jsonBody) {
@@ -1108,16 +807,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpDeletePayMemberRuleResultJson DeletePayMemberRuleAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/paygiftmembercard/delete", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpDeletePayMemberRuleResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpDeletePayMemberRuleResultJson>("POST", "/card/paygiftmembercard/delete", request);
     }
 
     public async WechatMpDeletePayMemberRuleResultJson DeletePayMemberRuleAsync(string cardId, List<int> mchidList) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("card_id", cardId);
-        req.BodyInts("mchid_list", mchidList);
-        return await this.DeletePayMemberRuleAsync(req);
+        return await this.DeletePayMemberRuleAsync(new WechatTypedRequest().BodyString("card_id", cardId).BodyInts("mchid_list", mchidList));
     }
 
     public async WechatResponse DeletePayMemberRuleRawAsync(string query, string jsonBody) {
@@ -1125,15 +819,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpGetPayMemberRuleResultJson GetPayMemberRuleAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/paygiftmembercard/get", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpGetPayMemberRuleResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpGetPayMemberRuleResultJson>("POST", "/card/paygiftmembercard/get", request);
     }
 
     public async WechatMpGetPayMemberRuleResultJson GetPayMemberRuleAsync(string mchId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("mchid", mchId);
-        return await this.GetPayMemberRuleAsync(req);
+        return await this.GetPayMemberRuleAsync(new WechatTypedRequest().BodyString("mchid", mchId));
     }
 
     public async WechatResponse GetPayMemberRuleRawAsync(string query, string jsonBody) {
@@ -1141,15 +831,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpCreateActivityResultJson CreateActivityAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/card/mkt/activity/create", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpCreateActivityResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpCreateActivityResultJson>("POST", "/card/mkt/activity/create", request);
     }
 
     public async WechatMpCreateActivityResultJson CreateActivityAsync(WechatMpCardGiftcardMktActivityDataInfo info) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("info", Json.Serialize<WechatMpCardGiftcardMktActivityDataInfo>(info));
-        return await this.CreateActivityAsync(req);
+        return await this.CreateActivityAsync(new WechatTypedRequest().BodyJson("info", Json.Serialize<WechatMpCardGiftcardMktActivityDataInfo>(info)));
     }
 
     public async WechatResponse CreateActivityRawAsync(string query, string jsonBody) {
@@ -1157,16 +843,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpApiQueryAuthResultJson ApiQueryAuthAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/component/api_query_auth", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpApiQueryAuthResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpApiQueryAuthResultJson>("POST", "/cgi-bin/component/api_query_auth", request);
     }
 
     public async WechatMpApiQueryAuthResultJson ApiQueryAuthAsync(string componentAppid, string authorizationCode) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("component_appid", componentAppid);
-        req.BodyString("authorization_code", authorizationCode);
-        return await this.ApiQueryAuthAsync(req);
+        return await this.ApiQueryAuthAsync(new WechatTypedRequest().QueryString("component_appid", componentAppid).BodyString("authorization_code", authorizationCode));
     }
 
     public async WechatResponse ApiQueryAuthRawAsync(string query, string jsonBody) {
@@ -1174,18 +855,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatResponse ApiConfirmAuthorizationAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/component/api_confirm_authorization", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/component/api_confirm_authorization", request);
     }
 
     public async WechatResponse ApiConfirmAuthorizationAsync(string componentAppid, string authorizerAppid, int funcscopeCategoryId, int confirmValue) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("component_appid", componentAppid);
-        req.BodyString("authorizer_appid", authorizerAppid);
-        req.BodyInt("funcscope_category_id", funcscopeCategoryId);
-        req.BodyInt("confirm_value", confirmValue);
-        return await this.ApiConfirmAuthorizationAsync(req);
+        return await this.ApiConfirmAuthorizationAsync(new WechatTypedRequest().QueryString("component_appid", componentAppid).BodyString("authorizer_appid", authorizerAppid).BodyInt("funcscope_category_id", funcscopeCategoryId).BodyInt("confirm_value", confirmValue));
     }
 
     public async WechatResponse ApiConfirmAuthorizationRawAsync(string query, string jsonBody) {
@@ -1193,16 +867,11 @@ public class WechatMpCardApi {
     }
 
     public async WechatMpApiGetAuthorizerInfoResultJson ApiGetAuthorizerInfoAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/component/api_get_authorizer_info", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpApiGetAuthorizerInfoResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpApiGetAuthorizerInfoResultJson>("POST", "/cgi-bin/component/api_get_authorizer_info", request);
     }
 
     public async WechatMpApiGetAuthorizerInfoResultJson ApiGetAuthorizerInfoAsync(string componentAppid, string authorizerAppid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("component_appid", componentAppid);
-        req.BodyString("authorizer_appid", authorizerAppid);
-        return await this.ApiGetAuthorizerInfoAsync(req);
+        return await this.ApiGetAuthorizerInfoAsync(new WechatTypedRequest().QueryString("component_appid", componentAppid).BodyString("authorizer_appid", authorizerAppid));
     }
 
     public async WechatResponse ApiGetAuthorizerInfoRawAsync(string query, string jsonBody) {

@@ -12,16 +12,11 @@ public class WechatMpQrCodeApi {
     }
 
     public async WechatMpCreateQrCodeResult CreateAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/qrcode/create", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpCreateQrCodeResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpCreateQrCodeResult>("POST", "/cgi-bin/qrcode/create", request);
     }
 
     public async WechatMpCreateQrCodeResult CreateAsync(int expireSeconds, int sceneId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("expire_seconds", expireSeconds);
-        req.BodyInt("action_info", sceneId);
-        return await this.CreateAsync(req);
+        return await this.CreateAsync(new WechatTypedRequest().BodyInt("expire_seconds", expireSeconds).BodyInt("action_info", sceneId));
     }
 
     public async WechatResponse CreateRawAsync(string query, string jsonBody) {

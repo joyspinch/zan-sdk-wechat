@@ -13,17 +13,11 @@ public class WechatWorkWebhookApi {
     }
 
     public async WechatResponse SendTextAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/webhook/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.None);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/webhook/send", request, WechatCredentialKind.None);
     }
 
     public async WechatResponse SendTextAsync(string content, List<string> mentionedList, List<string> mentionedMobileList) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("content", content);
-        req.BodyStrings("mentioned_list", mentionedList);
-        req.BodyStrings("mentioned_mobile_list", mentionedMobileList);
-        return await this.SendTextAsync(req);
+        return await this.SendTextAsync(new WechatTypedRequest().QueryString("content", content).BodyStrings("mentioned_list", mentionedList).BodyStrings("mentioned_mobile_list", mentionedMobileList));
     }
 
     public async WechatResponse SendTextRawAsync(string query, string jsonBody) {
@@ -31,9 +25,7 @@ public class WechatWorkWebhookApi {
     }
 
     public async WechatResponse SendTemplateCardAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/webhook/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.None);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/webhook/send", request, WechatCredentialKind.None);
     }
 
     public async WechatResponse SendTemplateCardRawAsync(string query, string jsonBody) {
@@ -41,15 +33,11 @@ public class WechatWorkWebhookApi {
     }
 
     public async WechatResponse SendFileAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/webhook/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.None);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/webhook/send", request, WechatCredentialKind.None);
     }
 
     public async WechatResponse SendFileAsync(string mediaId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("file", mediaId);
-        return await this.SendFileAsync(req);
+        return await this.SendFileAsync(new WechatTypedRequest().QueryString("file", mediaId));
     }
 
     public async WechatResponse SendFileRawAsync(string query, string jsonBody) {
@@ -57,15 +45,11 @@ public class WechatWorkWebhookApi {
     }
 
     public async WechatResponse SendMarkdownAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/webhook/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.None);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/webhook/send", request, WechatCredentialKind.None);
     }
 
     public async WechatResponse SendMarkdownAsync(string content) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("markdown", content);
-        return await this.SendMarkdownAsync(req);
+        return await this.SendMarkdownAsync(new WechatTypedRequest().QueryString("markdown", content));
     }
 
     public async WechatResponse SendMarkdownRawAsync(string query, string jsonBody) {
@@ -73,15 +57,11 @@ public class WechatWorkWebhookApi {
     }
 
     public async WechatResponse SendMarkdownV2Async(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/webhook/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.None);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/webhook/send", request, WechatCredentialKind.None);
     }
 
     public async WechatResponse SendMarkdownV2Async(string content) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("markdown_v2", content);
-        return await this.SendMarkdownV2Async(req);
+        return await this.SendMarkdownV2Async(new WechatTypedRequest().QueryString("markdown_v2", content));
     }
 
     public async WechatResponse SendMarkdownV2RawAsync(string query, string jsonBody) {
@@ -89,16 +69,11 @@ public class WechatWorkWebhookApi {
     }
 
     public async WechatResponse SendImageAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/webhook/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.None);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/webhook/send", request, WechatCredentialKind.None);
     }
 
     public async WechatResponse SendImageAsync(string base64, string md5) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("base64", base64);
-        req.BodyString("md5", md5);
-        return await this.SendImageAsync(req);
+        return await this.SendImageAsync(new WechatTypedRequest().QueryString("base64", base64).BodyString("md5", md5));
     }
 
     public async WechatResponse SendImageRawAsync(string query, string jsonBody) {
@@ -106,17 +81,11 @@ public class WechatWorkWebhookApi {
     }
 
     public async WechatResponse SendNewsAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/webhook/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.None);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/webhook/send", request, WechatCredentialKind.None);
     }
 
     public async WechatResponse SendNewsAsync(string msgtype, WechatWorkWebhookWebhookNewsNews news, string key) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("msgtype", msgtype);
-        req.BodyJson("news", Json.Serialize<WechatWorkWebhookWebhookNewsNews>(news));
-        req.QueryString("key", key);
-        return await this.SendNewsAsync(req);
+        return await this.SendNewsAsync(new WechatTypedRequest().BodyString("msgtype", msgtype).BodyJson("news", Json.Serialize<WechatWorkWebhookWebhookNewsNews>(news)).QueryString("key", key));
     }
 
     public async WechatResponse SendNewsRawAsync(string query, string jsonBody) {

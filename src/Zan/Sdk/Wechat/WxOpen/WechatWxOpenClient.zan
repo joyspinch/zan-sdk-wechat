@@ -100,4 +100,30 @@ public class WechatWxOpenClient {
         string target = await this.BuildTargetAsync(path, query, credential);
         return await this.transport.UploadJsonAsync(target, multipart);
     }
+
+    public async WechatResponse ExecuteTypedAsync(string method, string path,
+                                                  WechatTypedRequest request,
+                                                  WechatCredentialKind credential) {
+        WechatTypedRequest req = request == null ? new WechatTypedRequest() : request;
+        return await this.RequestAsync(method, path, req.QueryText(), req.BodyForVerb(method), credential);
+    }
+
+    public async T ExecuteTypedBindAsync<T>(string method, string path,
+                                            WechatTypedRequest request,
+                                            WechatCredentialKind credential) {
+        WechatResponse raw = await this.ExecuteTypedAsync(method, path, request, credential);
+        return raw.Bind<T>();
+    }
+
+    public async T ExecuteTypedSubKeyAsync<T>(string method, string path,
+                                              WechatTypedRequest request, string subKey,
+                                              WechatCredentialKind credential) {
+        WechatResponse raw = await this.ExecuteTypedAsync(method, path, request, credential);
+        return raw.BindSubKey<T>(subKey);
+    }
+
+    public async T ExecuteBindAsync<T>(string method, string path, WechatCredentialKind credential) {
+        WechatResponse raw = await this.RequestAsync(method, path, "", "", credential);
+        return raw.Bind<T>();
+    }
 }

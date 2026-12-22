@@ -13,19 +13,11 @@ public class WechatPayV3BankComponentApi {
 
     // POST /v3/capital/capitallhh/banks/personal-banking; C# 参数：QueryBankRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayQueryBankReturnJson QueryBankAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/capital/capitallhh/banks/personal-banking";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayQueryBankReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayQueryBankReturnJson>("POST", "/v3/capital/capitallhh/banks/personal-banking", request);
     }
 
     public async WechatPayQueryBankReturnJson QueryBankAsync(string accountNumber) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("account_number", accountNumber);
-        return await this.QueryBankAsync(req);
+        return await this.QueryBankAsync(new WechatTypedRequest().BodyString("account_number", accountNumber));
     }
 
     public async WechatRawResponse QueryBankRawAsync(string path, string query, string jsonBody) {
@@ -34,20 +26,11 @@ public class WechatPayV3BankComponentApi {
 
     // GET /v3/capital/capitallhh/banks/personal-banking/banks; C# 参数：QueryBankListRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayQueryBankListReturnJson QueryBankListAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/capital/capitallhh/banks/personal-banking/banks";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayQueryBankListReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayQueryBankListReturnJson>("GET", "/v3/capital/capitallhh/banks/personal-banking/banks", request);
     }
 
     public async WechatPayQueryBankListReturnJson QueryBankListAsync(int offset, int limit) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryInt("offset", offset);
-        req.QueryInt("limit", limit);
-        return await this.QueryBankListAsync(req);
+        return await this.QueryBankListAsync(new WechatTypedRequest().QueryInt("offset", offset).QueryInt("limit", limit));
     }
 
     public async WechatRawResponse QueryBankListRawAsync(string path, string query) {
@@ -56,13 +39,7 @@ public class WechatPayV3BankComponentApi {
 
     // GET /v3/capital/capitallhh/areas/provinces; C# 参数：int timeOut = Config.TIME_OUT
     public async WechatPayQueryProvinceListReturnJson QueryProvinceListAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/capital/capitallhh/areas/provinces";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayQueryProvinceListReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayQueryProvinceListReturnJson>("GET", "/v3/capital/capitallhh/areas/provinces", request);
     }
 
     public async WechatRawResponse QueryProvinceListRawAsync(string path, string query) {
@@ -71,20 +48,11 @@ public class WechatPayV3BankComponentApi {
 
     // GET /v3/capital/capitallhh/areas/provinces/{数据.province_code}/cities; C# 参数：QueryCityListRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayQueryCityListReturnJson QueryCityListAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/capital/capitallhh/areas/provinces/{data.province_code}/cities";
-            reqPath = reqPath.Replace("{data.province_code}", Encoding.UrlEncode(request.ValueText("province_code")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayQueryCityListReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayQueryCityListReturnJson>("GET", "/v3/capital/capitallhh/areas/provinces/{province_code}/cities", request);
     }
 
     public async WechatPayQueryCityListReturnJson QueryCityListAsync(string provinceCode) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.PathString("province_code", provinceCode);
-        return await this.QueryCityListAsync(req);
+        return await this.QueryCityListAsync(new WechatTypedRequest().PathString("province_code", provinceCode));
     }
 
     public async WechatRawResponse QueryCityListRawAsync(string path, string query) {
@@ -93,23 +61,11 @@ public class WechatPayV3BankComponentApi {
 
     // POST /v3/capital/capitallhh/banks/{数据.bank_alias_code}/branches; C# 参数：QueryBranchListRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayQueryBranchListReturnJson QueryBranchListAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/capital/capitallhh/banks/{data.bank_alias_code}/branches";
-            reqPath = reqPath.Replace("{data.bank_alias_code}", Encoding.UrlEncode(request.ValueText("bank_alias_code")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayQueryBranchListReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayQueryBranchListReturnJson>("POST", "/v3/capital/capitallhh/banks/{bank_alias_code}/branches", request);
     }
 
     public async WechatPayQueryBranchListReturnJson QueryBranchListAsync(string bankAliasCode, string cityCode, int offset, int limit) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.PathString("bank_alias_code", bankAliasCode);
-        req.BodyString("city_code", cityCode);
-        req.BodyInt("offset", offset);
-        req.BodyInt("limit", limit);
-        return await this.QueryBranchListAsync(req);
+        return await this.QueryBranchListAsync(new WechatTypedRequest().PathString("bank_alias_code", bankAliasCode).BodyString("city_code", cityCode).BodyInt("offset", offset).BodyInt("limit", limit));
     }
 
     public async WechatRawResponse QueryBranchListRawAsync(string path, string query, string jsonBody) {

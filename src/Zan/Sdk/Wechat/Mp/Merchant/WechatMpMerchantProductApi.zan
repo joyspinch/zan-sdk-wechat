@@ -12,18 +12,11 @@ public class WechatMpMerchantProductApi {
     }
 
     public async WechatMpAddProductResult AddProductAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/create", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpAddProductResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpAddProductResult>("POST", "/merchant/create", request);
     }
 
     public async WechatMpAddProductResult AddProductAsync(WechatMpProductBase productBase, List<WechatMpSkuList> skuList, WechatMpAttrext attrext, WechatMpDeliveryInfo deliveryInfo) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("product_base", Json.Serialize<WechatMpProductBase>(productBase));
-        req.BodyJson("sku_list", Json.Serialize<List<WechatMpSkuList>>(skuList));
-        req.BodyJson("attrext", Json.Serialize<WechatMpAttrext>(attrext));
-        req.BodyJson("delivery_info", Json.Serialize<WechatMpDeliveryInfo>(deliveryInfo));
-        return await this.AddProductAsync(req);
+        return await this.AddProductAsync(new WechatTypedRequest().BodyJson("product_base", Json.Serialize<WechatMpProductBase>(productBase)).BodyJson("sku_list", Json.Serialize<List<WechatMpSkuList>>(skuList)).BodyJson("attrext", Json.Serialize<WechatMpAttrext>(attrext)).BodyJson("delivery_info", Json.Serialize<WechatMpDeliveryInfo>(deliveryInfo)));
     }
 
     public async WechatResponse AddProductRawAsync(string query, string jsonBody) {
@@ -31,15 +24,11 @@ public class WechatMpMerchantProductApi {
     }
 
     public async WechatResponse DeleteProductAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/del", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/merchant/del", request);
     }
 
     public async WechatResponse DeleteProductAsync(string productId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("product_id", productId);
-        return await this.DeleteProductAsync(req);
+        return await this.DeleteProductAsync(new WechatTypedRequest().BodyString("product_id", productId));
     }
 
     public async WechatResponse DeleteProductRawAsync(string query, string jsonBody) {
@@ -47,9 +36,7 @@ public class WechatMpMerchantProductApi {
     }
 
     public async WechatResponse UpDateProductAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/update", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/merchant/update", request);
     }
 
     public async WechatResponse UpDateProductRawAsync(string query, string jsonBody) {
@@ -57,15 +44,11 @@ public class WechatMpMerchantProductApi {
     }
 
     public async WechatMpGetProductResult GetProductAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/get", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpGetProductResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpGetProductResult>("POST", "/merchant/get", request);
     }
 
     public async WechatMpGetProductResult GetProductAsync(string productId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("product_id", productId);
-        return await this.GetProductAsync(req);
+        return await this.GetProductAsync(new WechatTypedRequest().BodyString("product_id", productId));
     }
 
     public async WechatResponse GetProductRawAsync(string query, string jsonBody) {
@@ -73,15 +56,11 @@ public class WechatMpMerchantProductApi {
     }
 
     public async WechatMpGetByStatusResult GetByStatusAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/getbystatus", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpGetByStatusResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpGetByStatusResult>("POST", "/merchant/getbystatus", request);
     }
 
     public async WechatMpGetByStatusResult GetByStatusAsync(int status) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("status", status);
-        return await this.GetByStatusAsync(req);
+        return await this.GetByStatusAsync(new WechatTypedRequest().BodyInt("status", status));
     }
 
     public async WechatResponse GetByStatusRawAsync(string query, string jsonBody) {
@@ -89,16 +68,11 @@ public class WechatMpMerchantProductApi {
     }
 
     public async WechatResponse ModProductStatusAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/modproductstatus", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/merchant/modproductstatus", request);
     }
 
     public async WechatResponse ModProductStatusAsync(string productId, int status) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("product_id", productId);
-        req.BodyInt("status", status);
-        return await this.ModProductStatusAsync(req);
+        return await this.ModProductStatusAsync(new WechatTypedRequest().BodyString("product_id", productId).BodyInt("status", status));
     }
 
     public async WechatResponse ModProductStatusRawAsync(string query, string jsonBody) {
@@ -106,15 +80,11 @@ public class WechatMpMerchantProductApi {
     }
 
     public async WechatMpGetSubResult GetSubAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/category/getsub", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpGetSubResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpGetSubResult>("POST", "/merchant/category/getsub", request);
     }
 
     public async WechatMpGetSubResult GetSubAsync(long cateId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyLong("cate_id", cateId);
-        return await this.GetSubAsync(req);
+        return await this.GetSubAsync(new WechatTypedRequest().BodyLong("cate_id", cateId));
     }
 
     public async WechatResponse GetSubRawAsync(string query, string jsonBody) {
@@ -122,15 +92,11 @@ public class WechatMpMerchantProductApi {
     }
 
     public async WechatMpGetSkuResult GetSkuAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/category/getsku", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpGetSkuResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpGetSkuResult>("POST", "/merchant/category/getsku", request);
     }
 
     public async WechatMpGetSkuResult GetSkuAsync(long cateId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyLong("cate_id", cateId);
-        return await this.GetSkuAsync(req);
+        return await this.GetSkuAsync(new WechatTypedRequest().BodyLong("cate_id", cateId));
     }
 
     public async WechatResponse GetSkuRawAsync(string query, string jsonBody) {
@@ -138,15 +104,11 @@ public class WechatMpMerchantProductApi {
     }
 
     public async WechatMpGetPropertyResult GetPropertyAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/category/getproperty", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpGetPropertyResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpGetPropertyResult>("POST", "/merchant/category/getproperty", request);
     }
 
     public async WechatMpGetPropertyResult GetPropertyAsync(long cateId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyLong("cate_id", cateId);
-        return await this.GetPropertyAsync(req);
+        return await this.GetPropertyAsync(new WechatTypedRequest().BodyLong("cate_id", cateId));
     }
 
     public async WechatResponse GetPropertyRawAsync(string query, string jsonBody) {

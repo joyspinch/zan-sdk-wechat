@@ -14,9 +14,7 @@ public class WechatWorkDataIntelligenceApi {
     }
 
     public async WechatWorkGetConversationRecordsResult GetConversationRecordsAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/data/get_conversation_records", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkGetConversationRecordsResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkGetConversationRecordsResult>("POST", "/cgi-bin/data/get_conversation_records", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse GetConversationRecordsRawAsync(string query, string jsonBody) {
@@ -24,9 +22,7 @@ public class WechatWorkDataIntelligenceApi {
     }
 
     public async WechatWorkGetMessageStatisticsResult GetMessageStatisticsAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/data/get_message_statistics", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkGetMessageStatisticsResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkGetMessageStatisticsResult>("POST", "/cgi-bin/data/get_message_statistics", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse GetMessageStatisticsRawAsync(string query, string jsonBody) {

@@ -13,16 +13,11 @@ public class WechatOpenSetWebViewDomainApi {
     }
 
     public async WechatOpenSetWebViewDomainJsonResult SetWebViewDomainAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/setwebviewdomain", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatOpenSetWebViewDomainJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatOpenSetWebViewDomainJsonResult>("POST", "/wxa/setwebviewdomain", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatOpenSetWebViewDomainJsonResult SetWebViewDomainAsync(int action, List<string> webviewdomain) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("action", action);
-        req.BodyStrings("webviewdomain", webviewdomain);
-        return await this.SetWebViewDomainAsync(req);
+        return await this.SetWebViewDomainAsync(new WechatTypedRequest().BodyInt("action", action).BodyStrings("webviewdomain", webviewdomain));
     }
 
     public async WechatResponse SetWebViewDomainRawAsync(string query, string jsonBody) {

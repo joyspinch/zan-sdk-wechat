@@ -13,8 +13,7 @@ public class WechatWxOpenCustomServiceApi {
     }
 
     public async WechatWxOpenGetKfListResultJson GetKfListAsync() {
-        WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/customservice/getkflist", "", "", WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenGetKfListResultJson>();
+        return await this.client.ExecuteBindAsync<WechatWxOpenGetKfListResultJson>("GET", "/cgi-bin/customservice/getkflist", WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse GetKfListRawAsync(string query) {
@@ -22,8 +21,7 @@ public class WechatWxOpenCustomServiceApi {
     }
 
     public async WechatWxOpenGetOnlineKfListResultJson GetOnlineKfListAsync() {
-        WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/customservice/getonlinekflist", "", "", WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenGetOnlineKfListResultJson>();
+        return await this.client.ExecuteBindAsync<WechatWxOpenGetOnlineKfListResultJson>("GET", "/cgi-bin/customservice/getonlinekflist", WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse GetOnlineKfListRawAsync(string query) {
@@ -31,15 +29,11 @@ public class WechatWxOpenCustomServiceApi {
     }
 
     public async WechatResponse KfAccountAddAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/customservice/kfaccount/add", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/customservice/kfaccount/add", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse KfAccountAddAsync(string kfWx) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("kf_wx", kfWx);
-        return await this.KfAccountAddAsync(req);
+        return await this.KfAccountAddAsync(new WechatTypedRequest().BodyString("kf_wx", kfWx));
     }
 
     public async WechatResponse KfAccountAddRawAsync(string query, string jsonBody) {
@@ -47,15 +41,11 @@ public class WechatWxOpenCustomServiceApi {
     }
 
     public async WechatResponse KfAccountDelAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/customservice/kfaccount/del", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/customservice/kfaccount/del", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse KfAccountDelAsync(string kfOpenid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("kf_openid", kfOpenid);
-        return await this.KfAccountDelAsync(req);
+        return await this.KfAccountDelAsync(new WechatTypedRequest().BodyString("kf_openid", kfOpenid));
     }
 
     public async WechatResponse KfAccountDelRawAsync(string query, string jsonBody) {
@@ -63,15 +53,11 @@ public class WechatWxOpenCustomServiceApi {
     }
 
     public async WechatResponse KfAccountSetAdminAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/customservice/kfaccount/setadmin", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/customservice/kfaccount/setadmin", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse KfAccountSetAdminAsync(string kfOpenid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("kf_openid", kfOpenid);
-        return await this.KfAccountSetAdminAsync(req);
+        return await this.KfAccountSetAdminAsync(new WechatTypedRequest().BodyString("kf_openid", kfOpenid));
     }
 
     public async WechatResponse KfAccountSetAdminRawAsync(string query, string jsonBody) {
@@ -79,15 +65,11 @@ public class WechatWxOpenCustomServiceApi {
     }
 
     public async WechatResponse KfAccountCancelAdminAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/customservice/kfaccount/canceladmin", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/customservice/kfaccount/canceladmin", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse KfAccountCancelAdminAsync(string kfOpenid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("kf_openid", kfOpenid);
-        return await this.KfAccountCancelAdminAsync(req);
+        return await this.KfAccountCancelAdminAsync(new WechatTypedRequest().BodyString("kf_openid", kfOpenid));
     }
 
     public async WechatResponse KfAccountCancelAdminRawAsync(string query, string jsonBody) {

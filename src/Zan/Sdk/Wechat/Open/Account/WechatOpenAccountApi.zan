@@ -13,15 +13,11 @@ public class WechatOpenAccountApi {
     }
 
     public async WechatOpenFastRegisterJsonResult FastRegisterAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/account/fastregister", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatOpenFastRegisterJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatOpenFastRegisterJsonResult>("POST", "/cgi-bin/account/fastregister", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatOpenFastRegisterJsonResult FastRegisterAsync(string ticket) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("ticket", ticket);
-        return await this.FastRegisterAsync(req);
+        return await this.FastRegisterAsync(new WechatTypedRequest().BodyString("ticket", ticket));
     }
 
     public async WechatResponse FastRegisterRawAsync(string query, string jsonBody) {
@@ -29,8 +25,7 @@ public class WechatOpenAccountApi {
     }
 
     public async WechatOpenAccountBasicInfoJsonResult GetAccountBasicInfoAsync() {
-        WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/account/getaccountbasicinfo", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatOpenAccountBasicInfoJsonResult>();
+        return await this.client.ExecuteBindAsync<WechatOpenAccountBasicInfoJsonResult>("GET", "/cgi-bin/account/getaccountbasicinfo", WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse GetAccountBasicInfoRawAsync(string query) {
@@ -38,9 +33,7 @@ public class WechatOpenAccountApi {
     }
 
     public async WechatResponse ModifyHeadImageAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/account/modifyheadimage", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/account/modifyheadimage", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse ModifyHeadImageRawAsync(string query, string jsonBody) {
@@ -48,15 +41,11 @@ public class WechatOpenAccountApi {
     }
 
     public async WechatResponse ModifySignatureAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/account/modifysignature", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/account/modifysignature", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse ModifySignatureAsync(string signature) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("signature", signature);
-        return await this.ModifySignatureAsync(req);
+        return await this.ModifySignatureAsync(new WechatTypedRequest().BodyString("signature", signature));
     }
 
     public async WechatResponse ModifySignatureRawAsync(string query, string jsonBody) {
@@ -64,15 +53,11 @@ public class WechatOpenAccountApi {
     }
 
     public async WechatResponse ComponentRebindAdminAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/account/componentrebindadmin", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/account/componentrebindadmin", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse ComponentRebindAdminAsync(string taskid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("taskid", taskid);
-        return await this.ComponentRebindAdminAsync(req);
+        return await this.ComponentRebindAdminAsync(new WechatTypedRequest().BodyString("taskid", taskid));
     }
 
     public async WechatResponse ComponentRebindAdminRawAsync(string query, string jsonBody) {

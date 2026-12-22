@@ -14,17 +14,11 @@ public class WechatWorkLivingApi {
     }
 
     public async WechatWorkGetUserLivingResponse GetUserAllLivingidAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/living/get_user_all_livingid", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkGetUserLivingResponse>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkGetUserLivingResponse>("POST", "/cgi-bin/living/get_user_all_livingid", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWorkGetUserLivingResponse GetUserAllLivingidAsync(string userid, string cursor, int limit) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("userid", userid);
-        req.BodyString("cursor", cursor);
-        req.BodyInt("limit", limit);
-        return await this.GetUserAllLivingidAsync(req);
+        return await this.GetUserAllLivingidAsync(new WechatTypedRequest().BodyString("userid", userid).BodyString("cursor", cursor).BodyInt("limit", limit));
     }
 
     public async WechatResponse GetUserAllLivingidRawAsync(string query, string jsonBody) {
@@ -32,15 +26,11 @@ public class WechatWorkLivingApi {
     }
 
     public async WechatWorkGetUserLivingInfoResult GetLivingInfoAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/living/get_living_info", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        return raw.BindSubKey<WechatWorkGetUserLivingInfoResult>("living_info");
+        return await this.client.ExecuteTypedSubKeyAsync<WechatWorkGetUserLivingInfoResult>("GET", "/cgi-bin/living/get_living_info", request, "living_info", WechatCredentialKind.AccessToken);
     }
 
     public async WechatWorkGetUserLivingInfoResult GetLivingInfoAsync(string livingid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("livingid", livingid);
-        return await this.GetLivingInfoAsync(req);
+        return await this.GetLivingInfoAsync(new WechatTypedRequest().QueryString("livingid", livingid));
     }
 
     public async WechatResponse GetLivingInfoRawAsync(string query) {
@@ -48,16 +38,11 @@ public class WechatWorkLivingApi {
     }
 
     public async WechatWorkGetUserLivingWatchStateResponse GetLivingWatchStateAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/living/get_watch_stat", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkGetUserLivingWatchStateResponse>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkGetUserLivingWatchStateResponse>("POST", "/cgi-bin/living/get_watch_stat", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWorkGetUserLivingWatchStateResponse GetLivingWatchStateAsync(string livingid, string nextKey) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("livingid", livingid);
-        req.BodyString("next_key", nextKey);
-        return await this.GetLivingWatchStateAsync(req);
+        return await this.GetLivingWatchStateAsync(new WechatTypedRequest().BodyString("livingid", livingid).BodyString("next_key", nextKey));
     }
 
     public async WechatResponse GetLivingWatchStateRawAsync(string query, string jsonBody) {
@@ -65,9 +50,7 @@ public class WechatWorkLivingApi {
     }
 
     public async WechatWorkCreateLivingResult CreateAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/living/create", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkCreateLivingResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkCreateLivingResult>("POST", "/cgi-bin/living/create", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse CreateRawAsync(string query, string jsonBody) {
@@ -75,9 +58,7 @@ public class WechatWorkLivingApi {
     }
 
     public async WechatResponse ModifyAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/living/modify", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/living/modify", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse ModifyRawAsync(string query, string jsonBody) {
@@ -85,15 +66,11 @@ public class WechatWorkLivingApi {
     }
 
     public async WechatResponse CancelAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/living/cancel", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/living/cancel", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse CancelAsync(string livingid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("livingid", livingid);
-        return await this.CancelAsync(req);
+        return await this.CancelAsync(new WechatTypedRequest().BodyString("livingid", livingid));
     }
 
     public async WechatResponse CancelRawAsync(string query, string jsonBody) {
@@ -101,15 +78,11 @@ public class WechatWorkLivingApi {
     }
 
     public async WechatResponse DeleteReplayDataAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/living/delete_replay_data", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/living/delete_replay_data", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse DeleteReplayDataAsync(string livingid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("livingid", livingid);
-        return await this.DeleteReplayDataAsync(req);
+        return await this.DeleteReplayDataAsync(new WechatTypedRequest().BodyString("livingid", livingid));
     }
 
     public async WechatResponse DeleteReplayDataRawAsync(string query, string jsonBody) {
@@ -117,16 +90,11 @@ public class WechatWorkLivingApi {
     }
 
     public async WechatWorkGetLivingCodeResult GetLivingCodeAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/living/get_living_code", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkGetLivingCodeResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkGetLivingCodeResult>("POST", "/cgi-bin/living/get_living_code", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWorkGetLivingCodeResult GetLivingCodeAsync(string openid, string livingid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("openid", openid);
-        req.BodyString("livingid", livingid);
-        return await this.GetLivingCodeAsync(req);
+        return await this.GetLivingCodeAsync(new WechatTypedRequest().BodyString("openid", openid).BodyString("livingid", livingid));
     }
 
     public async WechatResponse GetLivingCodeRawAsync(string query, string jsonBody) {
@@ -134,15 +102,11 @@ public class WechatWorkLivingApi {
     }
 
     public async WechatWorkGetLivingShareInfoResult GetLivingShareInfoAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/living/get_living_share_info", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkGetLivingShareInfoResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkGetLivingShareInfoResult>("POST", "/cgi-bin/living/get_living_share_info", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWorkGetLivingShareInfoResult GetLivingShareInfoAsync(string wwShareCode) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("ww_share_code", wwShareCode);
-        return await this.GetLivingShareInfoAsync(req);
+        return await this.GetLivingShareInfoAsync(new WechatTypedRequest().BodyString("ww_share_code", wwShareCode));
     }
 
     public async WechatResponse GetLivingShareInfoRawAsync(string query, string jsonBody) {

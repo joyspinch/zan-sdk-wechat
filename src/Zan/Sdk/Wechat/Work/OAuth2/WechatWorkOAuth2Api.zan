@@ -14,16 +14,11 @@ public class WechatWorkOAuth2Api {
     }
 
     public async WechatWorkOAuth2OAuth2ResultGetUserInfoResult GetUserIdAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/auth/getuserinfo", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkOAuth2OAuth2ResultGetUserInfoResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkOAuth2OAuth2ResultGetUserInfoResult>("GET", "/cgi-bin/auth/getuserinfo", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWorkOAuth2OAuth2ResultGetUserInfoResult GetUserIdAsync(string code, string agentId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("code", code);
-        req.QueryString("agentId", agentId);
-        return await this.GetUserIdAsync(req);
+        return await this.GetUserIdAsync(new WechatTypedRequest().QueryString("code", code).QueryString("agentId", agentId));
     }
 
     public async WechatResponse GetUserIdRawAsync(string query) {
@@ -31,15 +26,11 @@ public class WechatWorkOAuth2Api {
     }
 
     public async WechatWorkGetUserDetailResult GetUserDetailAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/auth/getuserdetail", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkGetUserDetailResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkGetUserDetailResult>("POST", "/cgi-bin/auth/getuserdetail", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWorkGetUserDetailResult GetUserDetailAsync(string userTicket) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("user_ticket", userTicket);
-        return await this.GetUserDetailAsync(req);
+        return await this.GetUserDetailAsync(new WechatTypedRequest().BodyString("user_ticket", userTicket));
     }
 
     public async WechatResponse GetUserDetailRawAsync(string query, string jsonBody) {

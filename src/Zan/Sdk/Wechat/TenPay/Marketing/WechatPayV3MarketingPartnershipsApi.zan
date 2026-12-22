@@ -13,20 +13,11 @@ public class WechatPayV3MarketingPartnershipsApi {
 
     // POST /v3/marketing/partnerships/build; C# 参数：BuildPartnershipsRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayBuildPartnershipsReturnJson BuildPartnershipsAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/marketing/partnerships/build";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayBuildPartnershipsReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayBuildPartnershipsReturnJson>("POST", "/v3/marketing/partnerships/build", request);
     }
 
     public async WechatPayBuildPartnershipsReturnJson BuildPartnershipsAsync(WechatPayMarketingBuildPartnershipsRequestDataPartner partner, WechatPayMarketingBuildPartnershipsRequestDataAuthorizedData authorizedData) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("partner", Json.Serialize<WechatPayMarketingBuildPartnershipsRequestDataPartner>(partner));
-        req.BodyJson("authorized_data", Json.Serialize<WechatPayMarketingBuildPartnershipsRequestDataAuthorizedData>(authorizedData));
-        return await this.BuildPartnershipsAsync(req);
+        return await this.BuildPartnershipsAsync(new WechatTypedRequest().BodyJson("partner", Json.Serialize<WechatPayMarketingBuildPartnershipsRequestDataPartner>(partner)).BodyJson("authorized_data", Json.Serialize<WechatPayMarketingBuildPartnershipsRequestDataAuthorizedData>(authorizedData)));
     }
 
     public async WechatRawResponse BuildPartnershipsRawAsync(string path, string query, string jsonBody) {
@@ -35,20 +26,11 @@ public class WechatPayV3MarketingPartnershipsApi {
 
     // POST /v3/marketing/partnerships/terminate; C# 参数：TerminatePartnershipsRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayTerminatePartnershipsReturnJson TerminatePartnershipsAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/marketing/partnerships/terminate";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayTerminatePartnershipsReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayTerminatePartnershipsReturnJson>("POST", "/v3/marketing/partnerships/terminate", request);
     }
 
     public async WechatPayTerminatePartnershipsReturnJson TerminatePartnershipsAsync(WechatPayMarketingBuildPartnershipsRequestDataPartner partner, WechatPayMarketingBuildPartnershipsRequestDataAuthorizedData authorizedData) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("partner", Json.Serialize<WechatPayMarketingBuildPartnershipsRequestDataPartner>(partner));
-        req.BodyJson("authorized_data", Json.Serialize<WechatPayMarketingBuildPartnershipsRequestDataAuthorizedData>(authorizedData));
-        return await this.TerminatePartnershipsAsync(req);
+        return await this.TerminatePartnershipsAsync(new WechatTypedRequest().BodyJson("partner", Json.Serialize<WechatPayMarketingBuildPartnershipsRequestDataPartner>(partner)).BodyJson("authorized_data", Json.Serialize<WechatPayMarketingBuildPartnershipsRequestDataAuthorizedData>(authorizedData)));
     }
 
     public async WechatRawResponse TerminatePartnershipsRawAsync(string path, string query, string jsonBody) {
@@ -57,22 +39,11 @@ public class WechatPayV3MarketingPartnershipsApi {
 
     // GET /v3/marketing/partnerships?authorized_data={数据.authorized_data.ToJson()}&partner={数据.partner.ToJson()}&偏移={偏移}&limit={limit}; C# 参数：QueryPartnershipsRequestData 数据, ulong limit = 20, ulong 偏移 = 0, int timeOut = Config.TIME_OUT
     public async WechatPayQueryPartnershipsReturnJson QueryPartnershipsAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/marketing/partnerships";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayQueryPartnershipsReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayQueryPartnershipsReturnJson>("GET", "/v3/marketing/partnerships", request);
     }
 
     public async WechatPayQueryPartnershipsReturnJson QueryPartnershipsAsync(WechatPayMarketingBuildPartnershipsRequestDataPartner partner, WechatPayMarketingBuildPartnershipsRequestDataAuthorizedData authorizedData, long limit, long offset) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryJson("partner", Json.Serialize<WechatPayMarketingBuildPartnershipsRequestDataPartner>(partner));
-        req.QueryJson("authorized_data", Json.Serialize<WechatPayMarketingBuildPartnershipsRequestDataAuthorizedData>(authorizedData));
-        req.QueryLong("limit", limit);
-        req.QueryLong("offset", offset);
-        return await this.QueryPartnershipsAsync(req);
+        return await this.QueryPartnershipsAsync(new WechatTypedRequest().QueryJson("partner", Json.Serialize<WechatPayMarketingBuildPartnershipsRequestDataPartner>(partner)).QueryJson("authorized_data", Json.Serialize<WechatPayMarketingBuildPartnershipsRequestDataAuthorizedData>(authorizedData)).QueryLong("limit", limit).QueryLong("offset", offset));
     }
 
     public async WechatRawResponse QueryPartnershipsRawAsync(string path, string query) {

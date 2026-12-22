@@ -165,4 +165,19 @@ public class WechatClient : IDisposable {
             + "&state=" + Encoding.UrlEncode(state)
             + "#wechat_redirect";
     }
+
+    public async WechatResponse ExecuteTypedAsync(string method, string path, WechatTypedRequest request) {
+        WechatTypedRequest req = request == null ? new WechatTypedRequest() : request;
+        return await this.RequestAsync(method, path, req.QueryText(), req.BodyForVerb(method));
+    }
+
+    public async T ExecuteTypedBindAsync<T>(string method, string path, WechatTypedRequest request) {
+        WechatResponse raw = await this.ExecuteTypedAsync(method, path, request);
+        return raw.Bind<T>();
+    }
+
+    public async T ExecuteBindAsync<T>(string method, string path) {
+        WechatResponse raw = await this.RequestAsync(method, path, "", "");
+        return raw.Bind<T>();
+    }
 }

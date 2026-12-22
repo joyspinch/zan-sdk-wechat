@@ -13,14 +13,7 @@ public class WechatPayV3MarketingCardApi {
 
     // POST /v3/marketing/busifavor/coupons/{数据.card_id}/发送; C# 参数：SendCardRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPaySendCardReturnJson SendCardAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/marketing/busifavor/coupons/{data.card_id}/send";
-            reqPath = reqPath.Replace("{data.card_id}", Encoding.UrlEncode(request.ValueText("card_id")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPaySendCardReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPaySendCardReturnJson>("POST", "/v3/marketing/busifavor/coupons/{card_id}/send", request);
     }
 
     public async WechatRawResponse SendCardRawAsync(string path, string query, string jsonBody) {

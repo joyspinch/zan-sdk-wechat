@@ -13,16 +13,11 @@ public class WechatWxOpenRedPacketCoverApi {
     }
 
     public async WechatWxOpenRedPacketCoverUrlJsonResult GetCoverUrlAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/redpacketcover/wxapp/cover_url/get_by_token", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenRedPacketCoverUrlJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenRedPacketCoverUrlJsonResult>("POST", "/redpacketcover/wxapp/cover_url/get_by_token", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenRedPacketCoverUrlJsonResult GetCoverUrlAsync(string openid, string ctoken) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("openid", openid);
-        req.BodyString("ctoken", ctoken);
-        return await this.GetCoverUrlAsync(req);
+        return await this.GetCoverUrlAsync(new WechatTypedRequest().BodyString("openid", openid).BodyString("ctoken", ctoken));
     }
 
     public async WechatResponse GetCoverUrlRawAsync(string query, string jsonBody) {

@@ -13,16 +13,11 @@ public class WechatWorkCustomerAcquisitionApi {
     }
 
     public async WechatWorkGetCustomerAcquisitionLinkListResult GetLinkListAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/externalcontact/customer_acquisition/list_link", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkGetCustomerAcquisitionLinkListResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkGetCustomerAcquisitionLinkListResult>("POST", "/cgi-bin/externalcontact/customer_acquisition/list_link", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWorkGetCustomerAcquisitionLinkListResult GetLinkListAsync(int limit, string cursor) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("limit", limit);
-        req.BodyString("cursor", cursor);
-        return await this.GetLinkListAsync(req);
+        return await this.GetLinkListAsync(new WechatTypedRequest().BodyInt("limit", limit).BodyString("cursor", cursor));
     }
 
     public async WechatResponse GetLinkListRawAsync(string query, string jsonBody) {
@@ -30,15 +25,11 @@ public class WechatWorkCustomerAcquisitionApi {
     }
 
     public async WechatWorkGetCustomerAcquisitionLinkDetailResult GetLinkDetailAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/externalcontact/customer_acquisition/get", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkGetCustomerAcquisitionLinkDetailResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkGetCustomerAcquisitionLinkDetailResult>("POST", "/cgi-bin/externalcontact/customer_acquisition/get", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWorkGetCustomerAcquisitionLinkDetailResult GetLinkDetailAsync(string linkId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("link_id", linkId);
-        return await this.GetLinkDetailAsync(req);
+        return await this.GetLinkDetailAsync(new WechatTypedRequest().BodyString("link_id", linkId));
     }
 
     public async WechatResponse GetLinkDetailRawAsync(string query, string jsonBody) {
@@ -46,18 +37,11 @@ public class WechatWorkCustomerAcquisitionApi {
     }
 
     public async WechatWorkCreateCustomerAcquisitionLinkResult CreateLinkAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/externalcontact/customer_acquisition/create_link", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkCreateCustomerAcquisitionLinkResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkCreateCustomerAcquisitionLinkResult>("POST", "/cgi-bin/externalcontact/customer_acquisition/create_link", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWorkCreateCustomerAcquisitionLinkResult CreateLinkAsync(string linkName, WechatWorkCustomerAcquisitionRange range, bool skipVerify, WechatWorkCustomerAcquisitionPriority priorityOption) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("link_name", linkName);
-        req.BodyJson("range", Json.Serialize<WechatWorkCustomerAcquisitionRange>(range));
-        req.BodyBool("skip_verify", skipVerify);
-        req.BodyJson("priority_option", Json.Serialize<WechatWorkCustomerAcquisitionPriority>(priorityOption));
-        return await this.CreateLinkAsync(req);
+        return await this.CreateLinkAsync(new WechatTypedRequest().BodyString("link_name", linkName).BodyJson("range", Json.Serialize<WechatWorkCustomerAcquisitionRange>(range)).BodyBool("skip_verify", skipVerify).BodyJson("priority_option", Json.Serialize<WechatWorkCustomerAcquisitionPriority>(priorityOption)));
     }
 
     public async WechatResponse CreateLinkRawAsync(string query, string jsonBody) {
@@ -65,9 +49,7 @@ public class WechatWorkCustomerAcquisitionApi {
     }
 
     public async WechatWorkCreateCustomerAcquisitionLinkResult ModifyLinkAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/externalcontact/customer_acquisition/update_link", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkCreateCustomerAcquisitionLinkResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkCreateCustomerAcquisitionLinkResult>("POST", "/cgi-bin/externalcontact/customer_acquisition/update_link", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse ModifyLinkRawAsync(string query, string jsonBody) {
@@ -75,15 +57,11 @@ public class WechatWorkCustomerAcquisitionApi {
     }
 
     public async WechatResponse DeleteLinkAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/externalcontact/customer_acquisition/delete_link", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/externalcontact/customer_acquisition/delete_link", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse DeleteLinkAsync(string linkId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("link_id", linkId);
-        return await this.DeleteLinkAsync(req);
+        return await this.DeleteLinkAsync(new WechatTypedRequest().BodyString("link_id", linkId));
     }
 
     public async WechatResponse DeleteLinkRawAsync(string query, string jsonBody) {

@@ -13,17 +13,11 @@ public class WechatWxOpenSecOrderIncrementApi {
     }
 
     public async WechatResponse ReportSpecialOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/order/opspecialorder", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxa/sec/order/opspecialorder", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse ReportSpecialOrderAsync(string orderId, int type, long delayTo) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("order_id", orderId);
-        req.BodyInt("type", type);
-        req.BodyLong("delay_to", delayTo);
-        return await this.ReportSpecialOrderAsync(req);
+        return await this.ReportSpecialOrderAsync(new WechatTypedRequest().BodyString("order_id", orderId).BodyInt("type", type).BodyLong("delay_to", delayTo));
     }
 
     public async WechatResponse ReportSpecialOrderRawAsync(string query, string jsonBody) {
@@ -31,15 +25,11 @@ public class WechatWxOpenSecOrderIncrementApi {
     }
 
     public async WechatResponse ApplyFamousBrandAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/famousbrand/apply", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxa/sec/famousbrand/apply", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse ApplyFamousBrandAsync(WechatWxOpenFamousBrandApplication application) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("Application", Json.Serialize<WechatWxOpenFamousBrandApplication>(application));
-        return await this.ApplyFamousBrandAsync(req);
+        return await this.ApplyFamousBrandAsync(new WechatTypedRequest().BodyJson("Application", Json.Serialize<WechatWxOpenFamousBrandApplication>(application)));
     }
 
     public async WechatResponse ApplyFamousBrandRawAsync(string query, string jsonBody) {
@@ -47,8 +37,7 @@ public class WechatWxOpenSecOrderIncrementApi {
     }
 
     public async WechatWxOpenFamousBrandStatusJsonResult GetFamousBrandApplyStatusAsync() {
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/famousbrand/get_status", "", "", WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenFamousBrandStatusJsonResult>();
+        return await this.client.ExecuteBindAsync<WechatWxOpenFamousBrandStatusJsonResult>("POST", "/wxa/sec/famousbrand/get_status", WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse GetFamousBrandApplyStatusRawAsync(string query, string jsonBody) {
@@ -56,17 +45,11 @@ public class WechatWxOpenSecOrderIncrementApi {
     }
 
     public async WechatResponse ApplyTradeTypeChangeAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/order/setwxatradetypecgi", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxa/sec/order/setwxatradetypecgi", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse ApplyTradeTypeChangeAsync(int tradeType, List<WechatWxOpenTradeTypeMaterial> materialList, string reason) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("trade_type", tradeType);
-        req.BodyJson("material_list", Json.Serialize<List<WechatWxOpenTradeTypeMaterial>>(materialList));
-        req.BodyString("reason", reason);
-        return await this.ApplyTradeTypeChangeAsync(req);
+        return await this.ApplyTradeTypeChangeAsync(new WechatTypedRequest().BodyInt("trade_type", tradeType).BodyJson("material_list", Json.Serialize<List<WechatWxOpenTradeTypeMaterial>>(materialList)).BodyString("reason", reason));
     }
 
     public async WechatResponse ApplyTradeTypeChangeRawAsync(string query, string jsonBody) {

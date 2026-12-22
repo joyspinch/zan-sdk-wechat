@@ -14,16 +14,11 @@ public class WechatWxOpenMessageUpdatableMessageApi {
     }
 
     public async WechatWxOpenCreateActivityIdJsonResult CreateActivityIdAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/message/wxopen/activityid/create", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenCreateActivityIdJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenCreateActivityIdJsonResult>("GET", "/cgi-bin/message/wxopen/activityid/create", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenCreateActivityIdJsonResult CreateActivityIdAsync(string unionId, string openId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("unionId", unionId);
-        req.QueryString("openId", openId);
-        return await this.CreateActivityIdAsync(req);
+        return await this.CreateActivityIdAsync(new WechatTypedRequest().QueryString("unionId", unionId).QueryString("openId", openId));
     }
 
     public async WechatResponse CreateActivityIdRawAsync(string query) {
@@ -31,17 +26,11 @@ public class WechatWxOpenMessageUpdatableMessageApi {
     }
 
     public async WechatResponse SetUpdatableMessageAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/wxopen/updatablemsg/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/message/wxopen/updatablemsg/send", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SetUpdatableMessageAsync(List<WechatWorkAttr> parameterList, string activityId, int targetState) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("parameter_list", Json.Serialize<List<WechatWorkAttr>>(parameterList));
-        req.BodyString("activityId", activityId);
-        req.BodyInt("targetState", targetState);
-        return await this.SetUpdatableMessageAsync(req);
+        return await this.SetUpdatableMessageAsync(new WechatTypedRequest().BodyJson("parameter_list", Json.Serialize<List<WechatWorkAttr>>(parameterList)).BodyString("activityId", activityId).BodyInt("targetState", targetState));
     }
 
     public async WechatResponse SetUpdatableMessageRawAsync(string query, string jsonBody) {
@@ -49,9 +38,7 @@ public class WechatWxOpenMessageUpdatableMessageApi {
     }
 
     public async WechatResponse SetChatToolMessageAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/wxopen/chattoolmsg/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/message/wxopen/chattoolmsg/send", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SetChatToolMessageRawAsync(string query, string jsonBody) {

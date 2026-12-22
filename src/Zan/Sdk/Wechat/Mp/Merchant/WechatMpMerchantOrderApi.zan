@@ -12,15 +12,11 @@ public class WechatMpMerchantOrderApi {
     }
 
     public async WechatMpGetByIdOrderResult GetByIdOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/order/getbyid", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpGetByIdOrderResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpGetByIdOrderResult>("POST", "/merchant/order/getbyid", request);
     }
 
     public async WechatMpGetByIdOrderResult GetByIdOrderAsync(string orderId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("order_id", orderId);
-        return await this.GetByIdOrderAsync(req);
+        return await this.GetByIdOrderAsync(new WechatTypedRequest().BodyString("order_id", orderId));
     }
 
     public async WechatResponse GetByIdOrderRawAsync(string query, string jsonBody) {
@@ -28,17 +24,11 @@ public class WechatMpMerchantOrderApi {
     }
 
     public async WechatMpGetByFilterResult GetByFilterOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/order/getbyfilter", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpGetByFilterResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpGetByFilterResult>("POST", "/merchant/order/getbyfilter", request);
     }
 
     public async WechatMpGetByFilterResult GetByFilterOrderAsync(int status, string beginTime, string endTime) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("status", status);
-        req.BodyString("begintime", beginTime);
-        req.BodyString("endtime", endTime);
-        return await this.GetByFilterOrderAsync(req);
+        return await this.GetByFilterOrderAsync(new WechatTypedRequest().BodyInt("status", status).BodyString("begintime", beginTime).BodyString("endtime", endTime));
     }
 
     public async WechatResponse GetByFilterOrderRawAsync(string query, string jsonBody) {
@@ -46,9 +36,7 @@ public class WechatMpMerchantOrderApi {
     }
 
     public async WechatResponse SetdeliveryOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/order/setdelivery", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/merchant/order/setdelivery", request);
     }
 
     public async WechatResponse SetdeliveryOrderRawAsync(string query, string jsonBody) {
@@ -56,15 +44,11 @@ public class WechatMpMerchantOrderApi {
     }
 
     public async WechatResponse CloseOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/order/close", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/merchant/order/close", request);
     }
 
     public async WechatResponse CloseOrderAsync(string orderId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("order_id", orderId);
-        return await this.CloseOrderAsync(req);
+        return await this.CloseOrderAsync(new WechatTypedRequest().BodyString("order_id", orderId));
     }
 
     public async WechatResponse CloseOrderRawAsync(string query, string jsonBody) {

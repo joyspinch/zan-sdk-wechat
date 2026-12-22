@@ -14,17 +14,11 @@ public class WechatOpenComponentApi {
     }
 
     public async WechatOpenComponentAccessTokenResult GetComponentAccessTokenAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/component/api_component_token", request.QueryText(), request.JsonBody(), WechatCredentialKind.None);
-        return raw.Bind<WechatOpenComponentAccessTokenResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatOpenComponentAccessTokenResult>("POST", "/cgi-bin/component/api_component_token", request, WechatCredentialKind.None);
     }
 
     public async WechatOpenComponentAccessTokenResult GetComponentAccessTokenAsync(string componentAppId, string componentAppSecret, string componentVerifyTicket) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("component_appid", componentAppId);
-        req.BodyString("component_appsecret", componentAppSecret);
-        req.BodyString("component_verify_ticket", componentVerifyTicket);
-        return await this.GetComponentAccessTokenAsync(req);
+        return await this.GetComponentAccessTokenAsync(new WechatTypedRequest().BodyString("component_appid", componentAppId).BodyString("component_appsecret", componentAppSecret).BodyString("component_verify_ticket", componentVerifyTicket));
     }
 
     public async WechatResponse GetComponentAccessTokenRawAsync(string query, string jsonBody) {
@@ -32,15 +26,11 @@ public class WechatOpenComponentApi {
     }
 
     public async WechatOpenPreAuthCodeResult GetPreAuthCodeAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/component/api_create_preauthcode", request.QueryText(), request.JsonBody(), WechatCredentialKind.ComponentAccessToken);
-        return raw.Bind<WechatOpenPreAuthCodeResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatOpenPreAuthCodeResult>("POST", "/cgi-bin/component/api_create_preauthcode", request, WechatCredentialKind.ComponentAccessToken);
     }
 
     public async WechatOpenPreAuthCodeResult GetPreAuthCodeAsync(string componentAppId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("component_appid", componentAppId);
-        return await this.GetPreAuthCodeAsync(req);
+        return await this.GetPreAuthCodeAsync(new WechatTypedRequest().BodyString("component_appid", componentAppId));
     }
 
     public async WechatResponse GetPreAuthCodeRawAsync(string query, string jsonBody) {
@@ -48,16 +38,11 @@ public class WechatOpenComponentApi {
     }
 
     public async WechatOpenQueryAuthResult QueryAuthAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/component/api_query_auth", request.QueryText(), request.JsonBody(), WechatCredentialKind.ComponentAccessToken);
-        return raw.Bind<WechatOpenQueryAuthResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatOpenQueryAuthResult>("POST", "/cgi-bin/component/api_query_auth", request, WechatCredentialKind.ComponentAccessToken);
     }
 
     public async WechatOpenQueryAuthResult QueryAuthAsync(string componentAppId, string authorizationCode) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("component_appid", componentAppId);
-        req.BodyString("authorization_code", authorizationCode);
-        return await this.QueryAuthAsync(req);
+        return await this.QueryAuthAsync(new WechatTypedRequest().BodyString("component_appid", componentAppId).BodyString("authorization_code", authorizationCode));
     }
 
     public async WechatResponse QueryAuthRawAsync(string query, string jsonBody) {
@@ -65,18 +50,11 @@ public class WechatOpenComponentApi {
     }
 
     public async WechatResponse ApiConfirmAuthAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/component/api_confirm_authorization", request.QueryText(), request.JsonBody(), WechatCredentialKind.ComponentAccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/component/api_confirm_authorization", request, WechatCredentialKind.ComponentAccessToken);
     }
 
     public async WechatResponse ApiConfirmAuthAsync(string componentAppId, string authorizerAppid, int funscopeCategoryId, int confirmValue) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("component_appid", componentAppId);
-        req.BodyString("authorizer_appid", authorizerAppid);
-        req.BodyInt("funscope_category_id", funscopeCategoryId);
-        req.BodyInt("confirm_value", confirmValue);
-        return await this.ApiConfirmAuthAsync(req);
+        return await this.ApiConfirmAuthAsync(new WechatTypedRequest().BodyString("component_appid", componentAppId).BodyString("authorizer_appid", authorizerAppid).BodyInt("funscope_category_id", funscopeCategoryId).BodyInt("confirm_value", confirmValue));
     }
 
     public async WechatResponse ApiConfirmAuthRawAsync(string query, string jsonBody) {
@@ -84,17 +62,11 @@ public class WechatOpenComponentApi {
     }
 
     public async WechatOpenRefreshAuthorizerTokenResult ApiAuthorizerTokenAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/component/api_authorizer_token", request.QueryText(), request.JsonBody(), WechatCredentialKind.ComponentAccessToken);
-        return raw.Bind<WechatOpenRefreshAuthorizerTokenResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatOpenRefreshAuthorizerTokenResult>("POST", "/cgi-bin/component/api_authorizer_token", request, WechatCredentialKind.ComponentAccessToken);
     }
 
     public async WechatOpenRefreshAuthorizerTokenResult ApiAuthorizerTokenAsync(string componentAppId, string authorizerAppId, string authorizerRefreshToken) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("component_appid", componentAppId);
-        req.BodyString("authorizer_appid", authorizerAppId);
-        req.BodyString("authorizer_refresh_token", authorizerRefreshToken);
-        return await this.ApiAuthorizerTokenAsync(req);
+        return await this.ApiAuthorizerTokenAsync(new WechatTypedRequest().BodyString("component_appid", componentAppId).BodyString("authorizer_appid", authorizerAppId).BodyString("authorizer_refresh_token", authorizerRefreshToken));
     }
 
     public async WechatResponse ApiAuthorizerTokenRawAsync(string query, string jsonBody) {
@@ -102,16 +74,11 @@ public class WechatOpenComponentApi {
     }
 
     public async WechatOpenGetAuthorizerInfoResult GetAuthorizerInfoAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/component/api_get_authorizer_info", request.QueryText(), request.JsonBody(), WechatCredentialKind.ComponentAccessToken);
-        return raw.Bind<WechatOpenGetAuthorizerInfoResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatOpenGetAuthorizerInfoResult>("POST", "/cgi-bin/component/api_get_authorizer_info", request, WechatCredentialKind.ComponentAccessToken);
     }
 
     public async WechatOpenGetAuthorizerInfoResult GetAuthorizerInfoAsync(string componentAppId, string authorizerAppId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("component_appid", componentAppId);
-        req.BodyString("authorizer_appid", authorizerAppId);
-        return await this.GetAuthorizerInfoAsync(req);
+        return await this.GetAuthorizerInfoAsync(new WechatTypedRequest().BodyString("component_appid", componentAppId).BodyString("authorizer_appid", authorizerAppId));
     }
 
     public async WechatResponse GetAuthorizerInfoRawAsync(string query, string jsonBody) {
@@ -119,17 +86,11 @@ public class WechatOpenComponentApi {
     }
 
     public async WechatOpenAuthorizerOptionResult GetAuthorizerOptionAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/component/api_get_authorizer_option", request.QueryText(), request.JsonBody(), WechatCredentialKind.ComponentAccessToken);
-        return raw.Bind<WechatOpenAuthorizerOptionResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatOpenAuthorizerOptionResult>("POST", "/cgi-bin/component/api_get_authorizer_option", request, WechatCredentialKind.ComponentAccessToken);
     }
 
     public async WechatOpenAuthorizerOptionResult GetAuthorizerOptionAsync(string componentAppId, string authorizerAppId, int optionName) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("component_appid", componentAppId);
-        req.BodyString("authorizer_appid", authorizerAppId);
-        req.BodyInt("option_name", optionName);
-        return await this.GetAuthorizerOptionAsync(req);
+        return await this.GetAuthorizerOptionAsync(new WechatTypedRequest().BodyString("component_appid", componentAppId).BodyString("authorizer_appid", authorizerAppId).BodyInt("option_name", optionName));
     }
 
     public async WechatResponse GetAuthorizerOptionRawAsync(string query, string jsonBody) {
@@ -137,18 +98,11 @@ public class WechatOpenComponentApi {
     }
 
     public async WechatResponse SetAuthorizerOptionAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/component/api_set_authorizer_option", request.QueryText(), request.JsonBody(), WechatCredentialKind.ComponentAccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/component/api_set_authorizer_option", request, WechatCredentialKind.ComponentAccessToken);
     }
 
     public async WechatResponse SetAuthorizerOptionAsync(string componentAppId, string authorizerAppId, int optionName, int optionValue) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("component_appid", componentAppId);
-        req.BodyString("authorizer_appid", authorizerAppId);
-        req.BodyInt("option_name", optionName);
-        req.BodyInt("option_value", optionValue);
-        return await this.SetAuthorizerOptionAsync(req);
+        return await this.SetAuthorizerOptionAsync(new WechatTypedRequest().BodyString("component_appid", componentAppId).BodyString("authorizer_appid", authorizerAppId).BodyInt("option_name", optionName).BodyInt("option_value", optionValue));
     }
 
     public async WechatResponse SetAuthorizerOptionRawAsync(string query, string jsonBody) {
@@ -156,15 +110,11 @@ public class WechatOpenComponentApi {
     }
 
     public async WechatOpenJsApiTicketResult GetJsApiTicketAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/ticket/getticket", request.QueryText(), "", WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatOpenJsApiTicketResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatOpenJsApiTicketResult>("GET", "/cgi-bin/ticket/getticket", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatOpenJsApiTicketResult GetJsApiTicketAsync(string type) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("type", type);
-        return await this.GetJsApiTicketAsync(req);
+        return await this.GetJsApiTicketAsync(new WechatTypedRequest().QueryString("type", type));
     }
 
     public async WechatResponse GetJsApiTicketRawAsync(string query) {
@@ -172,9 +122,7 @@ public class WechatOpenComponentApi {
     }
 
     public async WechatOpenFastRegisterPersonalWeAppResult FastRegisterEnterpriseWeAppAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/component/fastregisterenterpriseweapp", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatOpenFastRegisterPersonalWeAppResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatOpenFastRegisterPersonalWeAppResult>("POST", "/wxa/component/fastregisterenterpriseweapp", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse FastRegisterEnterpriseWeAppRawAsync(string query, string jsonBody) {
@@ -182,9 +130,7 @@ public class WechatOpenComponentApi {
     }
 
     public async WechatResponse FastRegisterWeAppAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/component/fastregisterweapp", request.QueryText(), request.JsonBody(), WechatCredentialKind.ComponentAccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/component/fastregisterweapp", request, WechatCredentialKind.ComponentAccessToken);
     }
 
     public async WechatResponse FastRegisterWeAppRawAsync(string query, string jsonBody) {
@@ -192,17 +138,11 @@ public class WechatOpenComponentApi {
     }
 
     public async WechatOpenFastRegisterPersonalWeAppResult FastRegisterPersonalWeAppAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/component/fastregisterpersonalweapp", request.QueryText(), request.JsonBody(), WechatCredentialKind.ComponentAccessToken);
-        return raw.Bind<WechatOpenFastRegisterPersonalWeAppResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatOpenFastRegisterPersonalWeAppResult>("POST", "/wxa/component/fastregisterpersonalweapp", request, WechatCredentialKind.ComponentAccessToken);
     }
 
     public async WechatOpenFastRegisterPersonalWeAppResult FastRegisterPersonalWeAppAsync(string wxUser, string componentPhone, bool newVersion) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("wxuser", wxUser);
-        req.BodyString("component_phone", componentPhone);
-        req.BodyBool("new_version", newVersion);
-        return await this.FastRegisterPersonalWeAppAsync(req);
+        return await this.FastRegisterPersonalWeAppAsync(new WechatTypedRequest().QueryString("wxuser", wxUser).BodyString("component_phone", componentPhone).BodyBool("new_version", newVersion));
     }
 
     public async WechatResponse FastRegisterPersonalWeAppRawAsync(string query, string jsonBody) {
@@ -210,16 +150,11 @@ public class WechatOpenComponentApi {
     }
 
     public async WechatOpenFastRegisterBetaWeAppResult FastRegisterBetaWeAppAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/component/fastregisterbetaweapp", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatOpenFastRegisterBetaWeAppResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatOpenFastRegisterBetaWeAppResult>("POST", "/wxa/component/fastregisterbetaweapp", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatOpenFastRegisterBetaWeAppResult FastRegisterBetaWeAppAsync(string name, string openid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("name", name);
-        req.BodyString("openid", openid);
-        return await this.FastRegisterBetaWeAppAsync(req);
+        return await this.FastRegisterBetaWeAppAsync(new WechatTypedRequest().BodyString("name", name).BodyString("openid", openid));
     }
 
     public async WechatResponse FastRegisterBetaWeAppRawAsync(string query, string jsonBody) {
@@ -227,9 +162,7 @@ public class WechatOpenComponentApi {
     }
 
     public async WechatResponse VerifyBetaWeAppAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/verifybetaweapp", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxa/verifybetaweapp", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse VerifyBetaWeAppRawAsync(string query, string jsonBody) {
@@ -237,15 +170,11 @@ public class WechatOpenComponentApi {
     }
 
     public async WechatResponse SetBetaWeAppNickNameAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/setbetaweappnickname", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxa/setbetaweappnickname", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse SetBetaWeAppNickNameAsync(string name) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("name", name);
-        return await this.SetBetaWeAppNickNameAsync(req);
+        return await this.SetBetaWeAppNickNameAsync(new WechatTypedRequest().BodyString("name", name));
     }
 
     public async WechatResponse SetBetaWeAppNickNameRawAsync(string query, string jsonBody) {
@@ -253,17 +182,11 @@ public class WechatOpenComponentApi {
     }
 
     public async WechatOpenAuthorizerListResult GetAuthorizerListAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/component/api_get_authorizer_list", request.QueryText(), request.JsonBody(), WechatCredentialKind.ComponentAccessToken);
-        return raw.Bind<WechatOpenAuthorizerListResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatOpenAuthorizerListResult>("POST", "/cgi-bin/component/api_get_authorizer_list", request, WechatCredentialKind.ComponentAccessToken);
     }
 
     public async WechatOpenAuthorizerListResult GetAuthorizerListAsync(string componentAppId, int offset, int count) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("component_appid", componentAppId);
-        req.BodyInt("offset", offset);
-        req.BodyInt("count", count);
-        return await this.GetAuthorizerListAsync(req);
+        return await this.GetAuthorizerListAsync(new WechatTypedRequest().BodyString("component_appid", componentAppId).BodyInt("offset", offset).BodyInt("count", count));
     }
 
     public async WechatResponse GetAuthorizerListRawAsync(string query, string jsonBody) {
@@ -271,9 +194,7 @@ public class WechatOpenComponentApi {
     }
 
     public async WechatResponse SetPrivacySettingAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/component/setprivacysetting", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/component/setprivacysetting", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse SetPrivacySettingRawAsync(string query, string jsonBody) {
@@ -281,15 +202,11 @@ public class WechatOpenComponentApi {
     }
 
     public async WechatOpenGetPrivacySettingResult GetPrivacySettingAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/component/getprivacysetting", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatOpenGetPrivacySettingResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatOpenGetPrivacySettingResult>("POST", "/cgi-bin/component/getprivacysetting", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatOpenGetPrivacySettingResult GetPrivacySettingAsync(int privacyVer) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("privacy_ver", privacyVer);
-        return await this.GetPrivacySettingAsync(req);
+        return await this.GetPrivacySettingAsync(new WechatTypedRequest().BodyInt("privacy_ver", privacyVer));
     }
 
     public async WechatResponse GetPrivacySettingRawAsync(string query, string jsonBody) {
@@ -297,17 +214,11 @@ public class WechatOpenComponentApi {
     }
 
     public async WechatOpenModifyWxaServerDomainResult ModifyWxaServerDomainAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/component/modify_wxa_server_domain", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatOpenModifyWxaServerDomainResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatOpenModifyWxaServerDomainResult>("POST", "/cgi-bin/component/modify_wxa_server_domain", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatOpenModifyWxaServerDomainResult ModifyWxaServerDomainAsync(int action, string wxaServerDomain, bool isModifyPublishedTogether) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("action", action);
-        req.BodyString("wxa_server_domain", wxaServerDomain);
-        req.BodyBool("is_modify_published_together", isModifyPublishedTogether);
-        return await this.ModifyWxaServerDomainAsync(req);
+        return await this.ModifyWxaServerDomainAsync(new WechatTypedRequest().BodyInt("action", action).BodyString("wxa_server_domain", wxaServerDomain).BodyBool("is_modify_published_together", isModifyPublishedTogether));
     }
 
     public async WechatResponse ModifyWxaServerDomainRawAsync(string query, string jsonBody) {
@@ -315,15 +226,11 @@ public class WechatOpenComponentApi {
     }
 
     public async WechatWxOpenDownloadJsonResult GetDomainConfirmFileAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/component/get_domain_confirmfile", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatWxOpenDownloadJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenDownloadJsonResult>("POST", "/cgi-bin/component/get_domain_confirmfile", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatWxOpenDownloadJsonResult GetDomainConfirmFileAsync(string componentAccessToken) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("componentAccessToken", componentAccessToken);
-        return await this.GetDomainConfirmFileAsync(req);
+        return await this.GetDomainConfirmFileAsync(new WechatTypedRequest().BodyString("componentAccessToken", componentAccessToken));
     }
 
     public async WechatResponse GetDomainConfirmFileRawAsync(string query, string jsonBody) {
@@ -331,17 +238,11 @@ public class WechatOpenComponentApi {
     }
 
     public async WechatOpenModifyWxaJumpDomainResult ModifyWxaJumpDomainAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/component/modify_wxa_jump_domain", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatOpenModifyWxaJumpDomainResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatOpenModifyWxaJumpDomainResult>("POST", "/cgi-bin/component/modify_wxa_jump_domain", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatOpenModifyWxaJumpDomainResult ModifyWxaJumpDomainAsync(int action, string wxaJumpH5Domain, bool isModifyPublishedTogether) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("action", action);
-        req.BodyString("wxa_jump_h5_domain", wxaJumpH5Domain);
-        req.BodyBool("is_modify_published_together", isModifyPublishedTogether);
-        return await this.ModifyWxaJumpDomainAsync(req);
+        return await this.ModifyWxaJumpDomainAsync(new WechatTypedRequest().BodyInt("action", action).BodyString("wxa_jump_h5_domain", wxaJumpH5Domain).BodyBool("is_modify_published_together", isModifyPublishedTogether));
     }
 
     public async WechatResponse ModifyWxaJumpDomainRawAsync(string query, string jsonBody) {

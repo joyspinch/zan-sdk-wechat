@@ -14,9 +14,7 @@ public class WechatWxOpenB2BProfitSharingApi {
     }
 
     public async WechatResponse AddProfitSharingAccountAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/retail/B2b/addprofitsharingaccount", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/retail/B2b/addprofitsharingaccount", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse AddProfitSharingAccountRawAsync(string query, string jsonBody) {
@@ -24,17 +22,11 @@ public class WechatWxOpenB2BProfitSharingApi {
     }
 
     public async WechatResponse DeleteProfitSharingAccountAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/retail/B2b/delprofitsharingaccount", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/retail/B2b/delprofitsharingaccount", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse DeleteProfitSharingAccountAsync(string payeeType, string payeeId, string paySig) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("payee_type", payeeType);
-        req.BodyString("payee_id", payeeId);
-        req.BodyString("paySig", paySig);
-        return await this.DeleteProfitSharingAccountAsync(req);
+        return await this.DeleteProfitSharingAccountAsync(new WechatTypedRequest().BodyString("payee_type", payeeType).BodyString("payee_id", payeeId).BodyString("paySig", paySig));
     }
 
     public async WechatResponse DeleteProfitSharingAccountRawAsync(string query, string jsonBody) {
@@ -42,17 +34,11 @@ public class WechatWxOpenB2BProfitSharingApi {
     }
 
     public async WechatWxOpenB2BQueryProfitSharingAccountJsonResult QueryProfitSharingAccountAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/retail/B2b/queryprofitsharingaccount", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenB2BQueryProfitSharingAccountJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenB2BQueryProfitSharingAccountJsonResult>("POST", "/retail/B2b/queryprofitsharingaccount", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenB2BQueryProfitSharingAccountJsonResult QueryProfitSharingAccountAsync(int offset, int limit, string paySig) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("offset", offset);
-        req.BodyInt("limit", limit);
-        req.BodyString("paySig", paySig);
-        return await this.QueryProfitSharingAccountAsync(req);
+        return await this.QueryProfitSharingAccountAsync(new WechatTypedRequest().BodyInt("offset", offset).BodyInt("limit", limit).BodyString("paySig", paySig));
     }
 
     public async WechatResponse QueryProfitSharingAccountRawAsync(string query, string jsonBody) {
@@ -60,9 +46,7 @@ public class WechatWxOpenB2BProfitSharingApi {
     }
 
     public async WechatResponse CreateProfitSharingOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/retail/B2b/createprofitsharingorder", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/retail/B2b/createprofitsharingorder", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse CreateProfitSharingOrderRawAsync(string query, string jsonBody) {
@@ -70,9 +54,7 @@ public class WechatWxOpenB2BProfitSharingApi {
     }
 
     public async WechatWxOpenB2BQueryProfitSharingOrderJsonResult QueryProfitSharingOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/retail/B2b/queryprofitsharingorder", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenB2BQueryProfitSharingOrderJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenB2BQueryProfitSharingOrderJsonResult>("POST", "/retail/B2b/queryprofitsharingorder", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse QueryProfitSharingOrderRawAsync(string query, string jsonBody) {
@@ -80,17 +62,11 @@ public class WechatWxOpenB2BProfitSharingApi {
     }
 
     public async WechatWxOpenB2BQueryProfitSharingRemainingAmountJsonResult QueryProfitSharingRemainingAmountAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/retail/B2b/queryprofitsharingremainamt", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenB2BQueryProfitSharingRemainingAmountJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenB2BQueryProfitSharingRemainingAmountJsonResult>("POST", "/retail/B2b/queryprofitsharingremainamt", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenB2BQueryProfitSharingRemainingAmountJsonResult QueryProfitSharingRemainingAmountAsync(string mchid, string outTradeNo, string paySig) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("mchid", mchid);
-        req.BodyString("out_trade_no", outTradeNo);
-        req.BodyString("paySig", paySig);
-        return await this.QueryProfitSharingRemainingAmountAsync(req);
+        return await this.QueryProfitSharingRemainingAmountAsync(new WechatTypedRequest().BodyString("mchid", mchid).BodyString("out_trade_no", outTradeNo).BodyString("paySig", paySig));
     }
 
     public async WechatResponse QueryProfitSharingRemainingAmountRawAsync(string query, string jsonBody) {
@@ -98,17 +74,11 @@ public class WechatWxOpenB2BProfitSharingApi {
     }
 
     public async WechatResponse FinishProfitSharingOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/retail/B2b/finishprofitsharingorder", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/retail/B2b/finishprofitsharingorder", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse FinishProfitSharingOrderAsync(string mchid, string outTradeNo, string paySig) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("mchid", mchid);
-        req.BodyString("out_trade_no", outTradeNo);
-        req.BodyString("paySig", paySig);
-        return await this.FinishProfitSharingOrderAsync(req);
+        return await this.FinishProfitSharingOrderAsync(new WechatTypedRequest().BodyString("mchid", mchid).BodyString("out_trade_no", outTradeNo).BodyString("paySig", paySig));
     }
 
     public async WechatResponse FinishProfitSharingOrderRawAsync(string query, string jsonBody) {
@@ -116,9 +86,7 @@ public class WechatWxOpenB2BProfitSharingApi {
     }
 
     public async WechatResponse RefundProfitSharingAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/retail/B2b/refundprofitsharing", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/retail/B2b/refundprofitsharing", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse RefundProfitSharingRawAsync(string query, string jsonBody) {
@@ -126,9 +94,7 @@ public class WechatWxOpenB2BProfitSharingApi {
     }
 
     public async WechatWxOpenB2BQueryProfitSharingOrderJsonResult QueryRefundProfitSharingOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/retail/B2b/queryrefundprofitsharingorder", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenB2BQueryProfitSharingOrderJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenB2BQueryProfitSharingOrderJsonResult>("POST", "/retail/B2b/queryrefundprofitsharingorder", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse QueryRefundProfitSharingOrderRawAsync(string query, string jsonBody) {

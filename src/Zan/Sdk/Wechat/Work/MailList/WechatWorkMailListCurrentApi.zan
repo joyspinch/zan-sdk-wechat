@@ -13,15 +13,11 @@ public class WechatWorkMailListCurrentApi {
     }
 
     public async WechatWorkGetJoinQrcodeResult GetJoinQrcodeAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/corp/get_join_qrcode", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkGetJoinQrcodeResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkGetJoinQrcodeResult>("GET", "/cgi-bin/corp/get_join_qrcode", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWorkGetJoinQrcodeResult GetJoinQrcodeAsync(int sizeType) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryInt("sizeType", sizeType);
-        return await this.GetJoinQrcodeAsync(req);
+        return await this.GetJoinQrcodeAsync(new WechatTypedRequest().QueryInt("sizeType", sizeType));
     }
 
     public async WechatResponse GetJoinQrcodeRawAsync(string query) {
@@ -29,15 +25,11 @@ public class WechatWorkMailListCurrentApi {
     }
 
     public async WechatWorkGetDepartmentResult GetDepartmentAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/department/get", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkGetDepartmentResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkGetDepartmentResult>("GET", "/cgi-bin/department/get", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWorkGetDepartmentResult GetDepartmentAsync(long id) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryLong("id", id);
-        return await this.GetDepartmentAsync(req);
+        return await this.GetDepartmentAsync(new WechatTypedRequest().QueryLong("id", id));
     }
 
     public async WechatResponse GetDepartmentRawAsync(string query) {

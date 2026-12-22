@@ -13,13 +13,7 @@ public class WechatPayV3FundAppApi {
 
     // POST /v3/fund-app/mch-transfer/transfer-bills; C# 参数：TransferBillRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayTransferBillReturnJson TransferBillAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/fund-app/mch-transfer/transfer-bills";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayTransferBillReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayTransferBillReturnJson>("POST", "/v3/fund-app/mch-transfer/transfer-bills", request);
     }
 
     public async WechatRawResponse TransferBillRawAsync(string path, string query, string jsonBody) {
@@ -28,20 +22,11 @@ public class WechatPayV3FundAppApi {
 
     // POST /v3/fund-app/mch-transfer/transfer-bills/out-bill-no/{数据.out_bill_no}/cancel; C# 参数：CancelTransferRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayCancelTransferReturnJson CancelTransferAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/fund-app/mch-transfer/transfer-bills/out-bill-no/{data.out_bill_no}/cancel";
-            reqPath = reqPath.Replace("{data.out_bill_no}", Encoding.UrlEncode(request.ValueText("out_bill_no")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayCancelTransferReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayCancelTransferReturnJson>("POST", "/v3/fund-app/mch-transfer/transfer-bills/out-bill-no/{out_bill_no}/cancel", request);
     }
 
     public async WechatPayCancelTransferReturnJson CancelTransferAsync(string outBillNo) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.PathString("out_bill_no", outBillNo);
-        return await this.CancelTransferAsync(req);
+        return await this.CancelTransferAsync(new WechatTypedRequest().PathString("out_bill_no", outBillNo));
     }
 
     public async WechatRawResponse CancelTransferRawAsync(string path, string query, string jsonBody) {
@@ -50,20 +35,11 @@ public class WechatPayV3FundAppApi {
 
     // GET /v3/fund-app/mch-transfer/transfer-bills/out-bill-no/{数据.out_bill_no}; C# 参数：QueryTransferByOutBillNoRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayQueryTransferReturnJson QueryTransferByOutBillNoAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/fund-app/mch-transfer/transfer-bills/out-bill-no/{data.out_bill_no}";
-            reqPath = reqPath.Replace("{data.out_bill_no}", Encoding.UrlEncode(request.ValueText("out_bill_no")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayQueryTransferReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayQueryTransferReturnJson>("GET", "/v3/fund-app/mch-transfer/transfer-bills/out-bill-no/{out_bill_no}", request);
     }
 
     public async WechatPayQueryTransferReturnJson QueryTransferByOutBillNoAsync(string outBillNo) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.PathString("out_bill_no", outBillNo);
-        return await this.QueryTransferByOutBillNoAsync(req);
+        return await this.QueryTransferByOutBillNoAsync(new WechatTypedRequest().PathString("out_bill_no", outBillNo));
     }
 
     public async WechatRawResponse QueryTransferByOutBillNoRawAsync(string path, string query) {
@@ -72,20 +48,11 @@ public class WechatPayV3FundAppApi {
 
     // GET /v3/fund-app/mch-transfer/transfer-bills/transfer-bill-no/{数据.transfer_bill_no}; C# 参数：QueryTransferByBillNoRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayQueryTransferReturnJson QueryTransferByBillNoAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/fund-app/mch-transfer/transfer-bills/transfer-bill-no/{data.transfer_bill_no}";
-            reqPath = reqPath.Replace("{data.transfer_bill_no}", Encoding.UrlEncode(request.ValueText("transfer_bill_no")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayQueryTransferReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayQueryTransferReturnJson>("GET", "/v3/fund-app/mch-transfer/transfer-bills/transfer-bill-no/{transfer_bill_no}", request);
     }
 
     public async WechatPayQueryTransferReturnJson QueryTransferByBillNoAsync(string transferBillNo) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.PathString("transfer_bill_no", transferBillNo);
-        return await this.QueryTransferByBillNoAsync(req);
+        return await this.QueryTransferByBillNoAsync(new WechatTypedRequest().PathString("transfer_bill_no", transferBillNo));
     }
 
     public async WechatRawResponse QueryTransferByBillNoRawAsync(string path, string query) {
@@ -94,19 +61,11 @@ public class WechatPayV3FundAppApi {
 
     // POST /v3/fund-app/mch-transfer/elecsign/out-bill-no; C# 参数：ApplyElecsignByOutBillNoRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayApplyElecsignReturnJson ApplyElecsignByOutBillNoAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/fund-app/mch-transfer/elecsign/out-bill-no";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayApplyElecsignReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayApplyElecsignReturnJson>("POST", "/v3/fund-app/mch-transfer/elecsign/out-bill-no", request);
     }
 
     public async WechatPayApplyElecsignReturnJson ApplyElecsignByOutBillNoAsync(string outBillNo) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("out_bill_no", outBillNo);
-        return await this.ApplyElecsignByOutBillNoAsync(req);
+        return await this.ApplyElecsignByOutBillNoAsync(new WechatTypedRequest().BodyString("out_bill_no", outBillNo));
     }
 
     public async WechatRawResponse ApplyElecsignByOutBillNoRawAsync(string path, string query, string jsonBody) {
@@ -115,20 +74,11 @@ public class WechatPayV3FundAppApi {
 
     // GET /v3/fund-app/mch-transfer/elecsign/out-bill-no/{数据.out_bill_no}; C# 参数：QueryElecsignByOutBillNoRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayQueryElecsignReturnJson QueryElecsignByOutBillNoAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/fund-app/mch-transfer/elecsign/out-bill-no/{data.out_bill_no}";
-            reqPath = reqPath.Replace("{data.out_bill_no}", Encoding.UrlEncode(request.ValueText("out_bill_no")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayQueryElecsignReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayQueryElecsignReturnJson>("GET", "/v3/fund-app/mch-transfer/elecsign/out-bill-no/{out_bill_no}", request);
     }
 
     public async WechatPayQueryElecsignReturnJson QueryElecsignByOutBillNoAsync(string outBillNo) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.PathString("out_bill_no", outBillNo);
-        return await this.QueryElecsignByOutBillNoAsync(req);
+        return await this.QueryElecsignByOutBillNoAsync(new WechatTypedRequest().PathString("out_bill_no", outBillNo));
     }
 
     public async WechatRawResponse QueryElecsignByOutBillNoRawAsync(string path, string query) {
@@ -137,19 +87,11 @@ public class WechatPayV3FundAppApi {
 
     // POST /v3/fund-app/mch-transfer/elecsign/transfer-bill-no; C# 参数：ApplyElecsignByBillNoRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayApplyElecsignReturnJson ApplyElecsignByBillNoAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/fund-app/mch-transfer/elecsign/transfer-bill-no";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayApplyElecsignReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayApplyElecsignReturnJson>("POST", "/v3/fund-app/mch-transfer/elecsign/transfer-bill-no", request);
     }
 
     public async WechatPayApplyElecsignReturnJson ApplyElecsignByBillNoAsync(string transferBillNo) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("transfer_bill_no", transferBillNo);
-        return await this.ApplyElecsignByBillNoAsync(req);
+        return await this.ApplyElecsignByBillNoAsync(new WechatTypedRequest().BodyString("transfer_bill_no", transferBillNo));
     }
 
     public async WechatRawResponse ApplyElecsignByBillNoRawAsync(string path, string query, string jsonBody) {
@@ -158,20 +100,11 @@ public class WechatPayV3FundAppApi {
 
     // GET /v3/fund-app/mch-transfer/elecsign/transfer-bill-no/{数据.transfer_bill_no}; C# 参数：QueryElecsignByBillNoRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayQueryElecsignReturnJson QueryElecsignByBillNoAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/fund-app/mch-transfer/elecsign/transfer-bill-no/{data.transfer_bill_no}";
-            reqPath = reqPath.Replace("{data.transfer_bill_no}", Encoding.UrlEncode(request.ValueText("transfer_bill_no")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayQueryElecsignReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayQueryElecsignReturnJson>("GET", "/v3/fund-app/mch-transfer/elecsign/transfer-bill-no/{transfer_bill_no}", request);
     }
 
     public async WechatPayQueryElecsignReturnJson QueryElecsignByBillNoAsync(string transferBillNo) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.PathString("transfer_bill_no", transferBillNo);
-        return await this.QueryElecsignByBillNoAsync(req);
+        return await this.QueryElecsignByBillNoAsync(new WechatTypedRequest().PathString("transfer_bill_no", transferBillNo));
     }
 
     public async WechatRawResponse QueryElecsignByBillNoRawAsync(string path, string query) {

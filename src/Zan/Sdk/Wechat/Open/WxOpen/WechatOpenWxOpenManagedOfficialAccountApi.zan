@@ -13,8 +13,7 @@ public class WechatOpenWxOpenManagedOfficialAccountApi {
     }
 
     public async WechatOpenWxaMpLinkGetJsonResult GetLinkMiniprogramAsync() {
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/wxopen/wxamplinkget", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatOpenWxaMpLinkGetJsonResult>();
+        return await this.client.ExecuteBindAsync<WechatOpenWxaMpLinkGetJsonResult>("POST", "/cgi-bin/wxopen/wxamplinkget", WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse GetLinkMiniprogramRawAsync(string query, string jsonBody) {
@@ -22,17 +21,11 @@ public class WechatOpenWxOpenManagedOfficialAccountApi {
     }
 
     public async WechatResponse LinkMiniprogramAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/wxopen/wxamplink", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/wxopen/wxamplink", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse LinkMiniprogramAsync(string appId, bool notifyUsers, bool showProfile) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("appid", appId);
-        req.BodyBool("notify_users", notifyUsers);
-        req.BodyBool("show_profile", showProfile);
-        return await this.LinkMiniprogramAsync(req);
+        return await this.LinkMiniprogramAsync(new WechatTypedRequest().BodyString("appid", appId).BodyBool("notify_users", notifyUsers).BodyBool("show_profile", showProfile));
     }
 
     public async WechatResponse LinkMiniprogramRawAsync(string query, string jsonBody) {
@@ -40,15 +33,11 @@ public class WechatOpenWxOpenManagedOfficialAccountApi {
     }
 
     public async WechatResponse UnlinkMiniprogramAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/wxopen/wxampunlink", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/wxopen/wxampunlink", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse UnlinkMiniprogramAsync(string appId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("appid", appId);
-        return await this.UnlinkMiniprogramAsync(req);
+        return await this.UnlinkMiniprogramAsync(new WechatTypedRequest().BodyString("appid", appId));
     }
 
     public async WechatResponse UnlinkMiniprogramRawAsync(string query, string jsonBody) {
@@ -56,9 +45,7 @@ public class WechatOpenWxOpenManagedOfficialAccountApi {
     }
 
     public async WechatOpenQrCodeJumpGetJsonResult GetAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/wxopen/qrcodejumpget", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatOpenQrCodeJumpGetJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatOpenQrCodeJumpGetJsonResult>("POST", "/cgi-bin/wxopen/qrcodejumpget", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse GetRawAsync(string query, string jsonBody) {
@@ -66,9 +53,7 @@ public class WechatOpenWxOpenManagedOfficialAccountApi {
     }
 
     public async WechatResponse AddOrUpdateAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/wxopen/qrcodejumpadd", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/wxopen/qrcodejumpadd", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse AddOrUpdateRawAsync(string query, string jsonBody) {

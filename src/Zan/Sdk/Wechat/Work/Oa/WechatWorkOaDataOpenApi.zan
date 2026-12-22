@@ -13,16 +13,11 @@ public class WechatWorkOaDataOpenApi {
     }
 
     public async WechatWorkGetCheckinOptionJsonResult GetCheckinOptionAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/checkin/getcheckinoption", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkGetCheckinOptionJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkGetCheckinOptionJsonResult>("POST", "/cgi-bin/checkin/getcheckinoption", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWorkGetCheckinOptionJsonResult GetCheckinOptionAsync(string datetime, List<string> userIdList) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("datetime", datetime);
-        req.BodyStrings("useridlist", userIdList);
-        return await this.GetCheckinOptionAsync(req);
+        return await this.GetCheckinOptionAsync(new WechatTypedRequest().BodyString("datetime", datetime).BodyStrings("useridlist", userIdList));
     }
 
     public async WechatResponse GetCheckinOptionRawAsync(string query, string jsonBody) {
@@ -30,18 +25,11 @@ public class WechatWorkOaDataOpenApi {
     }
 
     public async WechatWorkGetCheckinDataJsonResult GetCheckinDataAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/checkin/getcheckindata", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkGetCheckinDataJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkGetCheckinDataJsonResult>("POST", "/cgi-bin/checkin/getcheckindata", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWorkGetCheckinDataJsonResult GetCheckinDataAsync(int openCheckinDataType, string startTime, string endTime, List<string> userIdList) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("opencheckindatatype", openCheckinDataType);
-        req.BodyString("starttime", startTime);
-        req.BodyString("endtime", endTime);
-        req.BodyStrings("useridlist", userIdList);
-        return await this.GetCheckinDataAsync(req);
+        return await this.GetCheckinDataAsync(new WechatTypedRequest().BodyInt("opencheckindatatype", openCheckinDataType).BodyString("starttime", startTime).BodyString("endtime", endTime).BodyStrings("useridlist", userIdList));
     }
 
     public async WechatResponse GetCheckinDataRawAsync(string query, string jsonBody) {
@@ -49,15 +37,11 @@ public class WechatWorkOaDataOpenApi {
     }
 
     public async WechatResponse AddCheckinRecordAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/checkin/add_checkin_record", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/checkin/add_checkin_record", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse AddCheckinRecordAsync(List<WechatWorkAddCheckinRecordInfo> records) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("records", Json.Serialize<List<WechatWorkAddCheckinRecordInfo>>(records));
-        return await this.AddCheckinRecordAsync(req);
+        return await this.AddCheckinRecordAsync(new WechatTypedRequest().BodyJson("records", Json.Serialize<List<WechatWorkAddCheckinRecordInfo>>(records)));
     }
 
     public async WechatResponse AddCheckinRecordRawAsync(string query, string jsonBody) {
@@ -65,17 +49,11 @@ public class WechatWorkOaDataOpenApi {
     }
 
     public async WechatWorkGetCheckinDayDataJsonResult GetCheckinDayDataAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/checkin/getcheckin_daydata", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkGetCheckinDayDataJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkGetCheckinDayDataJsonResult>("POST", "/cgi-bin/checkin/getcheckin_daydata", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWorkGetCheckinDayDataJsonResult GetCheckinDayDataAsync(string startTime, string endTime, List<string> userIdList) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("starttime", startTime);
-        req.BodyString("endtime", endTime);
-        req.BodyStrings("useridlist", userIdList);
-        return await this.GetCheckinDayDataAsync(req);
+        return await this.GetCheckinDayDataAsync(new WechatTypedRequest().BodyString("starttime", startTime).BodyString("endtime", endTime).BodyStrings("useridlist", userIdList));
     }
 
     public async WechatResponse GetCheckinDayDataRawAsync(string query, string jsonBody) {
@@ -83,17 +61,11 @@ public class WechatWorkOaDataOpenApi {
     }
 
     public async WechatWorkGetApprovalDataJsonResult GetApprovalDataAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/corp/getapprovaldata", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkGetApprovalDataJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkGetApprovalDataJsonResult>("POST", "/cgi-bin/corp/getapprovaldata", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWorkGetApprovalDataJsonResult GetApprovalDataAsync(string startTime, string endTime, long nextSpnum) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("starttime", startTime);
-        req.BodyString("endtime", endTime);
-        req.BodyLong("next_spnum", nextSpnum);
-        return await this.GetApprovalDataAsync(req);
+        return await this.GetApprovalDataAsync(new WechatTypedRequest().BodyString("starttime", startTime).BodyString("endtime", endTime).BodyLong("next_spnum", nextSpnum));
     }
 
     public async WechatResponse GetApprovalDataRawAsync(string query, string jsonBody) {
@@ -101,18 +73,11 @@ public class WechatWorkOaDataOpenApi {
     }
 
     public async WechatWorkGetDialRecordJsonResult GetDialRecordAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/dial/get_dial_record", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkGetDialRecordJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkGetDialRecordJsonResult>("POST", "/cgi-bin/dial/get_dial_record", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWorkGetDialRecordJsonResult GetDialRecordAsync(string startTime, string endTime, int offset, int limit) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("starttime", startTime);
-        req.BodyString("endtime", endTime);
-        req.BodyInt("offset", offset);
-        req.BodyInt("limit", limit);
-        return await this.GetDialRecordAsync(req);
+        return await this.GetDialRecordAsync(new WechatTypedRequest().BodyString("starttime", startTime).BodyString("endtime", endTime).BodyInt("offset", offset).BodyInt("limit", limit));
     }
 
     public async WechatResponse GetDialRecordRawAsync(string query, string jsonBody) {
@@ -120,15 +85,11 @@ public class WechatWorkOaDataOpenApi {
     }
 
     public async WechatWorkGetOpenApprovalDataJsonResult GetOpenApprovalDataAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/corp/getopenapprovaldata", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkGetOpenApprovalDataJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkGetOpenApprovalDataJsonResult>("POST", "/cgi-bin/corp/getopenapprovaldata", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWorkGetOpenApprovalDataJsonResult GetOpenApprovalDataAsync(string thirdId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("thirdId", thirdId);
-        return await this.GetOpenApprovalDataAsync(req);
+        return await this.GetOpenApprovalDataAsync(new WechatTypedRequest().BodyString("thirdId", thirdId));
     }
 
     public async WechatResponse GetOpenApprovalDataRawAsync(string query, string jsonBody) {

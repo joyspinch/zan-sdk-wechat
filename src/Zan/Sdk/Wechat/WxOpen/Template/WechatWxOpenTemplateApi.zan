@@ -13,9 +13,7 @@ public class WechatWxOpenTemplateApi {
     }
 
     public async WechatResponse SendTemplateMessageAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/wxopen/template/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/message/wxopen/template/send", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SendTemplateMessageRawAsync(string query, string jsonBody) {
@@ -23,17 +21,11 @@ public class WechatWxOpenTemplateApi {
     }
 
     public async WechatResponse UniformSendAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/wxopen/template/uniform_send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/message/wxopen/template/uniform_send", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse UniformSendAsync(string touser, WechatWxOpenWeappTemplateMsg weappTemplateMsg, WechatWxOpenMpTemplateMsg mpTemplateMsg) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("touser", touser);
-        req.BodyJson("weapp_template_msg", Json.Serialize<WechatWxOpenWeappTemplateMsg>(weappTemplateMsg));
-        req.BodyJson("mp_template_msg", Json.Serialize<WechatWxOpenMpTemplateMsg>(mpTemplateMsg));
-        return await this.UniformSendAsync(req);
+        return await this.UniformSendAsync(new WechatTypedRequest().BodyString("touser", touser).BodyJson("weapp_template_msg", Json.Serialize<WechatWxOpenWeappTemplateMsg>(weappTemplateMsg)).BodyJson("mp_template_msg", Json.Serialize<WechatWxOpenMpTemplateMsg>(mpTemplateMsg)));
     }
 
     public async WechatResponse UniformSendRawAsync(string query, string jsonBody) {
@@ -41,16 +33,11 @@ public class WechatWxOpenTemplateApi {
     }
 
     public async WechatWxOpenLibraryListJsonResult LibraryListAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/wxopen/template/library/list", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenLibraryListJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenLibraryListJsonResult>("POST", "/cgi-bin/wxopen/template/library/list", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenLibraryListJsonResult LibraryListAsync(int offset, int count) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("offset", offset);
-        req.BodyInt("count", count);
-        return await this.LibraryListAsync(req);
+        return await this.LibraryListAsync(new WechatTypedRequest().BodyInt("offset", offset).BodyInt("count", count));
     }
 
     public async WechatResponse LibraryListRawAsync(string query, string jsonBody) {
@@ -58,15 +45,11 @@ public class WechatWxOpenTemplateApi {
     }
 
     public async WechatWxOpenLibraryGetJsonResult LibraryGetAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/wxopen/template/library/get", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenLibraryGetJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenLibraryGetJsonResult>("POST", "/cgi-bin/wxopen/template/library/get", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenLibraryGetJsonResult LibraryGetAsync(string id) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("id", id);
-        return await this.LibraryGetAsync(req);
+        return await this.LibraryGetAsync(new WechatTypedRequest().BodyString("id", id));
     }
 
     public async WechatResponse LibraryGetRawAsync(string query, string jsonBody) {
@@ -74,16 +57,11 @@ public class WechatWxOpenTemplateApi {
     }
 
     public async WechatWxOpenAddJsonResult AddAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/wxopen/template/add", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenAddJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenAddJsonResult>("POST", "/cgi-bin/wxopen/template/add", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenAddJsonResult AddAsync(string id, List<int> keywordIdList) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("id", id);
-        req.BodyInts("keyword_id_list", keywordIdList);
-        return await this.AddAsync(req);
+        return await this.AddAsync(new WechatTypedRequest().BodyString("id", id).BodyInts("keyword_id_list", keywordIdList));
     }
 
     public async WechatResponse AddRawAsync(string query, string jsonBody) {
@@ -91,16 +69,11 @@ public class WechatWxOpenTemplateApi {
     }
 
     public async WechatWxOpenListJsonResult ListAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/wxopen/template/list", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenListJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenListJsonResult>("POST", "/cgi-bin/wxopen/template/list", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenListJsonResult ListAsync(int offset, int count) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("offset", offset);
-        req.BodyInt("count", count);
-        return await this.ListAsync(req);
+        return await this.ListAsync(new WechatTypedRequest().BodyInt("offset", offset).BodyInt("count", count));
     }
 
     public async WechatResponse ListRawAsync(string query, string jsonBody) {
@@ -108,15 +81,11 @@ public class WechatWxOpenTemplateApi {
     }
 
     public async WechatResponse DelAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/wxopen/template/del", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/wxopen/template/del", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse DelAsync(string templateId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("template_id", templateId);
-        return await this.DelAsync(req);
+        return await this.DelAsync(new WechatTypedRequest().BodyString("template_id", templateId));
     }
 
     public async WechatResponse DelRawAsync(string query, string jsonBody) {

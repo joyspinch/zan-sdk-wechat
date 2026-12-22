@@ -14,15 +14,11 @@ public class WechatWorkConcernApi {
     }
 
     public async WechatResponse TwoVerificationAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/user/authsucc", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("GET", "/cgi-bin/user/authsucc", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse TwoVerificationAsync(string userId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("userid", userId);
-        return await this.TwoVerificationAsync(req);
+        return await this.TwoVerificationAsync(new WechatTypedRequest().QueryString("userid", userId));
     }
 
     public async WechatResponse TwoVerificationRawAsync(string query) {

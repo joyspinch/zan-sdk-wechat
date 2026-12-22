@@ -13,17 +13,11 @@ public class WechatWxOpenFaceApi {
     }
 
     public async WechatWxOpenFaceGetVerifyIdJsonResult GetVerifyIdAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cityservice/face/identify/getverifyid", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenFaceGetVerifyIdJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenFaceGetVerifyIdJsonResult>("POST", "/cityservice/face/identify/getverifyid", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenFaceGetVerifyIdJsonResult GetVerifyIdAsync(string outSeqNo, WechatWxOpenFaceCertificateInfo certInfo, string openid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("out_seq_no", outSeqNo);
-        req.BodyJson("cert_info", Json.Serialize<WechatWxOpenFaceCertificateInfo>(certInfo));
-        req.BodyString("openid", openid);
-        return await this.GetVerifyIdAsync(req);
+        return await this.GetVerifyIdAsync(new WechatTypedRequest().BodyString("out_seq_no", outSeqNo).BodyJson("cert_info", Json.Serialize<WechatWxOpenFaceCertificateInfo>(certInfo)).BodyString("openid", openid));
     }
 
     public async WechatResponse GetVerifyIdRawAsync(string query, string jsonBody) {
@@ -31,18 +25,11 @@ public class WechatWxOpenFaceApi {
     }
 
     public async WechatWxOpenFaceQueryVerifyInfoJsonResult QueryVerifyInfoAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cityservice/face/identify/queryverifyinfo", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenFaceQueryVerifyInfoJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenFaceQueryVerifyInfoJsonResult>("POST", "/cityservice/face/identify/queryverifyinfo", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenFaceQueryVerifyInfoJsonResult QueryVerifyInfoAsync(string verifyId, string outSeqNo, string certHash, string openid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("verify_id", verifyId);
-        req.BodyString("out_seq_no", outSeqNo);
-        req.BodyString("cert_hash", certHash);
-        req.BodyString("openid", openid);
-        return await this.QueryVerifyInfoAsync(req);
+        return await this.QueryVerifyInfoAsync(new WechatTypedRequest().BodyString("verify_id", verifyId).BodyString("out_seq_no", outSeqNo).BodyString("cert_hash", certHash).BodyString("openid", openid));
     }
 
     public async WechatResponse QueryVerifyInfoRawAsync(string query, string jsonBody) {

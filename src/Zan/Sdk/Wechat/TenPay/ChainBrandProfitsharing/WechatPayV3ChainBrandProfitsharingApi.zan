@@ -15,13 +15,7 @@ public class WechatPayV3ChainBrandProfitsharingApi {
 
     // POST /v3/brand/profitsharing/orders; C# 参数：ChainBrandProfitsharingCreateOrderRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayChainBrandProfitsharingOrderResultJson CreateOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/brand/profitsharing/orders";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayChainBrandProfitsharingOrderResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayChainBrandProfitsharingOrderResultJson>("POST", "/v3/brand/profitsharing/orders", request);
     }
 
     public async WechatRawResponse CreateOrderRawAsync(string path, string query, string jsonBody) {
@@ -30,21 +24,11 @@ public class WechatPayV3ChainBrandProfitsharingApi {
 
     // GET /v3/brand/profitsharing/orders; C# 参数：ChainBrandProfitsharingOrderQueryRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayChainBrandProfitsharingOrderResultJson QueryOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/brand/profitsharing/orders";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayChainBrandProfitsharingOrderResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayChainBrandProfitsharingOrderResultJson>("GET", "/v3/brand/profitsharing/orders", request);
     }
 
     public async WechatPayChainBrandProfitsharingOrderResultJson QueryOrderAsync(string subMchid, string transactionId, string outOrderNo) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("sub_mchid", subMchid);
-        req.QueryString("transaction_id", transactionId);
-        req.QueryString("out_order_no", outOrderNo);
-        return await this.QueryOrderAsync(req);
+        return await this.QueryOrderAsync(new WechatTypedRequest().QueryString("sub_mchid", subMchid).QueryString("transaction_id", transactionId).QueryString("out_order_no", outOrderNo));
     }
 
     public async WechatRawResponse QueryOrderRawAsync(string path, string query) {
@@ -53,13 +37,7 @@ public class WechatPayV3ChainBrandProfitsharingApi {
 
     // POST /v3/brand/profitsharing/returnorders; C# 参数：ChainBrandProfitsharingReturnOrderRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayChainBrandProfitsharingReturnOrderResultJson CreateReturnOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/brand/profitsharing/returnorders";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayChainBrandProfitsharingReturnOrderResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayChainBrandProfitsharingReturnOrderResultJson>("POST", "/v3/brand/profitsharing/returnorders", request);
     }
 
     public async WechatRawResponse CreateReturnOrderRawAsync(string path, string query, string jsonBody) {
@@ -68,22 +46,11 @@ public class WechatPayV3ChainBrandProfitsharingApi {
 
     // GET /v3/brand/profitsharing/returnorders; C# 参数：ChainBrandProfitsharingReturnOrderQueryRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayChainBrandProfitsharingReturnOrderResultJson QueryReturnOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/brand/profitsharing/returnorders";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayChainBrandProfitsharingReturnOrderResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayChainBrandProfitsharingReturnOrderResultJson>("GET", "/v3/brand/profitsharing/returnorders", request);
     }
 
     public async WechatPayChainBrandProfitsharingReturnOrderResultJson QueryReturnOrderAsync(string subMchid, string outReturnNo, string orderId, string outOrderNo) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("sub_mchid", subMchid);
-        req.QueryString("out_return_no", outReturnNo);
-        req.QueryString("order_id", orderId);
-        req.QueryString("out_order_no", outOrderNo);
-        return await this.QueryReturnOrderAsync(req);
+        return await this.QueryReturnOrderAsync(new WechatTypedRequest().QueryString("sub_mchid", subMchid).QueryString("out_return_no", outReturnNo).QueryString("order_id", orderId).QueryString("out_order_no", outOrderNo));
     }
 
     public async WechatRawResponse QueryReturnOrderRawAsync(string path, string query) {
@@ -92,22 +59,11 @@ public class WechatPayV3ChainBrandProfitsharingApi {
 
     // POST /v3/brand/profitsharing/finish-顺序; C# 参数：ChainBrandProfitsharingFinishOrderRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayFinishProfitsharingReturnJson FinishOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/brand/profitsharing/finish-order";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayFinishProfitsharingReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayFinishProfitsharingReturnJson>("POST", "/v3/brand/profitsharing/finish-order", request);
     }
 
     public async WechatPayFinishProfitsharingReturnJson FinishOrderAsync(string subMchid, string transactionId, string outOrderNo, string description) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("sub_mchid", subMchid);
-        req.BodyString("transaction_id", transactionId);
-        req.BodyString("out_order_no", outOrderNo);
-        req.BodyString("description", description);
-        return await this.FinishOrderAsync(req);
+        return await this.FinishOrderAsync(new WechatTypedRequest().BodyString("sub_mchid", subMchid).BodyString("transaction_id", transactionId).BodyString("out_order_no", outOrderNo).BodyString("description", description));
     }
 
     public async WechatRawResponse FinishOrderRawAsync(string path, string query, string jsonBody) {
@@ -116,19 +72,11 @@ public class WechatPayV3ChainBrandProfitsharingApi {
 
     // GET /v3/brand/profitsharing/orders/; C# 参数：string transactionId, int timeOut = Config.TIME_OUT
     public async WechatPayChainBrandProfitsharingAmountsResultJson QueryAmountsAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/brand/profitsharing/orders/";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayChainBrandProfitsharingAmountsResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayChainBrandProfitsharingAmountsResultJson>("GET", "/v3/brand/profitsharing/orders/", request);
     }
 
     public async WechatPayChainBrandProfitsharingAmountsResultJson QueryAmountsAsync(string transactionId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("transactionId", transactionId);
-        return await this.QueryAmountsAsync(req);
+        return await this.QueryAmountsAsync(new WechatTypedRequest().QueryString("transactionId", transactionId));
     }
 
     public async WechatRawResponse QueryAmountsRawAsync(string path, string query) {
@@ -137,19 +85,11 @@ public class WechatPayV3ChainBrandProfitsharingApi {
 
     // GET /v3/brand/profitsharing/brand-configs/; C# 参数：string brandMchid, int timeOut = Config.TIME_OUT
     public async WechatPayChainBrandProfitsharingBrandConfigResultJson QueryBrandConfigAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/brand/profitsharing/brand-configs/";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayChainBrandProfitsharingBrandConfigResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayChainBrandProfitsharingBrandConfigResultJson>("GET", "/v3/brand/profitsharing/brand-configs/", request);
     }
 
     public async WechatPayChainBrandProfitsharingBrandConfigResultJson QueryBrandConfigAsync(string brandMchid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("brandMchid", brandMchid);
-        return await this.QueryBrandConfigAsync(req);
+        return await this.QueryBrandConfigAsync(new WechatTypedRequest().QueryString("brandMchid", brandMchid));
     }
 
     public async WechatRawResponse QueryBrandConfigRawAsync(string path, string query) {
@@ -158,13 +98,7 @@ public class WechatPayV3ChainBrandProfitsharingApi {
 
     // POST /v3/brand/profitsharing/receivers/添加; C# 参数：ChainBrandProfitsharingAddReceiverRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayChainBrandProfitsharingReceiverResultJson AddReceiverAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/brand/profitsharing/receivers/add";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayChainBrandProfitsharingReceiverResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayChainBrandProfitsharingReceiverResultJson>("POST", "/v3/brand/profitsharing/receivers/add", request);
     }
 
     public async WechatRawResponse AddReceiverRawAsync(string path, string query, string jsonBody) {
@@ -173,13 +107,7 @@ public class WechatPayV3ChainBrandProfitsharingApi {
 
     // POST /v3/brand/profitsharing/receivers/删除; C# 参数：ChainBrandProfitsharingDeleteReceiverRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayChainBrandProfitsharingReceiverResultJson DeleteReceiverAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/brand/profitsharing/receivers/delete";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayChainBrandProfitsharingReceiverResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayChainBrandProfitsharingReceiverResultJson>("POST", "/v3/brand/profitsharing/receivers/delete", request);
     }
 
     public async WechatRawResponse DeleteReceiverRawAsync(string path, string query, string jsonBody) {
@@ -188,21 +116,11 @@ public class WechatPayV3ChainBrandProfitsharingApi {
 
     // GET /v3/profitsharing/bills; C# 参数：ChainBrandProfitsharingBillRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayQueryProfitsharingBillsReturnJson ApplyBillAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/profitsharing/bills";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayQueryProfitsharingBillsReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayQueryProfitsharingBillsReturnJson>("GET", "/v3/profitsharing/bills", request);
     }
 
     public async WechatPayQueryProfitsharingBillsReturnJson ApplyBillAsync(string subMchid, string billDate, string tarType) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("sub_mchid", subMchid);
-        req.QueryString("bill_date", billDate);
-        req.QueryString("tar_type", tarType);
-        return await this.ApplyBillAsync(req);
+        return await this.ApplyBillAsync(new WechatTypedRequest().QueryString("sub_mchid", subMchid).QueryString("bill_date", billDate).QueryString("tar_type", tarType));
     }
 
     public async WechatRawResponse ApplyBillRawAsync(string path, string query) {

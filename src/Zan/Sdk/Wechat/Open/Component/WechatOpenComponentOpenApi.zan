@@ -13,16 +13,11 @@ public class WechatOpenComponentOpenApi {
     }
 
     public async WechatResponse StartPushTicketAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/component/api_start_push_ticket", request.QueryText(), request.JsonBody(), WechatCredentialKind.None);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/component/api_start_push_ticket", request, WechatCredentialKind.None);
     }
 
     public async WechatResponse StartPushTicketAsync(string componentAppId, string componentSecret) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("component_appid", componentAppId);
-        req.BodyString("component_secret", componentSecret);
-        return await this.StartPushTicketAsync(req);
+        return await this.StartPushTicketAsync(new WechatTypedRequest().BodyString("component_appid", componentAppId).BodyString("component_secret", componentSecret));
     }
 
     public async WechatResponse StartPushTicketRawAsync(string query, string jsonBody) {
@@ -30,17 +25,11 @@ public class WechatOpenComponentOpenApi {
     }
 
     public async WechatResponse ClearComponentQuotaByAppSecretAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/component/clear_quota/v2", request.QueryText(), request.JsonBody(), WechatCredentialKind.None);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/component/clear_quota/v2", request, WechatCredentialKind.None);
     }
 
     public async WechatResponse ClearComponentQuotaByAppSecretAsync(string appId, string componentAppId, string componentSecret) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("appid", appId);
-        req.BodyString("component_appid", componentAppId);
-        req.BodyString("appsecret", componentSecret);
-        return await this.ClearComponentQuotaByAppSecretAsync(req);
+        return await this.ClearComponentQuotaByAppSecretAsync(new WechatTypedRequest().BodyString("appid", appId).BodyString("component_appid", componentAppId).BodyString("appsecret", componentSecret));
     }
 
     public async WechatResponse ClearComponentQuotaByAppSecretRawAsync(string query, string jsonBody) {

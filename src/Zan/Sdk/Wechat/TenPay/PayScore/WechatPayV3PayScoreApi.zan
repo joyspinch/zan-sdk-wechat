@@ -16,13 +16,7 @@ public class WechatPayV3PayScoreApi {
 
     // POST /v3/serviceorder/direct-complete; C# 参数：CreateDirectCompleteServiceOrderRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayCreateDirectCompleteServiceOrderReturnJson CreateDirectCompleteServiceOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/serviceorder/direct-complete";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayCreateDirectCompleteServiceOrderReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayCreateDirectCompleteServiceOrderReturnJson>("POST", "/v3/serviceorder/direct-complete", request);
     }
 
     public async WechatRawResponse CreateDirectCompleteServiceOrderRawAsync(string path, string query, string jsonBody) {
@@ -31,22 +25,11 @@ public class WechatPayV3PayScoreApi {
 
     // POST /v3/payscore/permissions; C# 参数：GivePermissionRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayGivePermissionReturnJson GivePermissionAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/payscore/permissions";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayGivePermissionReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayGivePermissionReturnJson>("POST", "/v3/payscore/permissions", request);
     }
 
     public async WechatPayGivePermissionReturnJson GivePermissionAsync(string serviceId, string appid, string authorizationCode, string notifyUrl) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("service_id", serviceId);
-        req.BodyString("appid", appid);
-        req.BodyString("authorization_code", authorizationCode);
-        req.BodyString("notify_url", notifyUrl);
-        return await this.GivePermissionAsync(req);
+        return await this.GivePermissionAsync(new WechatTypedRequest().BodyString("service_id", serviceId).BodyString("appid", appid).BodyString("authorization_code", authorizationCode).BodyString("notify_url", notifyUrl));
     }
 
     public async WechatRawResponse GivePermissionRawAsync(string path, string query, string jsonBody) {
@@ -55,22 +38,11 @@ public class WechatPayV3PayScoreApi {
 
     // GET /v3/payscore/permissions/authorization-code/{authorization_code}&service_id={service_id}; C# 参数：string service_id, string authorization_code, int timeOut = Config.TIME_OUT
     public async WechatPayQueryPermissionByAuthorizationCodeReturnJson QueryPermissionByAuthorizationCodeAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/payscore/permissions/authorization-code/{authorization_code}&service_id={service_id}";
-            reqPath = reqPath.Replace("{authorization_code}", Encoding.UrlEncode(request.ValueText("authorization_code")));
-            reqPath = reqPath.Replace("{service_id}", Encoding.UrlEncode(request.ValueText("service_id")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayQueryPermissionByAuthorizationCodeReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayQueryPermissionByAuthorizationCodeReturnJson>("GET", "/v3/payscore/permissions/authorization-code/{authorization_code}&service_id={service_id}", request);
     }
 
     public async WechatPayQueryPermissionByAuthorizationCodeReturnJson QueryPermissionByAuthorizationCodeAsync(string serviceId, string authorizationCode) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.PathString("service_id", serviceId);
-        req.PathString("authorization_code", authorizationCode);
-        return await this.QueryPermissionByAuthorizationCodeAsync(req);
+        return await this.QueryPermissionByAuthorizationCodeAsync(new WechatTypedRequest().PathString("service_id", serviceId).PathString("authorization_code", authorizationCode));
     }
 
     public async WechatRawResponse QueryPermissionByAuthorizationCodeRawAsync(string path, string query) {
@@ -79,22 +51,11 @@ public class WechatPayV3PayScoreApi {
 
     // POST /v3/payscore/permissions/authorization-code/{数据.authorization_code}/terminate; C# 参数：TerminatePermissionByAuthorizationCodeRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayReturnJsonBase TerminatePermissionByAuthorizationCodeAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/payscore/permissions/authorization-code/{data.authorization_code}/terminate";
-            reqPath = reqPath.Replace("{data.authorization_code}", Encoding.UrlEncode(request.ValueText("authorization_code")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayReturnJsonBase>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayReturnJsonBase>("POST", "/v3/payscore/permissions/authorization-code/{authorization_code}/terminate", request);
     }
 
     public async WechatPayReturnJsonBase TerminatePermissionByAuthorizationCodeAsync(string authorizationCode, string serviceId, string reason) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.PathString("authorization_code", authorizationCode);
-        req.BodyString("service_id", serviceId);
-        req.BodyString("reason", reason);
-        return await this.TerminatePermissionByAuthorizationCodeAsync(req);
+        return await this.TerminatePermissionByAuthorizationCodeAsync(new WechatTypedRequest().PathString("authorization_code", authorizationCode).BodyString("service_id", serviceId).BodyString("reason", reason));
     }
 
     public async WechatRawResponse TerminatePermissionByAuthorizationCodeRawAsync(string path, string query, string jsonBody) {
@@ -103,22 +64,11 @@ public class WechatPayV3PayScoreApi {
 
     // GET /v3/payscore/permissions/openid/{openid}?appid={appid}&service_id={service_id}; C# 参数：string service_id, string appid, string openid, int timeOut = Config.TIME_OUT
     public async WechatPayQueryPermissionByOpenidReturnJson QueryPermissionByOpenidAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/payscore/permissions/openid/{openid}";
-            reqPath = reqPath.Replace("{openid}", Encoding.UrlEncode(request.ValueText("openid")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayQueryPermissionByOpenidReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayQueryPermissionByOpenidReturnJson>("GET", "/v3/payscore/permissions/openid/{openid}", request);
     }
 
     public async WechatPayQueryPermissionByOpenidReturnJson QueryPermissionByOpenidAsync(string serviceId, string appid, string openid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("service_id", serviceId);
-        req.QueryString("appid", appid);
-        req.PathString("openid", openid);
-        return await this.QueryPermissionByOpenidAsync(req);
+        return await this.QueryPermissionByOpenidAsync(new WechatTypedRequest().QueryString("service_id", serviceId).QueryString("appid", appid).PathString("openid", openid));
     }
 
     public async WechatRawResponse QueryPermissionByOpenidRawAsync(string path, string query) {
@@ -127,23 +77,11 @@ public class WechatPayV3PayScoreApi {
 
     // POST /v3/payscore/permissions/openid/{数据.openid}/terminate; C# 参数：TerminatePermissionByOpenidRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayReturnJsonBase TerminatePermissionByOpenidAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/payscore/permissions/openid/{data.openid}/terminate";
-            reqPath = reqPath.Replace("{data.openid}", Encoding.UrlEncode(request.ValueText("openid")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayReturnJsonBase>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayReturnJsonBase>("POST", "/v3/payscore/permissions/openid/{openid}/terminate", request);
     }
 
     public async WechatPayReturnJsonBase TerminatePermissionByOpenidAsync(string openid, string serviceId, string appid, string reason) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.PathString("openid", openid);
-        req.BodyString("service_id", serviceId);
-        req.BodyString("appid", appid);
-        req.BodyString("reason", reason);
-        return await this.TerminatePermissionByOpenidAsync(req);
+        return await this.TerminatePermissionByOpenidAsync(new WechatTypedRequest().PathString("openid", openid).BodyString("service_id", serviceId).BodyString("appid", appid).BodyString("reason", reason));
     }
 
     public async WechatRawResponse TerminatePermissionByOpenidRawAsync(string path, string query, string jsonBody) {
@@ -152,13 +90,7 @@ public class WechatPayV3PayScoreApi {
 
     // POST /v3/payscore/serviceorder; C# 参数：CreateServiceOrderRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayCreateServiceOrderReturnJson CreateServiceOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/payscore/serviceorder";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayCreateServiceOrderReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayCreateServiceOrderReturnJson>("POST", "/v3/payscore/serviceorder", request);
     }
 
     public async WechatRawResponse CreateServiceOrderRawAsync(string path, string query, string jsonBody) {
@@ -167,22 +99,11 @@ public class WechatPayV3PayScoreApi {
 
     // GET /v3/payscore/serviceorder?service_id={service_id}&appid={appid}; C# 参数：string out_order_no, string query_id, string service_id, string appid, int timeOut = Config.TIME_OUT
     public async WechatPayQueryServiceOrderReturnJson QueryServiceOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/payscore/serviceorder";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayQueryServiceOrderReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayQueryServiceOrderReturnJson>("GET", "/v3/payscore/serviceorder", request);
     }
 
     public async WechatPayQueryServiceOrderReturnJson QueryServiceOrderAsync(string outOrderNo, string queryId, string serviceId, string appid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("out_order_no", outOrderNo);
-        req.QueryString("query_id", queryId);
-        req.QueryString("service_id", serviceId);
-        req.QueryString("appid", appid);
-        return await this.QueryServiceOrderAsync(req);
+        return await this.QueryServiceOrderAsync(new WechatTypedRequest().QueryString("out_order_no", outOrderNo).QueryString("query_id", queryId).QueryString("service_id", serviceId).QueryString("appid", appid));
     }
 
     public async WechatRawResponse QueryServiceOrderRawAsync(string path, string query) {
@@ -191,23 +112,11 @@ public class WechatPayV3PayScoreApi {
 
     // POST /v3/payscore/serviceorder/{数据.out_order_no}/cancel; C# 参数：CancelServiceOrderRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayPayServiceOrderReturnJson CancelServiceOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/payscore/serviceorder/{data.out_order_no}/cancel";
-            reqPath = reqPath.Replace("{data.out_order_no}", Encoding.UrlEncode(request.ValueText("out_order_no")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayPayServiceOrderReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayPayServiceOrderReturnJson>("POST", "/v3/payscore/serviceorder/{out_order_no}/cancel", request);
     }
 
     public async WechatPayPayServiceOrderReturnJson CancelServiceOrderAsync(string outOrderNo, string appid, string serviceId, string reason) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.PathString("out_order_no", outOrderNo);
-        req.BodyString("appid", appid);
-        req.BodyString("service_id", serviceId);
-        req.BodyString("reason", reason);
-        return await this.CancelServiceOrderAsync(req);
+        return await this.CancelServiceOrderAsync(new WechatTypedRequest().PathString("out_order_no", outOrderNo).BodyString("appid", appid).BodyString("service_id", serviceId).BodyString("reason", reason));
     }
 
     public async WechatRawResponse CancelServiceOrderRawAsync(string path, string query, string jsonBody) {
@@ -216,14 +125,7 @@ public class WechatPayV3PayScoreApi {
 
     // POST /v3/payscore/serviceorder/{数据.out_order_no}/modify; C# 参数：ModifyServiceOrderRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayModifyServiceOrderReturnJson ModifyServiceOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/payscore/serviceorder/{data.out_order_no}/modify";
-            reqPath = reqPath.Replace("{data.out_order_no}", Encoding.UrlEncode(request.ValueText("out_order_no")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayModifyServiceOrderReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayModifyServiceOrderReturnJson>("POST", "/v3/payscore/serviceorder/{out_order_no}/modify", request);
     }
 
     public async WechatRawResponse ModifyServiceOrderRawAsync(string path, string query, string jsonBody) {
@@ -232,14 +134,7 @@ public class WechatPayV3PayScoreApi {
 
     // POST /v3/payscore/serviceorder/{数据.out_order_no}/complete; C# 参数：CompleteServiceOrderRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayCompleteServiceOrderReturnJson CompleteServiceOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/payscore/serviceorder/{data.out_order_no}/complete";
-            reqPath = reqPath.Replace("{data.out_order_no}", Encoding.UrlEncode(request.ValueText("out_order_no")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayCompleteServiceOrderReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayCompleteServiceOrderReturnJson>("POST", "/v3/payscore/serviceorder/{out_order_no}/complete", request);
     }
 
     public async WechatRawResponse CompleteServiceOrderRawAsync(string path, string query, string jsonBody) {
@@ -248,22 +143,11 @@ public class WechatPayV3PayScoreApi {
 
     // POST /v3/payscore/serviceorder/{数据.out_order_no}/pay; C# 参数：PayServiceOrderRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayPayServiceOrderReturnJson PayServiceOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/payscore/serviceorder/{data.out_order_no}/pay";
-            reqPath = reqPath.Replace("{data.out_order_no}", Encoding.UrlEncode(request.ValueText("out_order_no")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayPayServiceOrderReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayPayServiceOrderReturnJson>("POST", "/v3/payscore/serviceorder/{out_order_no}/pay", request);
     }
 
     public async WechatPayPayServiceOrderReturnJson PayServiceOrderAsync(string outOrderNo, string appid, string serviceId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.PathString("out_order_no", outOrderNo);
-        req.BodyString("appid", appid);
-        req.BodyString("service_id", serviceId);
-        return await this.PayServiceOrderAsync(req);
+        return await this.PayServiceOrderAsync(new WechatTypedRequest().PathString("out_order_no", outOrderNo).BodyString("appid", appid).BodyString("service_id", serviceId));
     }
 
     public async WechatRawResponse PayServiceOrderRawAsync(string path, string query, string jsonBody) {
@@ -272,14 +156,7 @@ public class WechatPayV3PayScoreApi {
 
     // POST /v3/payscore/serviceorder/{数据.out_order_no}/sync; C# 参数：SyncPayServiceOrderRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPaySyncPayServiceOrderReturnJson SyncPayServiceOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/payscore/serviceorder/{data.out_order_no}/sync";
-            reqPath = reqPath.Replace("{data.out_order_no}", Encoding.UrlEncode(request.ValueText("out_order_no")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPaySyncPayServiceOrderReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPaySyncPayServiceOrderReturnJson>("POST", "/v3/payscore/serviceorder/{out_order_no}/sync", request);
     }
 
     public async WechatRawResponse SyncPayServiceOrderRawAsync(string path, string query, string jsonBody) {
@@ -288,13 +165,7 @@ public class WechatPayV3PayScoreApi {
 
     // POST /v3/smartguide/guides; C# 参数：RegisterGuideRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayRegisterGuideReturnJson RegisterGuideAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/smartguide/guides";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayRegisterGuideReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayRegisterGuideReturnJson>("POST", "/v3/smartguide/guides", request);
     }
 
     public async WechatRawResponse RegisterGuideRawAsync(string path, string query, string jsonBody) {
@@ -303,22 +174,11 @@ public class WechatPayV3PayScoreApi {
 
     // POST /v3/smartguide/guides/{数据.guide_id}/assign; C# 参数：AssignGuideRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayReturnJsonBase AssignGuideAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/smartguide/guides/{data.guide_id}/assign";
-            reqPath = reqPath.Replace("{data.guide_id}", Encoding.UrlEncode(request.ValueText("guide_id")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayReturnJsonBase>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayReturnJsonBase>("POST", "/v3/smartguide/guides/{guide_id}/assign", request);
     }
 
     public async WechatPayReturnJsonBase AssignGuideAsync(string subMchid, string guideId, string outTradeNo) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("sub_mchid", subMchid);
-        req.PathString("guide_id", guideId);
-        req.BodyString("out_trade_no", outTradeNo);
-        return await this.AssignGuideAsync(req);
+        return await this.AssignGuideAsync(new WechatTypedRequest().BodyString("sub_mchid", subMchid).PathString("guide_id", guideId).BodyString("out_trade_no", outTradeNo));
     }
 
     public async WechatRawResponse AssignGuideRawAsync(string path, string query, string jsonBody) {
@@ -327,13 +187,7 @@ public class WechatPayV3PayScoreApi {
 
     // GET /v3/smartguide/guides?store_id={UrlQueryHelper.ToParams(数据)}; C# 参数：QueryGuideRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayQueryGuideReturnJson QueryGuideAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/smartguide/guides";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayQueryGuideReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayQueryGuideReturnJson>("GET", "/v3/smartguide/guides", request);
     }
 
     public async WechatRawResponse QueryGuideRawAsync(string path, string query) {
@@ -342,14 +196,7 @@ public class WechatPayV3PayScoreApi {
 
     // PATCH /v3/smartguide/guides/{数据.guide_id}; C# 参数：ModifyGuideRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayReturnJsonBase ModifyGuideAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/smartguide/guides/{data.guide_id}";
-            reqPath = reqPath.Replace("{data.guide_id}", Encoding.UrlEncode(request.ValueText("guide_id")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("PATCH", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayReturnJsonBase>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayReturnJsonBase>("PATCH", "/v3/smartguide/guides/{guide_id}", request);
     }
 
     public async WechatRawResponse ModifyGuideRawAsync(string path, string query, string jsonBody) {
@@ -358,20 +205,11 @@ public class WechatPayV3PayScoreApi {
 
     // POST /v3/goldplan/merchants/changegoldplanstatus; C# 参数：GoldplanChangeGoldplanStatusRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayModifyApply4SubSettlementReturnJson GoldplanChangeGoldplanStatusAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/goldplan/merchants/changegoldplanstatus";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayModifyApply4SubSettlementReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayModifyApply4SubSettlementReturnJson>("POST", "/v3/goldplan/merchants/changegoldplanstatus", request);
     }
 
     public async WechatPayModifyApply4SubSettlementReturnJson GoldplanChangeGoldplanStatusAsync(string subMchid, string operationType) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("sub_mchid", subMchid);
-        req.BodyString("operation_type", operationType);
-        return await this.GoldplanChangeGoldplanStatusAsync(req);
+        return await this.GoldplanChangeGoldplanStatusAsync(new WechatTypedRequest().BodyString("sub_mchid", subMchid).BodyString("operation_type", operationType));
     }
 
     public async WechatRawResponse GoldplanChangeGoldplanStatusRawAsync(string path, string query, string jsonBody) {
@@ -380,20 +218,11 @@ public class WechatPayV3PayScoreApi {
 
     // POST /v3/goldplan/merchants/changecustompagestatus; C# 参数：GoldplanChangeCustomPageStatusRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayModifyApply4SubSettlementReturnJson GoldplanChangeCustomPageStatusAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/goldplan/merchants/changecustompagestatus";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayModifyApply4SubSettlementReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayModifyApply4SubSettlementReturnJson>("POST", "/v3/goldplan/merchants/changecustompagestatus", request);
     }
 
     public async WechatPayModifyApply4SubSettlementReturnJson GoldplanChangeCustomPageStatusAsync(string subMchid, string operationType) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("sub_mchid", subMchid);
-        req.BodyString("operation_type", operationType);
-        return await this.GoldplanChangeCustomPageStatusAsync(req);
+        return await this.GoldplanChangeCustomPageStatusAsync(new WechatTypedRequest().BodyString("sub_mchid", subMchid).BodyString("operation_type", operationType));
     }
 
     public async WechatRawResponse GoldplanChangeCustomPageStatusRawAsync(string path, string query, string jsonBody) {
@@ -402,20 +231,11 @@ public class WechatPayV3PayScoreApi {
 
     // POST /v3/goldplan/merchants/设置-advertising-industry-filter; C# 参数：GoldplanSetAdvertisingIndustryFilterRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayReturnJsonBase GoldplanSetAdvertisingIndustryFilterAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/goldplan/merchants/set-advertising-industry-filter";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayReturnJsonBase>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayReturnJsonBase>("POST", "/v3/goldplan/merchants/set-advertising-industry-filter", request);
     }
 
     public async WechatPayReturnJsonBase GoldplanSetAdvertisingIndustryFilterAsync(string subMchid, List<string> advertisingIndustryFilters) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("sub_mchid", subMchid);
-        req.BodyStrings("advertising_industry_filters", advertisingIndustryFilters);
-        return await this.GoldplanSetAdvertisingIndustryFilterAsync(req);
+        return await this.GoldplanSetAdvertisingIndustryFilterAsync(new WechatTypedRequest().BodyString("sub_mchid", subMchid).BodyStrings("advertising_industry_filters", advertisingIndustryFilters));
     }
 
     public async WechatRawResponse GoldplanSetAdvertisingIndustryFilterRawAsync(string path, string query, string jsonBody) {
@@ -424,20 +244,11 @@ public class WechatPayV3PayScoreApi {
 
     // POST /v3/goldplan/merchants/open-advertising-show; C# 参数：GoldplanOpenAdvertisingShowRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayReturnJsonBase GoldplanOpenAdvertisingShowAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/goldplan/merchants/open-advertising-show";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayReturnJsonBase>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayReturnJsonBase>("POST", "/v3/goldplan/merchants/open-advertising-show", request);
     }
 
     public async WechatPayReturnJsonBase GoldplanOpenAdvertisingShowAsync(string subMchid, List<string> advertisingIndustryFilters) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("sub_mchid", subMchid);
-        req.BodyStrings("advertising_industry_filters", advertisingIndustryFilters);
-        return await this.GoldplanOpenAdvertisingShowAsync(req);
+        return await this.GoldplanOpenAdvertisingShowAsync(new WechatTypedRequest().BodyString("sub_mchid", subMchid).BodyStrings("advertising_industry_filters", advertisingIndustryFilters));
     }
 
     public async WechatRawResponse GoldplanOpenAdvertisingShowRawAsync(string path, string query, string jsonBody) {
@@ -446,19 +257,11 @@ public class WechatPayV3PayScoreApi {
 
     // POST /v3/goldplan/merchants/close-advertising-show; C# 参数：GoldplanCloseAdvertisingShowRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayReturnJsonBase GoldplanCloseAdvertisingShowAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/goldplan/merchants/close-advertising-show";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayReturnJsonBase>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayReturnJsonBase>("POST", "/v3/goldplan/merchants/close-advertising-show", request);
     }
 
     public async WechatPayReturnJsonBase GoldplanCloseAdvertisingShowAsync(string subMchid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("sub_mchid", subMchid);
-        return await this.GoldplanCloseAdvertisingShowAsync(req);
+        return await this.GoldplanCloseAdvertisingShowAsync(new WechatTypedRequest().BodyString("sub_mchid", subMchid));
     }
 
     public async WechatRawResponse GoldplanCloseAdvertisingShowRawAsync(string path, string query, string jsonBody) {

@@ -14,13 +14,7 @@ public class WechatPayV3MedicalInsuranceApi {
 
     // POST /v3/med-ins/orders; C# 参数：MedicalInsuranceOrderRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayMedicalInsuranceOrderResultJson CreateOrderAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/med-ins/orders";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayMedicalInsuranceOrderResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayMedicalInsuranceOrderResultJson>("POST", "/v3/med-ins/orders", request);
     }
 
     public async WechatRawResponse CreateOrderRawAsync(string path, string query, string jsonBody) {
@@ -29,21 +23,11 @@ public class WechatPayV3MedicalInsuranceApi {
 
     // GET /v3/med-ins/orders/mix-trade-no/{Escape(mixTradeNo)}; C# 参数：string mixTradeNo, string subMchId = null, int timeOut = Config.TIME_OUT
     public async WechatPayMedicalInsuranceOrderResultJson QueryOrderByMixTradeNoAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/med-ins/orders/mix-trade-no/{Escape(mixTradeNo)}";
-            reqPath = reqPath.Replace("{Escape(mixTradeNo)}", Encoding.UrlEncode(request.ValueText("mixTradeNo")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayMedicalInsuranceOrderResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayMedicalInsuranceOrderResultJson>("GET", "/v3/med-ins/orders/mix-trade-no/{mixTradeNo}", request);
     }
 
     public async WechatPayMedicalInsuranceOrderResultJson QueryOrderByMixTradeNoAsync(string mixTradeNo, string subMchId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.PathString("mixTradeNo", mixTradeNo);
-        req.QueryString("subMchId", subMchId);
-        return await this.QueryOrderByMixTradeNoAsync(req);
+        return await this.QueryOrderByMixTradeNoAsync(new WechatTypedRequest().PathString("mixTradeNo", mixTradeNo).QueryString("subMchId", subMchId));
     }
 
     public async WechatRawResponse QueryOrderByMixTradeNoRawAsync(string path, string query) {
@@ -52,21 +36,11 @@ public class WechatPayV3MedicalInsuranceApi {
 
     // GET /v3/med-ins/orders/out-trade-no/{Escape(outTradeNo)}; C# 参数：string outTradeNo, string subMchId = null, int timeOut = Config.TIME_OUT
     public async WechatPayMedicalInsuranceOrderResultJson QueryOrderByOutTradeNoAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/med-ins/orders/out-trade-no/{Escape(outTradeNo)}";
-            reqPath = reqPath.Replace("{Escape(outTradeNo)}", Encoding.UrlEncode(request.ValueText("outTradeNo")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayMedicalInsuranceOrderResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayMedicalInsuranceOrderResultJson>("GET", "/v3/med-ins/orders/out-trade-no/{outTradeNo}", request);
     }
 
     public async WechatPayMedicalInsuranceOrderResultJson QueryOrderByOutTradeNoAsync(string outTradeNo, string subMchId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.PathString("outTradeNo", outTradeNo);
-        req.QueryString("subMchId", subMchId);
-        return await this.QueryOrderByOutTradeNoAsync(req);
+        return await this.QueryOrderByOutTradeNoAsync(new WechatTypedRequest().PathString("outTradeNo", outTradeNo).QueryString("subMchId", subMchId));
     }
 
     public async WechatRawResponse QueryOrderByOutTradeNoRawAsync(string path, string query) {

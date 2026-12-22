@@ -13,15 +13,11 @@ public class WechatWorkContactP1Api {
     }
 
     public async WechatWorkGetExportContactResult GetExportResultAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/export/get_result", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkGetExportContactResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkGetExportContactResult>("GET", "/cgi-bin/export/get_result", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWorkGetExportContactResult GetExportResultAsync(string jobId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("jobid", jobId);
-        return await this.GetExportResultAsync(req);
+        return await this.GetExportResultAsync(new WechatTypedRequest().QueryString("jobid", jobId));
     }
 
     public async WechatResponse GetExportResultRawAsync(string query) {

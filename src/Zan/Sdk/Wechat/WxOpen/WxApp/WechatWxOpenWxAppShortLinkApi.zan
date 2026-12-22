@@ -13,17 +13,11 @@ public class WechatWxOpenWxAppShortLinkApi {
     }
 
     public async WechatWxOpenShortLinkGenerateResult GenerateAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/genwxashortlink", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenShortLinkGenerateResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenShortLinkGenerateResult>("POST", "/wxa/genwxashortlink", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenShortLinkGenerateResult GenerateAsync(string pageUrl, string pageTitle, bool isPermanent) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("page_url", pageUrl);
-        req.BodyString("page_title", pageTitle);
-        req.BodyBool("is_permanent", isPermanent);
-        return await this.GenerateAsync(req);
+        return await this.GenerateAsync(new WechatTypedRequest().BodyString("page_url", pageUrl).BodyString("page_title", pageTitle).BodyBool("is_permanent", isPermanent));
     }
 
     public async WechatResponse GenerateRawAsync(string query, string jsonBody) {

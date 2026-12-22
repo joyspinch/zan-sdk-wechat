@@ -13,15 +13,11 @@ public class WechatWorkAppApi {
     }
 
     public async WechatWorkGetAppInfoResult GetAppInfoAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/agent/get", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkGetAppInfoResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkGetAppInfoResult>("GET", "/cgi-bin/agent/get", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWorkGetAppInfoResult GetAppInfoAsync(int agentId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryInt("agentid", agentId);
-        return await this.GetAppInfoAsync(req);
+        return await this.GetAppInfoAsync(new WechatTypedRequest().QueryInt("agentid", agentId));
     }
 
     public async WechatResponse GetAppInfoRawAsync(string query) {
@@ -29,9 +25,7 @@ public class WechatWorkAppApi {
     }
 
     public async WechatResponse SetAppAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/agent/set", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/agent/set", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SetAppRawAsync(string query, string jsonBody) {
@@ -39,8 +33,7 @@ public class WechatWorkAppApi {
     }
 
     public async WechatWorkGetAppListResult GetAppListAsync() {
-        WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/agent/list", "", "", WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkGetAppListResult>();
+        return await this.client.ExecuteBindAsync<WechatWorkGetAppListResult>("GET", "/cgi-bin/agent/list", WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse GetAppListRawAsync(string query) {

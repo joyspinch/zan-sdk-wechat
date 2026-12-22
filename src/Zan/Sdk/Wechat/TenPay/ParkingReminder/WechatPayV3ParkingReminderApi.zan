@@ -15,19 +15,11 @@ public class WechatPayV3ParkingReminderApi {
 
     // POST /v3/parking/reminders/application; C# 参数：ParkingLotApplicationRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayParkingLotApplicationSubmitResultJson SubmitApplicationAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/parking/reminders/application";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayParkingLotApplicationSubmitResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayParkingLotApplicationSubmitResultJson>("POST", "/v3/parking/reminders/application", request);
     }
 
     public async WechatPayParkingLotApplicationSubmitResultJson SubmitApplicationAsync(WechatPayParkingLotApplicationData parkingLot) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("parking_lot", Json.Serialize<WechatPayParkingLotApplicationData>(parkingLot));
-        return await this.SubmitApplicationAsync(req);
+        return await this.SubmitApplicationAsync(new WechatTypedRequest().BodyJson("parking_lot", Json.Serialize<WechatPayParkingLotApplicationData>(parkingLot)));
     }
 
     public async WechatRawResponse SubmitApplicationRawAsync(string path, string query, string jsonBody) {
@@ -36,20 +28,11 @@ public class WechatPayV3ParkingReminderApi {
 
     // GET /v3/parking/reminders/application/query; C# 参数：string parkingLotAuditNo, string outParkingLotId, int timeOut = Config.TIME_OUT
     public async WechatPayParkingLotApplicationResultJson QueryApplicationAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/parking/reminders/application/query";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayParkingLotApplicationResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayParkingLotApplicationResultJson>("GET", "/v3/parking/reminders/application/query", request);
     }
 
     public async WechatPayParkingLotApplicationResultJson QueryApplicationAsync(string parkingLotAuditNo, string outParkingLotId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("parkingLotAuditNo", parkingLotAuditNo);
-        req.QueryString("outParkingLotId", outParkingLotId);
-        return await this.QueryApplicationAsync(req);
+        return await this.QueryApplicationAsync(new WechatTypedRequest().QueryString("parkingLotAuditNo", parkingLotAuditNo).QueryString("outParkingLotId", outParkingLotId));
     }
 
     public async WechatRawResponse QueryApplicationRawAsync(string path, string query) {
@@ -58,21 +41,11 @@ public class WechatPayV3ParkingReminderApi {
 
     // GET /v3/parking/reminders/applications; C# 参数：string outParkingLotId, int? 偏移 = null, int? limit = null, int timeOut = Config.TIME_OUT
     public async WechatPayParkingLotApplicationListResultJson QueryApplicationListAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/parking/reminders/applications";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayParkingLotApplicationListResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayParkingLotApplicationListResultJson>("GET", "/v3/parking/reminders/applications", request);
     }
 
     public async WechatPayParkingLotApplicationListResultJson QueryApplicationListAsync(string outParkingLotId, int offset, int limit) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("outParkingLotId", outParkingLotId);
-        req.QueryInt("offset", offset);
-        req.QueryInt("limit", limit);
-        return await this.QueryApplicationListAsync(req);
+        return await this.QueryApplicationListAsync(new WechatTypedRequest().QueryString("outParkingLotId", outParkingLotId).QueryInt("offset", offset).QueryInt("limit", limit));
     }
 
     public async WechatRawResponse QueryApplicationListRawAsync(string path, string query) {
@@ -81,20 +54,11 @@ public class WechatPayV3ParkingReminderApi {
 
     // POST /v3/parking/reminders/application/withdraw; C# 参数：string parkingLotAuditNo, string outParkingLotId, int timeOut = Config.TIME_OUT
     public async WechatPayReturnJsonBase WithdrawApplicationAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/parking/reminders/application/withdraw";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayReturnJsonBase>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayReturnJsonBase>("POST", "/v3/parking/reminders/application/withdraw", request);
     }
 
     public async WechatPayReturnJsonBase WithdrawApplicationAsync(string parkingLotAuditNo, string outParkingLotId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("parking_lot_audit_no", parkingLotAuditNo);
-        req.BodyString("out_parking_lot_id", outParkingLotId);
-        return await this.WithdrawApplicationAsync(req);
+        return await this.WithdrawApplicationAsync(new WechatTypedRequest().BodyString("parking_lot_audit_no", parkingLotAuditNo).BodyString("out_parking_lot_id", outParkingLotId));
     }
 
     public async WechatRawResponse WithdrawApplicationRawAsync(string path, string query, string jsonBody) {
@@ -103,13 +67,7 @@ public class WechatPayV3ParkingReminderApi {
 
     // POST /v3/parking/reminders/条目; C# 参数：ParkingEntryRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayParkingEntryResultJson SyncEntryAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/parking/reminders/entry";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayParkingEntryResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayParkingEntryResultJson>("POST", "/v3/parking/reminders/entry", request);
     }
 
     public async WechatRawResponse SyncEntryRawAsync(string path, string query, string jsonBody) {
@@ -118,13 +76,7 @@ public class WechatPayV3ParkingReminderApi {
 
     // POST /v3/parking/reminders/exit; C# 参数：ParkingExitRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayReturnJsonBase SyncExitAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/parking/reminders/exit";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayReturnJsonBase>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayReturnJsonBase>("POST", "/v3/parking/reminders/exit", request);
     }
 
     public async WechatRawResponse SyncExitRawAsync(string path, string query, string jsonBody) {
@@ -133,13 +85,7 @@ public class WechatPayV3ParkingReminderApi {
 
     // POST /v3/parking/reminders/payment; C# 参数：ParkingPaymentRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayReturnJsonBase SyncPaymentAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/parking/reminders/payment";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayReturnJsonBase>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayReturnJsonBase>("POST", "/v3/parking/reminders/payment", request);
     }
 
     public async WechatRawResponse SyncPaymentRawAsync(string path, string query, string jsonBody) {
@@ -148,13 +94,7 @@ public class WechatPayV3ParkingReminderApi {
 
     // POST /v3/parking/reminders/ext-payment; C# 参数：ParkingExtensionPaymentRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayReturnJsonBase SyncExtensionPaymentAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/parking/reminders/ext-payment";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayReturnJsonBase>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayReturnJsonBase>("POST", "/v3/parking/reminders/ext-payment", request);
     }
 
     public async WechatRawResponse SyncExtensionPaymentRawAsync(string path, string query, string jsonBody) {
@@ -163,20 +103,11 @@ public class WechatPayV3ParkingReminderApi {
 
     // GET /v3/parking/reminders/parking-lot; C# 参数：string outParkingLotId = null, string wxParkingLotId = null, int timeOut = Config.TIME_OUT
     public async WechatPayParkingLotInfoResultJson QueryParkingLotAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/parking/reminders/parking-lot";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayParkingLotInfoResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayParkingLotInfoResultJson>("GET", "/v3/parking/reminders/parking-lot", request);
     }
 
     public async WechatPayParkingLotInfoResultJson QueryParkingLotAsync(string outParkingLotId, string wxParkingLotId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("outParkingLotId", outParkingLotId);
-        req.QueryString("wxParkingLotId", wxParkingLotId);
-        return await this.QueryParkingLotAsync(req);
+        return await this.QueryParkingLotAsync(new WechatTypedRequest().QueryString("outParkingLotId", outParkingLotId).QueryString("wxParkingLotId", wxParkingLotId));
     }
 
     public async WechatRawResponse QueryParkingLotRawAsync(string path, string query) {
@@ -185,21 +116,11 @@ public class WechatPayV3ParkingReminderApi {
 
     // POST /v3/parking/reminders/parking-fee; C# 参数：ParkingFeeRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayParkingFeeResultJson QueryParkingFeeAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/parking/reminders/parking-fee";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayParkingFeeResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayParkingFeeResultJson>("POST", "/v3/parking/reminders/parking-fee", request);
     }
 
     public async WechatPayParkingFeeResultJson QueryParkingFeeAsync(string outSerialNumber, string plateNumber, string outParkingId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("out_serial_number", outSerialNumber);
-        req.BodyString("plate_number", plateNumber);
-        req.BodyString("out_parking_id", outParkingId);
-        return await this.QueryParkingFeeAsync(req);
+        return await this.QueryParkingFeeAsync(new WechatTypedRequest().BodyString("out_serial_number", outSerialNumber).BodyString("plate_number", plateNumber).BodyString("out_parking_id", outParkingId));
     }
 
     public async WechatRawResponse QueryParkingFeeRawAsync(string path, string query, string jsonBody) {

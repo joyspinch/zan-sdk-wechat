@@ -13,18 +13,11 @@ public class WechatWxOpenMiniDramaApi {
     }
 
     public async WechatWxOpenMiniDramaPullUploadJsonResult PullUploadAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/vod/pullupload", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenMiniDramaPullUploadJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenMiniDramaPullUploadJsonResult>("POST", "/wxa/sec/vod/pullupload", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenMiniDramaPullUploadJsonResult PullUploadAsync(string mediaName, string mediaUrl, string coverUrl, string sourceContext) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("media_name", mediaName);
-        req.BodyString("media_url", mediaUrl);
-        req.BodyString("cover_url", coverUrl);
-        req.BodyString("source_context", sourceContext);
-        return await this.PullUploadAsync(req);
+        return await this.PullUploadAsync(new WechatTypedRequest().BodyString("media_name", mediaName).BodyString("media_url", mediaUrl).BodyString("cover_url", coverUrl).BodyString("source_context", sourceContext));
     }
 
     public async WechatResponse PullUploadRawAsync(string query, string jsonBody) {
@@ -32,15 +25,11 @@ public class WechatWxOpenMiniDramaApi {
     }
 
     public async WechatWxOpenMiniDramaGetTaskJsonResult GetTaskAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/vod/gettask", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenMiniDramaGetTaskJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenMiniDramaGetTaskJsonResult>("POST", "/wxa/sec/vod/gettask", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenMiniDramaGetTaskJsonResult GetTaskAsync(long taskId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyLong("task_id", taskId);
-        return await this.GetTaskAsync(req);
+        return await this.GetTaskAsync(new WechatTypedRequest().BodyLong("task_id", taskId));
     }
 
     public async WechatResponse GetTaskRawAsync(string query, string jsonBody) {
@@ -48,18 +37,11 @@ public class WechatWxOpenMiniDramaApi {
     }
 
     public async WechatWxOpenMiniDramaApplyUploadJsonResult ApplyUploadAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/vod/applyupload", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenMiniDramaApplyUploadJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenMiniDramaApplyUploadJsonResult>("POST", "/wxa/sec/vod/applyupload", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenMiniDramaApplyUploadJsonResult ApplyUploadAsync(string mediaName, string mediaType, string coverType, string sourceContext) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("media_name", mediaName);
-        req.BodyString("media_type", mediaType);
-        req.BodyString("cover_type", coverType);
-        req.BodyString("source_context", sourceContext);
-        return await this.ApplyUploadAsync(req);
+        return await this.ApplyUploadAsync(new WechatTypedRequest().BodyString("media_name", mediaName).BodyString("media_type", mediaType).BodyString("cover_type", coverType).BodyString("source_context", sourceContext));
     }
 
     public async WechatResponse ApplyUploadRawAsync(string query, string jsonBody) {
@@ -67,17 +49,11 @@ public class WechatWxOpenMiniDramaApi {
     }
 
     public async WechatWxOpenMiniDramaMediaIdJsonResult CommitUploadAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/vod/commitupload", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenMiniDramaMediaIdJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenMiniDramaMediaIdJsonResult>("POST", "/wxa/sec/vod/commitupload", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenMiniDramaMediaIdJsonResult CommitUploadAsync(string uploadId, List<WechatWxOpenMiniDramaPartInfo> mediaPartInfos, List<WechatWxOpenMiniDramaPartInfo> coverPartInfos) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("upload_id", uploadId);
-        req.BodyJson("media_part_infos", Json.Serialize<List<WechatWxOpenMiniDramaPartInfo>>(mediaPartInfos));
-        req.BodyJson("cover_part_infos", Json.Serialize<List<WechatWxOpenMiniDramaPartInfo>>(coverPartInfos));
-        return await this.CommitUploadAsync(req);
+        return await this.CommitUploadAsync(new WechatTypedRequest().BodyString("upload_id", uploadId).BodyJson("media_part_infos", Json.Serialize<List<WechatWxOpenMiniDramaPartInfo>>(mediaPartInfos)).BodyJson("cover_part_infos", Json.Serialize<List<WechatWxOpenMiniDramaPartInfo>>(coverPartInfos)));
     }
 
     public async WechatResponse CommitUploadRawAsync(string query, string jsonBody) {
@@ -85,9 +61,7 @@ public class WechatWxOpenMiniDramaApi {
     }
 
     public async WechatWxOpenMiniDramaListMediaJsonResult ListMediaAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/vod/listmedia", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenMiniDramaListMediaJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenMiniDramaListMediaJsonResult>("POST", "/wxa/sec/vod/listmedia", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse ListMediaRawAsync(string query, string jsonBody) {
@@ -95,15 +69,11 @@ public class WechatWxOpenMiniDramaApi {
     }
 
     public async WechatWxOpenMiniDramaGetMediaJsonResult GetMediaAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/vod/getmedia", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenMiniDramaGetMediaJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenMiniDramaGetMediaJsonResult>("POST", "/wxa/sec/vod/getmedia", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenMiniDramaGetMediaJsonResult GetMediaAsync(long mediaId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyLong("media_id", mediaId);
-        return await this.GetMediaAsync(req);
+        return await this.GetMediaAsync(new WechatTypedRequest().BodyLong("media_id", mediaId));
     }
 
     public async WechatResponse GetMediaRawAsync(string query, string jsonBody) {
@@ -111,9 +81,7 @@ public class WechatWxOpenMiniDramaApi {
     }
 
     public async WechatWxOpenMiniDramaGetMediaLinkJsonResult GetMediaLinkAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/vod/getmedialink", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenMiniDramaGetMediaLinkJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenMiniDramaGetMediaLinkJsonResult>("POST", "/wxa/sec/vod/getmedialink", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse GetMediaLinkRawAsync(string query, string jsonBody) {
@@ -121,15 +89,11 @@ public class WechatWxOpenMiniDramaApi {
     }
 
     public async WechatResponse DeleteMediaAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/sec/vod/deletemedia", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxa/sec/vod/deletemedia", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse DeleteMediaAsync(long mediaId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyLong("media_id", mediaId);
-        return await this.DeleteMediaAsync(req);
+        return await this.DeleteMediaAsync(new WechatTypedRequest().BodyLong("media_id", mediaId));
     }
 
     public async WechatResponse DeleteMediaRawAsync(string query, string jsonBody) {

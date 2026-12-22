@@ -13,13 +13,7 @@ public class WechatPayV3Apply4SubApi {
 
     // POST /v3/apply4sub/applyment/; C# 参数：Apply4SubApplymentRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayApply4SubApplymentReturnJson Apply4SubApplymentAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/apply4sub/applyment/";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayApply4SubApplymentReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayApply4SubApplymentReturnJson>("POST", "/v3/apply4sub/applyment/", request);
     }
 
     public async WechatRawResponse Apply4SubApplymentRawAsync(string path, string query, string jsonBody) {
@@ -28,20 +22,11 @@ public class WechatPayV3Apply4SubApi {
 
     // GET /v3/apply4sub/applyment/applyment_id/{数据.applyment_id}; C# 参数：QueryApply4SubApplymentByIdRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayQueryApply4SubApplymentReturnJson QueryApply4SubApplymentByIdAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/apply4sub/applyment/applyment_id/{data.applyment_id}";
-            reqPath = reqPath.Replace("{data.applyment_id}", Encoding.UrlEncode(request.ValueText("applyment_id")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayQueryApply4SubApplymentReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayQueryApply4SubApplymentReturnJson>("GET", "/v3/apply4sub/applyment/applyment_id/{applyment_id}", request);
     }
 
     public async WechatPayQueryApply4SubApplymentReturnJson QueryApply4SubApplymentByIdAsync(string applymentId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.PathString("applyment_id", applymentId);
-        return await this.QueryApply4SubApplymentByIdAsync(req);
+        return await this.QueryApply4SubApplymentByIdAsync(new WechatTypedRequest().PathString("applyment_id", applymentId));
     }
 
     public async WechatRawResponse QueryApply4SubApplymentByIdRawAsync(string path, string query) {
@@ -50,20 +35,11 @@ public class WechatPayV3Apply4SubApi {
 
     // GET /v3/apply4sub/applyment/out_request_no/{数据.out_request_no}; C# 参数：QueryApply4SubApplymentByOutRequestNoRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayQueryApply4SubApplymentReturnJson QueryApply4SubApplymentByOutRequestNoAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/apply4sub/applyment/out_request_no/{data.out_request_no}";
-            reqPath = reqPath.Replace("{data.out_request_no}", Encoding.UrlEncode(request.ValueText("out_request_no")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayQueryApply4SubApplymentReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayQueryApply4SubApplymentReturnJson>("GET", "/v3/apply4sub/applyment/out_request_no/{out_request_no}", request);
     }
 
     public async WechatPayQueryApply4SubApplymentReturnJson QueryApply4SubApplymentByOutRequestNoAsync(string outRequestNo) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.PathString("out_request_no", outRequestNo);
-        return await this.QueryApply4SubApplymentByOutRequestNoAsync(req);
+        return await this.QueryApply4SubApplymentByOutRequestNoAsync(new WechatTypedRequest().PathString("out_request_no", outRequestNo));
     }
 
     public async WechatRawResponse QueryApply4SubApplymentByOutRequestNoRawAsync(string path, string query) {
@@ -72,21 +48,11 @@ public class WechatPayV3Apply4SubApi {
 
     // POST /v3/apply4sub/sub_merchants/{数据.sub_mchid}/modify-settlement; C# 参数：ModifyApply4SubSettlementRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayModifyApply4SubSettlementReturnJson ModifyApply4SubSettlementAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/apply4sub/sub_merchants/{data.sub_mchid}/modify-settlement";
-            reqPath = reqPath.Replace("{data.sub_mchid}", Encoding.UrlEncode(request.ValueText("sub_mchid")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayModifyApply4SubSettlementReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayModifyApply4SubSettlementReturnJson>("POST", "/v3/apply4sub/sub_merchants/{sub_mchid}/modify-settlement", request);
     }
 
     public async WechatPayModifyApply4SubSettlementReturnJson ModifyApply4SubSettlementAsync(string subMchid, WechatPayApply4SubAccountInfo accountInfo) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.PathString("sub_mchid", subMchid);
-        req.BodyJson("account_info", Json.Serialize<WechatPayApply4SubAccountInfo>(accountInfo));
-        return await this.ModifyApply4SubSettlementAsync(req);
+        return await this.ModifyApply4SubSettlementAsync(new WechatTypedRequest().PathString("sub_mchid", subMchid).BodyJson("account_info", Json.Serialize<WechatPayApply4SubAccountInfo>(accountInfo)));
     }
 
     public async WechatRawResponse ModifyApply4SubSettlementRawAsync(string path, string query, string jsonBody) {
@@ -95,20 +61,11 @@ public class WechatPayV3Apply4SubApi {
 
     // GET /v3/apply4sub/sub_merchants/{数据.sub_mchid}/settlement; C# 参数：QueryApply4SubSettlementRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayQueryApply4SubSettlementReturnJson QueryApply4SubSettlementAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/apply4sub/sub_merchants/{data.sub_mchid}/settlement";
-            reqPath = reqPath.Replace("{data.sub_mchid}", Encoding.UrlEncode(request.ValueText("sub_mchid")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayQueryApply4SubSettlementReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayQueryApply4SubSettlementReturnJson>("GET", "/v3/apply4sub/sub_merchants/{sub_mchid}/settlement", request);
     }
 
     public async WechatPayQueryApply4SubSettlementReturnJson QueryApply4SubSettlementAsync(string subMchid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.PathString("sub_mchid", subMchid);
-        return await this.QueryApply4SubSettlementAsync(req);
+        return await this.QueryApply4SubSettlementAsync(new WechatTypedRequest().PathString("sub_mchid", subMchid));
     }
 
     public async WechatRawResponse QueryApply4SubSettlementRawAsync(string path, string query) {

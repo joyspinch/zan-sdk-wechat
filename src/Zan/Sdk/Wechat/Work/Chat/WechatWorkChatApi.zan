@@ -13,18 +13,11 @@ public class WechatWorkChatApi {
     }
 
     public async WechatWorkCreateChatResult CreateChatAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/appchat/create", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkCreateChatResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkCreateChatResult>("POST", "/cgi-bin/appchat/create", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWorkCreateChatResult CreateChatAsync(string chatId, string name, string owner, List<string> userlist) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("chatid", chatId);
-        req.BodyString("name", name);
-        req.BodyString("owner", owner);
-        req.BodyStrings("userlist", userlist);
-        return await this.CreateChatAsync(req);
+        return await this.CreateChatAsync(new WechatTypedRequest().BodyString("chatid", chatId).BodyString("name", name).BodyString("owner", owner).BodyStrings("userlist", userlist));
     }
 
     public async WechatResponse CreateChatRawAsync(string query, string jsonBody) {
@@ -32,15 +25,11 @@ public class WechatWorkChatApi {
     }
 
     public async WechatWorkGetChatResult GetChatAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/appchat/get", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkGetChatResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkGetChatResult>("GET", "/cgi-bin/appchat/get", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWorkGetChatResult GetChatAsync(string chatId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("chatid", chatId);
-        return await this.GetChatAsync(req);
+        return await this.GetChatAsync(new WechatTypedRequest().QueryString("chatid", chatId));
     }
 
     public async WechatResponse GetChatRawAsync(string query) {
@@ -48,9 +37,7 @@ public class WechatWorkChatApi {
     }
 
     public async WechatResponse UpdateChatAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/appchat/update", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/appchat/update", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse UpdateChatRawAsync(string query, string jsonBody) {
@@ -58,18 +45,11 @@ public class WechatWorkChatApi {
     }
 
     public async WechatResponse SendChatSimpleMessageAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/appchat/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/appchat/send", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SendChatSimpleMessageAsync(string chatId, JsonValue msgType, string contentOrMediaId, int safe) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("chatId", chatId);
-        req.BodyValue("msgType", msgType);
-        req.BodyString("contentOrMediaId", contentOrMediaId);
-        req.BodyInt("safe", safe);
-        return await this.SendChatSimpleMessageAsync(req);
+        return await this.SendChatSimpleMessageAsync(new WechatTypedRequest().BodyString("chatId", chatId).BodyValue("msgType", msgType).BodyString("contentOrMediaId", contentOrMediaId).BodyInt("safe", safe));
     }
 
     public async WechatResponse SendChatSimpleMessageRawAsync(string query, string jsonBody) {
@@ -77,9 +57,7 @@ public class WechatWorkChatApi {
     }
 
     public async WechatResponse SendChatVideoMessageAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/appchat/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/appchat/send", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SendChatVideoMessageRawAsync(string query, string jsonBody) {
@@ -87,9 +65,7 @@ public class WechatWorkChatApi {
     }
 
     public async WechatResponse SendChatTextCardMessageAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/appchat/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/appchat/send", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SendChatTextCardMessageRawAsync(string query, string jsonBody) {
@@ -97,9 +73,7 @@ public class WechatWorkChatApi {
     }
 
     public async WechatResponse SendChatNewsMessageAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/appchat/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/appchat/send", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SendChatNewsMessageRawAsync(string query, string jsonBody) {
@@ -107,9 +81,7 @@ public class WechatWorkChatApi {
     }
 
     public async WechatResponse SendChatMpNewsMessageAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/appchat/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/appchat/send", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SendChatMpNewsMessageRawAsync(string query, string jsonBody) {
@@ -117,16 +89,11 @@ public class WechatWorkChatApi {
     }
 
     public async WechatResponse QuitChatAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/chat/quit", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/chat/quit", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse QuitChatAsync(string chatId, string opUser) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("chatid", chatId);
-        req.BodyString("op_user", opUser);
-        return await this.QuitChatAsync(req);
+        return await this.QuitChatAsync(new WechatTypedRequest().BodyString("chatid", chatId).BodyString("op_user", opUser));
     }
 
     public async WechatResponse QuitChatRawAsync(string query, string jsonBody) {
@@ -134,16 +101,11 @@ public class WechatWorkChatApi {
     }
 
     public async WechatResponse ClearNotifyAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/chat/clearnotify", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/chat/clearnotify", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse ClearNotifyAsync(string opUser, JsonValue type) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("op_user", opUser);
-        req.BodyValue("chat", type);
-        return await this.ClearNotifyAsync(req);
+        return await this.ClearNotifyAsync(new WechatTypedRequest().BodyString("op_user", opUser).BodyValue("chat", type));
     }
 
     public async WechatResponse ClearNotifyRawAsync(string query, string jsonBody) {
@@ -151,15 +113,11 @@ public class WechatWorkChatApi {
     }
 
     public async WechatWorkSetMuteResult SetMuteAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/chat/setmute", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkSetMuteResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkSetMuteResult>("POST", "/cgi-bin/chat/setmute", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWorkSetMuteResult SetMuteAsync(List<WechatWorkUserMute> userMuteList) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("user_mute_list", Json.Serialize<List<WechatWorkUserMute>>(userMuteList));
-        return await this.SetMuteAsync(req);
+        return await this.SetMuteAsync(new WechatTypedRequest().BodyJson("user_mute_list", Json.Serialize<List<WechatWorkUserMute>>(userMuteList)));
     }
 
     public async WechatResponse SetMuteRawAsync(string query, string jsonBody) {

@@ -14,15 +14,11 @@ public class WechatMpMedicalAssistantApi {
     }
 
     public async WechatResponse SendChannelMessageAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cityservice/sendchannelmsg", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cityservice/sendchannelmsg", request);
     }
 
     public async WechatResponse SendChannelMessageAsync(WechatWorkWorkBenchListModel requestVal) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("request", Json.Serialize<WechatWorkWorkBenchListModel>(requestVal));
-        return await this.SendChannelMessageAsync(req);
+        return await this.SendChannelMessageAsync(new WechatTypedRequest().BodyJson("request", Json.Serialize<WechatWorkWorkBenchListModel>(requestVal)));
     }
 
     public async WechatResponse SendChannelMessageRawAsync(string query, string jsonBody) {

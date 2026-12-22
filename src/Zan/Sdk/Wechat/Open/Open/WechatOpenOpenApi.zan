@@ -13,15 +13,11 @@ public class WechatOpenOpenApi {
     }
 
     public async WechatOpenMpAPIsOpenJsonGetJsonResult CreateAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/open/create", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatOpenMpAPIsOpenJsonGetJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatOpenMpAPIsOpenJsonGetJsonResult>("POST", "/cgi-bin/open/create", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatOpenMpAPIsOpenJsonGetJsonResult CreateAsync(string appId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("appid", appId);
-        return await this.CreateAsync(req);
+        return await this.CreateAsync(new WechatTypedRequest().BodyString("appid", appId));
     }
 
     public async WechatResponse CreateRawAsync(string query, string jsonBody) {
@@ -29,16 +25,11 @@ public class WechatOpenOpenApi {
     }
 
     public async WechatResponse BindAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/open/bind", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/open/bind", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse BindAsync(string appId, string openAppid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("appid", appId);
-        req.BodyString("open_appid", openAppid);
-        return await this.BindAsync(req);
+        return await this.BindAsync(new WechatTypedRequest().BodyString("appid", appId).BodyString("open_appid", openAppid));
     }
 
     public async WechatResponse BindRawAsync(string query, string jsonBody) {
@@ -46,16 +37,11 @@ public class WechatOpenOpenApi {
     }
 
     public async WechatResponse UnbindAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/open/unbind", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/open/unbind", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse UnbindAsync(string appId, string openAppid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("appid", appId);
-        req.BodyString("open_appid", openAppid);
-        return await this.UnbindAsync(req);
+        return await this.UnbindAsync(new WechatTypedRequest().BodyString("appid", appId).BodyString("open_appid", openAppid));
     }
 
     public async WechatResponse UnbindRawAsync(string query, string jsonBody) {
@@ -63,15 +49,11 @@ public class WechatOpenOpenApi {
     }
 
     public async WechatOpenMpAPIsOpenJsonGetJsonResult GetAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/open/get", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatOpenMpAPIsOpenJsonGetJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatOpenMpAPIsOpenJsonGetJsonResult>("POST", "/cgi-bin/open/get", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatOpenMpAPIsOpenJsonGetJsonResult GetAsync(string appId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("appid", appId);
-        return await this.GetAsync(req);
+        return await this.GetAsync(new WechatTypedRequest().BodyString("appid", appId));
     }
 
     public async WechatResponse GetRawAsync(string query, string jsonBody) {

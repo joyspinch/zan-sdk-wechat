@@ -12,16 +12,11 @@ public class WechatMpUserApi {
     }
 
     public async WechatMpUserInfoJson InfoAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/user/info", request.QueryText(), "");
-        return raw.Bind<WechatMpUserInfoJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpUserInfoJson>("GET", "/cgi-bin/user/info", request);
     }
 
     public async WechatMpUserInfoJson InfoAsync(string openId, JsonValue lang) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("openid", openId);
-        req.QueryValue("lang", lang);
-        return await this.InfoAsync(req);
+        return await this.InfoAsync(new WechatTypedRequest().QueryString("openid", openId).QueryValue("lang", lang));
     }
 
     public async WechatResponse InfoRawAsync(string query) {
@@ -29,15 +24,11 @@ public class WechatMpUserApi {
     }
 
     public async WechatMpOpenIdResultJson GetAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/user/get", request.QueryText(), "");
-        return raw.Bind<WechatMpOpenIdResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpOpenIdResultJson>("GET", "/cgi-bin/user/get", request);
     }
 
     public async WechatMpOpenIdResultJson GetAsync(string nextOpenId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("nextOpenId", nextOpenId);
-        return await this.GetAsync(req);
+        return await this.GetAsync(new WechatTypedRequest().QueryString("nextOpenId", nextOpenId));
     }
 
     public async WechatResponse GetRawAsync(string query) {
@@ -45,16 +36,11 @@ public class WechatMpUserApi {
     }
 
     public async WechatResponse UpdateRemarkAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/user/info/updateremark", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/user/info/updateremark", request);
     }
 
     public async WechatResponse UpdateRemarkAsync(string openId, string remark) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("openid", openId);
-        req.BodyString("remark", remark);
-        return await this.UpdateRemarkAsync(req);
+        return await this.UpdateRemarkAsync(new WechatTypedRequest().BodyString("openid", openId).BodyString("remark", remark));
     }
 
     public async WechatResponse UpdateRemarkRawAsync(string query, string jsonBody) {
@@ -62,15 +48,11 @@ public class WechatMpUserApi {
     }
 
     public async WechatMpBatchGetUserInfoJsonResult BatchGetUserInfoAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/user/info/batchget", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpBatchGetUserInfoJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpBatchGetUserInfoJsonResult>("POST", "/cgi-bin/user/info/batchget", request);
     }
 
     public async WechatMpBatchGetUserInfoJsonResult BatchGetUserInfoAsync(List<WechatMpBatchGetUserInfoData> userList) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("user_list", Json.Serialize<List<WechatMpBatchGetUserInfoData>>(userList));
-        return await this.BatchGetUserInfoAsync(req);
+        return await this.BatchGetUserInfoAsync(new WechatTypedRequest().BodyJson("user_list", Json.Serialize<List<WechatMpBatchGetUserInfoData>>(userList)));
     }
 
     public async WechatResponse BatchGetUserInfoRawAsync(string query, string jsonBody) {
@@ -78,16 +60,11 @@ public class WechatMpUserApi {
     }
 
     public async WechatMpChangeOpenIdJsonResult ChangeOpenIdAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/changeopenid", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpChangeOpenIdJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpChangeOpenIdJsonResult>("POST", "/cgi-bin/changeopenid", request);
     }
 
     public async WechatMpChangeOpenIdJsonResult ChangeOpenIdAsync(string fromAppId, List<string> openIdList) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("from_appid", fromAppId);
-        req.BodyStrings("openid_list", openIdList);
-        return await this.ChangeOpenIdAsync(req);
+        return await this.ChangeOpenIdAsync(new WechatTypedRequest().BodyString("from_appid", fromAppId).BodyStrings("openid_list", openIdList));
     }
 
     public async WechatResponse ChangeOpenIdRawAsync(string query, string jsonBody) {
@@ -95,15 +72,11 @@ public class WechatMpUserApi {
     }
 
     public async WechatMpOpenIdResultJson GetBlackListAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/tags/members/getblacklist", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpOpenIdResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpOpenIdResultJson>("POST", "/cgi-bin/tags/members/getblacklist", request);
     }
 
     public async WechatMpOpenIdResultJson GetBlackListAsync(string beginOpenId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("begin_openid", beginOpenId);
-        return await this.GetBlackListAsync(req);
+        return await this.GetBlackListAsync(new WechatTypedRequest().BodyString("begin_openid", beginOpenId));
     }
 
     public async WechatResponse GetBlackListRawAsync(string query, string jsonBody) {
@@ -111,15 +84,11 @@ public class WechatMpUserApi {
     }
 
     public async WechatResponse BatchUnBlackListAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/tags/members/batchunblacklist", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/tags/members/batchunblacklist", request);
     }
 
     public async WechatResponse BatchUnBlackListAsync(List<string> openidList) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyStrings("openid_list", openidList);
-        return await this.BatchUnBlackListAsync(req);
+        return await this.BatchUnBlackListAsync(new WechatTypedRequest().BodyStrings("openid_list", openidList));
     }
 
     public async WechatResponse BatchUnBlackListRawAsync(string query, string jsonBody) {
@@ -127,15 +96,11 @@ public class WechatMpUserApi {
     }
 
     public async WechatResponse BatchBlackListAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/tags/members/batchblacklist", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/tags/members/batchblacklist", request);
     }
 
     public async WechatResponse BatchBlackListAsync(List<string> openidList) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyStrings("openid_list", openidList);
-        return await this.BatchBlackListAsync(req);
+        return await this.BatchBlackListAsync(new WechatTypedRequest().BodyStrings("openid_list", openidList));
     }
 
     public async WechatResponse BatchBlackListRawAsync(string query, string jsonBody) {

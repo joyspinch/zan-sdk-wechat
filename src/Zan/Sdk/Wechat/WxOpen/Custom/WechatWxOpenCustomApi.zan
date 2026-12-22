@@ -13,16 +13,11 @@ public class WechatWxOpenCustomApi {
     }
 
     public async WechatResponse SendImageAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/custom/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/message/custom/send", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SendImageAsync(string openId, string mediaId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("touser", openId);
-        req.BodyString("image", mediaId);
-        return await this.SendImageAsync(req);
+        return await this.SendImageAsync(new WechatTypedRequest().BodyString("touser", openId).BodyString("image", mediaId));
     }
 
     public async WechatResponse SendImageRawAsync(string query, string jsonBody) {
@@ -30,18 +25,11 @@ public class WechatWxOpenCustomApi {
     }
 
     public async WechatResponse SendLinkAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/custom/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/message/custom/send", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SendLinkAsync(string title, string description, string url, string thumbUrl) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("title", title);
-        req.BodyString("description", description);
-        req.BodyString("url", url);
-        req.BodyString("thumb_url", thumbUrl);
-        return await this.SendLinkAsync(req);
+        return await this.SendLinkAsync(new WechatTypedRequest().BodyString("title", title).BodyString("description", description).BodyString("url", url).BodyString("thumb_url", thumbUrl));
     }
 
     public async WechatResponse SendLinkRawAsync(string query, string jsonBody) {
@@ -49,17 +37,11 @@ public class WechatWxOpenCustomApi {
     }
 
     public async WechatResponse SendMiniProgramPageAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/message/custom/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/message/custom/send", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SendMiniProgramPageAsync(string title, string pagePath, string thumbMediaId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("title", title);
-        req.BodyString("pagepath", pagePath);
-        req.BodyString("url", thumbMediaId);
-        return await this.SendMiniProgramPageAsync(req);
+        return await this.SendMiniProgramPageAsync(new WechatTypedRequest().BodyString("title", title).BodyString("pagepath", pagePath).BodyString("url", thumbMediaId));
     }
 
     public async WechatResponse SendMiniProgramPageRawAsync(string query, string jsonBody) {

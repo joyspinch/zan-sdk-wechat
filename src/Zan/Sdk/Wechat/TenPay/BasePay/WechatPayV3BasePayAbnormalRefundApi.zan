@@ -13,14 +13,7 @@ public class WechatPayV3BasePayAbnormalRefundApi {
 
     // POST /v3/refund/domestic/refunds/{escapedRefundId}/apply-abnormal-refund; C# 参数：string refundId, AbnormalRefundRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayRefundReturnJson ApplyAbnormalRefundAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/refund/domestic/refunds/{escapedRefundId}/apply-abnormal-refund";
-            reqPath = reqPath.Replace("{escapedRefundId}", Encoding.UrlEncode(request.ValueText("refundId")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayRefundReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayRefundReturnJson>("POST", "/v3/refund/domestic/refunds/{refundId}/apply-abnormal-refund", request);
     }
 
     public async WechatRawResponse ApplyAbnormalRefundRawAsync(string path, string query, string jsonBody) {
@@ -29,14 +22,7 @@ public class WechatPayV3BasePayAbnormalRefundApi {
 
     // POST /v3/refund/domestic/refunds/{escapedRefundId}/apply-abnormal-refund; C# 参数：string refundId, AbnormalRefundRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayRefundReturnJson ApplyCombineAbnormalRefundAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/refund/domestic/refunds/{escapedRefundId}/apply-abnormal-refund";
-            reqPath = reqPath.Replace("{escapedRefundId}", Encoding.UrlEncode(request.ValueText("refundId")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayRefundReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayRefundReturnJson>("POST", "/v3/refund/domestic/refunds/{refundId}/apply-abnormal-refund", request);
     }
 
     public async WechatRawResponse ApplyCombineAbnormalRefundRawAsync(string path, string query, string jsonBody) {

@@ -13,15 +13,11 @@ public class WechatMpCVOCRApi {
     }
 
     public async WechatMpIdCardJsonResult IdCardAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cv/ocr/idcard", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpIdCardJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpIdCardJsonResult>("POST", "/cv/ocr/idcard", request);
     }
 
     public async WechatMpIdCardJsonResult IdCardAsync(string imgUrl) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("img_url", imgUrl);
-        return await this.IdCardAsync(req);
+        return await this.IdCardAsync(new WechatTypedRequest().QueryString("img_url", imgUrl));
     }
 
     public async WechatResponse IdCardRawAsync(string query, string jsonBody) {
@@ -29,15 +25,11 @@ public class WechatMpCVOCRApi {
     }
 
     public async WechatMpBankCardJsonResult BankCardAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cv/ocr/bankcard", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpBankCardJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpBankCardJsonResult>("POST", "/cv/ocr/bankcard", request);
     }
 
     public async WechatMpBankCardJsonResult BankCardAsync(string imgUrl) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("img_url", imgUrl);
-        return await this.BankCardAsync(req);
+        return await this.BankCardAsync(new WechatTypedRequest().QueryString("img_url", imgUrl));
     }
 
     public async WechatResponse BankCardRawAsync(string query, string jsonBody) {
@@ -45,15 +37,11 @@ public class WechatMpCVOCRApi {
     }
 
     public async WechatMpDrivingJsonResult DrivingAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cv/ocr/driving", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpDrivingJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpDrivingJsonResult>("POST", "/cv/ocr/driving", request);
     }
 
     public async WechatMpDrivingJsonResult DrivingAsync(string imgUrl) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("img_url", imgUrl);
-        return await this.DrivingAsync(req);
+        return await this.DrivingAsync(new WechatTypedRequest().QueryString("img_url", imgUrl));
     }
 
     public async WechatResponse DrivingRawAsync(string query, string jsonBody) {
@@ -61,15 +49,11 @@ public class WechatMpCVOCRApi {
     }
 
     public async WechatMpDrivingLicenseJsonResult DrivingLicenseAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cv/ocr/drivinglicense", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpDrivingLicenseJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpDrivingLicenseJsonResult>("POST", "/cv/ocr/drivinglicense", request);
     }
 
     public async WechatMpDrivingLicenseJsonResult DrivingLicenseAsync(string imgUrl) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("img_url", imgUrl);
-        return await this.DrivingLicenseAsync(req);
+        return await this.DrivingLicenseAsync(new WechatTypedRequest().QueryString("img_url", imgUrl));
     }
 
     public async WechatResponse DrivingLicenseRawAsync(string query, string jsonBody) {
@@ -77,15 +61,11 @@ public class WechatMpCVOCRApi {
     }
 
     public async WechatMpBizLicenseJsonResult BizLicenseAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cv/ocr/bizlicense", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpBizLicenseJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpBizLicenseJsonResult>("POST", "/cv/ocr/bizlicense", request);
     }
 
     public async WechatMpBizLicenseJsonResult BizLicenseAsync(string imgUrl) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("img_url", imgUrl);
-        return await this.BizLicenseAsync(req);
+        return await this.BizLicenseAsync(new WechatTypedRequest().QueryString("img_url", imgUrl));
     }
 
     public async WechatResponse BizLicenseRawAsync(string query, string jsonBody) {
@@ -93,15 +73,11 @@ public class WechatMpCVOCRApi {
     }
 
     public async WechatMpCommJsonResult CommAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cv/ocr/comm", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpCommJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpCommJsonResult>("POST", "/cv/ocr/comm", request);
     }
 
     public async WechatMpCommJsonResult CommAsync(string imgUrl) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("img_url", imgUrl);
-        return await this.CommAsync(req);
+        return await this.CommAsync(new WechatTypedRequest().QueryString("img_url", imgUrl));
     }
 
     public async WechatResponse CommRawAsync(string query, string jsonBody) {
@@ -109,15 +85,11 @@ public class WechatMpCVOCRApi {
     }
 
     public async WechatMpBankCardJsonResult PlateNumAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cv/ocr/platenum", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpBankCardJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpBankCardJsonResult>("POST", "/cv/ocr/platenum", request);
     }
 
     public async WechatMpBankCardJsonResult PlateNumAsync(string imgUrl) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("img_url", imgUrl);
-        return await this.PlateNumAsync(req);
+        return await this.PlateNumAsync(new WechatTypedRequest().QueryString("img_url", imgUrl));
     }
 
     public async WechatResponse PlateNumRawAsync(string query, string jsonBody) {
@@ -125,15 +97,11 @@ public class WechatMpCVOCRApi {
     }
 
     public async WechatMpMenuJsonResult MenuAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cv/ocr/menu", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpMenuJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpMenuJsonResult>("POST", "/cv/ocr/menu", request);
     }
 
     public async WechatMpMenuJsonResult MenuAsync(string imgUrl) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("img_url", imgUrl);
-        return await this.MenuAsync(req);
+        return await this.MenuAsync(new WechatTypedRequest().QueryString("img_url", imgUrl));
     }
 
     public async WechatResponse MenuRawAsync(string query, string jsonBody) {

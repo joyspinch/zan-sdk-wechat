@@ -24,10 +24,7 @@ public class WechatPayV3EcommerceCrossBorderApi {
     }
 
     public async WechatPayEcommerceFundsToOverseaAvailableAmountResultJson QueryFundsToOverseaAvailableAmountAsync(string transactionId, string subMchId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("transactionId", transactionId);
-        req.QueryString("subMchId", subMchId);
-        return await this.QueryFundsToOverseaAvailableAmountAsync(req);
+        return await this.QueryFundsToOverseaAvailableAmountAsync(new WechatTypedRequest().QueryString("transactionId", transactionId).QueryString("subMchId", subMchId));
     }
 
     public async WechatRawResponse QueryFundsToOverseaAvailableAmountRawAsync(string path, string query) {
@@ -36,13 +33,7 @@ public class WechatPayV3EcommerceCrossBorderApi {
 
     // POST /v3/funds-to-oversea/orders; C# 参数：EcommerceFundsToOverseaRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayEcommerceFundsToOverseaOrderResultJson ApplyFundsToOverseaAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/funds-to-oversea/orders";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayEcommerceFundsToOverseaOrderResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayEcommerceFundsToOverseaOrderResultJson>("POST", "/v3/funds-to-oversea/orders", request);
     }
 
     public async WechatRawResponse ApplyFundsToOverseaRawAsync(string path, string query, string jsonBody) {
@@ -61,11 +52,7 @@ public class WechatPayV3EcommerceCrossBorderApi {
     }
 
     public async WechatPayEcommerceFundsToOverseaOrderResultJson QueryFundsToOverseaOrderAsync(string outOrderId, string subMchId, string transactionId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("outOrderId", outOrderId);
-        req.QueryString("subMchId", subMchId);
-        req.QueryString("transactionId", transactionId);
-        return await this.QueryFundsToOverseaOrderAsync(req);
+        return await this.QueryFundsToOverseaOrderAsync(new WechatTypedRequest().QueryString("outOrderId", outOrderId).QueryString("subMchId", subMchId).QueryString("transactionId", transactionId));
     }
 
     public async WechatRawResponse QueryFundsToOverseaOrderRawAsync(string path, string query) {
@@ -74,20 +61,11 @@ public class WechatPayV3EcommerceCrossBorderApi {
 
     // GET /v3/funds-to-oversea/bill-download-url; C# 参数：EcommerceFundsToOverseaBillRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayQueryProfitsharingBillsReturnJson QueryFundsToOverseaBillDownloadUrlAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/funds-to-oversea/bill-download-url";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayQueryProfitsharingBillsReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayQueryProfitsharingBillsReturnJson>("GET", "/v3/funds-to-oversea/bill-download-url", request);
     }
 
     public async WechatPayQueryProfitsharingBillsReturnJson QueryFundsToOverseaBillDownloadUrlAsync(string billDate, string subMchid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("bill_date", billDate);
-        req.QueryString("sub_mchid", subMchid);
-        return await this.QueryFundsToOverseaBillDownloadUrlAsync(req);
+        return await this.QueryFundsToOverseaBillDownloadUrlAsync(new WechatTypedRequest().QueryString("bill_date", billDate).QueryString("sub_mchid", subMchid));
     }
 
     public async WechatRawResponse QueryFundsToOverseaBillDownloadUrlRawAsync(string path, string query) {

@@ -14,9 +14,7 @@ public class WechatWorkWorkBenchApi {
     }
 
     public async WechatMpCardDeleteResultJson SetWorkBenchTemplateAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/agent/set_workbench_template", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatMpCardDeleteResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpCardDeleteResultJson>("POST", "/cgi-bin/agent/set_workbench_template", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SetWorkBenchTemplateRawAsync(string query, string jsonBody) {
@@ -24,15 +22,11 @@ public class WechatWorkWorkBenchApi {
     }
 
     public async WechatWorkGetWorkBenchTemplateJsonResult GetWorkBenchTemplateAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/agent/get_workbench_template", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkGetWorkBenchTemplateJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkGetWorkBenchTemplateJsonResult>("GET", "/cgi-bin/agent/get_workbench_template", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWorkGetWorkBenchTemplateJsonResult GetWorkBenchTemplateAsync(int agentid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryInt("agentid", agentid);
-        return await this.GetWorkBenchTemplateAsync(req);
+        return await this.GetWorkBenchTemplateAsync(new WechatTypedRequest().QueryInt("agentid", agentid));
     }
 
     public async WechatResponse GetWorkBenchTemplateRawAsync(string query) {
@@ -40,9 +34,7 @@ public class WechatWorkWorkBenchApi {
     }
 
     public async WechatResponse SetWorkBenchDataAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/agent/set_workbench_data", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/agent/set_workbench_data", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SetWorkBenchDataRawAsync(string query, string jsonBody) {

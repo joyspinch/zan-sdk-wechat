@@ -14,13 +14,7 @@ public class WechatPayV3BrandMemberCardApi {
 
     // POST /v3/card-member/cards; C# 参数：BrandMemberCardCreateRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayBrandMemberCardResultJson CreateCardAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/card-member/cards";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayBrandMemberCardResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayBrandMemberCardResultJson>("POST", "/v3/card-member/cards", request);
     }
 
     public async WechatRawResponse CreateCardRawAsync(string path, string query, string jsonBody) {
@@ -29,21 +23,11 @@ public class WechatPayV3BrandMemberCardApi {
 
     // GET /v3/card-member/cards; C# 参数：BrandMemberCardListQueryRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayBrandMemberCardListResultJson QueryCardsAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/card-member/cards";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayBrandMemberCardListResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayBrandMemberCardListResultJson>("GET", "/v3/card-member/cards", request);
     }
 
     public async WechatPayBrandMemberCardListResultJson QueryCardsAsync(string state, int offset, int limit) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("state", state);
-        req.QueryInt("offset", offset);
-        req.QueryInt("limit", limit);
-        return await this.QueryCardsAsync(req);
+        return await this.QueryCardsAsync(new WechatTypedRequest().QueryString("state", state).QueryInt("offset", offset).QueryInt("limit", limit));
     }
 
     public async WechatRawResponse QueryCardsRawAsync(string path, string query) {
@@ -52,20 +36,11 @@ public class WechatPayV3BrandMemberCardApi {
 
     // GET /v3/card-member/cards/{值}; C# 参数：string cardId, int timeOut = Config.TIME_OUT
     public async WechatPayBrandMemberCardResultJson QueryCardAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/card-member/cards/{value}";
-            reqPath = reqPath.Replace("{value}", Encoding.UrlEncode(request.ValueText("cardId")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayBrandMemberCardResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayBrandMemberCardResultJson>("GET", "/v3/card-member/cards/{cardId}", request);
     }
 
     public async WechatPayBrandMemberCardResultJson QueryCardAsync(string cardId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.PathString("cardId", cardId);
-        return await this.QueryCardAsync(req);
+        return await this.QueryCardAsync(new WechatTypedRequest().PathString("cardId", cardId));
     }
 
     public async WechatRawResponse QueryCardRawAsync(string path, string query) {
@@ -74,14 +49,7 @@ public class WechatPayV3BrandMemberCardApi {
 
     // PATCH /v3/card-member/cards/{值}; C# 参数：string cardId, BrandMemberCardUpdateRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayBrandMemberCardResultJson UpdateCardAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/card-member/cards/{value}";
-            reqPath = reqPath.Replace("{value}", Encoding.UrlEncode(request.ValueText("cardId")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("PATCH", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayBrandMemberCardResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayBrandMemberCardResultJson>("PATCH", "/v3/card-member/cards/{cardId}", request);
     }
 
     public async WechatRawResponse UpdateCardRawAsync(string path, string query, string jsonBody) {
@@ -90,20 +58,11 @@ public class WechatPayV3BrandMemberCardApi {
 
     // POST /v3/card-member/cards/{值}; C# 参数：string cardId, int timeOut = Config.TIME_OUT
     public async WechatPayBrandMemberCardResultJson InvalidateCardAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/card-member/cards/{value}";
-            reqPath = reqPath.Replace("{value}", Encoding.UrlEncode(request.ValueText("cardId")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayBrandMemberCardResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayBrandMemberCardResultJson>("POST", "/v3/card-member/cards/{cardId}", request);
     }
 
     public async WechatPayBrandMemberCardResultJson InvalidateCardAsync(string cardId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.PathString("cardId", cardId);
-        return await this.InvalidateCardAsync(req);
+        return await this.InvalidateCardAsync(new WechatTypedRequest().PathString("cardId", cardId));
     }
 
     public async WechatRawResponse InvalidateCardRawAsync(string path, string query, string jsonBody) {
@@ -112,22 +71,11 @@ public class WechatPayV3BrandMemberCardApi {
 
     // GET /v3/card-member/user-cards/{值}; C# 参数：string userCardCode, BrandMemberCardUserCardQueryRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayBrandMemberCardUserCardResultJson QueryUserCardAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/card-member/user-cards/{value}";
-            reqPath = reqPath.Replace("{value}", Encoding.UrlEncode(request.ValueText("userCardCode")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayBrandMemberCardUserCardResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayBrandMemberCardUserCardResultJson>("GET", "/v3/card-member/user-cards/{userCardCode}", request);
     }
 
     public async WechatPayBrandMemberCardUserCardResultJson QueryUserCardAsync(string cardId, string openid, string userCardCode) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("card_id", cardId);
-        req.QueryString("openid", openid);
-        req.PathString("userCardCode", userCardCode);
-        return await this.QueryUserCardAsync(req);
+        return await this.QueryUserCardAsync(new WechatTypedRequest().QueryString("card_id", cardId).QueryString("openid", openid).PathString("userCardCode", userCardCode));
     }
 
     public async WechatRawResponse QueryUserCardRawAsync(string path, string query) {
@@ -136,22 +84,11 @@ public class WechatPayV3BrandMemberCardApi {
 
     // GET /v3/card-member/user-cards; C# 参数：BrandMemberCardUserCardListQueryRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayBrandMemberCardUserCardListResultJson QueryUserCardsAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/card-member/user-cards";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayBrandMemberCardUserCardListResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayBrandMemberCardUserCardListResultJson>("GET", "/v3/card-member/user-cards", request);
     }
 
     public async WechatPayBrandMemberCardUserCardListResultJson QueryUserCardsAsync(string openid, string userCardState, int offset, int limit) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("openid", openid);
-        req.QueryString("user_card_state", userCardState);
-        req.QueryInt("offset", offset);
-        req.QueryInt("limit", limit);
-        return await this.QueryUserCardsAsync(req);
+        return await this.QueryUserCardsAsync(new WechatTypedRequest().QueryString("openid", openid).QueryString("user_card_state", userCardState).QueryInt("offset", offset).QueryInt("limit", limit));
     }
 
     public async WechatRawResponse QueryUserCardsRawAsync(string path, string query) {
@@ -160,14 +97,7 @@ public class WechatPayV3BrandMemberCardApi {
 
     // PATCH /v3/card-member/user-cards/{值}; C# 参数：string userCardCode, BrandMemberCardUserCardUpdateRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayBrandMemberCardUserCardResultJson UpdateUserCardAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/card-member/user-cards/{value}";
-            reqPath = reqPath.Replace("{value}", Encoding.UrlEncode(request.ValueText("userCardCode")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("PATCH", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayBrandMemberCardUserCardResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayBrandMemberCardUserCardResultJson>("PATCH", "/v3/card-member/user-cards/{userCardCode}", request);
     }
 
     public async WechatRawResponse UpdateUserCardRawAsync(string path, string query, string jsonBody) {
@@ -176,23 +106,11 @@ public class WechatPayV3BrandMemberCardApi {
 
     // POST /v3/card-member/user-cards/{值}; C# 参数：string userCardCode, BrandMemberCardUserCardInvalidateRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayBrandMemberCardUserCardResultJson InvalidateUserCardAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/card-member/user-cards/{value}";
-            reqPath = reqPath.Replace("{value}", Encoding.UrlEncode(request.ValueText("userCardCode")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayBrandMemberCardUserCardResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayBrandMemberCardUserCardResultJson>("POST", "/v3/card-member/user-cards/{userCardCode}", request);
     }
 
     public async WechatPayBrandMemberCardUserCardResultJson InvalidateUserCardAsync(string cardId, string openid, string invalidReason, string userCardCode) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("card_id", cardId);
-        req.BodyString("openid", openid);
-        req.BodyString("invalid_reason", invalidReason);
-        req.PathString("userCardCode", userCardCode);
-        return await this.InvalidateUserCardAsync(req);
+        return await this.InvalidateUserCardAsync(new WechatTypedRequest().BodyString("card_id", cardId).BodyString("openid", openid).BodyString("invalid_reason", invalidReason).PathString("userCardCode", userCardCode));
     }
 
     public async WechatRawResponse InvalidateUserCardRawAsync(string path, string query, string jsonBody) {
@@ -201,20 +119,11 @@ public class WechatPayV3BrandMemberCardApi {
 
     // POST /v3/card-member/pre-auth-tokens; C# 参数：BrandMemberCardPreAuthTokenRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayProductCouponPreSendResultJson CreatePreAuthTokenAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/card-member/pre-auth-tokens";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayProductCouponPreSendResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayProductCouponPreSendResultJson>("POST", "/v3/card-member/pre-auth-tokens", request);
     }
 
     public async WechatPayProductCouponPreSendResultJson CreatePreAuthTokenAsync(string cardId, string openid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("card_id", cardId);
-        req.BodyString("openid", openid);
-        return await this.CreatePreAuthTokenAsync(req);
+        return await this.CreatePreAuthTokenAsync(new WechatTypedRequest().BodyString("card_id", cardId).BodyString("openid", openid));
     }
 
     public async WechatRawResponse CreatePreAuthTokenRawAsync(string path, string query, string jsonBody) {
@@ -223,13 +132,7 @@ public class WechatPayV3BrandMemberCardApi {
 
     // POST /v3/card-member/user-cards/import-by-openid; C# 参数：BrandMemberCardUserCardImportRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayBrandMemberCardUserCardResultJson ImportUserCardByOpenIdAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/card-member/user-cards/import-by-openid";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayBrandMemberCardUserCardResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayBrandMemberCardUserCardResultJson>("POST", "/v3/card-member/user-cards/import-by-openid", request);
     }
 
     public async WechatRawResponse ImportUserCardByOpenIdRawAsync(string path, string query, string jsonBody) {
@@ -238,14 +141,7 @@ public class WechatPayV3BrandMemberCardApi {
 
     // POST /v3/card-member/user-cards/{值}; C# 参数：string userCardCode, BrandMemberCardUserCardConfirmRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayBrandMemberCardUserCardResultJson ConfirmUserCardAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/card-member/user-cards/{value}";
-            reqPath = reqPath.Replace("{value}", Encoding.UrlEncode(request.ValueText("userCardCode")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayBrandMemberCardUserCardResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayBrandMemberCardUserCardResultJson>("POST", "/v3/card-member/user-cards/{userCardCode}", request);
     }
 
     public async WechatRawResponse ConfirmUserCardRawAsync(string path, string query, string jsonBody) {
@@ -254,13 +150,7 @@ public class WechatPayV3BrandMemberCardApi {
 
     // POST /v3/card-member/user-feeds; C# 参数：BrandMemberCardUserFeedRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayBrandMemberCardUserFeedResultJson CreateUserFeedAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/card-member/user-feeds";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayBrandMemberCardUserFeedResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayBrandMemberCardUserFeedResultJson>("POST", "/v3/card-member/user-feeds", request);
     }
 
     public async WechatRawResponse CreateUserFeedRawAsync(string path, string query, string jsonBody) {
@@ -269,13 +159,7 @@ public class WechatPayV3BrandMemberCardApi {
 
     // POST /v3/card-member/user-points/sync; C# 参数：BrandMemberCardPointBalanceRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayBrandMemberCardPointBalanceResultJson SyncUserPointsAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/card-member/user-points/sync";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayBrandMemberCardPointBalanceResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayBrandMemberCardPointBalanceResultJson>("POST", "/v3/card-member/user-points/sync", request);
     }
 
     public async WechatRawResponse SyncUserPointsRawAsync(string path, string query, string jsonBody) {
@@ -284,13 +168,7 @@ public class WechatPayV3BrandMemberCardApi {
 
     // POST /v3/card-member/user-points/exchange-coupon/confirm; C# 参数：BrandMemberCardPointExchangeRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayBrandMemberCardPointExchangeResultJson ConfirmPointExchangeCouponAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/card-member/user-points/exchange-coupon/confirm";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayBrandMemberCardPointExchangeResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayBrandMemberCardPointExchangeResultJson>("POST", "/v3/card-member/user-points/exchange-coupon/confirm", request);
     }
 
     public async WechatRawResponse ConfirmPointExchangeCouponRawAsync(string path, string query, string jsonBody) {

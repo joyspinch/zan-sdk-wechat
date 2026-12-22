@@ -14,13 +14,7 @@ public class WechatPayLegacyTenPayApi {
 
     // POST /pay/delivernotify?access_token={0}; C# 参数：string appId, string accessToken,string openId, string transId, string out_Trade_No, string deliver_TimesTamp, string deliver_Status, string deliver_Msg, string app_Signature, string sign_Method = "sha1"
     public async WechatResponse DelivernotifyAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/pay/delivernotify";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return WechatResponse.Parse(raw.Body);
+        return await this.client.ExecuteTypedAsync("POST", "/pay/delivernotify", request);
     }
 
     public async WechatRawResponse DelivernotifyRawAsync(string path, string query, string jsonBody) {
@@ -29,13 +23,7 @@ public class WechatPayLegacyTenPayApi {
 
     // POST /pay/orderquery?access_token={0}; C# 参数：string appId, string accessToken, string package, string timesTamp, string app_Signature, string sign_Method
     public async WechatPayOrderqueryResult OrderqueryAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/pay/orderquery";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayOrderqueryResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayOrderqueryResult>("POST", "/pay/orderquery", request);
     }
 
     public async WechatRawResponse OrderqueryRawAsync(string path, string query, string jsonBody) {

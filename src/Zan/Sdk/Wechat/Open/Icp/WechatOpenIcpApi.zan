@@ -13,15 +13,11 @@ public class WechatOpenIcpApi {
     }
 
     public async WechatOpenQueryIcpVerifyTaskResultJson QueryIcpVerifyTaskAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/icp/query_icp_verifytask", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatOpenQueryIcpVerifyTaskResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatOpenQueryIcpVerifyTaskResultJson>("POST", "/wxa/icp/query_icp_verifytask", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatOpenQueryIcpVerifyTaskResultJson QueryIcpVerifyTaskAsync(string taskId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("task_id", taskId);
-        return await this.QueryIcpVerifyTaskAsync(req);
+        return await this.QueryIcpVerifyTaskAsync(new WechatTypedRequest().BodyString("task_id", taskId));
     }
 
     public async WechatResponse QueryIcpVerifyTaskRawAsync(string query, string jsonBody) {
@@ -29,8 +25,7 @@ public class WechatOpenIcpApi {
     }
 
     public async WechatOpenCreateIcpVerifyTaskResultJson CreateIcpVerifyTaskAsync() {
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/icp/create_icp_verifytask", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatOpenCreateIcpVerifyTaskResultJson>();
+        return await this.client.ExecuteBindAsync<WechatOpenCreateIcpVerifyTaskResultJson>("POST", "/wxa/icp/create_icp_verifytask", WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse CreateIcpVerifyTaskRawAsync(string query, string jsonBody) {
@@ -47,17 +42,11 @@ public class WechatOpenIcpApi {
     }
 
     public async WechatOpenApplyIcpFilingResultJson ApplyIcpFilingAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/icp/apply_icp_filing", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatOpenApplyIcpFilingResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatOpenApplyIcpFilingResultJson>("POST", "/wxa/icp/apply_icp_filing", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatOpenApplyIcpFilingResultJson ApplyIcpFilingAsync(WechatOpenIcpSubjectModel icpSubject, WechatOpenIcpAppletsModel icpApplets, WechatOpenIcpMaterialsModel icpMaterials) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyJson("icp_subject", Json.Serialize<WechatOpenIcpSubjectModel>(icpSubject));
-        req.BodyJson("icp_applets", Json.Serialize<WechatOpenIcpAppletsModel>(icpApplets));
-        req.BodyJson("icp_materials", Json.Serialize<WechatOpenIcpMaterialsModel>(icpMaterials));
-        return await this.ApplyIcpFilingAsync(req);
+        return await this.ApplyIcpFilingAsync(new WechatTypedRequest().BodyJson("icp_subject", Json.Serialize<WechatOpenIcpSubjectModel>(icpSubject)).BodyJson("icp_applets", Json.Serialize<WechatOpenIcpAppletsModel>(icpApplets)).BodyJson("icp_materials", Json.Serialize<WechatOpenIcpMaterialsModel>(icpMaterials)));
     }
 
     public async WechatResponse ApplyIcpFilingRawAsync(string query, string jsonBody) {
@@ -65,16 +54,11 @@ public class WechatOpenIcpApi {
     }
 
     public async WechatResponse CancelIcpFilingAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/icp/cancel_icp_filing", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxa/icp/cancel_icp_filing", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse CancelIcpFilingAsync(int cancelType, int reasonType) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("cancel_type", cancelType);
-        req.BodyInt("reason_type", reasonType);
-        return await this.CancelIcpFilingAsync(req);
+        return await this.CancelIcpFilingAsync(new WechatTypedRequest().BodyInt("cancel_type", cancelType).BodyInt("reason_type", reasonType));
     }
 
     public async WechatResponse CancelIcpFilingRawAsync(string query, string jsonBody) {
@@ -82,8 +66,7 @@ public class WechatOpenIcpApi {
     }
 
     public async WechatOpenGetIcpEntranceInfoResultJson GetIcpEntranceInfoAsync() {
-        WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/icp/get_icp_entrance_info", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatOpenGetIcpEntranceInfoResultJson>();
+        return await this.client.ExecuteBindAsync<WechatOpenGetIcpEntranceInfoResultJson>("GET", "/wxa/icp/get_icp_entrance_info", WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse GetIcpEntranceInfoRawAsync(string query) {
@@ -91,8 +74,7 @@ public class WechatOpenIcpApi {
     }
 
     public async WechatOpenGetOnlineIcpOrderResultJson GetOnlineIcpOrderAsync() {
-        WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/icp/get_online_icp_order", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatOpenGetOnlineIcpOrderResultJson>();
+        return await this.client.ExecuteBindAsync<WechatOpenGetOnlineIcpOrderResultJson>("GET", "/wxa/icp/get_online_icp_order", WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse GetOnlineIcpOrderRawAsync(string query) {
@@ -100,8 +82,7 @@ public class WechatOpenIcpApi {
     }
 
     public async WechatOpenQueryIcpServiceContentTypesResultJson QueryIcpServiceContentTypesAsync() {
-        WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/icp/query_icp_service_content_types", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatOpenQueryIcpServiceContentTypesResultJson>();
+        return await this.client.ExecuteBindAsync<WechatOpenQueryIcpServiceContentTypesResultJson>("GET", "/wxa/icp/query_icp_service_content_types", WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse QueryIcpServiceContentTypesRawAsync(string query) {
@@ -109,8 +90,7 @@ public class WechatOpenIcpApi {
     }
 
     public async WechatOpenQueryIcpCertificateTypesResultJson QueryIcpCertificateTypesAsync() {
-        WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/icp/query_icp_certificate_types", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatOpenQueryIcpCertificateTypesResultJson>();
+        return await this.client.ExecuteBindAsync<WechatOpenQueryIcpCertificateTypesResultJson>("GET", "/wxa/icp/query_icp_certificate_types", WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse QueryIcpCertificateTypesRawAsync(string query) {
@@ -118,8 +98,7 @@ public class WechatOpenIcpApi {
     }
 
     public async WechatOpenQueryIcpDistrictCodeResultJson QueryIcpDistrictCodeAsync() {
-        WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/icp/query_icp_district_code", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatOpenQueryIcpDistrictCodeResultJson>();
+        return await this.client.ExecuteBindAsync<WechatOpenQueryIcpDistrictCodeResultJson>("GET", "/wxa/icp/query_icp_district_code", WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse QueryIcpDistrictCodeRawAsync(string query) {
@@ -127,8 +106,7 @@ public class WechatOpenIcpApi {
     }
 
     public async WechatOpenQueryIcpNrlxTypesResultJson QueryIcpNrlxTypesAsync() {
-        WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/icp/query_icp_nrlx_types", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatOpenQueryIcpNrlxTypesResultJson>();
+        return await this.client.ExecuteBindAsync<WechatOpenQueryIcpNrlxTypesResultJson>("GET", "/wxa/icp/query_icp_nrlx_types", WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse QueryIcpNrlxTypesRawAsync(string query) {
@@ -136,8 +114,7 @@ public class WechatOpenIcpApi {
     }
 
     public async WechatOpenQueryIcpSubjectTypesResultJson QueryIcpSubjectTypesAsync() {
-        WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/icp/query_icp_subject_types", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatOpenQueryIcpSubjectTypesResultJson>();
+        return await this.client.ExecuteBindAsync<WechatOpenQueryIcpSubjectTypesResultJson>("GET", "/wxa/icp/query_icp_subject_types", WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse QueryIcpSubjectTypesRawAsync(string query) {

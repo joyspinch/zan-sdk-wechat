@@ -14,8 +14,7 @@ public class WechatOpenSearchStatusApi {
     }
 
     public async WechatOpenVisitStatusJsonResult GetWxaSearchStatusAsync() {
-        WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/getwxasearchstatus", "", "", WechatCredentialKind.AuthorizerAccessToken);
-        return raw.Bind<WechatOpenVisitStatusJsonResult>();
+        return await this.client.ExecuteBindAsync<WechatOpenVisitStatusJsonResult>("GET", "/wxa/getwxasearchstatus", WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse GetWxaSearchStatusRawAsync(string query) {
@@ -23,15 +22,11 @@ public class WechatOpenSearchStatusApi {
     }
 
     public async WechatResponse ChangeWxaSearchStatusAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/changewxasearchstatus", request.QueryText(), request.JsonBody(), WechatCredentialKind.AuthorizerAccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxa/changewxasearchstatus", request, WechatCredentialKind.AuthorizerAccessToken);
     }
 
     public async WechatResponse ChangeWxaSearchStatusAsync(int status) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("status", status);
-        return await this.ChangeWxaSearchStatusAsync(req);
+        return await this.ChangeWxaSearchStatusAsync(new WechatTypedRequest().BodyInt("status", status));
     }
 
     public async WechatResponse ChangeWxaSearchStatusRawAsync(string query, string jsonBody) {

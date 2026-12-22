@@ -13,15 +13,11 @@ public class WechatMpCVImageApi {
     }
 
     public async WechatMpQrCodeJsonResult QrCodeAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cv/img/qrcode", request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatMpQrCodeJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpQrCodeJsonResult>("POST", "/cv/img/qrcode", request);
     }
 
     public async WechatMpQrCodeJsonResult QrCodeAsync(string imgUrl) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("img_url", imgUrl);
-        return await this.QrCodeAsync(req);
+        return await this.QrCodeAsync(new WechatTypedRequest().QueryString("img_url", imgUrl));
     }
 
     public async WechatResponse QrCodeRawAsync(string query, string jsonBody) {

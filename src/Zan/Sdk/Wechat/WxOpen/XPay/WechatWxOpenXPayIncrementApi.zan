@@ -13,17 +13,11 @@ public class WechatWxOpenXPayIncrementApi {
     }
 
     public async WechatResponse BindTransferAccountAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/xpay/bind_transfer_accout", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/xpay/bind_transfer_accout", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse BindTransferAccountAsync(long transferAccountUid, string transferAccountOrgName, int env) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyLong("transfer_account_uid", transferAccountUid);
-        req.BodyString("transfer_account_org_name", transferAccountOrgName);
-        req.BodyInt("env", env);
-        return await this.BindTransferAccountAsync(req);
+        return await this.BindTransferAccountAsync(new WechatTypedRequest().BodyLong("transfer_account_uid", transferAccountUid).BodyString("transfer_account_org_name", transferAccountOrgName).BodyInt("env", env));
     }
 
     public async WechatResponse BindTransferAccountRawAsync(string query, string jsonBody) {
@@ -31,17 +25,11 @@ public class WechatWxOpenXPayIncrementApi {
     }
 
     public async WechatWxOpenDownloadIosSettlementBillJsonResult DownloadIosSettlementBillAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/xpay/download_ios_settlement_bill", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenDownloadIosSettlementBillJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenDownloadIosSettlementBillJsonResult>("POST", "/xpay/download_ios_settlement_bill", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenDownloadIosSettlementBillJsonResult DownloadIosSettlementBillAsync(string startMonth, string endMonth, string paySig) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("start_month", startMonth);
-        req.BodyString("end_month", endMonth);
-        req.BodyString("pay_sig", paySig);
-        return await this.DownloadIosSettlementBillAsync(req);
+        return await this.DownloadIosSettlementBillAsync(new WechatTypedRequest().BodyString("start_month", startMonth).BodyString("end_month", endMonth).BodyString("pay_sig", paySig));
     }
 
     public async WechatResponse DownloadIosSettlementBillRawAsync(string query, string jsonBody) {
@@ -49,15 +37,11 @@ public class WechatWxOpenXPayIncrementApi {
     }
 
     public async WechatWxOpenQueryPunishmentReasonsJsonResult QueryPunishmentReasonsAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/xpay/query_punishment_reasons", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenQueryPunishmentReasonsJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenQueryPunishmentReasonsJsonResult>("POST", "/xpay/query_punishment_reasons", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenQueryPunishmentReasonsJsonResult QueryPunishmentReasonsAsync(string paySig) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("pay_sig", paySig);
-        return await this.QueryPunishmentReasonsAsync(req);
+        return await this.QueryPunishmentReasonsAsync(new WechatTypedRequest().BodyString("pay_sig", paySig));
     }
 
     public async WechatResponse QueryPunishmentReasonsRawAsync(string query, string jsonBody) {

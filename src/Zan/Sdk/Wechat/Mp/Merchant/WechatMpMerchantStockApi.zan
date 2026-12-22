@@ -12,17 +12,11 @@ public class WechatMpMerchantStockApi {
     }
 
     public async WechatResponse AddStockAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/stock/add", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/merchant/stock/add", request);
     }
 
     public async WechatResponse AddStockAsync(string productId, string skuInfo, int quantity) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("product_id", productId);
-        req.BodyString("sku_info", skuInfo);
-        req.BodyInt("quantity", quantity);
-        return await this.AddStockAsync(req);
+        return await this.AddStockAsync(new WechatTypedRequest().BodyString("product_id", productId).BodyString("sku_info", skuInfo).BodyInt("quantity", quantity));
     }
 
     public async WechatResponse AddStockRawAsync(string query, string jsonBody) {
@@ -30,17 +24,11 @@ public class WechatMpMerchantStockApi {
     }
 
     public async WechatResponse ReduceStockAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/merchant/stock/reduce", request.QueryText(), request.JsonBody());
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/merchant/stock/reduce", request);
     }
 
     public async WechatResponse ReduceStockAsync(string productId, string skuInfo, int quantity) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("product_id", productId);
-        req.BodyString("sku_info", skuInfo);
-        req.BodyInt("quantity", quantity);
-        return await this.ReduceStockAsync(req);
+        return await this.ReduceStockAsync(new WechatTypedRequest().BodyString("product_id", productId).BodyString("sku_info", skuInfo).BodyInt("quantity", quantity));
     }
 
     public async WechatResponse ReduceStockRawAsync(string query, string jsonBody) {

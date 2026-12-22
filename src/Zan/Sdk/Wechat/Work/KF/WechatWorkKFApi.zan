@@ -13,17 +13,11 @@ public class WechatWorkKFApi {
     }
 
     public async WechatResponse SendTextAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/kf/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/kf/send", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SendTextAsync(JsonValue senderType, JsonValue receiverType, string content) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyValue("sender", senderType);
-        req.BodyValue("receiver", receiverType);
-        req.BodyString("text", content);
-        return await this.SendTextAsync(req);
+        return await this.SendTextAsync(new WechatTypedRequest().BodyValue("sender", senderType).BodyValue("receiver", receiverType).BodyString("text", content));
     }
 
     public async WechatResponse SendTextRawAsync(string query, string jsonBody) {
@@ -31,17 +25,11 @@ public class WechatWorkKFApi {
     }
 
     public async WechatResponse SendImageAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/kf/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/kf/send", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SendImageAsync(JsonValue senderType, JsonValue receiverType, string mediaId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyValue("sender", senderType);
-        req.BodyValue("receiver", receiverType);
-        req.BodyString("image", mediaId);
-        return await this.SendImageAsync(req);
+        return await this.SendImageAsync(new WechatTypedRequest().BodyValue("sender", senderType).BodyValue("receiver", receiverType).BodyString("image", mediaId));
     }
 
     public async WechatResponse SendImageRawAsync(string query, string jsonBody) {
@@ -49,17 +37,11 @@ public class WechatWorkKFApi {
     }
 
     public async WechatResponse SendFileAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/kf/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/kf/send", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SendFileAsync(JsonValue senderType, JsonValue receiverType, string mediaId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyValue("sender", senderType);
-        req.BodyValue("receiver", receiverType);
-        req.BodyString("file", mediaId);
-        return await this.SendFileAsync(req);
+        return await this.SendFileAsync(new WechatTypedRequest().BodyValue("sender", senderType).BodyValue("receiver", receiverType).BodyString("file", mediaId));
     }
 
     public async WechatResponse SendFileRawAsync(string query, string jsonBody) {
@@ -67,17 +49,11 @@ public class WechatWorkKFApi {
     }
 
     public async WechatResponse SendVoiceAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/cgi-bin/kf/send", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/cgi-bin/kf/send", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SendVoiceAsync(JsonValue senderType, JsonValue receiverType, string mediaId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyValue("sender", senderType);
-        req.BodyValue("receiver", receiverType);
-        req.BodyString("voice", mediaId);
-        return await this.SendVoiceAsync(req);
+        return await this.SendVoiceAsync(new WechatTypedRequest().BodyValue("sender", senderType).BodyValue("receiver", receiverType).BodyString("voice", mediaId));
     }
 
     public async WechatResponse SendVoiceRawAsync(string query, string jsonBody) {
@@ -85,15 +61,11 @@ public class WechatWorkKFApi {
     }
 
     public async WechatWorkGetKFListResult GetKFListAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("GET", "/cgi-bin/kf/list", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWorkGetKFListResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWorkGetKFListResult>("GET", "/cgi-bin/kf/list", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWorkGetKFListResult GetKFListAsync(JsonValue type) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryValue("type", type);
-        return await this.GetKFListAsync(req);
+        return await this.GetKFListAsync(new WechatTypedRequest().QueryValue("type", type));
     }
 
     public async WechatResponse GetKFListRawAsync(string query) {

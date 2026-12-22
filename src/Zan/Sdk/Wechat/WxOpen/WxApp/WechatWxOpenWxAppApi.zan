@@ -15,9 +15,7 @@ public class WechatWxOpenWxAppApi {
     }
 
     public async WechatWxOpenMediaCheckAsyncJsonResult MediaCheckAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/media_check_async", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenMediaCheckAsyncJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenMediaCheckAsyncJsonResult>("POST", "/wxa/media_check_async", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse MediaCheckRawAsync(string query, string jsonBody) {
@@ -25,18 +23,11 @@ public class WechatWxOpenWxAppApi {
     }
 
     public async WechatResponse CheckSessionAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/checksession", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("GET", "/wxa/checksession", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse CheckSessionAsync(string openId, string sessionKey, string buffer, string sigMethod) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("openid", openId);
-        req.QueryString("sessionKey", sessionKey);
-        req.QueryString("buffer", buffer);
-        req.QueryString("sig_method", sigMethod);
-        return await this.CheckSessionAsync(req);
+        return await this.CheckSessionAsync(new WechatTypedRequest().QueryString("openid", openId).QueryString("sessionKey", sessionKey).QueryString("buffer", buffer).QueryString("sig_method", sigMethod));
     }
 
     public async WechatResponse CheckSessionRawAsync(string query) {
@@ -44,8 +35,7 @@ public class WechatWxOpenWxAppApi {
     }
 
     public async WechatWxOpenGetMerchantCategoryJsonResult GetMerchantCategoryAsync() {
-        WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/get_merchant_category", "", "", WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenGetMerchantCategoryJsonResult>();
+        return await this.client.ExecuteBindAsync<WechatWxOpenGetMerchantCategoryJsonResult>("GET", "/wxa/get_merchant_category", WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse GetMerchantCategoryRawAsync(string query) {
@@ -53,17 +43,11 @@ public class WechatWxOpenWxAppApi {
     }
 
     public async WechatResponse NearbyapplycategoryAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/nearbyapplycategory", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxa/nearbyapplycategory", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse NearbyapplycategoryAsync(int categoryFirstId, int categorySecondId, string mediaList) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("category_first_id", categoryFirstId);
-        req.BodyInt("category_second_id", categorySecondId);
-        req.BodyString("media_list", mediaList);
-        return await this.NearbyapplycategoryAsync(req);
+        return await this.NearbyapplycategoryAsync(new WechatTypedRequest().BodyInt("category_first_id", categoryFirstId).BodyInt("category_second_id", categorySecondId).BodyString("media_list", mediaList));
     }
 
     public async WechatResponse NearbyapplycategoryRawAsync(string query, string jsonBody) {
@@ -71,8 +55,7 @@ public class WechatWxOpenWxAppApi {
     }
 
     public async WechatWxOpenGetStoreWxaAttrJsonResult GetStoreWxaAttrAsync() {
-        WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/getstorewxaattr", "", "", WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenGetStoreWxaAttrJsonResult>();
+        return await this.client.ExecuteBindAsync<WechatWxOpenGetStoreWxaAttrJsonResult>("GET", "/wxa/getstorewxaattr", WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse GetStoreWxaAttrRawAsync(string query) {
@@ -80,8 +63,7 @@ public class WechatWxOpenWxAppApi {
     }
 
     public async WechatWxOpenGetNearbyOfficialServiceInfoJsonResult GetNearbyOfficialServiceInfoAsync() {
-        WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/getnearbyofficialserviceinfo", "", "", WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenGetNearbyOfficialServiceInfoJsonResult>();
+        return await this.client.ExecuteBindAsync<WechatWxOpenGetNearbyOfficialServiceInfoJsonResult>("GET", "/wxa/getnearbyofficialserviceinfo", WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse GetNearbyOfficialServiceInfoRawAsync(string query) {
@@ -89,8 +71,7 @@ public class WechatWxOpenWxAppApi {
     }
 
     public async WechatWxOpenGetDistrictJsonResult GetDistrictAsync() {
-        WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/get_district", "", "", WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenGetDistrictJsonResult>();
+        return await this.client.ExecuteBindAsync<WechatWxOpenGetDistrictJsonResult>("GET", "/wxa/get_district", WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse GetDistrictRawAsync(string query) {
@@ -98,16 +79,11 @@ public class WechatWxOpenWxAppApi {
     }
 
     public async WechatMpSearchMapPoiJson SearchMapPoiAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/search_map_poi", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatMpSearchMapPoiJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpSearchMapPoiJson>("POST", "/wxa/search_map_poi", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatMpSearchMapPoiJson SearchMapPoiAsync(long districtid, string keyword) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyLong("districtid", districtid);
-        req.BodyString("keyword", keyword);
-        return await this.SearchMapPoiAsync(req);
+        return await this.SearchMapPoiAsync(new WechatTypedRequest().BodyLong("districtid", districtid).BodyString("keyword", keyword));
     }
 
     public async WechatResponse SearchMapPoiRawAsync(string query, string jsonBody) {
@@ -115,9 +91,7 @@ public class WechatWxOpenWxAppApi {
     }
 
     public async WechatMpCreateMapPoiResultJson CreateMapPoiAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/create_map_poi", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatMpCreateMapPoiResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpCreateMapPoiResultJson>("POST", "/wxa/create_map_poi", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse CreateMapPoiRawAsync(string query, string jsonBody) {
@@ -125,9 +99,7 @@ public class WechatWxOpenWxAppApi {
     }
 
     public async WechatWxOpenAddNearbyPoiJsonResult AddNearbyPoiAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/addnearbypoi", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenAddNearbyPoiJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenAddNearbyPoiJsonResult>("POST", "/wxa/addnearbypoi", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse AddNearbyPoiRawAsync(string query, string jsonBody) {
@@ -135,16 +107,11 @@ public class WechatWxOpenWxAppApi {
     }
 
     public async WechatWxOpenGetNearbyPoiListJsonResult GetNearbyPoiListAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/getnearbypoilist", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenGetNearbyPoiListJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenGetNearbyPoiListJsonResult>("GET", "/wxa/getnearbypoilist", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenGetNearbyPoiListJsonResult GetNearbyPoiListAsync(int page, int pageRows) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryInt("page", page);
-        req.QueryInt("page_rows", pageRows);
-        return await this.GetNearbyPoiListAsync(req);
+        return await this.GetNearbyPoiListAsync(new WechatTypedRequest().QueryInt("page", page).QueryInt("page_rows", pageRows));
     }
 
     public async WechatResponse GetNearbyPoiListRawAsync(string query) {
@@ -152,15 +119,11 @@ public class WechatWxOpenWxAppApi {
     }
 
     public async WechatResponse DelNearbyPoiAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/delnearbypoi", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxa/delnearbypoi", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse DelNearbyPoiAsync(string poiId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("poi_id", poiId);
-        return await this.DelNearbyPoiAsync(req);
+        return await this.DelNearbyPoiAsync(new WechatTypedRequest().BodyString("poi_id", poiId));
     }
 
     public async WechatResponse DelNearbyPoiRawAsync(string query, string jsonBody) {
@@ -168,16 +131,11 @@ public class WechatWxOpenWxAppApi {
     }
 
     public async WechatResponse SetNearbyPoiListAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/setnearbypoishowstatus", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxa/setnearbypoishowstatus", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SetNearbyPoiListAsync(string poiId, int status) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("poi_id", poiId);
-        req.BodyInt("status", status);
-        return await this.SetNearbyPoiListAsync(req);
+        return await this.SetNearbyPoiListAsync(new WechatTypedRequest().BodyString("poi_id", poiId).BodyInt("status", status));
     }
 
     public async WechatResponse SetNearbyPoiListRawAsync(string query, string jsonBody) {
@@ -185,15 +143,11 @@ public class WechatWxOpenWxAppApi {
     }
 
     public async WechatMpCardDeleteResultJson GetNearbyDetailPageAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/getnearbydetailpage", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatMpCardDeleteResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatMpCardDeleteResultJson>("GET", "/wxa/getnearbydetailpage", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatMpCardDeleteResultJson GetNearbyDetailPageAsync(string poiId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("poi_id", poiId);
-        return await this.GetNearbyDetailPageAsync(req);
+        return await this.GetNearbyDetailPageAsync(new WechatTypedRequest().QueryString("poi_id", poiId));
     }
 
     public async WechatResponse GetNearbyDetailPageRawAsync(string query) {
@@ -201,9 +155,7 @@ public class WechatWxOpenWxAppApi {
     }
 
     public async WechatWxOpenMediaCheckAsyncJsonResult MediaCheckAsyncAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/media_check_async", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenMediaCheckAsyncJsonResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenMediaCheckAsyncJsonResult>("POST", "/wxa/media_check_async", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse MediaCheckAsyncRawAsync(string query, string jsonBody) {
@@ -211,15 +163,11 @@ public class WechatWxOpenWxAppApi {
     }
 
     public async WechatResponse MsgSecCheckAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/msg_sec_check", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxa/msg_sec_check", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse MsgSecCheckAsync(string content) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("content", content);
-        return await this.MsgSecCheckAsync(req);
+        return await this.MsgSecCheckAsync(new WechatTypedRequest().BodyString("content", content));
     }
 
     public async WechatResponse MsgSecCheckRawAsync(string query, string jsonBody) {
@@ -227,15 +175,11 @@ public class WechatWxOpenWxAppApi {
     }
 
     public async WechatResponse ApplyPluginAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/plugin", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxa/plugin", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse ApplyPluginAsync(string pluginAppid) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("plugin_appid", pluginAppid);
-        return await this.ApplyPluginAsync(req);
+        return await this.ApplyPluginAsync(new WechatTypedRequest().BodyString("plugin_appid", pluginAppid));
     }
 
     public async WechatResponse ApplyPluginRawAsync(string query, string jsonBody) {
@@ -243,16 +187,11 @@ public class WechatWxOpenWxAppApi {
     }
 
     public async WechatWxOpenDevPluginResultJson DevPluginAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/devplugin", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenDevPluginResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenDevPluginResultJson>("POST", "/wxa/devplugin", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatWxOpenDevPluginResultJson DevPluginAsync(int page, int num) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyInt("page", page);
-        req.BodyInt("num", num);
-        return await this.DevPluginAsync(req);
+        return await this.DevPluginAsync(new WechatTypedRequest().BodyInt("page", page).BodyInt("num", num));
     }
 
     public async WechatResponse DevPluginRawAsync(string query, string jsonBody) {
@@ -260,16 +199,11 @@ public class WechatWxOpenWxAppApi {
     }
 
     public async WechatResponse SetDevPluginApplyStatusAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/devplugin", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxa/devplugin", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse SetDevPluginApplyStatusAsync(string action, string appId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("action", action);
-        req.BodyString("appid", appId);
-        return await this.SetDevPluginApplyStatusAsync(req);
+        return await this.SetDevPluginApplyStatusAsync(new WechatTypedRequest().BodyString("action", action).BodyString("appid", appId));
     }
 
     public async WechatResponse SetDevPluginApplyStatusRawAsync(string query, string jsonBody) {
@@ -277,8 +211,7 @@ public class WechatWxOpenWxAppApi {
     }
 
     public async WechatWxOpenGetPluginListResultJson GetPluginListAsync() {
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/plugin", "", "", WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenGetPluginListResultJson>();
+        return await this.client.ExecuteBindAsync<WechatWxOpenGetPluginListResultJson>("POST", "/wxa/plugin", WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse GetPluginListRawAsync(string query, string jsonBody) {
@@ -286,15 +219,11 @@ public class WechatWxOpenWxAppApi {
     }
 
     public async WechatResponse UnbindPluginAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/plugin", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("POST", "/wxa/plugin", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse UnbindPluginAsync(string appId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("plugin_appid", appId);
-        return await this.UnbindPluginAsync(req);
+        return await this.UnbindPluginAsync(new WechatTypedRequest().BodyString("plugin_appid", appId));
     }
 
     public async WechatResponse UnbindPluginRawAsync(string query, string jsonBody) {
@@ -302,18 +231,11 @@ public class WechatWxOpenWxAppApi {
     }
 
     public async WechatResponse GetPaidUnionidAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("GET", "/wxa/getpaidunionid", request.QueryText(), "", WechatCredentialKind.AccessToken);
-        return raw;
+        return await this.client.ExecuteTypedAsync("GET", "/wxa/getpaidunionid", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse GetPaidUnionidAsync(string openId, string transactionId, string mchId, string outTradeNo) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("openId", openId);
-        req.QueryString("transaction_id", transactionId);
-        req.QueryString("mch_id", mchId);
-        req.QueryString("out_trade_no", outTradeNo);
-        return await this.GetPaidUnionidAsync(req);
+        return await this.GetPaidUnionidAsync(new WechatTypedRequest().QueryString("openId", openId).QueryString("transaction_id", transactionId).QueryString("mch_id", mchId).QueryString("out_trade_no", outTradeNo));
     }
 
     public async WechatResponse GetPaidUnionidRawAsync(string query) {
@@ -321,9 +243,7 @@ public class WechatWxOpenWxAppApi {
     }
 
     public async WechatWxOpenGetUserRiskRankResult GetUserRiskAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        WechatResponse raw = await this.client.RequestAsync("POST", "/wxa/getuserriskrank", request.QueryText(), request.JsonBody(), WechatCredentialKind.AccessToken);
-        return raw.Bind<WechatWxOpenGetUserRiskRankResult>();
+        return await this.client.ExecuteTypedBindAsync<WechatWxOpenGetUserRiskRankResult>("POST", "/wxa/getuserriskrank", request, WechatCredentialKind.AccessToken);
     }
 
     public async WechatResponse GetUserRiskRawAsync(string query, string jsonBody) {

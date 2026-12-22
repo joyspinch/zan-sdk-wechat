@@ -13,13 +13,7 @@ public class WechatPayV3BrandApplymentApi {
 
     // POST /v3/brand/applyments; C# 参数：BrandApplymentRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayBrandApplymentResultJson SubmitApplymentAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/brand/applyments";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayBrandApplymentResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayBrandApplymentResultJson>("POST", "/v3/brand/applyments", request);
     }
 
     public async WechatRawResponse SubmitApplymentRawAsync(string path, string query, string jsonBody) {
@@ -28,20 +22,11 @@ public class WechatPayV3BrandApplymentApi {
 
     // GET /v3/brand/applyments/business-code/{Escape(businessCode)}; C# 参数：string businessCode, int timeOut = Config.TIME_OUT
     public async WechatPayBrandApplymentQueryResultJson QueryByBusinessCodeAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/brand/applyments/business-code/{Escape(businessCode)}";
-            reqPath = reqPath.Replace("{Escape(businessCode)}", Encoding.UrlEncode(request.ValueText("businessCode")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayBrandApplymentQueryResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayBrandApplymentQueryResultJson>("GET", "/v3/brand/applyments/business-code/{businessCode}", request);
     }
 
     public async WechatPayBrandApplymentQueryResultJson QueryByBusinessCodeAsync(string businessCode) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.PathString("businessCode", businessCode);
-        return await this.QueryByBusinessCodeAsync(req);
+        return await this.QueryByBusinessCodeAsync(new WechatTypedRequest().PathString("businessCode", businessCode));
     }
 
     public async WechatRawResponse QueryByBusinessCodeRawAsync(string path, string query) {
@@ -50,20 +35,11 @@ public class WechatPayV3BrandApplymentApi {
 
     // GET /v3/brand/applyments/applyment-id/{Escape(applymentId)}; C# 参数：string applymentId, int timeOut = Config.TIME_OUT
     public async WechatPayBrandApplymentQueryResultJson QueryByApplymentIdAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/brand/applyments/applyment-id/{Escape(applymentId)}";
-            reqPath = reqPath.Replace("{Escape(applymentId)}", Encoding.UrlEncode(request.ValueText("applymentId")));
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return raw.Bind<WechatPayBrandApplymentQueryResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayBrandApplymentQueryResultJson>("GET", "/v3/brand/applyments/applyment-id/{applymentId}", request);
     }
 
     public async WechatPayBrandApplymentQueryResultJson QueryByApplymentIdAsync(string applymentId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.PathString("applymentId", applymentId);
-        return await this.QueryByApplymentIdAsync(req);
+        return await this.QueryByApplymentIdAsync(new WechatTypedRequest().PathString("applymentId", applymentId));
     }
 
     public async WechatRawResponse QueryByApplymentIdRawAsync(string path, string query) {
@@ -72,20 +48,11 @@ public class WechatPayV3BrandApplymentApi {
 
     // POST /v3/brand/applyments/cancel-applyment; C# 参数：BrandApplymentCancelRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayBrandApplymentResultJson CancelApplymentAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/brand/applyments/cancel-applyment";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayBrandApplymentResultJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayBrandApplymentResultJson>("POST", "/v3/brand/applyments/cancel-applyment", request);
     }
 
     public async WechatPayBrandApplymentResultJson CancelApplymentAsync(string businessCode, string applymentId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.BodyString("business_code", businessCode);
-        req.BodyString("applyment_id", applymentId);
-        return await this.CancelApplymentAsync(req);
+        return await this.CancelApplymentAsync(new WechatTypedRequest().BodyString("business_code", businessCode).BodyString("applyment_id", applymentId));
     }
 
     public async WechatRawResponse CancelApplymentRawAsync(string path, string query, string jsonBody) {

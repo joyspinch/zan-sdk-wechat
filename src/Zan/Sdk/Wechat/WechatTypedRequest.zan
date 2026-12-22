@@ -187,4 +187,35 @@ public class WechatTypedRequest {
         }
         return result.ToString();
     }
+
+    public string BodyForVerb(string method) {
+        return (method == "GET" || method == "DELETE") ? "" : this.JsonBody();
+    }
+
+    public string ResolvePath(string templatePath) {
+        string ov = this.OverridePath();
+        if (ov.Length > 0) { return ov; }
+        if (templatePath == null || templatePath.IndexOf("{") < 0) {
+            return templatePath == null ? "" : templatePath;
+        }
+        StringBuilder sb = new StringBuilder();
+        int i = 0;
+        while (i < templatePath.Length) {
+            int open = templatePath.IndexOf("{", i);
+            if (open < 0) {
+                sb.Append(templatePath.Substring(i));
+                break;
+            }
+            sb.Append(templatePath.Substring(i, open - i));
+            int close = templatePath.IndexOf("}", open + 1);
+            if (close < 0) {
+                sb.Append(templatePath.Substring(open));
+                break;
+            }
+            string key = templatePath.Substring(open + 1, close - open - 1);
+            sb.Append(Encoding.UrlEncode(this.ValueText(key)));
+            i = close + 1;
+        }
+        return sb.ToString();
+    }
 }

@@ -14,20 +14,11 @@ public class WechatPayLegacyTenPayRightsApi {
 
     // GET /payfeedback/更新?access_token={0}&openid={1}&feedbackid={2}; C# 参数：string accessToken, string openId, string feedBackId
     public async WechatResponse UpDateFeedBackAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/payfeedback/update";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("GET", reqPath, request.QueryText(), "");
-        return WechatResponse.Parse(raw.Body);
+        return await this.client.ExecuteTypedAsync("GET", "/payfeedback/update", request);
     }
 
     public async WechatResponse UpDateFeedBackAsync(string openId, string feedBackId) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        req.QueryString("openid", openId);
-        req.QueryString("feedbackid", feedBackId);
-        return await this.UpDateFeedBackAsync(req);
+        return await this.UpDateFeedBackAsync(new WechatTypedRequest().QueryString("openid", openId).QueryString("feedbackid", feedBackId));
     }
 
     public async WechatRawResponse UpDateFeedBackRawAsync(string path, string query) {

@@ -13,13 +13,7 @@ public class WechatPayV3TransferApi {
 
     // POST /v3/transfer/batches; C# 参数：BatchesRequestData 数据, int timeOut = Config.TIME_OUT
     public async WechatPayBatchesReturnJson BatchesAsync(WechatTypedRequest request) {
-        if (request == null) { request = new WechatTypedRequest(); }
-        string reqPath = request.OverridePath();
-        if (reqPath.Length == 0) {
-            reqPath = "/v3/transfer/batches";
-        }
-        WechatRawResponse raw = await this.client.RequestJsonAsync("POST", reqPath, request.QueryText(), request.JsonBody());
-        return raw.Bind<WechatPayBatchesReturnJson>();
+        return await this.client.ExecuteTypedBindAsync<WechatPayBatchesReturnJson>("POST", "/v3/transfer/batches", request);
     }
 
     public async WechatRawResponse BatchesRawAsync(string path, string query, string jsonBody) {
