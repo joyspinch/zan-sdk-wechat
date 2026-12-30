@@ -1,10 +1,7 @@
 using Zan.Sdk.Wechat.Work.Corpgroup;
 using Zan.Sdk.Wechat.Open.Component;
-using System;
-using Zan.Json;
 using Zan.Sdk.Wechat;
 using Zan.Sdk.Wechat.Work;
-using Zan.Security.Cryptography;
 
 namespace Zan.Sdk.Wechat.Work.ThirdPartyAuth;
 

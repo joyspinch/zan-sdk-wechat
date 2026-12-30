@@ -1,9 +1,7 @@
-using System;
-using Zan.Json;
 
 namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpCreateActivityResultJson {
-    public string activity_id;
-    public string Raw;
+    public string activity_id = "";
+    public string Raw = "";
 }

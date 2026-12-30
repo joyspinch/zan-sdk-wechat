@@ -1,7 +1,6 @@
-using System;
 
 namespace Zan.Sdk.Wechat.Mp.AutoReply;
 
 public class WechatMpKeywordAutoReplyInfo {
-    public List<WechatMpKeywordAutoReplyInfoItem> list;
+    public List<WechatMpKeywordAutoReplyInfoItem> list = new List<WechatMpKeywordAutoReplyInfoItem>();
 }

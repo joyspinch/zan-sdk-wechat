@@ -1,11 +1,9 @@
-using System;
-using Zan.Json;
 
 namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpUpdateUserResultJson {
     public int result_bonus;
     public int result_balance;
-    public string openid;
-    public string Raw;
+    public string openid = "";
+    public string Raw = "";
 }

@@ -1,5 +1,4 @@
 using Zan.Sdk.Wechat.Work.MailList;
-using System;
 
 namespace Zan.Sdk.Wechat.TenPay.BrandMemberCard;
 

@@ -1,7 +1,4 @@
 using Zan.Sdk.Wechat.Mp.Invoice;
-using System;
-using Zan.Json;
-using Zan.Security.Cryptography;
 
 namespace Zan.Sdk.Wechat.Work.Invoice;
 

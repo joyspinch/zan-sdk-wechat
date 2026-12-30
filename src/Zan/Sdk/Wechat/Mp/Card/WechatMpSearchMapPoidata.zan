@@ -1,8 +1,6 @@
-using System;
-using Zan.Json;
 
 namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpSearchMapPoidata {
-    public List<WechatMpSearchMapPoiItem> item;
+    public List<WechatMpSearchMapPoiItem> item = new List<WechatMpSearchMapPoiItem>();
 }

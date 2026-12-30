@@ -1,7 +1,6 @@
 using Zan.Sdk.Wechat.Mp.Card;
 using Zan.Sdk.Wechat.TenPay.Ecommerce;
 using System;
-using System.Text;
 using Zan.Json;
 using Zan.Sdk.Wechat;
 using Zan.Sdk.Wechat.Models.TenPay;

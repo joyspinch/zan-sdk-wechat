@@ -2,7 +2,6 @@ using Zan.Sdk.Wechat.Mp.Media;
 using Zan.Sdk.Wechat.Mp.Card;
 using Zan.Sdk.Wechat.Mp.NonTaxPay;
 using Zan.Sdk.Wechat.Open.Icp;
-using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
 using Zan.Sdk.Wechat.WxOpen;

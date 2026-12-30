@@ -1,9 +1,7 @@
-using System;
-using Zan.Json;
 
 namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpGetGiftCardPageInfoResultJson {
-    public WechatMpGiftCardPageData page;
-    public string Raw;
+    public WechatMpGiftCardPageData? page;
+    public string Raw = "";
 }

@@ -1,13 +1,11 @@
-using System;
-using Zan.Json;
 
 namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpCardGiftcardGiftCardDataBaseInfo {
-    public List<string> mchid_list;
+    public List<string> mchid_list = new List<string>();
     public int begin_time;
     public int end_time;
-    public string status;
-    public string create_time;
-    public string update_time;
+    public string status = "";
+    public string create_time = "";
+    public string update_time = "";
 }

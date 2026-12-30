@@ -1,11 +1,9 @@
-using System;
-using Zan.Json;
 
 namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpGetCardInfoItem {
-    public string ref_date;
-    public string card_id;
+    public string ref_date = "";
+    public string card_id = "";
     public int card_type;
     public int view_cnt;
     public int view_user;

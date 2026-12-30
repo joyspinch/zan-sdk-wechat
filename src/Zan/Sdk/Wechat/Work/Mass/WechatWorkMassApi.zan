@@ -1,8 +1,5 @@
 using Zan.Sdk.Wechat.Work.Chat;
-using System;
-using Zan.Json;
 using Zan.Sdk.Wechat;
-using Zan.Sdk.Wechat.Models.Work;
 using Zan.Sdk.Wechat.Work;
 
 namespace Zan.Sdk.Wechat.Work.Mass;

@@ -1,10 +1,8 @@
-using System;
-using Zan.Json;
 
 namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpAddPayMemberRuleResultJson {
-    public List<WechatMpFailMchidItem> fail_mchid_list;
-    public List<string> succ_mchid_list;
-    public string Raw;
+    public List<WechatMpFailMchidItem> fail_mchid_list = new List<WechatMpFailMchidItem>();
+    public List<string> succ_mchid_list = new List<string>();
+    public string Raw = "";
 }

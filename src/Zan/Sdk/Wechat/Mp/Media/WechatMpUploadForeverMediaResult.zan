@@ -1,9 +1,8 @@
-using System;
 
 namespace Zan.Sdk.Wechat.Mp.Media;
 
 public class WechatMpUploadForeverMediaResult {
-    public string media_id;
-    public string url;
-    public string Raw;
+    public string media_id = "";
+    public string url = "";
+    public string Raw = "";
 }

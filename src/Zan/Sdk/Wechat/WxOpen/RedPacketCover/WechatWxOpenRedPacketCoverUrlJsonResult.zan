@@ -1,5 +1,3 @@
-using System;
-using Zan.Json;
 
 namespace Zan.Sdk.Wechat.WxOpen.RedPacketCover;
 

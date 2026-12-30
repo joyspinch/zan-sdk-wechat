@@ -1,5 +1,3 @@
-using System;
-using Zan.Json;
 using Zan.Sdk.Wechat;
 
 namespace Zan.Sdk.Wechat.Mp.AutoReply;

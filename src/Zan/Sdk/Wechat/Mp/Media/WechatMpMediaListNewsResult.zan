@@ -1,10 +1,9 @@
-using System;
 
 namespace Zan.Sdk.Wechat.Mp.Media;
 
 public class WechatMpMediaListNewsResult {
-    public List<WechatMpMediaListNewsItem> item;
+    public List<WechatMpMediaListNewsItem> item = new List<WechatMpMediaListNewsItem>();
     public int total_count;
     public int item_count;
-    public string Raw;
+    public string Raw = "";
 }

@@ -12,7 +12,7 @@ namespace Zan.Sdk.Wechat.TenPay;
 public class WechatPayV3Client {
     WechatPayV3Config config;
     WechatApiTransport transport;
-    RsaKey merchantKey;
+    RsaKey? merchantKey;
     WechatPayPlatformKeyStore platformKeys;
     object platformLock;
     string defaultPlatformSerial;
@@ -25,7 +25,7 @@ public class WechatPayV3Client {
         this.config = config;
         this.transport = new WechatApiTransport("api.mch.weixin.qq.com");
         this.merchantKey = RsaKey.FromPrivatePem(config.MerchantPrivateKeyPem == null ? "" : config.MerchantPrivateKeyPem);
-        if (this.merchantKey == null || !this.merchantKey.HasPrivateKey()) {
+        if (this.merchantKey == null || !this.merchantKey!.HasPrivateKey()) {
             throw new ArgumentException("MerchantPrivateKeyPem 不是有效的 RSA 私钥");
         }
         this.platformKeys = new WechatPayPlatformKeyStore();
@@ -92,7 +92,7 @@ public class WechatPayV3Client {
                                      long timestamp, string nonce) {
         string message = method + "\n" + target + "\n"
             + Convert.ToString(timestamp) + "\n" + nonce + "\n" + body + "\n";
-        string signature = this.merchantKey.SignSha256(message);
+        string signature = this.merchantKey!.SignSha256(message);
         return "WECHATPAY2-SHA256-RSA2048 mchid=\"" + this.config.MerchantId
             + "\",nonce_str=\"" + nonce + "\",timestamp=\""
             + Convert.ToString(timestamp) + "\",serial_no=\""
@@ -101,7 +101,7 @@ public class WechatPayV3Client {
     }
 
     internal static string RandomNonceHex() {
-        byte[] nonceBytes = RandomNumberGenerator.GetBytes(16);
+        byte[]? nonceBytes = RandomNumberGenerator.GetBytes(16);
         if (nonceBytes == null || nonceBytes.Length < 16) {
             throw new WechatException("tenpay.rngFailed", "随机数生成失败", "");
         }
@@ -151,7 +151,7 @@ public class WechatPayV3Client {
 
     // 下载微信返回的短期签名 URL；此请求不附加商户 Authorization。
     public async WechatRawResponse DownloadAsync(string url) {
-        ExternalTarget target = ExternalTarget.Parse(url);
+        ExternalTarget? target = ExternalTarget.Parse(url);
         bool allowPlain = this.transport.IsPlainHttp();
         if (target == null || !ExternalTargetPolicy.IsAllowedTarget(
                 target, allowPlain, allowPlain)) {
@@ -206,7 +206,7 @@ public class WechatPayV3Client {
             return !requireSig;
         }
         if (!WechatPayV3Client.TimestampFresh(timestamp)) { return false; }
-        RsaKey key = this.PlatformKey(serial);
+        RsaKey? key = this.PlatformKey(serial);
         if (key == null) { return !requireSig; }
         string body = response.Body == null ? "" : response.Body;
         string message = timestamp + "\n" + nonce + "\n" + body + "\n";
@@ -233,7 +233,7 @@ public class WechatPayV3Client {
                                    string signature, string serial) {
         if (!WechatPayV3Client.TimestampFresh(timestamp)) { return false; }
         if (nonce == null || signature == null || signature.Length == 0) { return false; }
-        RsaKey key = this.PlatformKey(serial);
+        RsaKey? key = this.PlatformKey(serial);
         if (key == null) { return false; }
         string message = timestamp + "\n" + nonce + "\n" + (body == null ? "" : body) + "\n";
         return key.VerifySha256(message, signature);
@@ -248,14 +248,14 @@ public class WechatPayV3Client {
         if (nonce == null || signature == null || signature.Length == 0
             || publicKeyPem == null || publicKeyPem.Length == 0) { return false; }
         if (expectedSerial != null && expectedSerial.Length > 0 && serial != expectedSerial) { return false; }
-        RsaKey key = RsaKey.FromPublicPem(publicKeyPem);
+        RsaKey? key = RsaKey.FromPublicPem(publicKeyPem);
         if (key == null) { return false; }
         string message = timestamp + "\n" + nonce + "\n" + (body == null ? "" : body) + "\n";
         return key.VerifySha256(message, signature);
     }
 
     // 验签并解密微信支付 V3 异步通知；任何校验失败均抛出 WechatException。
-    public string VerifyAndDecryptNotification(string timestamp, string nonce, string body,
+    public string? VerifyAndDecryptNotification(string timestamp, string nonce, string body,
                                                string signature, string serial) {
         if (!this.VerifyNotification(timestamp, nonce, body, signature, serial)) {
             throw new WechatException("tenpay.signatureInvalid",
@@ -265,12 +265,12 @@ public class WechatPayV3Client {
         return notice.DecryptResource(this);
     }
 
-    public RsaKey PlatformKey(string serial) {
+    public RsaKey? PlatformKey(string serial) {
         if (serial != null && serial.Length > 0) { return this.platformKeys.Get(serial); }
         string defSerial;
         lock (this.platformLock) { defSerial = this.defaultPlatformSerial; }
         if (defSerial != null && defSerial.Length > 0) {
-            RsaKey configured = this.platformKeys.Get(defSerial);
+            RsaKey? configured = this.platformKeys.Get(defSerial);
             if (configured != null) { return configured; }
         }
         return this.platformKeys.First();
@@ -292,14 +292,14 @@ public class WechatPayV3Client {
         }
         string aad = associatedData == null ? "" : associatedData;
         List<int> totalLen = new List<int>(); totalLen.Add(0);
-        byte[] encrypted = Base64.Decode(ciphertextBase64, totalLen);
+        byte[]? encrypted = Base64.Decode(ciphertextBase64, totalLen);
         if (encrypted == null || totalLen[0] < 16 || totalLen[0] > encrypted.Length) {
             throw new ArgumentException("微信支付 AES-GCM 密文或 nonce 无效");
         }
         int cipherLen = totalLen[0] - 16;
         string tag = encrypted.ToStr(cipherLen, 16);
         List<int> ok = new List<int>(); ok.Add(0);
-        byte[] plain = AesGcm.Decrypt(apiKey, 32, nonce,
+        byte[]? plain = AesGcm.Decrypt(apiKey, 32, nonce,
             aad, aad.Length, encrypted, cipherLen, tag, ok);
         if (plain == null || ok[0] == 0) {
             throw new WechatException("tenpay.decryptFailed",
@@ -315,7 +315,7 @@ public class WechatPayV3Client {
     }
 
     public string EncryptSensitiveWithSerial(string plaintext, string serial) {
-        RsaKey key = this.PlatformKey(serial);
+        RsaKey? key = this.PlatformKey(serial);
         if (key == null) {
             throw new InvalidOperationException("请先配置微信支付平台公钥");
         }
@@ -326,7 +326,7 @@ public class WechatPayV3Client {
                                  long timestamp, string nonce) {
         string message = appId + "\n" + Convert.ToString(timestamp) + "\n"
             + nonce + "\n" + packageValue + "\n";
-        return this.merchantKey.SignSha256(message);
+        return this.merchantKey!.SignSha256(message);
     }
 
     // 生成小程序/JSAPI 调起微信支付（wx.requestPayment / WeixinJSBridge）所需 JSON 参数。
@@ -384,7 +384,7 @@ public class WechatPayV3Client {
     // 装载 /v3/certificates 的 JSON 响应并返回新增/更新数量。
     public int LoadCertificatesResponse(string json) {
         if (json == null || json.Length == 0 || json.Length > 2097152) { return 0; }
-        JsonValue root = null;
+        JsonValue? root = null;
         try {
             root = JsonValue.Parse(json);
         } catch (Exception _ex) {
@@ -419,7 +419,7 @@ public class WechatPayV3Client {
     // 装载直接返回 public_key/public_key_id 的平台公钥 JSON。
     public int LoadPublicKeysResponse(string json) {
         if (json == null || json.Length == 0 || json.Length > 2097152) { return 0; }
-        JsonValue root = null;
+        JsonValue? root = null;
         try {
             root = JsonValue.Parse(json);
         } catch (Exception _ex) {

@@ -1,8 +1,6 @@
-using System;
-using Zan.Json;
 
 namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpThemeCategoryItem {
-    public string title;
+    public string title = "";
 }

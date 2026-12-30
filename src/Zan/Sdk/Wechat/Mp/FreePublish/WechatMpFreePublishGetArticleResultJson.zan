@@ -1,8 +1,7 @@
-using System;
 
 namespace Zan.Sdk.Wechat.Mp.FreePublish;
 
 public class WechatMpFreePublishGetArticleResultJson {
-    public List<WechatMpFreePublishGetArticleItemJson> news_item;
-    public string Raw;
+    public List<WechatMpFreePublishGetArticleItemJson> news_item = new List<WechatMpFreePublishGetArticleItemJson>();
+    public string Raw = "";
 }

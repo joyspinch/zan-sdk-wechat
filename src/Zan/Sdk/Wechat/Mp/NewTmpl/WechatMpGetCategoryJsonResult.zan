@@ -1,5 +1,4 @@
 using Zan.Sdk.Wechat.Mp.Merchant;
-using System;
 
 namespace Zan.Sdk.Wechat.Mp.NewTmpl;
 

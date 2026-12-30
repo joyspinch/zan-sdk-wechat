@@ -1,5 +1,4 @@
 using Zan.Sdk.Wechat.Work.External;
-using System;
 
 namespace Zan.Sdk.Wechat.Work.CustomerTag;
 

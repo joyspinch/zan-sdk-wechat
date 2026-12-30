@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 
 namespace Zan.Sdk.Wechat.TenPay;
@@ -26,13 +25,13 @@ public class WechatPayConfigRegistry {
         return this;
     }
 
-    public WechatPayV3Config GetV3(string name) {
+    public WechatPayV3Config? GetV3(string name) {
         int i = this.IndexOfV3(name);
         if (i < 0) { return null; }
         return this.v3Entries[i].config;
     }
 
-    public WechatPayV2Config GetV2(string name) {
+    public WechatPayV2Config? GetV2(string name) {
         int i = this.IndexOfV2(name);
         if (i < 0) { return null; }
         return this.v2Entries[i].config;

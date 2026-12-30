@@ -1,4 +1,3 @@
-using System;
 using System.Text;
 using Zan.Sdk.Wechat;
 using Zan.Net.External;

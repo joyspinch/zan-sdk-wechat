@@ -1,10 +1,9 @@
-using System;
 
 namespace Zan.Sdk.Wechat.Mp.Draft;
 
 public class WechatMpDraftListResultJson {
-    public List<WechatMpDraftListItem> item;
+    public List<WechatMpDraftListItem> item = new List<WechatMpDraftListItem>();
     public int total_count;
     public int item_count;
-    public string Raw;
+    public string Raw = "";
 }

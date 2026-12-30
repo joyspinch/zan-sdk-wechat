@@ -1,6 +1,4 @@
 using Zan.Sdk.Wechat.Work.MailList;
-using System;
-using Zan.Json;
 
 namespace Zan.Sdk.Wechat.Work.Oa;
 

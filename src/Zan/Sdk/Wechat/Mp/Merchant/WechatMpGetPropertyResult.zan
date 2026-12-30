@@ -1,8 +1,7 @@
-using System;
 
 namespace Zan.Sdk.Wechat.Mp.Merchant;
 
 public class WechatMpGetPropertyResult {
-    public List<WechatMpPropertyItem> properties;
-    public string Raw;
+    public List<WechatMpPropertyItem> properties = new List<WechatMpPropertyItem>();
+    public string Raw = "";
 }

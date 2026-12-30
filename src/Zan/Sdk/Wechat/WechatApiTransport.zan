@@ -120,7 +120,7 @@ public class WechatApiTransport : IDisposable {
 
     public async WechatRawResponse RequestRawAsync(string method, string path,
                                              string body, string contentType,
-                                             List<string> headers) {
+                                             List<string>? headers) {
         long startMs = Stopwatch.GetMilliseconds();
         try {
             using (SdkHttpLease lease = this.transport.AcquireLease(

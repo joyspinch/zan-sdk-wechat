@@ -1,0 +1,7 @@
+
+namespace Zan.Sdk.Wechat.Work.Oa;
+
+public class WechatWorkApprovalTemplateTableChildControl {
+    public WechatWorkGetTemplateDetailResultTemplateContentControlsProperty? property;
+    public WechatWorkApprovalTemplateTableChildConfig? config;
+}

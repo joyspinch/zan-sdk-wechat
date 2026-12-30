@@ -1,7 +1,5 @@
 using Zan.Sdk.Wechat.Mp.Draft;
 using Zan.Sdk.Wechat.Mp.NonTaxPay;
-using System;
-using Zan.Json;
 using Zan.Sdk.Wechat;
 using Zan.Sdk.Wechat.WxOpen;
 

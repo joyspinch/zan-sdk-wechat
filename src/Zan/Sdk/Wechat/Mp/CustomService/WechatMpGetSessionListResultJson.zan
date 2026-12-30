@@ -1,8 +1,7 @@
-using System;
 
 namespace Zan.Sdk.Wechat.Mp.CustomService;
 
 public class WechatMpGetSessionListResultJson {
-    public List<WechatMpSingleSessionList> sessionlist;
-    public string Raw;
+    public List<WechatMpSingleSessionList> sessionlist = new List<WechatMpSingleSessionList>();
+    public string Raw = "";
 }

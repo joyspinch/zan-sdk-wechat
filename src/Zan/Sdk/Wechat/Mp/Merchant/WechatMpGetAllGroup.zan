@@ -1,8 +1,7 @@
-using System;
 
 namespace Zan.Sdk.Wechat.Mp.Merchant;
 
 public class WechatMpGetAllGroup {
-    public List<WechatMpGroupsDetail> groups_detail;
-    public string Raw;
+    public List<WechatMpGroupsDetail> groups_detail = new List<WechatMpGroupsDetail>();
+    public string Raw = "";
 }

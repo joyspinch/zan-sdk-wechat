@@ -1,5 +1,4 @@
 using Zan.Sdk.Wechat.TenPay.Marketing;
-using System;
 using Zan.Sdk.Wechat.Models.TenPay;
 
 namespace Zan.Sdk.Wechat.TenPay.ProductCoupon;

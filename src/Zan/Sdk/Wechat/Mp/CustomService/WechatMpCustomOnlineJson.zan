@@ -1,8 +1,7 @@
-using System;
 
 namespace Zan.Sdk.Wechat.Mp.CustomService;
 
 public class WechatMpCustomOnlineJson {
-    public List<WechatMpCustomServiceCustomerServiceManageJsonCustomOnlineJsonCustomOnlineJson> kf_online_list;
-    public string Raw;
+    public List<WechatMpCustomServiceCustomerServiceManageJsonCustomOnlineJsonCustomOnlineJson> kf_online_list = new List<WechatMpCustomServiceCustomerServiceManageJsonCustomOnlineJsonCustomOnlineJson>();
+    public string Raw = "";
 }

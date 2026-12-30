@@ -1,8 +1,7 @@
-using System;
 
 namespace Zan.Sdk.Wechat.Mp.Merchant;
 
 public class WechatMpGetAllExpressResult {
-    public List<WechatMpTemplateInfo> templates_info;
-    public string Raw;
+    public List<WechatMpTemplateInfo> templates_info = new List<WechatMpTemplateInfo>();
+    public string Raw = "";
 }

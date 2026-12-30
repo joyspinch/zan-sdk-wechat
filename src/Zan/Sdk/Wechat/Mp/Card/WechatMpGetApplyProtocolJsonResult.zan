@@ -1,9 +1,7 @@
-using System;
-using Zan.Json;
 
 namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpGetApplyProtocolJsonResult {
-    public List<WechatMpGetApplyProtocolCategory> category;
-    public string Raw;
+    public List<WechatMpGetApplyProtocolCategory> category = new List<WechatMpGetApplyProtocolCategory>();
+    public string Raw = "";
 }

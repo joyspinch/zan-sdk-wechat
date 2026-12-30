@@ -1,11 +1,9 @@
-using System;
-using Zan.Json;
 
 namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpGetPayMemberRuleResultJson {
-    public string card_id;
-    public string occupy_appid;
+    public string card_id = "";
+    public string occupy_appid = "";
     public bool is_locked;
-    public string Raw;
+    public string Raw = "";
 }

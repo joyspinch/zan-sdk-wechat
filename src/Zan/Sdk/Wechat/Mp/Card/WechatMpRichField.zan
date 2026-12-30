@@ -5,6 +5,6 @@ namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpRichField {
     public int type;
-    public string name;
-    public List<string> values;
+    public string name = "";
+    public List<string> values = new List<string>();
 }

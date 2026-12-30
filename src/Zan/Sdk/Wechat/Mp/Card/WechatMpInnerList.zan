@@ -4,5 +4,5 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpInnerList {
-    public string name;
+    public string name = "";
 }

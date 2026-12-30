@@ -1,0 +1,21 @@
+using Zan.Sdk.Wechat.Work.MailList;
+
+namespace Zan.Sdk.Wechat.Work.Oa;
+
+public class WechatWorkGetApprovalDetailResultTableChildValue {
+    public string text = "";
+    public List<string> tips = new List<string>();
+    public string new_number = "";
+    public string new_money = "";
+    public WechatWorkGetApprovalDetailResultDate? date;
+    public WechatWorkGetApprovalDetailResultSelector? selector;
+    public List<WechatWorkTagUserList> members = new List<WechatWorkTagUserList>();
+    public List<WechatWorkGetApprovalDetailResultDepartment> departments = new List<WechatWorkGetApprovalDetailResultDepartment>();
+    public List<WechatWorkGetApprovalDetailResultFile> files = new List<WechatWorkGetApprovalDetailResultFile>();
+    public WechatWorkGetApprovalDetailResultLocation? location;
+    public List<WechatWorkGetApprovalDetailResultRelatedApproval> related_approval = new List<WechatWorkGetApprovalDetailResultRelatedApproval>();
+    public WechatWorkGetApprovalDetailResultDateRange? date_range;
+    public string formula = "";
+    public WechatWorkGetApprovalDetailResultVacation? vacation;
+    public WechatWorkGetApprovalDetailResultAttendance? attendance;
+}

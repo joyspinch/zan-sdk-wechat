@@ -1,5 +1,4 @@
 using Zan.Sdk.Wechat.WxOpen.WxApp;
-using System;
 
 namespace Zan.Sdk.Wechat.Mp.Wxa;
 

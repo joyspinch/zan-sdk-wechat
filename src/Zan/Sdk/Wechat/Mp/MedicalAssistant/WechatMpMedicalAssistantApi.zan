@@ -1,8 +1,6 @@
 using Zan.Sdk.Wechat.Work.WorkBench;
-using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
-using Zan.Security.Cryptography;
 
 namespace Zan.Sdk.Wechat.Mp.MedicalAssistant;
 

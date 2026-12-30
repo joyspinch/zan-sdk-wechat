@@ -1,0 +1,12 @@
+using Zan.Sdk.Wechat.Mp.Card;
+
+namespace Zan.Sdk.Wechat.Work.Oa;
+
+public class WechatWorkApprovalTemplateTableChildConfig {
+    public WechatMpCustomInfo? date;
+    public WechatWorkGetTemplateDetailResultTemplateContentControlsConfigSelector? selector;
+    public WechatWorkApprovalTemplateContactConfig? contact;
+    public WechatWorkApprovalTemplateAttendanceConfig? attendance;
+    public WechatWorkApprovalTemplateVacationList? vacation_list;
+    public WechatWorkApprovalTemplateTipsConfig? tips;
+}

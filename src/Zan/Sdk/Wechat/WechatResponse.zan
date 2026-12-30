@@ -32,7 +32,7 @@ public class WechatResponse {
 
     public static WechatResponse FromRaw(WechatRawResponse raw) {
         if (!raw.IsSuccess()) {
-            JsonValue errObj = null;
+            JsonValue? errObj = null;
             try {
                 errObj = JsonValue.Parse(raw.Body);
             } catch (Exception e) {
@@ -52,7 +52,7 @@ public class WechatResponse {
     }
 
     public static WechatResponse Parse(string body) {
-        JsonValue root = null;
+        JsonValue? root = null;
         try {
             root = JsonValue.Parse(body);
         } catch (Exception e) {

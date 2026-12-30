@@ -1,0 +1,6 @@
+
+namespace Zan.Sdk.Wechat.WxOpen.B2B;
+
+public class WechatWxOpenB2BMerchantApplicationInnerResponse {
+    public WechatWxOpenB2BSubMerchantRegistrationStatus? sub_merchant_registration_status;
+}

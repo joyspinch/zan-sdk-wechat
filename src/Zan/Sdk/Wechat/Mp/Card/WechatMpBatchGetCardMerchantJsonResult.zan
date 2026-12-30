@@ -1,10 +1,8 @@
-using System;
-using Zan.Json;
 
 namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpBatchGetCardMerchantJsonResult {
-    public List<WechatMpGetCardMerchantJsonResult> list;
-    public string next_get;
-    public string Raw;
+    public List<WechatMpGetCardMerchantJsonResult> list = new List<WechatMpGetCardMerchantJsonResult>();
+    public string next_get = "";
+    public string Raw = "";
 }

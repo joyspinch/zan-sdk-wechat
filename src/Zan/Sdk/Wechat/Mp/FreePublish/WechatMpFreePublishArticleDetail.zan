@@ -1,8 +1,7 @@
-using System;
 
 namespace Zan.Sdk.Wechat.Mp.FreePublish;
 
 public class WechatMpFreePublishArticleDetail {
     public int count;
-    public List<WechatMpFreePublishItem> item;
+    public List<WechatMpFreePublishItem> item = new List<WechatMpFreePublishItem>();
 }

@@ -1,7 +1,6 @@
-using System;
 
 namespace Zan.Sdk.Wechat.Mp.Media;
 
 public class WechatMpMediaNewsContent {
-    public List<WechatMpForeverNewsItem> news_item;
+    public List<WechatMpForeverNewsItem> news_item = new List<WechatMpForeverNewsItem>();
 }

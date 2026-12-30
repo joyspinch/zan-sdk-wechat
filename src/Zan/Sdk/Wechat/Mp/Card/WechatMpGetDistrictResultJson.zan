@@ -1,12 +1,10 @@
-using System;
-using Zan.Json;
 
 namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpGetDistrictResultJson {
     public int status;
-    public string message;
-    public string data_version;
-    public List<List<WechatMpResult>> result;
-    public string Raw;
+    public string message = "";
+    public string data_version = "";
+    public List<List<WechatMpResult>> result = new List<List<WechatMpResult>>();
+    public string Raw = "";
 }

@@ -1,8 +1,7 @@
-using System;
 
 namespace Zan.Sdk.Wechat.Mp.Merchant;
 
 public class WechatMpGetAllShelfResult {
-    public List<WechatMpShelfItem> shelves;
-    public string Raw;
+    public List<WechatMpShelfItem> shelves = new List<WechatMpShelfItem>();
+    public string Raw = "";
 }

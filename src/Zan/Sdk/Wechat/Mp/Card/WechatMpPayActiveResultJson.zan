@@ -1,9 +1,7 @@
-using System;
-using Zan.Json;
 
 namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpPayActiveResultJson {
-    public string reward;
-    public string Raw;
+    public string reward = "";
+    public string Raw = "";
 }

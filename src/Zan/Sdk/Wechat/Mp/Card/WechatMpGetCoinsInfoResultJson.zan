@@ -1,5 +1,3 @@
-using System;
-using Zan.Json;
 
 namespace Zan.Sdk.Wechat.Mp.Card;
 
@@ -7,5 +5,5 @@ public class WechatMpGetCoinsInfoResultJson {
     public int free_coin;
     public int pay_coin;
     public int total_coin;
-    public string Raw;
+    public string Raw = "";
 }

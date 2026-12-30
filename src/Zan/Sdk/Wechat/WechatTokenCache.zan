@@ -39,7 +39,7 @@ public class WechatTokenCache {
     }
 
     private void EndRefresh() {
-        List<AsyncGate> toWake = null;
+        List<AsyncGate>? toWake = null;
         lock (this) {
             this.refreshing = false;
             if (this.waiters != null && this.waiters.Count() > 0) {
@@ -59,7 +59,7 @@ public class WechatTokenCache {
     public async string GetOrFetchAsync(WechatApiTransport transport,
                                         string tokenPath, string errorPrefix) {
         while (true) {
-            AsyncGate gate = null;
+            AsyncGate? gate = null;
             lock (this) {
                 if (this.token.Length > 0 && DateTime.UtcNow().ToUnixSeconds() < this.expireUnix) {
                     return this.token;

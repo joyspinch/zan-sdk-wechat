@@ -1,6 +1,3 @@
-using System;
-using Zan.Json;
-using System.Text;
 
 namespace Zan.Sdk.Wechat.TenPay.Legacy;
 

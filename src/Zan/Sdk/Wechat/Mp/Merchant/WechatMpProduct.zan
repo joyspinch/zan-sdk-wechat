@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.Mp.Merchant;
 
 public class WechatMpProduct {
-    public string product_id;
+    public string product_id = "";
     public int mod_action;
 }

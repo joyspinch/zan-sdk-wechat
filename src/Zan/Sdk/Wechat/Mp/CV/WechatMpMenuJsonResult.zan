@@ -1,9 +1,7 @@
-using System;
-using Zan.Json;
 
 namespace Zan.Sdk.Wechat.Mp.CV;
 
 public class WechatMpMenuJsonResult {
-    public string content;
-    public string Raw;
+    public string content = "";
+    public string Raw = "";
 }

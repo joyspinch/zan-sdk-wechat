@@ -1,6 +1,4 @@
 using Zan.Sdk.Wechat.WxOpen.ImmediateDelivery;
-using System;
-using Zan.Json;
 
 namespace Zan.Sdk.Wechat.WxOpen.Express;
 

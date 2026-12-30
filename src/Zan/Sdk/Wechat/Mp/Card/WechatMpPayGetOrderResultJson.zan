@@ -1,9 +1,7 @@
-using System;
-using Zan.Json;
 
 namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpPayGetOrderResultJson {
-    public WechatMpPayGetOrderOrderInfo order_info;
-    public string Raw;
+    public WechatMpPayGetOrderOrderInfo? order_info;
+    public string Raw = "";
 }

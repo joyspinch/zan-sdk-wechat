@@ -1,10 +1,8 @@
-using System;
-using Zan.Json;
 
 namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpCheckCodeResultJson {
-    public List<string> exist_code;
-    public List<string> not_exist_code;
-    public string Raw;
+    public List<string> exist_code = new List<string>();
+    public List<string> not_exist_code = new List<string>();
+    public string Raw = "";
 }

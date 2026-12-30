@@ -1,5 +1,4 @@
 using Zan.Sdk.Wechat.Mp.Card;
-using System;
 
 namespace Zan.Sdk.Wechat.Mp.Wxa;
 

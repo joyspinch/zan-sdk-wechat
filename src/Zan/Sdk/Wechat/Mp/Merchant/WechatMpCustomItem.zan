@@ -1,4 +1,3 @@
-using System;
 
 namespace Zan.Sdk.Wechat.Mp.Merchant;
 
@@ -7,7 +6,7 @@ public class WechatMpCustomItem {
     public int StartFees;
     public int AddStandards;
     public int AddFees;
-    public string DestCountry;
-    public string DestProvince;
-    public string DestCity;
+    public string DestCountry = "";
+    public string DestProvince = "";
+    public string DestCity = "";
 }

@@ -1,9 +1,7 @@
-using System;
-using Zan.Json;
 
 namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpAfterPayGetByIdResultJson {
-    public WechatMpRuleInfo rule_info;
-    public string Raw;
+    public WechatMpRuleInfo? rule_info;
+    public string Raw = "";
 }

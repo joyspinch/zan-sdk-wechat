@@ -1,0 +1,9 @@
+
+namespace Zan.Sdk.Wechat.Work.Oa;
+
+public class WechatWorkGetApprovalDetailResultTableChildContent {
+    public string control = "";
+    public string id = "";
+    public List<WechatWorkData> title = new List<WechatWorkData>();
+    public WechatWorkGetApprovalDetailResultTableChildValue? value_;
+}

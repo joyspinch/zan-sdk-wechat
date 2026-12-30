@@ -1,4 +1,3 @@
-using System;
 using Zan.Sdk.Core;
 
 namespace Zan.Sdk.Wechat;

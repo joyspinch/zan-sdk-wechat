@@ -1,10 +1,8 @@
-using System;
-using Zan.Json;
 
 namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpUserinfoGetResultUserInfoItem {
-    public string name;
-    public string value_;
-    public List<string> value_list;
+    public string name = "";
+    public string value_ = "";
+    public List<string> value_list = new List<string>();
 }

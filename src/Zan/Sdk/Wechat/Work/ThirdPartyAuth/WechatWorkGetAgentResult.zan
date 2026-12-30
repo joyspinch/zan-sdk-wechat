@@ -1,6 +1,4 @@
 using Zan.Sdk.Wechat.Work.App;
-using System;
-using Zan.Security.Cryptography;
 
 namespace Zan.Sdk.Wechat.Work.ThirdPartyAuth;
 

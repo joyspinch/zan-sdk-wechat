@@ -1,5 +1,4 @@
 using Zan.Sdk.Wechat.TenPay.Ecommerce;
-using System;
 using Zan.Sdk.Wechat.Models.TenPay;
 
 namespace Zan.Sdk.Wechat.TenPay.Apply4Sub;

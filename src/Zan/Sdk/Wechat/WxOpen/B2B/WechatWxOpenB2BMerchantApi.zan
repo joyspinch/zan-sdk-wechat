@@ -1,9 +1,6 @@
 using Zan.Sdk.Wechat.WxOpen.XPay;
-using System;
-using Zan.Json;
 using Zan.Sdk.Wechat;
 using Zan.Sdk.Wechat.WxOpen;
-using Zan.Security.Cryptography;
 
 namespace Zan.Sdk.Wechat.WxOpen.B2B;
 

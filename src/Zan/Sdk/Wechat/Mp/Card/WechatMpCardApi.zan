@@ -1,9 +1,7 @@
 using Zan.Sdk.Wechat.Mp.Media;
 using Zan.Sdk.Wechat.Mp.CV;
-using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
-using Zan.Security.Cryptography;
 
 namespace Zan.Sdk.Wechat.Mp.Card;
 

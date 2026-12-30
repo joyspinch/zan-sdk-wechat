@@ -1,5 +1,4 @@
 using Zan.Sdk.Wechat.Open.Sec;
-using System;
 
 namespace Zan.Sdk.Wechat.WxOpen.SecOrder;
 

@@ -1,5 +1,4 @@
 using System;
-using System.Text;
 using Zan.Net.WebSocket.Secure;
 using Zan.Security.Cryptography;
 using Zan.Json;

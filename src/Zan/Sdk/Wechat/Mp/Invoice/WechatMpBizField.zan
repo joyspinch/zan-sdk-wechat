@@ -9,5 +9,5 @@ public class WechatMpBizField {
     public int show_phone;
     public int show_bank_type;
     public int show_bank_no;
-    public List<WechatMpCustomFieldItem> custom_field;
+    public List<WechatMpCustomFieldItem> custom_field = new List<WechatMpCustomFieldItem>();
 }

@@ -1,8 +1,6 @@
-using System;
-using Zan.Json;
 
 namespace Zan.Sdk.Wechat.Mp.Card;
 
 public class WechatMpAllCategoryInfo {
-    public List<WechatMpCategory> categories;
+    public List<WechatMpCategory> categories = new List<WechatMpCategory>();
 }

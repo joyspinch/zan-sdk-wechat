@@ -1,7 +1,6 @@
 using Zan.Sdk.Wechat.Mp.Card;
 using Zan.Sdk.Wechat.WxOpen.QrCodeJump;
 using Zan.Sdk.Wechat.WxOpen.RedPacketCover;
-using System;
 using Zan.Json;
 using Zan.Sdk.Wechat;
 using Zan.Sdk.Wechat.Open;

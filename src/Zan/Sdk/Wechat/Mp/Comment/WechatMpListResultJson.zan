@@ -1,9 +1,8 @@
-using System;
 
 namespace Zan.Sdk.Wechat.Mp.Comment;
 
 public class WechatMpListResultJson {
-    public List<WechatMpListResultJsonComment> comment;
+    public List<WechatMpListResultJsonComment> comment = new List<WechatMpListResultJsonComment>();
     public int total;
-    public string Raw;
+    public string Raw = "";
 }

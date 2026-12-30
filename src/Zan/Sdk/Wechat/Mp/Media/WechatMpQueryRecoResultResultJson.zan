@@ -1,8 +1,7 @@
-using System;
 
 namespace Zan.Sdk.Wechat.Mp.Media;
 
 public class WechatMpQueryRecoResultResultJson {
-    public string result;
-    public string Raw;
+    public string result = "";
+    public string Raw = "";
 }

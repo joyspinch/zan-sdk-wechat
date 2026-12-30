@@ -6,5 +6,5 @@ public class WechatMpUserFiledData {
     public int show_title;
     public int show_phone;
     public int show_email;
-    public List<WechatMpCustomFieldItem> custom_field;
+    public List<WechatMpCustomFieldItem> custom_field = new List<WechatMpCustomFieldItem>();
 }

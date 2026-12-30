@@ -1,7 +1,5 @@
 using Zan.Sdk.Wechat.TenPay.BasePay;
-using System;
 using Zan.Json;
-using System.Text;
 
 namespace Zan.Sdk.Wechat.TenPay.Legacy;
 

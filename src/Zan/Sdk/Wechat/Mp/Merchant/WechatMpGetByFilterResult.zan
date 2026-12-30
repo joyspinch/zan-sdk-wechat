@@ -1,8 +1,7 @@
-using System;
 
 namespace Zan.Sdk.Wechat.Mp.Merchant;
 
 public class WechatMpGetByFilterResult {
-    public List<WechatMpOrder> order_list;
-    public string Raw;
+    public List<WechatMpOrder> order_list = new List<WechatMpOrder>();
+    public string Raw = "";
 }

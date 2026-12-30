@@ -1,11 +1,7 @@
 using Zan.Sdk.Wechat.TenPay.Apply4Sub;
-using System;
-using System.Text;
-using Zan.Json;
 using Zan.Sdk.Wechat;
 using Zan.Sdk.Wechat.Models.TenPay;
 using Zan.Sdk.Wechat.TenPay;
-using Zan.Security.Cryptography;
 
 namespace Zan.Sdk.Wechat.TenPay.PayScore;
 

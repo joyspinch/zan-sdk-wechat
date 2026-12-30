@@ -1,7 +1,5 @@
 using Zan.Sdk.Wechat.Mp.Card;
 using Zan.Sdk.Wechat.Work.LinkedCorp;
-using System;
-using Zan.Json;
 
 namespace Zan.Sdk.Wechat.Work.MailList;
 
