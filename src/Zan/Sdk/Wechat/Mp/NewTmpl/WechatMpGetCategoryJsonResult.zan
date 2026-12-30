@@ -4,6 +4,6 @@ using System;
 namespace Zan.Sdk.Wechat.Mp.NewTmpl;
 
 public class WechatMpGetCategoryJsonResult {
-    public List<WechatMpCateItem> data;
-    public string Raw;
+    public List<WechatMpCateItem> data = new List<WechatMpCateItem>();
+    public string Raw = "";
 }

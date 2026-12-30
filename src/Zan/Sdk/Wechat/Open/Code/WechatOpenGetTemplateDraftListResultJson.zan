@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Open.Code;
 
 public class WechatOpenGetTemplateDraftListResultJson {
-    public List<WechatOpenDraftInfo> draft_list;
-    public string Raw;
+    public List<WechatOpenDraftInfo> draft_list = new List<WechatOpenDraftInfo>();
+    public string Raw = "";
 }

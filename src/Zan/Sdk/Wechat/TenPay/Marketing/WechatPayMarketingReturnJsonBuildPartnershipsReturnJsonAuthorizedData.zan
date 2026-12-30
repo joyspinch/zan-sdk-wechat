@@ -3,7 +3,7 @@ using System;
 namespace Zan.Sdk.Wechat.TenPay.Marketing;
 
 public class WechatPayMarketingReturnJsonBuildPartnershipsReturnJsonAuthorizedData {
-    public string business_type;
-    public List<string> scenarios;
-    public string stock_id;
+    public string business_type = "";
+    public List<string> scenarios = new List<string>();
+    public string stock_id = "";
 }

@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.Open.Icp;
 
 public class WechatOpenApplyIcpFilingResultJson {
-    public List<WechatOpenHintsModel> hints;
-    public string Raw;
+    public List<WechatOpenHintsModel> hints = new List<WechatOpenHintsModel>();
+    public string Raw = "";
 }

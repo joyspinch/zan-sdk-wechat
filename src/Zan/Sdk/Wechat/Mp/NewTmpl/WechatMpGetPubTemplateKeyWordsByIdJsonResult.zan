@@ -3,7 +3,7 @@ using System;
 namespace Zan.Sdk.Wechat.Mp.NewTmpl;
 
 public class WechatMpGetPubTemplateKeyWordsByIdJsonResult {
-    public string count;
-    public List<WechatMpGetPubTemplateKeyWordsByIdJsonResultData> data;
-    public string Raw;
+    public string count = "";
+    public List<WechatMpGetPubTemplateKeyWordsByIdJsonResultData> data = new List<WechatMpGetPubTemplateKeyWordsByIdJsonResultData>();
+    public string Raw = "";
 }

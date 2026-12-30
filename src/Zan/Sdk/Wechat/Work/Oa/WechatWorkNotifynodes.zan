@@ -4,5 +4,5 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkNotifynodes {
-    public List<WechatWorkNotifynode> NotifyNode;
+    public List<WechatWorkNotifynode> NotifyNode = new List<WechatWorkNotifynode>();
 }

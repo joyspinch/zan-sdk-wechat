@@ -4,5 +4,5 @@ namespace Zan.Sdk.Wechat.WxOpen.DataCube;
 
 public class WechatWxOpenGetWeAnalysisAppidVisitDistributionResultJsonList {
     public int index;
-    public List<WechatWxOpenGetWeAnalysisAppidVisitDistributionResultJsonListItemList> item_list;
+    public List<WechatWxOpenGetWeAnalysisAppidVisitDistributionResultJsonListItemList> item_list = new List<WechatWxOpenGetWeAnalysisAppidVisitDistributionResultJsonListItemList>();
 }

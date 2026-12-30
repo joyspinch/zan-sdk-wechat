@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkGetTemplateDetailResult {
-    public List<WechatWorkData> template_names;
-    public WechatWorkGetTemplateDetailResultTemplateContent template_content;
-    public string Raw;
+    public List<WechatWorkData> template_names = new List<WechatWorkData>();
+    public WechatWorkGetTemplateDetailResultTemplateContent? template_content;
+    public string Raw = "";
 }

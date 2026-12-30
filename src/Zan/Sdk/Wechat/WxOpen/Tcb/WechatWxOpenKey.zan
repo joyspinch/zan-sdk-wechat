@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.Tcb;
 
 public class WechatWxOpenKey {
-    public string name;
-    public string direction;
+    public string name = "";
+    public string direction = "";
 }

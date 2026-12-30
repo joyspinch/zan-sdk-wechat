@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.Novel;
 
 public class WechatWxOpenNovelQueryBookAuthorizationJsonResult {
-    public List<WechatWxOpenNovelBookAuthorizationInfo> results;
-    public string Raw;
+    public List<WechatWxOpenNovelBookAuthorizationInfo> results = new List<WechatWxOpenNovelBookAuthorizationInfo>();
+    public string Raw = "";
 }

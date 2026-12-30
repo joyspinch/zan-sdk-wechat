@@ -5,13 +5,13 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.Schedule;
 
 public class WechatWorkScheduleItem {
-    public string schedule_id;
-    public string organizer;
-    public List<WechatWorkAttendeeResult> attendees;
-    public string summary;
-    public string description;
-    public WechatWorkReminders reminders;
-    public string location;
+    public string schedule_id = "";
+    public string organizer = "";
+    public List<WechatWorkAttendeeResult> attendees = new List<WechatWorkAttendeeResult>();
+    public string summary = "";
+    public string description = "";
+    public WechatWorkReminders? reminders;
+    public string location = "";
     public int start_time;
     public int end_time;
     public int status;

@@ -4,6 +4,6 @@ using System;
 namespace Zan.Sdk.Wechat.Mp.Wxa;
 
 public class WechatMpSearchMapPoiJson {
-    public WechatWxOpenItems data;
-    public string Raw;
+    public WechatWxOpenItems? data;
+    public string Raw = "";
 }

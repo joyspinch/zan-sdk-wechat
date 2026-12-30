@@ -4,10 +4,10 @@ using Zan.Sdk.Wechat.Models.TenPay;
 namespace Zan.Sdk.Wechat.TenPay.Marketing;
 
 public class WechatPayUseBusifavorCouponReturnJson {
-    public string stock_id;
-    public string openid;
-    public string wechatpay_use_time;
-    public WechatPayTenPayApiResultCode ResultCode;
+    public string stock_id = "";
+    public string openid = "";
+    public string wechatpay_use_time = "";
+    public WechatPayTenPayApiResultCode? ResultCode;
     public bool VerifySignSuccess;
-    public string Raw;
+    public string Raw = "";
 }

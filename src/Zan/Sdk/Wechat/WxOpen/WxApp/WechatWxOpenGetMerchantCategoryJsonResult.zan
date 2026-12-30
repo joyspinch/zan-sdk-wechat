@@ -5,6 +5,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.WxApp;
 
 public class WechatWxOpenGetMerchantCategoryJsonResult {
-    public WechatMpAllCategoryInfo all_category_info;
-    public string Raw;
+    public WechatMpAllCategoryInfo? all_category_info;
+    public string Raw = "";
 }

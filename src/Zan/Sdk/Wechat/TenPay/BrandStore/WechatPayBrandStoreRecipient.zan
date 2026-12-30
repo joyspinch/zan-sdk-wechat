@@ -3,7 +3,7 @@ using System;
 namespace Zan.Sdk.Wechat.TenPay.BrandStore;
 
 public class WechatPayBrandStoreRecipient {
-    public string mchid;
-    public string company_name;
-    public string recipient_state;
+    public string mchid = "";
+    public string company_name = "";
+    public string recipient_state = "";
 }

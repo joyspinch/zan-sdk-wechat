@@ -4,6 +4,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.WxOpen.LiveBroadcast;
 
 public class WechatWxOpenLiveBroadcastRoleJsonResult {
-    public string codeurl;
-    public string Raw;
+    public string codeurl = "";
+    public string Raw = "";
 }

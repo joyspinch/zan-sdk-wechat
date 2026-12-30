@@ -4,6 +4,6 @@ namespace Zan.Sdk.Wechat.WxOpen.MiniDrama;
 
 public class WechatWxOpenMiniDramaGetAuthorizedObjectsJsonResult {
     public int total_count;
-    public List<WechatWxOpenMiniDramaAuthorizedObject> objects;
-    public string Raw;
+    public List<WechatWxOpenMiniDramaAuthorizedObject> objects = new List<WechatWxOpenMiniDramaAuthorizedObject>();
+    public string Raw = "";
 }

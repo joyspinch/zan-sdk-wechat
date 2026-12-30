@@ -5,6 +5,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Mp.ShakeAround;
 
 public class WechatMpRelationSearchDate {
-    public List<WechatMpRelationItem> relations;
+    public List<WechatMpRelationItem> relations = new List<WechatMpRelationItem>();
     public int total_count;
 }

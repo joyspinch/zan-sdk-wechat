@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.WxOpen.TransactionGuarantee;
 
 public class WechatWxOpenTransactionGuaranteeCommentContent {
-    public string txt;
-    public List<WechatWxOpenTransactionGuaranteeCommentMedia> media;
+    public string txt = "";
+    public List<WechatWxOpenTransactionGuaranteeCommentMedia> media = new List<WechatWxOpenTransactionGuaranteeCommentMedia>();
 }

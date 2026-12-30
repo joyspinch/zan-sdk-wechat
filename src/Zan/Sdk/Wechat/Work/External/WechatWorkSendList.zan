@@ -3,9 +3,9 @@ using System;
 namespace Zan.Sdk.Wechat.Work.External;
 
 public class WechatWorkSendList {
-    public string external_userid;
-    public string chat_id;
-    public string userid;
+    public string external_userid = "";
+    public string chat_id = "";
+    public string userid = "";
     public int status;
     public int send_time;
 }

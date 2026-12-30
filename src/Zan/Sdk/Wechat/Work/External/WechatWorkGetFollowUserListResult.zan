@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.Work.External;
 
 public class WechatWorkGetFollowUserListResult {
-    public List<string> follow_user;
-    public string Raw;
+    public List<string> follow_user = new List<string>();
+    public string Raw = "";
 }

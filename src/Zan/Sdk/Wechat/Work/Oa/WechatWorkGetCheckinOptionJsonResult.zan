@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkGetCheckinOptionJsonResult {
-    public List<WechatWorkInfo> info;
-    public string Raw;
+    public List<WechatWorkInfo> info = new List<WechatWorkInfo>();
+    public string Raw = "";
 }

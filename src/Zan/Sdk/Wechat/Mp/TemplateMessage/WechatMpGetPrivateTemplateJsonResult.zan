@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.Mp.TemplateMessage;
 
 public class WechatMpGetPrivateTemplateJsonResult {
-    public List<WechatMpGetPrivateTemplateTemplateItem> template_list;
-    public string Raw;
+    public List<WechatMpGetPrivateTemplateTemplateItem> template_list = new List<WechatMpGetPrivateTemplateTemplateItem>();
+    public string Raw = "";
 }

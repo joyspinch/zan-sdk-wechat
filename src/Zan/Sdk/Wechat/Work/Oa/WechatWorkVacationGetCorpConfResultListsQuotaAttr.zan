@@ -8,7 +8,7 @@ public class WechatWorkVacationGetCorpConfResultListsQuotaAttr {
     public long autoreset_time;
     public long autoreset_duration;
     public int quota_rule_type;
-    public WechatWorkVacationGetCorpConfResultListsQuotaAttrQuotaRules quota_rules;
+    public WechatWorkVacationGetCorpConfResultListsQuotaAttrQuotaRules? quota_rules;
     public bool at_entry_date;
     public int auto_reset_month_day;
 }

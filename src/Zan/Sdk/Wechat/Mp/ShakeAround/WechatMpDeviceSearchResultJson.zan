@@ -5,6 +5,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Mp.ShakeAround;
 
 public class WechatMpDeviceSearchResultJson {
-    public WechatMpDeviceSearchData data;
-    public string Raw;
+    public WechatMpDeviceSearchData? data;
+    public string Raw = "";
 }

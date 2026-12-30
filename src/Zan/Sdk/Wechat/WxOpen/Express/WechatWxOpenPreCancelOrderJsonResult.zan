@@ -5,8 +5,8 @@ namespace Zan.Sdk.Wechat.WxOpen.Express;
 
 public class WechatWxOpenPreCancelOrderJsonResult {
     public double deduct_fee;
-    public string desc;
+    public string desc = "";
     public int resultcode;
-    public string resultmsg;
-    public string Raw;
+    public string resultmsg = "";
+    public string Raw = "";
 }

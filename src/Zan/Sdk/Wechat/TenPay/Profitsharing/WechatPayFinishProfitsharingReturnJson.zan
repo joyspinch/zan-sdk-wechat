@@ -4,11 +4,11 @@ using Zan.Sdk.Wechat.Models.TenPay;
 namespace Zan.Sdk.Wechat.TenPay.Profitsharing;
 
 public class WechatPayFinishProfitsharingReturnJson {
-    public string sub_mchid;
-    public string transaction_id;
-    public string out_order_no;
-    public string order_id;
-    public WechatPayTenPayApiResultCode ResultCode;
+    public string sub_mchid = "";
+    public string transaction_id = "";
+    public string out_order_no = "";
+    public string order_id = "";
+    public WechatPayTenPayApiResultCode? ResultCode;
     public bool VerifySignSuccess;
-    public string Raw;
+    public string Raw = "";
 }

@@ -4,5 +4,5 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.MailList;
 
 public class WechatWorkExtattr {
-    public List<WechatWorkAttr> attrs;
+    public List<WechatWorkAttr> attrs = new List<WechatWorkAttr>();
 }

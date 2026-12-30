@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkGetCheckinScheduleListJsonResult {
-    public List<WechatWorkCheckinUserSchedule> schedule_list;
-    public string Raw;
+    public List<WechatWorkCheckinUserSchedule> schedule_list = new List<WechatWorkCheckinUserSchedule>();
+    public string Raw = "";
 }

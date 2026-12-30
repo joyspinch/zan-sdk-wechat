@@ -4,12 +4,12 @@ using Zan.Sdk.Wechat.Models.TenPay;
 namespace Zan.Sdk.Wechat.TenPay.PayScore;
 
 public class WechatPayPayServiceOrderReturnJson {
-    public string appid;
-    public string mchid;
-    public string out_order_no;
-    public string service_id;
-    public string order_id;
-    public WechatPayTenPayApiResultCode ResultCode;
+    public string appid = "";
+    public string mchid = "";
+    public string out_order_no = "";
+    public string service_id = "";
+    public string order_id = "";
+    public WechatPayTenPayApiResultCode? ResultCode;
     public bool VerifySignSuccess;
-    public string Raw;
+    public string Raw = "";
 }

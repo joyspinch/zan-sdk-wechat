@@ -3,17 +3,17 @@ using System;
 namespace Zan.Sdk.Wechat.WxOpen.TransactionGuarantee;
 
 public class WechatWxOpenTransactionGuaranteeCommentItem {
-    public string commentId;
+    public string commentId = "";
     public long amount;
-    public string orderId;
-    public string createTime;
-    public string payTime;
-    public string wxPayId;
-    public WechatWxOpenTransactionGuaranteeOrderInfo orderInfo;
-    public WechatWxOpenTransactionGuaranteeUserInfo userInfo;
-    public WechatWxOpenTransactionGuaranteeBusinessInfo bizInfo;
+    public string orderId = "";
+    public string createTime = "";
+    public string payTime = "";
+    public string wxPayId = "";
+    public WechatWxOpenTransactionGuaranteeOrderInfo? orderInfo;
+    public WechatWxOpenTransactionGuaranteeUserInfo? userInfo;
+    public WechatWxOpenTransactionGuaranteeBusinessInfo? bizInfo;
     public int score;
-    public WechatWxOpenTransactionGuaranteeCommentContent content;
-    public WechatWxOpenTransactionGuaranteeCommentExtraInfo extInfo;
-    public WechatWxOpenTransactionGuaranteeProductInfo productInfo;
+    public WechatWxOpenTransactionGuaranteeCommentContent? content;
+    public WechatWxOpenTransactionGuaranteeCommentExtraInfo? extInfo;
+    public WechatWxOpenTransactionGuaranteeProductInfo? productInfo;
 }

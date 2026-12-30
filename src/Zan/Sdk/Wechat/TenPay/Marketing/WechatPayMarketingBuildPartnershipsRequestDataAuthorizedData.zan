@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.TenPay.Marketing;
 
 public class WechatPayMarketingBuildPartnershipsRequestDataAuthorizedData {
-    public string business_type;
-    public string stock_id;
+    public string business_type = "";
+    public string stock_id = "";
 }

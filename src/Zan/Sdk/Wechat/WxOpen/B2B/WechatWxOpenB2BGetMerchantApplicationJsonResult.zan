@@ -4,7 +4,7 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.WxOpen.B2B;
 
 public class WechatWxOpenB2BGetMerchantApplicationJsonResult {
-    public List<WechatWxOpenB2BMerchantApplication> list;
+    public List<WechatWxOpenB2BMerchantApplication> list = new List<WechatWxOpenB2BMerchantApplication>();
     public int total;
-    public string Raw;
+    public string Raw = "";
 }

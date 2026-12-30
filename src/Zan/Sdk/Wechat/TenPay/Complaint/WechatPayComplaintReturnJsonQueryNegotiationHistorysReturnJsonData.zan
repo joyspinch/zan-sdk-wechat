@@ -5,10 +5,10 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.TenPay.Complaint;
 
 public class WechatPayComplaintReturnJsonQueryNegotiationHistorysReturnJsonData {
-    public WechatWxOpenComplaintMediaItem complaint_media_list;
-    public string log_id;
-    public string operate_time;
-    public string operate_type;
-    public string operate_details;
-    public List<string> image_list;
+    public WechatWxOpenComplaintMediaItem? complaint_media_list;
+    public string log_id = "";
+    public string operate_time = "";
+    public string operate_type = "";
+    public string operate_details = "";
+    public List<string> image_list = new List<string>();
 }

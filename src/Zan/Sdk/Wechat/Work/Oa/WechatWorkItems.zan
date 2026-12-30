@@ -4,5 +4,5 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkItems {
-    public List<WechatWorkItem> Item;
+    public List<WechatWorkItem> Item = new List<WechatWorkItem>();
 }

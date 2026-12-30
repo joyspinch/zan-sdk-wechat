@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkGetCheckinDayDataJsonResult {
-    public List<WechatWorkGetCheckinDayDataJsonResultResult> datas;
-    public string Raw;
+    public List<WechatWorkGetCheckinDayDataJsonResultResult> datas = new List<WechatWorkGetCheckinDayDataJsonResultResult>();
+    public string Raw = "";
 }

@@ -5,20 +5,20 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkGetApprovalDetailResultInfoApplyDataContentsValue {
-    public string text;
-    public List<string> tips;
-    public string new_number;
-    public string new_money;
-    public WechatWorkGetApprovalDetailResultDate date;
-    public WechatWorkGetApprovalDetailResultSelector selector;
-    public List<WechatWorkTagUserList> members;
-    public List<WechatWorkGetApprovalDetailResultDepartment> departments;
-    public List<WechatWorkGetApprovalDetailResultFile> files;
-    public List<WechatWorkGetApprovalDetailResultTableChildren> children;
-    public WechatWorkGetApprovalDetailResultLocation location;
-    public List<WechatWorkGetApprovalDetailResultRelatedApproval> related_approval;
-    public WechatWorkGetApprovalDetailResultDateRange date_range;
-    public string formula;
-    public WechatWorkGetApprovalDetailResultVacation vacation;
-    public WechatWorkGetApprovalDetailResultAttendance attendance;
+    public string text = "";
+    public List<string> tips = new List<string>();
+    public string new_number = "";
+    public string new_money = "";
+    public WechatWorkGetApprovalDetailResultDate? date;
+    public WechatWorkGetApprovalDetailResultSelector? selector;
+    public List<WechatWorkTagUserList> members = new List<WechatWorkTagUserList>();
+    public List<WechatWorkGetApprovalDetailResultDepartment> departments = new List<WechatWorkGetApprovalDetailResultDepartment>();
+    public List<WechatWorkGetApprovalDetailResultFile> files = new List<WechatWorkGetApprovalDetailResultFile>();
+    public List<WechatWorkGetApprovalDetailResultTableChildren> children = new List<WechatWorkGetApprovalDetailResultTableChildren>();
+    public WechatWorkGetApprovalDetailResultLocation? location;
+    public List<WechatWorkGetApprovalDetailResultRelatedApproval> related_approval = new List<WechatWorkGetApprovalDetailResultRelatedApproval>();
+    public WechatWorkGetApprovalDetailResultDateRange? date_range;
+    public string formula = "";
+    public WechatWorkGetApprovalDetailResultVacation? vacation;
+    public WechatWorkGetApprovalDetailResultAttendance? attendance;
 }

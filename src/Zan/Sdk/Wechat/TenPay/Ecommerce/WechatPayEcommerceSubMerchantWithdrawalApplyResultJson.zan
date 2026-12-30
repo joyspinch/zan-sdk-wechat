@@ -4,10 +4,10 @@ using Zan.Sdk.Wechat.Models.TenPay;
 namespace Zan.Sdk.Wechat.TenPay.Ecommerce;
 
 public class WechatPayEcommerceSubMerchantWithdrawalApplyResultJson {
-    public string sub_mchid;
-    public string withdraw_id;
-    public string out_request_no;
-    public WechatPayTenPayApiResultCode ResultCode;
+    public string sub_mchid = "";
+    public string withdraw_id = "";
+    public string out_request_no = "";
+    public WechatPayTenPayApiResultCode? ResultCode;
     public bool VerifySignSuccess;
-    public string Raw;
+    public string Raw = "";
 }

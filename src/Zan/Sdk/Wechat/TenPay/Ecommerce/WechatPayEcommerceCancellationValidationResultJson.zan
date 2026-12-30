@@ -5,12 +5,12 @@ using Zan.Sdk.Wechat.Models.TenPay;
 namespace Zan.Sdk.Wechat.TenPay.Ecommerce;
 
 public class WechatPayEcommerceCancellationValidationResultJson {
-    public string sub_mchid;
-    public string merchant_state;
-    public string validate_result;
-    public List<WechatPayEcommerceCancellationAccountInfo> account_info;
-    public List<WechatPayEcommerceCancellationBlockReason> block_reasons;
-    public WechatPayTenPayApiResultCode ResultCode;
+    public string sub_mchid = "";
+    public string merchant_state = "";
+    public string validate_result = "";
+    public List<WechatPayEcommerceCancellationAccountInfo> account_info = new List<WechatPayEcommerceCancellationAccountInfo>();
+    public List<WechatPayEcommerceCancellationBlockReason> block_reasons = new List<WechatPayEcommerceCancellationBlockReason>();
+    public WechatPayTenPayApiResultCode? ResultCode;
     public bool VerifySignSuccess;
-    public string Raw;
+    public string Raw = "";
 }

@@ -10,5 +10,5 @@ public class WechatWxOpenStoreWxaAttr {
     public long update_time;
     public long owner_uin;
     public int owner_type;
-    public WechatMpMerchantAuditInfo storewxa_audit_info;
+    public WechatMpMerchantAuditInfo? storewxa_audit_info;
 }

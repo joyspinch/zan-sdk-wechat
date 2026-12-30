@@ -6,7 +6,7 @@ namespace Zan.Sdk.Wechat.Work.Oa;
 public class WechatWorkVacationGetCorpConfResultListsExpireRule {
     public int type;
     public int duration;
-    public WechatWorkVacationGetCorpConfResultListsExpireRuleDate date;
+    public WechatWorkVacationGetCorpConfResultListsExpireRuleDate? date;
     public bool extern_duration_enable;
-    public WechatWorkVacationGetCorpConfResultListsExpireRuleDate extern_duration;
+    public WechatWorkVacationGetCorpConfResultListsExpireRuleDate? extern_duration;
 }

@@ -6,11 +6,11 @@ namespace Zan.Sdk.Wechat.TenPay.ProductCoupon;
 
 public class WechatPayProductCouponCodeUploadResultJson {
     public long total_count;
-    public List<string> success_code_list;
-    public List<WechatPayFailCodes> failed_code_list;
-    public List<string> already_exist_code_list;
-    public List<string> duplicate_code_list;
-    public WechatPayTenPayApiResultCode ResultCode;
+    public List<string> success_code_list = new List<string>();
+    public List<WechatPayFailCodes> failed_code_list = new List<WechatPayFailCodes>();
+    public List<string> already_exist_code_list = new List<string>();
+    public List<string> duplicate_code_list = new List<string>();
+    public WechatPayTenPayApiResultCode? ResultCode;
     public bool VerifySignSuccess;
-    public string Raw;
+    public string Raw = "";
 }

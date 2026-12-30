@@ -4,10 +4,10 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.WxOpen.LiveBroadcast;
 
 public class WechatWxOpenLiveBroadcastRoleInfo {
-    public string headingimg;
-    public string nickname;
-    public string openid;
-    public List<int> roleList;
-    public string updateTimestamp;
-    public string username;
+    public string headingimg = "";
+    public string nickname = "";
+    public string openid = "";
+    public List<int> roleList = new List<int>();
+    public string updateTimestamp = "";
+    public string username = "";
 }

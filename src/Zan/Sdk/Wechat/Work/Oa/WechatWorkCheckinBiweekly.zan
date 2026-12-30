@@ -4,6 +4,6 @@ namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkCheckinBiweekly {
     public bool enable_weekday_recurrence;
-    public List<int> odd_workdays;
-    public List<int> even_workdays;
+    public List<int> odd_workdays = new List<int>();
+    public List<int> even_workdays = new List<int>();
 }

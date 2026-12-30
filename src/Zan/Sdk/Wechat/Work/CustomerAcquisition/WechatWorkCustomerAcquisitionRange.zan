@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.Work.CustomerAcquisition;
 
 public class WechatWorkCustomerAcquisitionRange {
-    public List<string> user_list;
-    public List<long> department_list;
+    public List<string> user_list = new List<string>();
+    public List<long> department_list = new List<long>();
 }

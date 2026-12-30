@@ -7,8 +7,8 @@ namespace Zan.Sdk.Wechat.Work.MailList;
 
 public class WechatWorkMailListMemberMemberBaseExternalAttr {
     public int type;
-    public string name;
-    public WechatWorkLinkedCorpTextAttribute text;
-    public WechatMpCell web;
-    public WechatWorkMailListMemberMemberBaseMiniprogram miniprogram;
+    public string name = "";
+    public WechatWorkLinkedCorpTextAttribute? text;
+    public WechatMpCell? web;
+    public WechatWorkMailListMemberMemberBaseMiniprogram? miniprogram;
 }

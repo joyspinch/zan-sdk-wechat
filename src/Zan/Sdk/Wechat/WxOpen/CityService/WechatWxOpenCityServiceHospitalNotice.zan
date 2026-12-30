@@ -4,7 +4,7 @@ namespace Zan.Sdk.Wechat.WxOpen.CityService;
 
 public class WechatWxOpenCityServiceHospitalNotice {
     public long notice_id;
-    public string content;
-    public string status;
-    public List<string> preview_openid;
+    public string content = "";
+    public string status = "";
+    public List<string> preview_openid = new List<string>();
 }

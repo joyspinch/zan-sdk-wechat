@@ -4,5 +4,5 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.Sso;
 
 public class WechatWorkLoginInfoAuthInfo {
-    public List<WechatWorkLoginInfoAuthInfoDepartmentItem> department;
+    public List<WechatWorkLoginInfoAuthInfoDepartmentItem> department = new List<WechatWorkLoginInfoAuthInfoDepartmentItem>();
 }

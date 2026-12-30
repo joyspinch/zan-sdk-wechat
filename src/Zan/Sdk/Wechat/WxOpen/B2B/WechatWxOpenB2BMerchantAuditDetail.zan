@@ -4,6 +4,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.WxOpen.B2B;
 
 public class WechatWxOpenB2BMerchantAuditDetail {
-    public string param_name;
-    public string reject_reason;
+    public string param_name = "";
+    public string reject_reason = "";
 }

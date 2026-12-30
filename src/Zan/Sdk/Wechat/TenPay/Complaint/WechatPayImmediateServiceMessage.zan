@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.TenPay.Complaint;
 
 public class WechatPayImmediateServiceMessage {
-    public List<WechatPayImmediateServiceMessageBlock> blocks;
-    public string sender_identity;
-    public string custom_data;
+    public List<WechatPayImmediateServiceMessageBlock> blocks = new List<WechatPayImmediateServiceMessageBlock>();
+    public string sender_identity = "";
+    public string custom_data = "";
 }

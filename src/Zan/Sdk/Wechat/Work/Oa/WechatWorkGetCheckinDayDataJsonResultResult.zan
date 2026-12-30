@@ -3,10 +3,10 @@ using System;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkGetCheckinDayDataJsonResultResult {
-    public WechatWorkBaseInfo base_info;
-    public WechatWorkSummaryInfo summary_info;
-    public List<WechatWorkHolidayInfo> holiday_infos;
-    public List<WechatWorkExceptionInfo> exception_infos;
-    public WechatWorkOtInfo ot_info;
-    public List<WechatWorkSpItem> sp_items;
+    public WechatWorkBaseInfo? base_info;
+    public WechatWorkSummaryInfo? summary_info;
+    public List<WechatWorkHolidayInfo> holiday_infos = new List<WechatWorkHolidayInfo>();
+    public List<WechatWorkExceptionInfo> exception_infos = new List<WechatWorkExceptionInfo>();
+    public WechatWorkOtInfo? ot_info;
+    public List<WechatWorkSpItem> sp_items = new List<WechatWorkSpItem>();
 }

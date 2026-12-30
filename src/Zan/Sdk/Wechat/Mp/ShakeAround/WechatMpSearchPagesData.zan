@@ -5,6 +5,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Mp.ShakeAround;
 
 public class WechatMpSearchPagesData {
-    public List<WechatMpSearchPagesDataPage> pages;
+    public List<WechatMpSearchPagesDataPage> pages = new List<WechatMpSearchPagesDataPage>();
     public int total_count;
 }

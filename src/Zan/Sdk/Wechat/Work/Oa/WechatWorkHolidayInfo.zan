@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkHolidayInfo {
-    public string sp_number;
-    public WechatWorkSpTitle sp_title;
-    public WechatWorkSpTitle sp_description;
+    public string sp_number = "";
+    public WechatWorkSpTitle? sp_title;
+    public WechatWorkSpTitle? sp_description;
 }

@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.Mp.User;
 
 public class WechatMpTagJson {
-    public List<WechatMpTagJsonTag> tags;
-    public string Raw;
+    public List<WechatMpTagJsonTag> tags = new List<WechatMpTagJsonTag>();
+    public string Raw = "";
 }

@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Open.Wxa;
 
 public class WechatOpenGetOrderPathInfoJsonResult {
-    public WechatOpenGetOrderPathInfoMsg msg;
-    public string Raw;
+    public WechatOpenGetOrderPathInfoMsg? msg;
+    public string Raw = "";
 }

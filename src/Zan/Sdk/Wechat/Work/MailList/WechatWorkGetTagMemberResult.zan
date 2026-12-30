@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.MailList;
 
 public class WechatWorkGetTagMemberResult {
-    public List<WechatWorkTagUserList> userlist;
-    public List<long> partylist;
-    public string Raw;
+    public List<WechatWorkTagUserList> userlist = new List<WechatWorkTagUserList>();
+    public List<long> partylist = new List<long>();
+    public string Raw = "";
 }

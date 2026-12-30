@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Open.P1;
 
 public class WechatOpenCodePrivacyInfoJsonResult {
-    public List<string> without_auth_list;
-    public List<string> without_conf_list;
-    public string Raw;
+    public List<string> without_auth_list = new List<string>();
+    public List<string> without_conf_list = new List<string>();
+    public string Raw = "";
 }

@@ -4,6 +4,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.Corpgroup;
 
 public class WechatWorkGetChainUserCustomIdResult {
-    public string user_custom_id;
-    public string Raw;
+    public string user_custom_id = "";
+    public string Raw = "";
 }

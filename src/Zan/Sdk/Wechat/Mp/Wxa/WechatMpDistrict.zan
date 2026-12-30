@@ -5,9 +5,9 @@ namespace Zan.Sdk.Wechat.Mp.Wxa;
 
 public class WechatMpDistrict {
     public int id;
-    public string name;
-    public string fullname;
-    public List<string> pinyin;
-    public WechatWxOpenLoction location;
-    public List<int> cidx;
+    public string name = "";
+    public string fullname = "";
+    public List<string> pinyin = new List<string>();
+    public WechatWxOpenLoction? location;
+    public List<int> cidx = new List<int>();
 }

@@ -4,14 +4,14 @@ using System;
 namespace Zan.Sdk.Wechat.Work.External;
 
 public class WechatWorkGetMomentList {
-    public string moment_id;
-    public string creator;
+    public string moment_id = "";
+    public string creator = "";
     public long create_time;
     public int create_type;
     public int visible_type;
-    public WechatWorkGetMomentListText text;
-    public List<WechatWorkGetMomentListImage> image;
-    public WechatWorkGetMomentListVideo video;
-    public WechatMpCell link;
-    public WechatWorkGetMomentListLocation location;
+    public WechatWorkGetMomentListText? text;
+    public List<WechatWorkGetMomentListImage> image = new List<WechatWorkGetMomentListImage>();
+    public WechatWorkGetMomentListVideo? video;
+    public WechatMpCell? link;
+    public WechatWorkGetMomentListLocation? location;
 }

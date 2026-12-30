@@ -4,8 +4,8 @@ using Zan.Sdk.Wechat.Models.TenPay;
 namespace Zan.Sdk.Wechat.TenPay.Marketing;
 
 public class WechatPaySendCardReturnJson {
-    public string card_code;
-    public WechatPayTenPayApiResultCode ResultCode;
+    public string card_code = "";
+    public WechatPayTenPayApiResultCode? ResultCode;
     public bool VerifySignSuccess;
-    public string Raw;
+    public string Raw = "";
 }

@@ -9,5 +9,5 @@ public class WechatWorkGetApprovalDataJsonResultDataLeave {
     public long start_time;
     public long end_time;
     public int duration;
-    public string reason;
+    public string reason = "";
 }

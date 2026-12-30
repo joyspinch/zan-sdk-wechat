@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Open.Wxa;
 
 public class WechatOpenGetPrivacyInterfaceJsonResult {
-    public List<WechatOpenPrivacyInterfaceInfo> interface_list;
-    public string Raw;
+    public List<WechatOpenPrivacyInterfaceInfo> interface_list = new List<WechatOpenPrivacyInterfaceInfo>();
+    public string Raw = "";
 }

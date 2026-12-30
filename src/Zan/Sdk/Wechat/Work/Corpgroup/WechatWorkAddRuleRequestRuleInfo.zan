@@ -4,6 +4,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.Corpgroup;
 
 public class WechatWorkAddRuleRequestRuleInfo {
-    public WechatWorkAddRuleRequestRuleInfoOwnerCorpRange owner_corp_range;
-    public WechatWorkAddRuleRequestRuleInfoMemberCorpRange member_corp_range;
+    public WechatWorkAddRuleRequestRuleInfoOwnerCorpRange? owner_corp_range;
+    public WechatWorkAddRuleRequestRuleInfoMemberCorpRange? member_corp_range;
 }

@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.Open.Icp;
 
 public class WechatOpenQueryIcpDistrictCodeResultJson {
-    public List<WechatOpenProvinceModel> items;
-    public string Raw;
+    public List<WechatOpenProvinceModel> items = new List<WechatOpenProvinceModel>();
+    public string Raw = "";
 }

@@ -4,5 +4,5 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.XPay;
 
 public class WechatWxOpenStartPublishGoodsItem {
-    public string id;
+    public string id = "";
 }

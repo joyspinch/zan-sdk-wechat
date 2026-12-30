@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkApprovalCreateTemplateRequestTemplateContentControlsConfigDateRange {
-    public string type;
+    public string type = "";
     public int official_holiday;
     public int perday_duration;
 }

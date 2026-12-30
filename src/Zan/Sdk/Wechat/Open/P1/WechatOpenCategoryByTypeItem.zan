@@ -5,10 +5,10 @@ namespace Zan.Sdk.Wechat.Open.P1;
 
 public class WechatOpenCategoryByTypeItem {
     public int id;
-    public string name;
+    public string name = "";
     public int level;
     public int father;
-    public List<WechatOpenCategoryByTypeItem> children;
+    public List<WechatOpenCategoryByTypeItem> children = new List<WechatOpenCategoryByTypeItem>();
     public int sensitive_type;
-    public JsonValue qualify;
+    public JsonValue? qualify;
 }

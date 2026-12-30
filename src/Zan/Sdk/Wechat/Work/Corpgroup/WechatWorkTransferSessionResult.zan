@@ -4,7 +4,7 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.Corpgroup;
 
 public class WechatWorkTransferSessionResult {
-    public string userid;
-    public string session_key;
-    public string Raw;
+    public string userid = "";
+    public string session_key = "";
+    public string Raw = "";
 }

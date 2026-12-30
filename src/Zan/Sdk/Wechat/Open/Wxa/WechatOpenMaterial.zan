@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Open.Wxa;
 
 public class WechatOpenMaterial {
-    public WechatOpenIllegalMaterial illegal_material;
-    public WechatOpenAppealMaterial appeal_material;
+    public WechatOpenIllegalMaterial? illegal_material;
+    public WechatOpenAppealMaterial? appeal_material;
 }

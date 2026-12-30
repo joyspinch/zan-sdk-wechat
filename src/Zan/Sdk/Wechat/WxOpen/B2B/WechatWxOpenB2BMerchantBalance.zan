@@ -4,7 +4,7 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.WxOpen.B2B;
 
 public class WechatWxOpenB2BMerchantBalance {
-    public string balance_type;
-    public string amount;
-    public string currency;
+    public string balance_type = "";
+    public string amount = "";
+    public string currency = "";
 }

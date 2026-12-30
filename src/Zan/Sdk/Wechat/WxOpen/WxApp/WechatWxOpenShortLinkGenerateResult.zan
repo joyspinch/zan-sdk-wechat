@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.WxApp;
 
 public class WechatWxOpenShortLinkGenerateResult {
-    public string link;
-    public string Raw;
+    public string link = "";
+    public string Raw = "";
 }

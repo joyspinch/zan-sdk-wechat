@@ -3,8 +3,8 @@ using System;
 namespace Zan.Sdk.Wechat.Work.Mass;
 
 public class WechatWorkLinkedCorpMassResult {
-    public List<string> invaliduser;
-    public List<string> invalidparty;
-    public List<string> invalidtag;
-    public string Raw;
+    public List<string> invaliduser = new List<string>();
+    public List<string> invalidparty = new List<string>();
+    public List<string> invalidtag = new List<string>();
+    public string Raw = "";
 }

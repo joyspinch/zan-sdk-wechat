@@ -3,8 +3,8 @@ using System;
 namespace Zan.Sdk.Wechat.Work.External;
 
 public class WechatWorkGetExternalContactResultJson {
-    public WechatWorkExternalContact external_contact;
-    public List<WechatWorkFollowUser> follow_user;
-    public string next_cursor;
-    public string Raw;
+    public WechatWorkExternalContact? external_contact;
+    public List<WechatWorkFollowUser> follow_user = new List<WechatWorkFollowUser>();
+    public string next_cursor = "";
+    public string Raw = "";
 }

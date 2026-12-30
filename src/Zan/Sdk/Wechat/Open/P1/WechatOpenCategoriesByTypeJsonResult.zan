@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Open.P1;
 
 public class WechatOpenCategoriesByTypeJsonResult {
-    public WechatOpenCategoriesByTypeData categories_list;
-    public string Raw;
+    public WechatOpenCategoriesByTypeData? categories_list;
+    public string Raw = "";
 }

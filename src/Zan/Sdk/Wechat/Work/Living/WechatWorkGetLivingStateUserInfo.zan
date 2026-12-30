@@ -5,7 +5,7 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.Living;
 
 public class WechatWorkGetLivingStateUserInfo {
-    public string userid;
+    public string userid = "";
     public int watch_time;
     public int is_comment;
     public int is_mic;

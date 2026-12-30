@@ -4,5 +4,5 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Open.Code;
 
 public class WechatOpenUvInfo {
-    public List<WechatOpenUvItemInfo> items;
+    public List<WechatOpenUvItemInfo> items = new List<WechatOpenUvItemInfo>();
 }

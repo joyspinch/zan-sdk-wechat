@@ -5,30 +5,30 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkGetApprovalDetailResultTableChildValue {
-    public string text;
-    public List<string> tips;
-    public string new_number;
-    public string new_money;
-    public WechatWorkGetApprovalDetailResultDate date;
-    public WechatWorkGetApprovalDetailResultSelector selector;
-    public List<WechatWorkTagUserList> members;
-    public List<WechatWorkGetApprovalDetailResultDepartment> departments;
-    public List<WechatWorkGetApprovalDetailResultFile> files;
-    public WechatWorkGetApprovalDetailResultLocation location;
-    public List<WechatWorkGetApprovalDetailResultRelatedApproval> related_approval;
-    public WechatWorkGetApprovalDetailResultDateRange date_range;
-    public string formula;
-    public WechatWorkGetApprovalDetailResultVacation vacation;
-    public WechatWorkGetApprovalDetailResultAttendance attendance;
+    public string text = "";
+    public List<string> tips = new List<string>();
+    public string new_number = "";
+    public string new_money = "";
+    public WechatWorkGetApprovalDetailResultDate? date;
+    public WechatWorkGetApprovalDetailResultSelector? selector;
+    public List<WechatWorkTagUserList> members = new List<WechatWorkTagUserList>();
+    public List<WechatWorkGetApprovalDetailResultDepartment> departments = new List<WechatWorkGetApprovalDetailResultDepartment>();
+    public List<WechatWorkGetApprovalDetailResultFile> files = new List<WechatWorkGetApprovalDetailResultFile>();
+    public WechatWorkGetApprovalDetailResultLocation? location;
+    public List<WechatWorkGetApprovalDetailResultRelatedApproval> related_approval = new List<WechatWorkGetApprovalDetailResultRelatedApproval>();
+    public WechatWorkGetApprovalDetailResultDateRange? date_range;
+    public string formula = "";
+    public WechatWorkGetApprovalDetailResultVacation? vacation;
+    public WechatWorkGetApprovalDetailResultAttendance? attendance;
 }
 
 public class WechatWorkGetApprovalDetailResultTableChildContent {
-    public string control;
-    public string id;
-    public List<WechatWorkData> title;
-    public WechatWorkGetApprovalDetailResultTableChildValue value_;
+    public string control = "";
+    public string id = "";
+    public List<WechatWorkData> title = new List<WechatWorkData>();
+    public WechatWorkGetApprovalDetailResultTableChildValue? value_;
 }
 
 public class WechatWorkGetApprovalDetailResultTableChildren {
-    public List<WechatWorkGetApprovalDetailResultTableChildContent> list;
+    public List<WechatWorkGetApprovalDetailResultTableChildContent> list = new List<WechatWorkGetApprovalDetailResultTableChildContent>();
 }

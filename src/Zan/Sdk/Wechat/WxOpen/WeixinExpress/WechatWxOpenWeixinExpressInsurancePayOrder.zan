@@ -3,7 +3,7 @@ using System;
 namespace Zan.Sdk.Wechat.WxOpen.WeixinExpress;
 
 public class WechatWxOpenWeixinExpressInsurancePayOrder {
-    public string order_id;
+    public string order_id = "";
     public int order_status;
     public long total_price;
     public long create_time;

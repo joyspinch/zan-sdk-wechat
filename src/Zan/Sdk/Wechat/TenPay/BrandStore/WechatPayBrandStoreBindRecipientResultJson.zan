@@ -4,11 +4,11 @@ using Zan.Sdk.Wechat.Models.TenPay;
 namespace Zan.Sdk.Wechat.TenPay.BrandStore;
 
 public class WechatPayBrandStoreBindRecipientResultJson {
-    public string store_id;
-    public string mchid;
-    public string company_name;
-    public string recipient_state;
-    public WechatPayTenPayApiResultCode ResultCode;
+    public string store_id = "";
+    public string mchid = "";
+    public string company_name = "";
+    public string recipient_state = "";
+    public WechatPayTenPayApiResultCode? ResultCode;
     public bool VerifySignSuccess;
-    public string Raw;
+    public string Raw = "";
 }

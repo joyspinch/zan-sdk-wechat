@@ -6,7 +6,7 @@ namespace Zan.Sdk.Wechat.Work.Oa;
 public class WechatWorkSpItem {
     public int type;
     public long vacation_id;
-    public string name;
+    public string name = "";
     public long count;
     public long duration;
     public int time_type;

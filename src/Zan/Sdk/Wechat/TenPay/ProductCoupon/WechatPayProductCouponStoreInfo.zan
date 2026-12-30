@@ -3,5 +3,5 @@ using System;
 namespace Zan.Sdk.Wechat.TenPay.ProductCoupon;
 
 public class WechatPayProductCouponStoreInfo {
-    public string store_id;
+    public string store_id = "";
 }

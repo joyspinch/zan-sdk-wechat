@@ -4,5 +4,5 @@ namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkCheckinMonthRuleInfo {
     public int groupid;
-    public string groupname;
+    public string groupname = "";
 }

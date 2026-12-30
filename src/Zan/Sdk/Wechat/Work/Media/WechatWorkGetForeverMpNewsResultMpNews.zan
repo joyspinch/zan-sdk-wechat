@@ -4,5 +4,5 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Media;
 
 public class WechatWorkGetForeverMpNewsResultMpNews {
-    public JsonValue articles;
+    public JsonValue? articles;
 }

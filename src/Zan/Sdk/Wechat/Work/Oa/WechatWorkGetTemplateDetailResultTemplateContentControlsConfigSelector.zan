@@ -4,8 +4,8 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkGetTemplateDetailResultTemplateContentControlsConfigSelector {
-    public string type;
+    public string type = "";
     public int exp_type;
-    public List<WechatWorkGetApprovalDetailResultSelectorOption> options;
-    public List<WechatWorkApprovalTemplateOptionRelation> op_relations;
+    public List<WechatWorkGetApprovalDetailResultSelectorOption> options = new List<WechatWorkGetApprovalDetailResultSelectorOption>();
+    public List<WechatWorkApprovalTemplateOptionRelation> op_relations = new List<WechatWorkApprovalTemplateOptionRelation>();
 }

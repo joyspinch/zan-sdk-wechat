@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.Delivery;
 
 public class WechatWxOpenDetailListModel {
-    public string name;
+    public string name = "";
     public int count;
 }

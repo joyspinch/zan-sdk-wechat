@@ -3,11 +3,11 @@ using System;
 namespace Zan.Sdk.Wechat.Mp.OneCode;
 
 public class WechatMpApplyCodeQueryJsonResult {
-    public string status;
+    public string status = "";
     public long application_id;
-    public string isv_application_id;
-    public List<WechatMpOneCodeRange> code_generate_list;
+    public string isv_application_id = "";
+    public List<WechatMpOneCodeRange> code_generate_list = new List<WechatMpOneCodeRange>();
     public long create_time;
     public long update_time;
-    public string Raw;
+    public string Raw = "";
 }

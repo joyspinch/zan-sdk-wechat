@@ -5,9 +5,9 @@ using System;
 namespace Zan.Sdk.Wechat.Work.External;
 
 public class WechatWorkGroupWelcomeTemplateGetResult {
-    public WechatWorkLinkedCorpTextAttribute text;
-    public WechatWorkGroupWelcomeTemplateImage image;
-    public WechatWorkExternalExternalJsonSendWelcomeMsgRequestLink link;
-    public WechatWorkMailListMemberMemberBaseMiniprogram miniprogram;
-    public string Raw;
+    public WechatWorkLinkedCorpTextAttribute? text;
+    public WechatWorkGroupWelcomeTemplateImage? image;
+    public WechatWorkExternalExternalJsonSendWelcomeMsgRequestLink? link;
+    public WechatWorkMailListMemberMemberBaseMiniprogram? miniprogram;
+    public string Raw = "";
 }

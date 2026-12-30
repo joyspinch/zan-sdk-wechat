@@ -5,14 +5,14 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.Calendar;
 
 public class WechatWorkCalendarResult {
-    public string cal_id;
-    public List<string> admins;
+    public string cal_id = "";
+    public List<string> admins = new List<string>();
     public int set_as_default;
-    public string summary;
-    public string color;
-    public string description;
+    public string summary = "";
+    public string color = "";
+    public string description = "";
     public int is_public;
-    public WechatWorkPublicRange public_range;
+    public WechatWorkPublicRange? public_range;
     public int is_corp_calendar;
-    public List<WechatWorkShare> shares;
+    public List<WechatWorkShare> shares = new List<WechatWorkShare>();
 }

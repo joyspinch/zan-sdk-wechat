@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.TenPay.BrandMemberCard;
 
 public class WechatPayBrandMemberCardCustomFieldValue {
-    public string name;
-    public List<string> user_chosen_values;
+    public string name = "";
+    public List<string> user_chosen_values = new List<string>();
 }

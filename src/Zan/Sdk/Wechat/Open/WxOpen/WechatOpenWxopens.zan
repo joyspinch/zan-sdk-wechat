@@ -4,5 +4,5 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Open.WxOpen;
 
 public class WechatOpenWxopens {
-    public List<WechatOpenItem> items;
+    public List<WechatOpenItem> items = new List<WechatOpenItem>();
 }

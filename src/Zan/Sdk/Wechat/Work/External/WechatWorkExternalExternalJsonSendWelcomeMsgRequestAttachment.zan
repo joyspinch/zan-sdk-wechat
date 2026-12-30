@@ -3,10 +3,10 @@ using System;
 namespace Zan.Sdk.Wechat.Work.External;
 
 public class WechatWorkExternalExternalJsonSendWelcomeMsgRequestAttachment {
-    public string msgtype;
-    public WechatWorkGroupWelcomeTemplateImage image;
-    public WechatWorkExternalExternalJsonSendWelcomeMsgRequestLink link;
-    public WechatWorkExternalExternalJsonSendWelcomeMsgRequestMiniprogram miniprogram;
-    public WechatWorkGetMomentListImage video;
-    public WechatWorkGetMomentListImage file;
+    public string msgtype = "";
+    public WechatWorkGroupWelcomeTemplateImage? image;
+    public WechatWorkExternalExternalJsonSendWelcomeMsgRequestLink? link;
+    public WechatWorkExternalExternalJsonSendWelcomeMsgRequestMiniprogram? miniprogram;
+    public WechatWorkGetMomentListImage? video;
+    public WechatWorkGetMomentListImage? file;
 }

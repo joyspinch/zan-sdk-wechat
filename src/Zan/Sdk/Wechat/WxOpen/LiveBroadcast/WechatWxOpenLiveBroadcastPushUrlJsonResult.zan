@@ -4,6 +4,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.WxOpen.LiveBroadcast;
 
 public class WechatWxOpenLiveBroadcastPushUrlJsonResult {
-    public string pushAddr;
-    public string Raw;
+    public string pushAddr = "";
+    public string Raw = "";
 }

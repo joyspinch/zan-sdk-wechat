@@ -4,8 +4,8 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.Novel;
 
 public class WechatWxOpenNovelQueryAppAuthorizationJsonResult {
-    public List<WechatWxOpenNovelBookAuthorizationInfo> appid_results;
-    public List<WechatWxOpenNovelBookAuthorizationInfo> book_results;
-    public string next_cursor;
-    public string Raw;
+    public List<WechatWxOpenNovelBookAuthorizationInfo> appid_results = new List<WechatWxOpenNovelBookAuthorizationInfo>();
+    public List<WechatWxOpenNovelBookAuthorizationInfo> book_results = new List<WechatWxOpenNovelBookAuthorizationInfo>();
+    public string next_cursor = "";
+    public string Raw = "";
 }

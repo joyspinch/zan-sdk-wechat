@@ -7,6 +7,6 @@ public class WechatWorkGetApprovalDataJsonResult {
     public int count;
     public int total;
     public long next_spnum;
-    public List<WechatWorkGetApprovalDataJsonResultData> data;
-    public string Raw;
+    public List<WechatWorkGetApprovalDataJsonResultData> data = new List<WechatWorkGetApprovalDataJsonResultData>();
+    public string Raw = "";
 }

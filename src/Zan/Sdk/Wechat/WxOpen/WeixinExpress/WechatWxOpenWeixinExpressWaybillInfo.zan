@@ -4,5 +4,5 @@ namespace Zan.Sdk.Wechat.WxOpen.WeixinExpress;
 
 public class WechatWxOpenWeixinExpressWaybillInfo {
     public int status;
-    public string waybill_id;
+    public string waybill_id = "";
 }

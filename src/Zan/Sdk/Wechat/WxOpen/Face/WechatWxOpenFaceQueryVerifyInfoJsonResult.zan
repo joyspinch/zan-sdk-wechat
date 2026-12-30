@@ -5,5 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.Face;
 
 public class WechatWxOpenFaceQueryVerifyInfoJsonResult {
     public int verify_ret;
-    public string Raw;
+    public string Raw = "";
 }

@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.Operation;
 
 public class WechatWxOpenGetSceneListJsonResult {
-    public List<WechatWxOpenOperationScene> scene;
-    public string Raw;
+    public List<WechatWxOpenOperationScene> scene = new List<WechatWxOpenOperationScene>();
+    public string Raw = "";
 }

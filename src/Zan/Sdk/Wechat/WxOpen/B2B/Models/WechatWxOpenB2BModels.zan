@@ -5,24 +5,24 @@ namespace Zan.Sdk.Wechat.WxOpen.B2B;
 
 public class WechatWxOpenB2BMerchantApplication {
     public int status;
-    public WechatWxOpenB2BMerchantApplicationInnerResponse inner_resp;
-    public WechatWxOpenB2BBankTransferRegistrationStatus wqf_register_statement;
+    public WechatWxOpenB2BMerchantApplicationInnerResponse? inner_resp;
+    public WechatWxOpenB2BBankTransferRegistrationStatus? wqf_register_statement;
     public double wx_pay_rate;
     public double wqf_certified_rate;
     public int bind_scene_status;
 }
 
 public class WechatWxOpenB2BMerchantApplicationInnerResponse {
-    public WechatWxOpenB2BSubMerchantRegistrationStatus sub_merchant_registration_status;
+    public WechatWxOpenB2BSubMerchantRegistrationStatus? sub_merchant_registration_status;
 }
 
 public class WechatWxOpenB2BSubMerchantRegistrationStatus {
-    public string applyment_state;
-    public string applyment_state_desc;
-    public string sign_state;
-    public string sign_url;
-    public string sub_mchid;
-    public WechatWxOpenB2BMerchantAccountValidation account_validation;
-    public List<WechatWxOpenB2BMerchantAuditDetail> audit_detail;
-    public string legal_validation_url;
+    public string applyment_state = "";
+    public string applyment_state_desc = "";
+    public string sign_state = "";
+    public string sign_url = "";
+    public string sub_mchid = "";
+    public WechatWxOpenB2BMerchantAccountValidation? account_validation;
+    public List<WechatWxOpenB2BMerchantAuditDetail> audit_detail = new List<WechatWxOpenB2BMerchantAuditDetail>();
+    public string legal_validation_url = "";
 }

@@ -4,12 +4,12 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.WorkBench;
 
 public class WechatWorkGetWorkBenchTemplateJsonResult {
-    public string type;
+    public string type = "";
     public int agentid;
-    public WechatWorkWorkBenchKeyDataModel keydata;
-    public WechatWorkWorkBenchImageModel image;
-    public WechatWorkWorkBenchListModel list;
-    public WechatWorkWorkBenchWebViewModel webview;
+    public WechatWorkWorkBenchKeyDataModel? keydata;
+    public WechatWorkWorkBenchImageModel? image;
+    public WechatWorkWorkBenchListModel? list;
+    public WechatWorkWorkBenchWebViewModel? webview;
     public bool replace_useer_data;
-    public string Raw;
+    public string Raw = "";
 }

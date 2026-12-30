@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.Tcb;
 
 public class WechatWxOpenCreateIndex {
-    public string name;
+    public string name = "";
     public bool unique;
-    public List<WechatWxOpenKey> keys;
+    public List<WechatWxOpenKey> keys = new List<WechatWxOpenKey>();
 }

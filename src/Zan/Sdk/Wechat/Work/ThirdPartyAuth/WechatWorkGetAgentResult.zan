@@ -5,17 +5,17 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.ThirdPartyAuth;
 
 public class WechatWorkGetAgentResult {
-    public string agentid;
-    public string name;
-    public string square_logo_url;
-    public string round_logo_url;
-    public string description;
-    public WechatWorkGetAppInfoAllowUserInfos allow_userinfos;
-    public WechatWorkThirdPartyAllowPartys allow_partys;
-    public WechatWorkGetAppInfoAllowTags allow_tags;
+    public string agentid = "";
+    public string name = "";
+    public string square_logo_url = "";
+    public string round_logo_url = "";
+    public string description = "";
+    public WechatWorkGetAppInfoAllowUserInfos? allow_userinfos;
+    public WechatWorkThirdPartyAllowPartys? allow_partys;
+    public WechatWorkGetAppInfoAllowTags? allow_tags;
     public int close;
-    public string redirect_domain;
+    public string redirect_domain = "";
     public int report_location_flag;
     public int isreportuser;
-    public string Raw;
+    public string Raw = "";
 }

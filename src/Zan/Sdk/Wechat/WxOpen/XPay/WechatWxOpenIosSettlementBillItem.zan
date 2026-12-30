@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.XPay;
 
 public class WechatWxOpenIosSettlementBillItem {
-    public string month;
-    public string bill_url;
+    public string month = "";
+    public string bill_url = "";
 }

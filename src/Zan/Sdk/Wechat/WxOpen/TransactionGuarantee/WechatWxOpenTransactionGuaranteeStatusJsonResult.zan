@@ -4,7 +4,7 @@ namespace Zan.Sdk.Wechat.WxOpen.TransactionGuarantee;
 
 public class WechatWxOpenTransactionGuaranteeStatusJsonResult {
     public bool isActived;
-    public string msg;
-    public List<string> reasons;
-    public string Raw;
+    public string msg = "";
+    public List<string> reasons = new List<string>();
+    public string Raw = "";
 }

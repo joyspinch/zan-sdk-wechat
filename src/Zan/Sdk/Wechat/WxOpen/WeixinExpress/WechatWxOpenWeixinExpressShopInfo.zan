@@ -3,5 +3,5 @@ using System;
 namespace Zan.Sdk.Wechat.WxOpen.WeixinExpress;
 
 public class WechatWxOpenWeixinExpressShopInfo {
-    public WechatWxOpenWeixinExpressGoodsInfo goods_info;
+    public WechatWxOpenWeixinExpressGoodsInfo? goods_info;
 }

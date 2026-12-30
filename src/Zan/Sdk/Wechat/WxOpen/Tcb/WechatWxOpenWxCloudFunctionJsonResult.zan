@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.Tcb;
 
 public class WechatWxOpenWxCloudFunctionJsonResult {
-    public string resp_data;
-    public string Raw;
+    public string resp_data = "";
+    public string Raw = "";
 }

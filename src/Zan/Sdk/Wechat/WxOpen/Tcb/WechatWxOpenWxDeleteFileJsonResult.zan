@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.Tcb;
 
 public class WechatWxOpenWxDeleteFileJsonResult {
-    public List<WechatWxOpenResultFileList> delete_list;
-    public string Raw;
+    public List<WechatWxOpenResultFileList> delete_list = new List<WechatWxOpenResultFileList>();
+    public string Raw = "";
 }

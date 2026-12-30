@@ -3,8 +3,8 @@ using System;
 namespace Zan.Sdk.Wechat.Open.Icp;
 
 public class WechatOpenProvinceModel {
-    public List<WechatOpenCityModel> sub_list;
+    public List<WechatOpenCityModel> sub_list = new List<WechatOpenCityModel>();
     public int type;
-    public string code;
-    public string name;
+    public string code = "";
+    public string name = "";
 }

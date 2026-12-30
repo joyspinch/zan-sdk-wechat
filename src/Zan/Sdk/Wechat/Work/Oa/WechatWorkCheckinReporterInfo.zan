@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkCheckinReporterInfo {
-    public List<WechatWorkCheckinReporter> reporters;
+    public List<WechatWorkCheckinReporter> reporters = new List<WechatWorkCheckinReporter>();
     public long updatetime;
 }

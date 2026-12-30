@@ -5,6 +5,6 @@ namespace Zan.Sdk.Wechat.WxOpen.Delivery;
 
 public class WechatWxOpenGetAllDeliveryJsonResult {
     public int count;
-    public List<WechatWxOpenGetAllDeliveryData> data;
-    public string Raw;
+    public List<WechatWxOpenGetAllDeliveryData> data = new List<WechatWxOpenGetAllDeliveryData>();
+    public string Raw = "";
 }

@@ -5,6 +5,6 @@ namespace Zan.Sdk.Wechat.WxOpen.Template;
 
 public class WechatWxOpenLibraryGetJsonResultKeywordList {
     public int keyword_id;
-    public string name;
-    public string example;
+    public string name = "";
+    public string example = "";
 }

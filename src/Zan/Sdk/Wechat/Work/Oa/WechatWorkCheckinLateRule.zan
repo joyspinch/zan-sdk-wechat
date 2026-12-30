@@ -6,5 +6,5 @@ public class WechatWorkCheckinLateRule {
     public int offwork_after_time;
     public int onwork_flex_time;
     public bool allow_offwork_after_time;
-    public List<WechatWorkCheckinLateTimeRule> timerules;
+    public List<WechatWorkCheckinLateTimeRule> timerules = new List<WechatWorkCheckinLateTimeRule>();
 }

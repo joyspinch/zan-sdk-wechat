@@ -4,9 +4,9 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Open.Domain;
 
 public class WechatOpenGetEffectiveWebViewDomainResultJson {
-    public List<string> mp_webviewdomain;
-    public List<string> third_webviewdomain;
-    public List<string> direct_webviewdomain;
-    public List<string> effective_webviewdomain;
-    public string Raw;
+    public List<string> mp_webviewdomain = new List<string>();
+    public List<string> third_webviewdomain = new List<string>();
+    public List<string> direct_webviewdomain = new List<string>();
+    public List<string> effective_webviewdomain = new List<string>();
+    public string Raw = "";
 }

@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.XPay;
 
 public class WechatWxOpenUploadVpFileJsonResult {
-    public string file_id;
-    public string Raw;
+    public string file_id = "";
+    public string Raw = "";
 }

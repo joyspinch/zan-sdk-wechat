@@ -4,8 +4,8 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.ImmediateDelivery;
 
 public class WechatWxOpenImmediateDeliveryBoundAccountListJsonResult {
-    public List<WechatWxOpenImmediateDeliveryBoundAccount> shop_list;
+    public List<WechatWxOpenImmediateDeliveryBoundAccount> shop_list = new List<WechatWxOpenImmediateDeliveryBoundAccount>();
     public int resultcode;
-    public string resultmsg;
-    public string Raw;
+    public string resultmsg = "";
+    public string Raw = "";
 }

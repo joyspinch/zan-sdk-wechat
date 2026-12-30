@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.Mp.NewTmpl;
 
 public class WechatMpGetTemplateListJsonResult {
-    public List<WechatMpGetTemplateListJsonResultData> data;
-    public string Raw;
+    public List<WechatMpGetTemplateListJsonResultData> data = new List<WechatMpGetTemplateListJsonResultData>();
+    public string Raw = "";
 }

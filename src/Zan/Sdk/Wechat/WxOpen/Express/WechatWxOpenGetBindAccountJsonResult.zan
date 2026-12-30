@@ -4,8 +4,8 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.Express;
 
 public class WechatWxOpenGetBindAccountJsonResult {
-    public List<WechatWxOpenGetBindAccountJsonResultShopList> shop_list;
+    public List<WechatWxOpenGetBindAccountJsonResultShopList> shop_list = new List<WechatWxOpenGetBindAccountJsonResultShopList>();
     public int resultcode;
-    public string resultmsg;
-    public string Raw;
+    public string resultmsg = "";
+    public string Raw = "";
 }

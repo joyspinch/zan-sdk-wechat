@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Open.Wxa;
 
 public class WechatOpenGetVersionInfoJsonResult {
-    public WechatOpenExpInfo exp_info;
-    public WechatOpenReleaseInfo release_info;
-    public string Raw;
+    public WechatOpenExpInfo? exp_info;
+    public WechatOpenReleaseInfo? release_info;
+    public string Raw = "";
 }

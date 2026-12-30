@@ -4,6 +4,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.WxOpen.LiveBroadcast;
 
 public class WechatWxOpenLiveBroadcastSubAnchorJsonResult {
-    public string username;
-    public string Raw;
+    public string username = "";
+    public string Raw = "";
 }

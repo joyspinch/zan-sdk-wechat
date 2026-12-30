@@ -5,7 +5,7 @@ namespace Zan.Sdk.Wechat.TenPay.Ecommerce;
 
 public class WechatPaySubOrderAmountInfo {
     public int total_amount;
-    public string currency;
+    public string currency = "";
     public int payer_amount;
-    public string payer_currency;
+    public string payer_currency = "";
 }

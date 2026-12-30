@@ -4,10 +4,10 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Open.WxOpen;
 
 public class WechatOpenQrCodeJumpGetJsonResult {
-    public List<WechatOpenQrCodeJumpRule> rule_list;
+    public List<WechatOpenQrCodeJumpRule> rule_list = new List<WechatOpenQrCodeJumpRule>();
     public int qrcodejump_open;
     public int list_size;
     public int qrcodejump_pub_quota;
     public int total_count;
-    public string Raw;
+    public string Raw = "";
 }

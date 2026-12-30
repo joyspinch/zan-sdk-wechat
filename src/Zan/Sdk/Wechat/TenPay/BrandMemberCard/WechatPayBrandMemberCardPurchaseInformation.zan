@@ -4,6 +4,6 @@ namespace Zan.Sdk.Wechat.TenPay.BrandMemberCard;
 
 public class WechatPayBrandMemberCardPurchaseInformation {
     public long price;
-    public string jump_appid;
-    public string jump_path;
+    public string jump_appid = "";
+    public string jump_path = "";
 }

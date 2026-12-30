@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Open.Component;
 
 public class WechatOpenMiniProgramInfo {
-    public WechatOpenMiniProgramInfoNetwork network;
-    public List<WechatOpenMiniProgramInfoCategories> categories;
+    public WechatOpenMiniProgramInfoNetwork? network;
+    public List<WechatOpenMiniProgramInfoCategories> categories = new List<WechatOpenMiniProgramInfoCategories>();
     public int visit_status;
 }

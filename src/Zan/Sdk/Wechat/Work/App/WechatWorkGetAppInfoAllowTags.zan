@@ -4,5 +4,5 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.App;
 
 public class WechatWorkGetAppInfoAllowTags {
-    public List<int> tagid;
+    public List<int> tagid = new List<int>();
 }

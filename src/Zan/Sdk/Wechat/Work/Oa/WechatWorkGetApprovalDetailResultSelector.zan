@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkGetApprovalDetailResultSelector {
-    public string type;
-    public List<WechatWorkGetApprovalDetailResultSelectorOption> options;
+    public string type = "";
+    public List<WechatWorkGetApprovalDetailResultSelectorOption> options = new List<WechatWorkGetApprovalDetailResultSelectorOption>();
 }

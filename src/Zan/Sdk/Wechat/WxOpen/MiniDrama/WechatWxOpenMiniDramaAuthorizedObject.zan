@@ -4,7 +4,7 @@ namespace Zan.Sdk.Wechat.WxOpen.MiniDrama;
 
 public class WechatWxOpenMiniDramaAuthorizedObject {
     public long drama_id;
-    public string authorizer_appid;
+    public string authorizer_appid = "";
     public long authorized_time;
     public long authz_expire_time;
 }

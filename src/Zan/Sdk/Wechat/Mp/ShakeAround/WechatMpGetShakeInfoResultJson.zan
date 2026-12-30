@@ -5,6 +5,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Mp.ShakeAround;
 
 public class WechatMpGetShakeInfoResultJson {
-    public WechatMpShakeInfoData data;
-    public string Raw;
+    public WechatMpShakeInfoData? data;
+    public string Raw = "";
 }

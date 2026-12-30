@@ -4,8 +4,8 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.CustomService;
 
 public class WechatWxOpenOnlineKfInfo {
-    public string kf_account;
+    public string kf_account = "";
     public int status;
-    public string kf_id;
-    public string kf_openid;
+    public string kf_id = "";
+    public string kf_openid = "";
 }

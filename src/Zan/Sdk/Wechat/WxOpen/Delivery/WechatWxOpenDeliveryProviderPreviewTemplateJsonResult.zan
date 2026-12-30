@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.Delivery;
 
 public class WechatWxOpenDeliveryProviderPreviewTemplateJsonResult {
-    public string waybill_id;
-    public string rendered_waybill_template;
-    public string Raw;
+    public string waybill_id = "";
+    public string rendered_waybill_template = "";
+    public string Raw = "";
 }

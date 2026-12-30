@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkGetApprovalInfoResult {
-    public List<string> sp_no_list;
-    public string Raw;
+    public List<string> sp_no_list = new List<string>();
+    public string Raw = "";
 }

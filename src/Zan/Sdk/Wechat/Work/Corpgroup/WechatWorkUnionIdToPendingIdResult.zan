@@ -4,6 +4,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.Corpgroup;
 
 public class WechatWorkUnionIdToPendingIdResult {
-    public string pending_id;
-    public string Raw;
+    public string pending_id = "";
+    public string Raw = "";
 }

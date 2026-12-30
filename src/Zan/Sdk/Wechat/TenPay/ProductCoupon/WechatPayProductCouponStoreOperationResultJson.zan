@@ -5,9 +5,9 @@ namespace Zan.Sdk.Wechat.TenPay.ProductCoupon;
 
 public class WechatPayProductCouponStoreOperationResultJson {
     public long total_count;
-    public List<WechatPayProductCouponStoreInfo> success_store_list;
-    public List<WechatPayProductCouponFailedStoreInfo> failed_store_list;
-    public WechatPayTenPayApiResultCode ResultCode;
+    public List<WechatPayProductCouponStoreInfo> success_store_list = new List<WechatPayProductCouponStoreInfo>();
+    public List<WechatPayProductCouponFailedStoreInfo> failed_store_list = new List<WechatPayProductCouponFailedStoreInfo>();
+    public WechatPayTenPayApiResultCode? ResultCode;
     public bool VerifySignSuccess;
-    public string Raw;
+    public string Raw = "";
 }

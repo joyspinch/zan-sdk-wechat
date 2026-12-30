@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.TenPay.Ecommerce;
 
 public class WechatPayEcommerceCancellationBlockReason {
-    public string type;
-    public string description;
+    public string type = "";
+    public string description = "";
 }

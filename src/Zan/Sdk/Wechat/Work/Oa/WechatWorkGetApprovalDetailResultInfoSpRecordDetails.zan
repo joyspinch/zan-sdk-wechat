@@ -5,9 +5,9 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkGetApprovalDetailResultInfoSpRecordDetails {
-    public WechatWorkInvitor approver;
-    public string speech;
+    public WechatWorkInvitor? approver;
+    public string speech = "";
     public int sp_status;
     public long sptime;
-    public List<string> media_id;
+    public List<string> media_id = new List<string>();
 }

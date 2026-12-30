@@ -5,6 +5,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Mp.ShakeAround;
 
 public class WechatMpGroupAddData {
-    public string group_id;
-    public string group_name;
+    public string group_id = "";
+    public string group_name = "";
 }

@@ -3,8 +3,8 @@ using System;
 namespace Zan.Sdk.Wechat.Work.CustomerAcquisition;
 
 public class WechatWorkGetCustomerAcquisitionLinkDetailResult {
-    public WechatWorkCustomerAcquisitionLinkInfo link;
-    public WechatWorkCustomerAcquisitionRange range;
-    public WechatWorkCustomerAcquisitionPriority priority_option;
-    public string Raw;
+    public WechatWorkCustomerAcquisitionLinkInfo? link;
+    public WechatWorkCustomerAcquisitionRange? range;
+    public WechatWorkCustomerAcquisitionPriority? priority_option;
+    public string Raw = "";
 }

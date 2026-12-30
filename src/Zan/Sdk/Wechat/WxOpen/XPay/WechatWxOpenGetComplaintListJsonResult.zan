@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.XPay;
 
 public class WechatWxOpenGetComplaintListJsonResult {
-    public List<WechatWxOpenComplaintItem> complaints;
+    public List<WechatWxOpenComplaintItem> complaints = new List<WechatWxOpenComplaintItem>();
     public int total;
-    public string Raw;
+    public string Raw = "";
 }

@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Open.Code;
 
 public class WechatOpenGetPageResultJson {
-    public List<string> page_list;
-    public string Raw;
+    public List<string> page_list = new List<string>();
+    public string Raw = "";
 }

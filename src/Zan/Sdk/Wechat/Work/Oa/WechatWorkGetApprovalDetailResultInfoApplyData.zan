@@ -4,5 +4,5 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkGetApprovalDetailResultInfoApplyData {
-    public List<WechatWorkGetApprovalDetailResultInfoApplyDataContents> contents;
+    public List<WechatWorkGetApprovalDetailResultInfoApplyDataContents> contents = new List<WechatWorkGetApprovalDetailResultInfoApplyDataContents>();
 }

@@ -3,5 +3,5 @@ using System;
 namespace Zan.Sdk.Wechat.WxOpen.DataCube;
 
 public class WechatWxOpenPerformanceData {
-    public WechatWxOpenPerformanceDataBody body;
+    public WechatWxOpenPerformanceDataBody? body;
 }

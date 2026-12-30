@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.Mp.Merchant;
 
 public class WechatMpShelfGroupInfo {
-    public List<WechatMpShelfGroup> groups;
-    public string img_background;
+    public List<WechatMpShelfGroup> groups = new List<WechatMpShelfGroup>();
+    public string img_background = "";
 }

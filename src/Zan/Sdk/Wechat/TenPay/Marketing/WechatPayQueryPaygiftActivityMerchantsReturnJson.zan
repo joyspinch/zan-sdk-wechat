@@ -4,12 +4,12 @@ using Zan.Sdk.Wechat.Models.TenPay;
 namespace Zan.Sdk.Wechat.TenPay.Marketing;
 
 public class WechatPayQueryPaygiftActivityMerchantsReturnJson {
-    public List<WechatPayMarketingReturnJsonQueryPaygiftActivityMerchantsReturnJsonData> data;
+    public List<WechatPayMarketingReturnJsonQueryPaygiftActivityMerchantsReturnJsonData> data = new List<WechatPayMarketingReturnJsonQueryPaygiftActivityMerchantsReturnJsonData>();
     public long total_count;
     public long offset;
     public long limit;
-    public string activity_id;
-    public WechatPayTenPayApiResultCode ResultCode;
+    public string activity_id = "";
+    public WechatPayTenPayApiResultCode? ResultCode;
     public bool VerifySignSuccess;
-    public string Raw;
+    public string Raw = "";
 }

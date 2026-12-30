@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Open.Domain;
 
 public class WechatOpenSetWebViewDomainJsonResult {
-    public List<string> webviewdomain;
-    public string Raw;
+    public List<string> webviewdomain = new List<string>();
+    public string Raw = "";
 }

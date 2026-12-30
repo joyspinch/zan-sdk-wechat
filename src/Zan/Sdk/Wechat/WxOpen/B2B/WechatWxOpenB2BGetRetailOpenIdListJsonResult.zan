@@ -4,7 +4,7 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.WxOpen.B2B;
 
 public class WechatWxOpenB2BGetRetailOpenIdListJsonResult {
-    public List<string> openid_list;
-    public string page_context;
-    public string Raw;
+    public List<string> openid_list = new List<string>();
+    public string page_context = "";
+    public string Raw = "";
 }

@@ -6,5 +6,5 @@ namespace Zan.Sdk.Wechat.WxOpen.XPay;
 public class WechatWxOpenQueryRecoverBillFilter {
     public long recover_time_begin;
     public long recover_time_end;
-    public string bill_id;
+    public string bill_id = "";
 }

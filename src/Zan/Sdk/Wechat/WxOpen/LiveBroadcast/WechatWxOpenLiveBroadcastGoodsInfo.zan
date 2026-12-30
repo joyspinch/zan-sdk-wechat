@@ -4,12 +4,12 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.WxOpen.LiveBroadcast;
 
 public class WechatWxOpenLiveBroadcastGoodsInfo {
-    public string goods_id;
-    public string goodsId;
-    public string name;
-    public string cover_img_url;
-    public string coverImgUrl;
-    public string url;
+    public string goods_id = "";
+    public string goodsId = "";
+    public string name = "";
+    public string cover_img_url = "";
+    public string coverImgUrl = "";
+    public string url = "";
     public int price_type;
     public int priceType;
     public double price;
@@ -17,5 +17,5 @@ public class WechatWxOpenLiveBroadcastGoodsInfo {
     public int audit_status;
     public int third_party_tag;
     public int thirdPartyTag;
-    public string thirdPartyAppid;
+    public string thirdPartyAppid = "";
 }

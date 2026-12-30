@@ -3,8 +3,8 @@ using System;
 namespace Zan.Sdk.Wechat.Open.Sec;
 
 public class WechatOpenOrderKey {
-    public string order_number_type;
-    public string transaction_id;
-    public string mchid;
-    public string out_trade_no;
+    public string order_number_type = "";
+    public string transaction_id = "";
+    public string mchid = "";
+    public string out_trade_no = "";
 }

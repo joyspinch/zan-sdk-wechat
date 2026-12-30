@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.CustomService;
 
 public class WechatWxOpenGetBusinessJsonResult {
-    public WechatWxOpenCustomerServiceBusinessInfo business_info;
-    public string Raw;
+    public WechatWxOpenCustomerServiceBusinessInfo? business_info;
+    public string Raw = "";
 }

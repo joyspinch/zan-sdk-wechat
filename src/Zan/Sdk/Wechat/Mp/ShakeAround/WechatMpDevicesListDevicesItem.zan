@@ -5,10 +5,10 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Mp.ShakeAround;
 
 public class WechatMpDevicesListDevicesItem {
-    public string device_id;
-    public string major;
-    public string minor;
-    public string uuid;
+    public string device_id = "";
+    public string major = "";
+    public string minor = "";
+    public string uuid = "";
     public int shake_pv;
     public int shake_uv;
     public int click_pv;

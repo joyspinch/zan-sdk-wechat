@@ -4,5 +4,5 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.LinkedCorp;
 
 public class WechatWorkLinkedCorpExtendedAttributes {
-    public List<WechatWorkLinkedCorpExtendedAttribute> attrs;
+    public List<WechatWorkLinkedCorpExtendedAttribute> attrs = new List<WechatWorkLinkedCorpExtendedAttribute>();
 }

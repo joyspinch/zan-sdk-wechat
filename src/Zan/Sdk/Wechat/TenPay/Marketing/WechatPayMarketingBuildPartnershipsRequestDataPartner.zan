@@ -3,7 +3,7 @@ using System;
 namespace Zan.Sdk.Wechat.TenPay.Marketing;
 
 public class WechatPayMarketingBuildPartnershipsRequestDataPartner {
-    public string type;
-    public string appid;
-    public string merchant_id;
+    public string type = "";
+    public string appid = "";
+    public string merchant_id = "";
 }

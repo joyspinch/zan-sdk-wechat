@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.CustomService;
 
 public class WechatWxOpenGetOnlineKfListResultJson {
-    public List<WechatWxOpenOnlineKfInfo> kf_online_list;
-    public string Raw;
+    public List<WechatWxOpenOnlineKfInfo> kf_online_list = new List<WechatWxOpenOnlineKfInfo>();
+    public string Raw = "";
 }

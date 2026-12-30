@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.XPay;
 
 public class WechatWxOpenComplaintMediaItem {
-    public string media_type;
-    public List<string> media_url;
+    public string media_type = "";
+    public List<string> media_url = new List<string>();
 }

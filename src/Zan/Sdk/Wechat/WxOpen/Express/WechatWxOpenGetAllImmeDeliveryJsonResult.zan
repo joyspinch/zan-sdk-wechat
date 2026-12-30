@@ -5,8 +5,8 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.Express;
 
 public class WechatWxOpenGetAllImmeDeliveryJsonResult {
-    public List<WechatWxOpenImmediateDeliveryCompany> list;
+    public List<WechatWxOpenImmediateDeliveryCompany> list = new List<WechatWxOpenImmediateDeliveryCompany>();
     public int resultcode;
-    public string resultmsg;
-    public string Raw;
+    public string resultmsg = "";
+    public string Raw = "";
 }

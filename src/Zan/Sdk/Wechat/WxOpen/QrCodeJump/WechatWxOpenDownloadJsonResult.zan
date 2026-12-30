@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.QrCodeJump;
 
 public class WechatWxOpenDownloadJsonResult {
-    public string file_name;
-    public string file_content;
-    public string Raw;
+    public string file_name = "";
+    public string file_content = "";
+    public string Raw = "";
 }

@@ -5,6 +5,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Mp.ShakeAround;
 
 public class WechatMpSetPrizeBucketResultJson {
-    public List<WechatMpSetPrizeBucketRepeatTicketList> repeat_ticket_list;
-    public string Raw;
+    public List<WechatMpSetPrizeBucketRepeatTicketList> repeat_ticket_list = new List<WechatMpSetPrizeBucketRepeatTicketList>();
+    public string Raw = "";
 }

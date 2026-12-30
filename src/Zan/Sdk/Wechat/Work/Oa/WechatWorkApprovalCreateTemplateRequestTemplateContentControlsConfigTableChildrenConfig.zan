@@ -4,12 +4,12 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkApprovalCreateTemplateRequestTemplateContentControlsConfigTableChildrenConfig {
-    public WechatWorkGetApprovalDetailResultSelector date;
-    public WechatWorkGetApprovalDetailResultSelector selector;
-    public WechatWorkApprovalTemplateContactConfig contact;
-    public WechatWorkApprovalTemplateTipsConfig tips;
-    public WechatWorkApprovalCreateTemplateRequestTemplateContentControlsConfigFile file;
-    public WechatWorkApprovalCreateTemplateRequestTemplateContentControlsConfigLocation location;
-    public WechatWorkApprovalCreateTemplateRequestTemplateContentControlsConfigRelatedApproval related_approval;
-    public WechatWorkApprovalCreateTemplateRequestTemplateContentControlsConfigDateRange date_range;
+    public WechatWorkGetApprovalDetailResultSelector? date;
+    public WechatWorkGetApprovalDetailResultSelector? selector;
+    public WechatWorkApprovalTemplateContactConfig? contact;
+    public WechatWorkApprovalTemplateTipsConfig? tips;
+    public WechatWorkApprovalCreateTemplateRequestTemplateContentControlsConfigFile? file;
+    public WechatWorkApprovalCreateTemplateRequestTemplateContentControlsConfigLocation? location;
+    public WechatWorkApprovalCreateTemplateRequestTemplateContentControlsConfigRelatedApproval? related_approval;
+    public WechatWorkApprovalCreateTemplateRequestTemplateContentControlsConfigDateRange? date_range;
 }

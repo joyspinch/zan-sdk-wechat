@@ -3,9 +3,9 @@ using System;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkCheckinUserSchedule {
-    public string userid;
+    public string userid = "";
     public int yearmonth;
     public int groupid;
-    public string groupname;
-    public WechatWorkCheckinScheduleContainer schedule;
+    public string groupname = "";
+    public WechatWorkCheckinScheduleContainer? schedule;
 }

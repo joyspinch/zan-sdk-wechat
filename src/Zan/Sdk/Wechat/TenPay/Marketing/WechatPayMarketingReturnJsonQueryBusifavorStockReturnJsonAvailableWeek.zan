@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.TenPay.Marketing;
 
 public class WechatPayMarketingReturnJsonQueryBusifavorStockReturnJsonAvailableWeek {
-    public List<int> week_day;
-    public List<WechatPayMarketingReturnJsonQueryBusifavorStockReturnJsonAvailableDayTime> available_day_time;
+    public List<int> week_day = new List<int>();
+    public List<WechatPayMarketingReturnJsonQueryBusifavorStockReturnJsonAvailableDayTime> available_day_time = new List<WechatPayMarketingReturnJsonQueryBusifavorStockReturnJsonAvailableDayTime>();
 }

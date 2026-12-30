@@ -6,5 +6,5 @@ namespace Zan.Sdk.Wechat.WxOpen.B2B;
 public class WechatWxOpenB2BOrderAmount {
     public long order_amount;
     public long payer_amount;
-    public string currency;
+    public string currency = "";
 }

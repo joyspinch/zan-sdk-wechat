@@ -4,5 +4,5 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.MailList;
 
 public class WechatWorkMailListMemberMemberBaseExternalProfile {
-    public List<WechatWorkMailListMemberMemberBaseExternalAttr> external_attr;
+    public List<WechatWorkMailListMemberMemberBaseExternalAttr> external_attr = new List<WechatWorkMailListMemberMemberBaseExternalAttr>();
 }

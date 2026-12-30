@@ -6,13 +6,13 @@ using Zan.Sdk.Wechat.Models.TenPay;
 namespace Zan.Sdk.Wechat.TenPay.BasePay;
 
 public class WechatPayCombineOrderReturnJson {
-    public string combine_appid;
-    public string combine_mchid;
-    public string combine_out_trade_no;
-    public WechatPayBasePayReturnJsonOrderReturnJsonSceneInfo scene_info;
-    public List<WechatPayBasePayReturnJsonCombineOrderReturnJsonSubOrder> sub_orders;
-    public WechatOpenPayer combine_payer_info;
-    public WechatPayTenPayApiResultCode ResultCode;
+    public string combine_appid = "";
+    public string combine_mchid = "";
+    public string combine_out_trade_no = "";
+    public WechatPayBasePayReturnJsonOrderReturnJsonSceneInfo? scene_info;
+    public List<WechatPayBasePayReturnJsonCombineOrderReturnJsonSubOrder> sub_orders = new List<WechatPayBasePayReturnJsonCombineOrderReturnJsonSubOrder>();
+    public WechatOpenPayer? combine_payer_info;
+    public WechatPayTenPayApiResultCode? ResultCode;
     public bool VerifySignSuccess;
-    public string Raw;
+    public string Raw = "";
 }

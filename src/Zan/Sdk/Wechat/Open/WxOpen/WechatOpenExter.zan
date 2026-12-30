@@ -4,5 +4,5 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Open.WxOpen;
 
 public class WechatOpenExter {
-    public List<WechatOpenInner> inner_list;
+    public List<WechatOpenInner> inner_list = new List<WechatOpenInner>();
 }

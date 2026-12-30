@@ -3,5 +3,5 @@ using System;
 namespace Zan.Sdk.Wechat.Work.External;
 
 public class WechatWorkGetMomentListImage {
-    public string media_id;
+    public string media_id = "";
 }

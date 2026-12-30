@@ -6,6 +6,6 @@ public class WechatWorkCheckinOvertimeInfo {
     public int type;
     public bool allow_ot_workingday;
     public bool allow_ot_nonworkingday;
-    public WechatWorkCheckinOvertimeCalculation otcheckinfo;
-    public WechatWorkCheckinOvertimeCalculation otapplyinfo;
+    public WechatWorkCheckinOvertimeCalculation? otcheckinfo;
+    public WechatWorkCheckinOvertimeCalculation? otapplyinfo;
 }

@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkGetApprovalDetailResultInfoApplyer {
-    public string userid;
-    public string partyid;
+    public string userid = "";
+    public string partyid = "";
 }

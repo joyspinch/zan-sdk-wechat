@@ -8,5 +8,5 @@ public class WechatWorkCheckinMonthApprovalItem {
     public int count;
     public int duration;
     public int time_type;
-    public string name;
+    public string name = "";
 }

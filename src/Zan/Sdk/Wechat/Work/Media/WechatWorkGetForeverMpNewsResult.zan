@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Media;
 
 public class WechatWorkGetForeverMpNewsResult {
-    public string type;
-    public WechatWorkGetForeverMpNewsResultMpNews mpnews;
-    public string Raw;
+    public string type = "";
+    public WechatWorkGetForeverMpNewsResultMpNews? mpnews;
+    public string Raw = "";
 }

@@ -4,5 +4,5 @@ using System.Collections.Generic;
 namespace Zan.Sdk.Wechat.Work;
 
 public class WwCommandHeaders {
-    string req_id;
+    string req_id = "";
 }

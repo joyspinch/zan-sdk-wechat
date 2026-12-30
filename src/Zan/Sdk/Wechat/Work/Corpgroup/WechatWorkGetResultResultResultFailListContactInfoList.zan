@@ -4,7 +4,7 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.Corpgroup;
 
 public class WechatWorkGetResultResultResultFailListContactInfoList {
-    public string mobile;
-    public string errmsg;
+    public string mobile = "";
+    public string errmsg = "";
     public int errcode;
 }

@@ -6,11 +6,11 @@ namespace Zan.Sdk.Wechat.TenPay.BasePay;
 public class WechatPayBasePayReturnJsonRefundReturnJsonAmount {
     public int total;
     public int refund;
-    public List<WechatPayBasePayReturnJsonRefundReturnJsonFrom> from;
+    public List<WechatPayBasePayReturnJsonRefundReturnJsonFrom> from = new List<WechatPayBasePayReturnJsonRefundReturnJsonFrom>();
     public int payer_total;
     public int payer_refund;
     public int settlement_refund;
     public int settlement_total;
     public int discount_refund;
-    public string currency;
+    public string currency = "";
 }

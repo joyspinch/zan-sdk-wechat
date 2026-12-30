@@ -5,9 +5,9 @@ namespace Zan.Sdk.Wechat.Open.P1;
 
 public class WechatOpenQueryAuthAndIcpJsonResult {
     public int procedure_status;
-    public JsonValue orderid;
-    public string refill_reason;
-    public string fail_reason;
-    public JsonValue icp_audit;
-    public string Raw;
+    public JsonValue? orderid;
+    public string refill_reason = "";
+    public string fail_reason = "";
+    public JsonValue? icp_audit;
+    public string Raw = "";
 }

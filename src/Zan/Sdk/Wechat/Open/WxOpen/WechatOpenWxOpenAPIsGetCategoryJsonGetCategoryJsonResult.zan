@@ -7,6 +7,6 @@ public class WechatOpenWxOpenAPIsGetCategoryJsonGetCategoryJsonResult {
     public int limit;
     public int quota;
     public int category_limit;
-    public List<WechatOpenWxOpenAPIsGetCategoryJsonGetCategoryJsonResultCategory> categories;
-    public string Raw;
+    public List<WechatOpenWxOpenAPIsGetCategoryJsonGetCategoryJsonResultCategory> categories = new List<WechatOpenWxOpenAPIsGetCategoryJsonGetCategoryJsonResultCategory>();
+    public string Raw = "";
 }

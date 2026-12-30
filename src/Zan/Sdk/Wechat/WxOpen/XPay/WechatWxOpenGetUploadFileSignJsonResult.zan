@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.XPay;
 
 public class WechatWxOpenGetUploadFileSignJsonResult {
-    public string sign;
-    public string cos_url;
-    public string Raw;
+    public string sign = "";
+    public string cos_url = "";
+    public string Raw = "";
 }

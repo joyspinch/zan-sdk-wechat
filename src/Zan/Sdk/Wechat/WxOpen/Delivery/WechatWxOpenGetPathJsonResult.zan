@@ -4,10 +4,10 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.Delivery;
 
 public class WechatWxOpenGetPathJsonResult {
-    public string openid;
-    public string delivery_id;
-    public string waybill_id;
+    public string openid = "";
+    public string delivery_id = "";
+    public string waybill_id = "";
     public int path_item_num;
-    public List<WechatWxOpenPathItemListModel> path_item_list;
-    public string Raw;
+    public List<WechatWxOpenPathItemListModel> path_item_list = new List<WechatWxOpenPathItemListModel>();
+    public string Raw = "";
 }

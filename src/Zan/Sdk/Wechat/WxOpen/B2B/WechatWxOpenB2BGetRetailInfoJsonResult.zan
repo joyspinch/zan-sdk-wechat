@@ -4,6 +4,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.WxOpen.B2B;
 
 public class WechatWxOpenB2BGetRetailInfoJsonResult {
-    public List<WechatWxOpenB2BRetailInfo> info;
-    public string Raw;
+    public List<WechatWxOpenB2BRetailInfo> info = new List<WechatWxOpenB2BRetailInfo>();
+    public string Raw = "";
 }

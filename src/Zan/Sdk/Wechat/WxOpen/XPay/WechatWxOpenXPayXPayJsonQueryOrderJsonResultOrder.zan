@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.XPay;
 
 public class WechatWxOpenXPayXPayJsonQueryOrderJsonResultOrder {
-    public string order_id;
+    public string order_id = "";
     public long create_time;
     public long update_time;
     public int status;
@@ -16,13 +16,13 @@ public class WechatWxOpenXPayXPayJsonQueryOrderJsonResultOrder {
     public int refund_fee;
     public long paid_time;
     public long provide_time;
-    public string biz_meta;
+    public string biz_meta = "";
     public int env_type;
-    public string token;
+    public string token = "";
     public int left_fee;
-    public string wx_order_id;
-    public string channel_order_id;
-    public string wxpay_order_id;
+    public string wx_order_id = "";
+    public string channel_order_id = "";
+    public string wxpay_order_id = "";
     public long sett_time;
     public int sett_state;
 }

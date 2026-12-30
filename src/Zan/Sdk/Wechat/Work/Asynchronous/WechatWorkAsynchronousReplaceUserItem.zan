@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Asynchronous;
 
 public class WechatWorkAsynchronousReplaceUserItem {
-    public string userid;
+    public string userid = "";
     public int action;
 }

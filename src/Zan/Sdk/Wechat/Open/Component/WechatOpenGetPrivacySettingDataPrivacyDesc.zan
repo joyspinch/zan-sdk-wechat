@@ -4,5 +4,5 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Open.Component;
 
 public class WechatOpenGetPrivacySettingDataPrivacyDesc {
-    public List<WechatOpenGetPrivacySettingDataPrivacyDescList> privacy_desc_list;
+    public List<WechatOpenGetPrivacySettingDataPrivacyDescList> privacy_desc_list = new List<WechatOpenGetPrivacySettingDataPrivacyDescList>();
 }

@@ -4,5 +4,5 @@ namespace Zan.Sdk.Wechat.Mp.Merchant;
 
 public class WechatMpShelfGroup {
     public int group_id;
-    public WechatMpShelfFilter filter;
+    public WechatMpShelfFilter? filter;
 }

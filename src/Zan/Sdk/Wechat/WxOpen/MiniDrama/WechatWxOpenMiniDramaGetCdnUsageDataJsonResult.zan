@@ -4,6 +4,6 @@ namespace Zan.Sdk.Wechat.WxOpen.MiniDrama;
 
 public class WechatWxOpenMiniDramaGetCdnUsageDataJsonResult {
     public int data_interval;
-    public List<WechatWxOpenMiniDramaCdnUsageItem> item_list;
-    public string Raw;
+    public List<WechatWxOpenMiniDramaCdnUsageItem> item_list = new List<WechatWxOpenMiniDramaCdnUsageItem>();
+    public string Raw = "";
 }

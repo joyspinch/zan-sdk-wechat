@@ -3,7 +3,7 @@ using System;
 namespace Zan.Sdk.Wechat.Work.External;
 
 public class WechatWorkGetMomentTaskResult {
-    public List<WechatWorkGetMomentTask> task_list;
-    public string next_cursor;
-    public string Raw;
+    public List<WechatWorkGetMomentTask> task_list = new List<WechatWorkGetMomentTask>();
+    public string next_cursor = "";
+    public string Raw = "";
 }

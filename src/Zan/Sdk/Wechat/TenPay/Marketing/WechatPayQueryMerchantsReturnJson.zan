@@ -5,11 +5,11 @@ namespace Zan.Sdk.Wechat.TenPay.Marketing;
 
 public class WechatPayQueryMerchantsReturnJson {
     public long total_count;
-    public List<string> data;
+    public List<string> data = new List<string>();
     public long offset;
     public long limit;
-    public string stock_id;
-    public WechatPayTenPayApiResultCode ResultCode;
+    public string stock_id = "";
+    public WechatPayTenPayApiResultCode? ResultCode;
     public bool VerifySignSuccess;
-    public string Raw;
+    public string Raw = "";
 }

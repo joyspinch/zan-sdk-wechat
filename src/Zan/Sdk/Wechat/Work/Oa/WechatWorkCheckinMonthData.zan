@@ -3,9 +3,9 @@ using System;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkCheckinMonthData {
-    public WechatWorkCheckinMonthBaseInfo base_info;
-    public WechatWorkCheckinMonthSummaryInfo summary_info;
-    public List<WechatWorkExceptionInfo> exception_infos;
-    public List<WechatWorkCheckinMonthApprovalItem> sp_items;
-    public WechatWorkCheckinMonthOverworkInfo overwork_info;
+    public WechatWorkCheckinMonthBaseInfo? base_info;
+    public WechatWorkCheckinMonthSummaryInfo? summary_info;
+    public List<WechatWorkExceptionInfo> exception_infos = new List<WechatWorkExceptionInfo>();
+    public List<WechatWorkCheckinMonthApprovalItem> sp_items = new List<WechatWorkCheckinMonthApprovalItem>();
+    public WechatWorkCheckinMonthOverworkInfo? overwork_info;
 }

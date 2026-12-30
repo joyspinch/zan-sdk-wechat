@@ -5,6 +5,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.Schedule;
 
 public class WechatWorkAddScheduleJsonResult {
-    public string schedule_id;
-    public string Raw;
+    public string schedule_id = "";
+    public string Raw = "";
 }

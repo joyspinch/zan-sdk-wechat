@@ -6,7 +6,7 @@ namespace Zan.Sdk.Wechat.Mp.ShakeAround;
 
 public class WechatMpGetDeviceStatusData {
     public long apply_time;
-    public string audit_comment;
+    public string audit_comment = "";
     public int audit_status;
     public long audit_time;
 }

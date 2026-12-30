@@ -5,5 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.WxApp;
 
 public class WechatWxOpenWatermark {
     public int timestamp;
-    public string appid;
+    public string appid = "";
 }

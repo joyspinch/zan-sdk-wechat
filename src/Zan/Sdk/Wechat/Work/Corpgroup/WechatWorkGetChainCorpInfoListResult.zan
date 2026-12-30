@@ -4,8 +4,8 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.Corpgroup;
 
 public class WechatWorkGetChainCorpInfoListResult {
-    public List<WechatWorkGetChainCorpInfoListItem> group_corps;
+    public List<WechatWorkGetChainCorpInfoListItem> group_corps = new List<WechatWorkGetChainCorpInfoListItem>();
     public bool has_more;
-    public string next_cursor;
-    public string Raw;
+    public string next_cursor = "";
+    public string Raw = "";
 }

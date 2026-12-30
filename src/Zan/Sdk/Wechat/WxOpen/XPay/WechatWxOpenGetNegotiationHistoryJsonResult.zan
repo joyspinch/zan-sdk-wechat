@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.XPay;
 
 public class WechatWxOpenGetNegotiationHistoryJsonResult {
-    public List<WechatWxOpenHistoryItem> history;
+    public List<WechatWxOpenHistoryItem> history = new List<WechatWxOpenHistoryItem>();
     public int total;
-    public string Raw;
+    public string Raw = "";
 }

@@ -4,11 +4,11 @@ using Zan.Sdk.Wechat.Models.TenPay;
 namespace Zan.Sdk.Wechat.TenPay.BrandStore;
 
 public class WechatPayBrandStoreListResultJson {
-    public List<WechatPayBrandStoreResultJson> data;
+    public List<WechatPayBrandStoreResultJson> data = new List<WechatPayBrandStoreResultJson>();
     public int offset;
     public int limit;
     public long total_count;
-    public WechatPayTenPayApiResultCode ResultCode;
+    public WechatPayTenPayApiResultCode? ResultCode;
     public bool VerifySignSuccess;
-    public string Raw;
+    public string Raw = "";
 }

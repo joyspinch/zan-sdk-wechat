@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.Work.CustomerAcquisition;
 
 public class WechatWorkCreateCustomerAcquisitionLinkResult {
-    public WechatWorkCustomerAcquisitionLinkResult link;
-    public string Raw;
+    public WechatWorkCustomerAcquisitionLinkResult? link;
+    public string Raw = "";
 }

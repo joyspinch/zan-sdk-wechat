@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.Work.External;
 
 public class WechatWorkGroupChatAddJoinWayResult {
-    public string config_id;
-    public string Raw;
+    public string config_id = "";
+    public string Raw = "";
 }

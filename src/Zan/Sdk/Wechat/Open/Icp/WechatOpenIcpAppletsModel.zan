@@ -4,6 +4,6 @@ using Zan.Sdk.Wechat.Models.Open;
 namespace Zan.Sdk.Wechat.Open.Icp;
 
 public class WechatOpenIcpAppletsModel {
-    public WechatOpenIcpAppletsBaseInfoModel base_info;
-    public WechatOpenPrincipalInfoModel principal_info;
+    public WechatOpenIcpAppletsBaseInfoModel? base_info;
+    public WechatOpenPrincipalInfoModel? principal_info;
 }

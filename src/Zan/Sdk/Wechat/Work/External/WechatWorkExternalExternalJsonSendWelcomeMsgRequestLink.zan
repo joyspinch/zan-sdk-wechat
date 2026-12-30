@@ -3,8 +3,8 @@ using System;
 namespace Zan.Sdk.Wechat.Work.External;
 
 public class WechatWorkExternalExternalJsonSendWelcomeMsgRequestLink {
-    public string title;
-    public string picurl;
-    public string desc;
-    public string url;
+    public string title = "";
+    public string picurl = "";
+    public string desc = "";
+    public string url = "";
 }

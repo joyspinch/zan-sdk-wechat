@@ -4,7 +4,7 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.LinkedCorp;
 
 public class WechatWorkLinkedCorpAgentPermissionListResult {
-    public List<string> userids;
-    public List<string> department_ids;
-    public string Raw;
+    public List<string> userids = new List<string>();
+    public List<string> department_ids = new List<string>();
+    public string Raw = "";
 }

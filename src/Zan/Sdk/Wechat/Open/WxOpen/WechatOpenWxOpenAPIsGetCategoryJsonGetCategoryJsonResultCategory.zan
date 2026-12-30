@@ -5,9 +5,9 @@ namespace Zan.Sdk.Wechat.Open.WxOpen;
 
 public class WechatOpenWxOpenAPIsGetCategoryJsonGetCategoryJsonResultCategory {
     public int first;
-    public string first_name;
+    public string first_name = "";
     public int second;
-    public string second_name;
+    public string second_name = "";
     public int audit_status;
-    public string audit_reason;
+    public string audit_reason = "";
 }

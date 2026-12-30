@@ -4,10 +4,10 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.Tcb;
 
 public class WechatWxOpenWxDatabaseMigrateQueryInfoJsonResult {
-    public string status;
+    public string status = "";
     public int record_success;
     public int record_fail;
-    public string err_msg;
-    public string file_url;
-    public string Raw;
+    public string err_msg = "";
+    public string file_url = "";
+    public string Raw = "";
 }

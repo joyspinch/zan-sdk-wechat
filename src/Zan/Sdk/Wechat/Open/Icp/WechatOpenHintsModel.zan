@@ -4,6 +4,6 @@ namespace Zan.Sdk.Wechat.Open.Icp;
 
 public class WechatOpenHintsModel {
     public int errcode;
-    public string err_field;
-    public string errmsg;
+    public string err_field = "";
+    public string errmsg = "";
 }

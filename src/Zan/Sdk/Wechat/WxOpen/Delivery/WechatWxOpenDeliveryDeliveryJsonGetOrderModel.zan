@@ -4,10 +4,10 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.Delivery;
 
 public class WechatWxOpenDeliveryDeliveryJsonGetOrderModel {
-    public string order_id;
-    public string openid;
-    public string delivery_id;
-    public string waybill_id;
+    public string order_id = "";
+    public string openid = "";
+    public string delivery_id = "";
+    public string waybill_id = "";
     public int print_type;
-    public string custom_remark;
+    public string custom_remark = "";
 }

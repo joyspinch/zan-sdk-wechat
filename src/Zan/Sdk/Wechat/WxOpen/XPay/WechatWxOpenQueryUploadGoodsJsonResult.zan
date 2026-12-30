@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.XPay;
 
 public class WechatWxOpenQueryUploadGoodsJsonResult {
-    public List<WechatWxOpenQueryUploadGoodsItem> upload_item;
+    public List<WechatWxOpenQueryUploadGoodsItem> upload_item = new List<WechatWxOpenQueryUploadGoodsItem>();
     public int status;
-    public string Raw;
+    public string Raw = "";
 }

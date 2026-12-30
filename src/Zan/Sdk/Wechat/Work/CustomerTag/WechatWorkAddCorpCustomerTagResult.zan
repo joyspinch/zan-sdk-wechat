@@ -4,6 +4,6 @@ using System;
 namespace Zan.Sdk.Wechat.Work.CustomerTag;
 
 public class WechatWorkAddCorpCustomerTagResult {
-    public WechatWorkTagGroup tag_group;
-    public string Raw;
+    public WechatWorkTagGroup? tag_group;
+    public string Raw = "";
 }

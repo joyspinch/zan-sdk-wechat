@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkGetOpenApprovalDataJsonResult {
-    public WechatWorkGetOpenApprovalData data;
-    public string Raw;
+    public WechatWorkGetOpenApprovalData? data;
+    public string Raw = "";
 }

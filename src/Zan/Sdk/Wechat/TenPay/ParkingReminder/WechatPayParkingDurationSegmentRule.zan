@@ -3,12 +3,12 @@ using System;
 namespace Zan.Sdk.Wechat.TenPay.ParkingReminder;
 
 public class WechatPayParkingDurationSegmentRule {
-    public string day_type;
-    public string start_time;
-    public string end_time;
-    public string vehicle_type;
-    public string plate_type;
-    public string charge_mode;
+    public string day_type = "";
+    public string start_time = "";
+    public string end_time = "";
+    public string vehicle_type = "";
+    public string plate_type = "";
+    public string charge_mode = "";
     public int duration_from;
     public int duration_to;
     public long fixed_amount;

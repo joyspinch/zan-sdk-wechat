@@ -3,5 +3,5 @@ using System;
 namespace Zan.Sdk.Wechat.Mp.WiFi;
 
 public class WechatMpGetQrcodeData {
-    public string qrcode_url;
+    public string qrcode_url = "";
 }

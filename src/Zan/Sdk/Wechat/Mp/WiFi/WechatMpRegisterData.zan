@@ -3,5 +3,5 @@ using System;
 namespace Zan.Sdk.Wechat.Mp.WiFi;
 
 public class WechatMpRegisterData {
-    public string secretkey;
+    public string secretkey = "";
 }

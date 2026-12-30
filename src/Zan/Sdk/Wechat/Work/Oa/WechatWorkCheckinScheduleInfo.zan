@@ -4,6 +4,6 @@ namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkCheckinScheduleInfo {
     public int schedule_id;
-    public string schedule_name;
-    public List<WechatWorkCheckinScheduleTimeSection> time_section;
+    public string schedule_name = "";
+    public List<WechatWorkCheckinScheduleTimeSection> time_section = new List<WechatWorkCheckinScheduleTimeSection>();
 }

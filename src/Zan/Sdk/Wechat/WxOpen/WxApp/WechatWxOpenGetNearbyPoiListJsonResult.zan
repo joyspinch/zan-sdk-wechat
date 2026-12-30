@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.WxApp;
 
 public class WechatWxOpenGetNearbyPoiListJsonResult {
-    public WechatWxOpenData data;
-    public string Raw;
+    public WechatWxOpenData? data;
+    public string Raw = "";
 }

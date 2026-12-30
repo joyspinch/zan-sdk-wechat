@@ -5,7 +5,7 @@ namespace Zan.Sdk.Wechat.Work.LinkedCorp;
 
 public class WechatWorkLinkedCorpDepartment {
     public long department_id;
-    public string department_name;
+    public string department_name = "";
     public long parentid;
     public long order;
 }

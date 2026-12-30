@@ -4,22 +4,22 @@ using Zan.Sdk.Wechat.Models.TenPay;
 namespace Zan.Sdk.Wechat.TenPay.Marketing;
 
 public class WechatPayQueryBusifavorCouponReturnJson {
-    public string belong_merchant;
-    public string stock_name;
-    public string comment;
-    public string goods_name;
-    public string stock_type;
+    public string belong_merchant = "";
+    public string stock_name = "";
+    public string comment = "";
+    public string goods_name = "";
+    public string stock_type = "";
     public bool transferable;
     public bool shareable;
-    public string coupon_state;
-    public WechatPayMarketingReturnJsonQueryBusifavorStockReturnJsonDisplayPatternInfo display_pattern_info;
-    public WechatPayMarketingReturnJsonQueryBusifavorStockReturnJsonCouponUseRule coupon_use_rule;
-    public WechatPayMarketingReturnJsonQueryBusifavorStockReturnJsonCustomEntrance custom_entrance;
-    public string coupon_code;
-    public string stock_id;
-    public string available_start_time;
-    public string expire_time;
-    public WechatPayTenPayApiResultCode ResultCode;
+    public string coupon_state = "";
+    public WechatPayMarketingReturnJsonQueryBusifavorStockReturnJsonDisplayPatternInfo? display_pattern_info;
+    public WechatPayMarketingReturnJsonQueryBusifavorStockReturnJsonCouponUseRule? coupon_use_rule;
+    public WechatPayMarketingReturnJsonQueryBusifavorStockReturnJsonCustomEntrance? custom_entrance;
+    public string coupon_code = "";
+    public string stock_id = "";
+    public string available_start_time = "";
+    public string expire_time = "";
+    public WechatPayTenPayApiResultCode? ResultCode;
     public bool VerifySignSuccess;
-    public string Raw;
+    public string Raw = "";
 }

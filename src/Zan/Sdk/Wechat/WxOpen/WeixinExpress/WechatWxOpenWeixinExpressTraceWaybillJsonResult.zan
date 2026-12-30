@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.WxOpen.WeixinExpress;
 
 public class WechatWxOpenWeixinExpressTraceWaybillJsonResult {
-    public string waybill_token;
-    public string Raw;
+    public string waybill_token = "";
+    public string Raw = "";
 }

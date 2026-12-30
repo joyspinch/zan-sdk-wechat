@@ -4,6 +4,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.ThirdPartyAuth;
 
 public class WechatWorkThirdPartyAuthInfo {
-    public List<WechatWorkThirdPartyAgent> agent;
-    public WechatWorkThirdPartyAuthUserInfo auth_user_info;
+    public List<WechatWorkThirdPartyAgent> agent = new List<WechatWorkThirdPartyAgent>();
+    public WechatWorkThirdPartyAuthUserInfo? auth_user_info;
 }

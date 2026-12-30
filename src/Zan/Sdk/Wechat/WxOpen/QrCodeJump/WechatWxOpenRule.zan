@@ -4,10 +4,10 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.QrCodeJump;
 
 public class WechatWxOpenRule {
-    public string prefix;
+    public string prefix = "";
     public long permit_sub_rule;
-    public string path;
+    public string path = "";
     public long open_version;
-    public List<string> debug_url;
+    public List<string> debug_url = new List<string>();
     public long state;
 }

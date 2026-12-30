@@ -5,7 +5,7 @@ namespace Zan.Sdk.Wechat.Work.MailList;
 
 public class WechatWorkDelTagMemberResult {
     public int tagid;
-    public List<string> userlist;
-    public List<long> partylist;
-    public string Raw;
+    public List<string> userlist = new List<string>();
+    public List<long> partylist = new List<long>();
+    public string Raw = "";
 }

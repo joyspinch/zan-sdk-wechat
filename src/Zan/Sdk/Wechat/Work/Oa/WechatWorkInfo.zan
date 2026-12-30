@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkInfo {
-    public string userid;
-    public WechatWorkGroup group;
+    public string userid = "";
+    public WechatWorkGroup? group;
 }

@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.Novel;
 
 public class WechatWxOpenNovelBookIdJsonResult {
-    public string book_id;
-    public string Raw;
+    public string book_id = "";
+    public string Raw = "";
 }

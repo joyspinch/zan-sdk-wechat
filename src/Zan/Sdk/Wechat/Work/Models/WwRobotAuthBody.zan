@@ -4,6 +4,6 @@ using System.Collections.Generic;
 namespace Zan.Sdk.Wechat.Work;
 
 public class WwRobotAuthBody {
-    string bot_id;
-    string secret;
+    string bot_id = "";
+    string secret = "";
 }

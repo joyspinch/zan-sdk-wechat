@@ -4,9 +4,9 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.TenPay.Ecommerce;
 
 public class WechatPayEcommerceLegacyCancelWithdrawStatus {
-    public string applyment_id;
-    public string out_request_no;
-    public string state;
-    public string fail_reason;
-    public string modify_time;
+    public string applyment_id = "";
+    public string out_request_no = "";
+    public string state = "";
+    public string fail_reason = "";
+    public string modify_time = "";
 }

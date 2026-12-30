@@ -5,6 +5,6 @@ namespace Zan.Sdk.Wechat.WxOpen.Delivery;
 
 public class WechatWxOpenDeliveryDeliveryJsonJsonResultCancelOrderJsonResult {
     public int delivery_resultcode;
-    public string delivery_resultmsg;
-    public string Raw;
+    public string delivery_resultmsg = "";
+    public string Raw = "";
 }

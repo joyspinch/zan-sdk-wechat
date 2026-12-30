@@ -4,9 +4,9 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.TenPay.BasePay;
 
 public class WechatPayBasePayReturnJsonOrderReturnJsonGoodsDetail {
-    public string goods_id;
+    public string goods_id = "";
     public int quantity;
     public int unit_price;
     public int discount_amount;
-    public string goods_remark;
+    public string goods_remark = "";
 }

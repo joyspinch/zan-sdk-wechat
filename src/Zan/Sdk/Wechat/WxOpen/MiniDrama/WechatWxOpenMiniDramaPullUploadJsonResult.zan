@@ -4,5 +4,5 @@ namespace Zan.Sdk.Wechat.WxOpen.MiniDrama;
 
 public class WechatWxOpenMiniDramaPullUploadJsonResult {
     public long task_id;
-    public string Raw;
+    public string Raw = "";
 }

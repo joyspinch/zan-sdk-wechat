@@ -5,6 +5,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.Calendar;
 
 public class WechatWorkShare {
-    public string userid;
+    public string userid = "";
     public int permission;
 }

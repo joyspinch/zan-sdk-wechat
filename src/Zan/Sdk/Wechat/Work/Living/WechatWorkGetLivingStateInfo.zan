@@ -5,6 +5,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.Living;
 
 public class WechatWorkGetLivingStateInfo {
-    public List<WechatWorkGetLivingStateUserInfo> users;
-    public List<WechatWorkGetLivingStateExternalUserInfo> external_users;
+    public List<WechatWorkGetLivingStateUserInfo> users = new List<WechatWorkGetLivingStateUserInfo>();
+    public List<WechatWorkGetLivingStateExternalUserInfo> external_users = new List<WechatWorkGetLivingStateExternalUserInfo>();
 }

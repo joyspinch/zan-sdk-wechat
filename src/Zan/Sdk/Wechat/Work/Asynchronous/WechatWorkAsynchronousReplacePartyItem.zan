@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Asynchronous;
 
 public class WechatWorkAsynchronousReplacePartyItem {
-    public string partyid;
+    public string partyid = "";
     public int action;
 }

@@ -4,8 +4,8 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.WxOpen.LiveBroadcast;
 
 public class WechatWxOpenLiveBroadcastGetLiveInfoJsonResult {
-    public List<WechatWxOpenLiveBroadcastRoomInfo> room_info;
+    public List<WechatWxOpenLiveBroadcastRoomInfo> room_info = new List<WechatWxOpenLiveBroadcastRoomInfo>();
     public int total;
-    public List<WechatWxOpenLiveBroadcastReplayInfo> live_replay;
-    public string Raw;
+    public List<WechatWxOpenLiveBroadcastReplayInfo> live_replay = new List<WechatWxOpenLiveBroadcastReplayInfo>();
+    public string Raw = "";
 }

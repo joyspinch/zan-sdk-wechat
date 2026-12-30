@@ -4,6 +4,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.ThirdPartyAuth;
 
 public class WechatWorkAdminItem {
-    public string userid;
+    public string userid = "";
     public int auth_type;
 }

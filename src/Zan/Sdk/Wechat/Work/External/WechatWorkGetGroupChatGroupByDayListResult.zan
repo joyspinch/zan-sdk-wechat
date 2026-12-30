@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.Work.External;
 
 public class WechatWorkGetGroupChatGroupByDayListResult {
-    public List<WechatWorkGetGroupChatItem> items;
-    public string Raw;
+    public List<WechatWorkGetGroupChatItem> items = new List<WechatWorkGetGroupChatItem>();
+    public string Raw = "";
 }

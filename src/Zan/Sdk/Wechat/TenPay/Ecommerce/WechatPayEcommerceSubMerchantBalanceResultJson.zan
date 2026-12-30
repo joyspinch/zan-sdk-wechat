@@ -4,11 +4,11 @@ using Zan.Sdk.Wechat.Models.TenPay;
 namespace Zan.Sdk.Wechat.TenPay.Ecommerce;
 
 public class WechatPayEcommerceSubMerchantBalanceResultJson {
-    public string sub_mchid;
+    public string sub_mchid = "";
     public int available_amount;
     public int pending_amount;
-    public string account_type;
-    public WechatPayTenPayApiResultCode ResultCode;
+    public string account_type = "";
+    public WechatPayTenPayApiResultCode? ResultCode;
     public bool VerifySignSuccess;
-    public string Raw;
+    public string Raw = "";
 }

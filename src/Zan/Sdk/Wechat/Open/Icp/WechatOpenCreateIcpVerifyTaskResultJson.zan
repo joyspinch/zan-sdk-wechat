@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.Open.Icp;
 
 public class WechatOpenCreateIcpVerifyTaskResultJson {
-    public string task_id;
-    public string Raw;
+    public string task_id = "";
+    public string Raw = "";
 }

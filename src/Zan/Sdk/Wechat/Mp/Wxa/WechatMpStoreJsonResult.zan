@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.Mp.Wxa;
 
 public class WechatMpStoreJsonResult {
-    public WechatMpBusinessData business;
-    public string Raw;
+    public WechatMpBusinessData? business;
+    public string Raw = "";
 }

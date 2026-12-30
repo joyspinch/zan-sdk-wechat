@@ -4,6 +4,6 @@ namespace Zan.Sdk.Wechat.WxOpen.SecOrder;
 
 public class WechatWxOpenFamousBrandStatusApplication {
     public int apply_for;
-    public WechatWxOpenFamousBrandStatusAuditInfo audit_info;
+    public WechatWxOpenFamousBrandStatusAuditInfo? audit_info;
     public int status;
 }

@@ -4,8 +4,8 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Media;
 
 public class WechatWorkBatchGetMaterialItem {
-    public string media_id;
-    public string filename;
+    public string media_id = "";
+    public string filename = "";
     public long update_time;
-    public JsonValue articles;
+    public JsonValue? articles;
 }

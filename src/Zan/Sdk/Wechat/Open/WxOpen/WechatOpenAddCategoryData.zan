@@ -7,5 +7,5 @@ namespace Zan.Sdk.Wechat.Open.WxOpen;
 public class WechatOpenAddCategoryData {
     public long first;
     public long second;
-    public List<WechatMpCustomFieldItem> certicates;
+    public List<WechatMpCustomFieldItem> certicates = new List<WechatMpCustomFieldItem>();
 }

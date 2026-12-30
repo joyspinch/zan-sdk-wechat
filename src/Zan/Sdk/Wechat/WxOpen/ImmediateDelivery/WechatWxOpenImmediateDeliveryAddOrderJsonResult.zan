@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.ImmediateDelivery;
 
 public class WechatWxOpenImmediateDeliveryAddOrderJsonResult {
-    public string waybill_id;
+    public string waybill_id = "";
     public int order_status;
     public int finish_code;
     public int pickup_code;
@@ -15,9 +15,9 @@ public class WechatWxOpenImmediateDeliveryAddOrderJsonResult {
     public double insurancefee;
     public double insurancfee;
     public int distance;
-    public string delivery_token;
+    public string delivery_token = "";
     public int dispatch_duration;
     public int resultcode;
-    public string resultmsg;
-    public string Raw;
+    public string resultmsg = "";
+    public string Raw = "";
 }

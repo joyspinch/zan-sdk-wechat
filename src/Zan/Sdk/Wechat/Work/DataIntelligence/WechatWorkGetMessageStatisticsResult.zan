@@ -5,6 +5,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.DataIntelligence;
 
 public class WechatWorkGetMessageStatisticsResult {
-    public List<WechatWorkMessageStatistics> statistics;
-    public string Raw;
+    public List<WechatWorkMessageStatistics> statistics = new List<WechatWorkMessageStatistics>();
+    public string Raw = "";
 }

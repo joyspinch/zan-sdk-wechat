@@ -4,8 +4,8 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.TenPay.BasePay;
 
 public class WechatPayBasePayTransactionsRequestDataStoreInfo {
-    public string address;
-    public string area_code;
-    public string name;
-    public string id;
+    public string address = "";
+    public string area_code = "";
+    public string name = "";
+    public string id = "";
 }

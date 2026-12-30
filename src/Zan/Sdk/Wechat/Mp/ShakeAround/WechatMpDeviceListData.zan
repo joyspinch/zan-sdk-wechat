@@ -5,8 +5,8 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Mp.ShakeAround;
 
 public class WechatMpDeviceListData {
-    public List<WechatMpDevicesListDevicesItem> devices;
+    public List<WechatMpDevicesListDevicesItem> devices = new List<WechatMpDevicesListDevicesItem>();
     public long date;
-    public string total_count;
-    public string page_index;
+    public string total_count = "";
+    public string page_index = "";
 }

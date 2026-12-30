@@ -5,14 +5,14 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkGetApprovalDetailResultInfo {
-    public string sp_no;
-    public string sp_name;
+    public string sp_no = "";
+    public string sp_name = "";
     public int sp_status;
-    public string template_id;
+    public string template_id = "";
     public long apply_time;
-    public WechatWorkGetApprovalDetailResultInfoApplyer applyer;
-    public List<WechatWorkGetApprovalDetailResultInfoSpRecord> sp_record;
-    public List<WechatWorkInvitor> notifyer;
-    public WechatWorkGetApprovalDetailResultInfoApplyData apply_data;
-    public List<WechatWorkGetApprovalDetailResultInfoComments> comments;
+    public WechatWorkGetApprovalDetailResultInfoApplyer? applyer;
+    public List<WechatWorkGetApprovalDetailResultInfoSpRecord> sp_record = new List<WechatWorkGetApprovalDetailResultInfoSpRecord>();
+    public List<WechatWorkInvitor> notifyer = new List<WechatWorkInvitor>();
+    public WechatWorkGetApprovalDetailResultInfoApplyData? apply_data;
+    public List<WechatWorkGetApprovalDetailResultInfoComments> comments = new List<WechatWorkGetApprovalDetailResultInfoComments>();
 }

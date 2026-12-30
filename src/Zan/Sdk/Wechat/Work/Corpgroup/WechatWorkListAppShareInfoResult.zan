@@ -5,7 +5,7 @@ namespace Zan.Sdk.Wechat.Work.Corpgroup;
 
 public class WechatWorkListAppShareInfoResult {
     public int ending;
-    public string next_cursor;
-    public List<WechatWorkListAppShareInfoResultCorpList> corp_list;
-    public string Raw;
+    public string next_cursor = "";
+    public List<WechatWorkListAppShareInfoResultCorpList> corp_list = new List<WechatWorkListAppShareInfoResultCorpList>();
+    public string Raw = "";
 }

@@ -5,7 +5,7 @@ namespace Zan.Sdk.Wechat.WxOpen.WxApp;
 
 public class WechatWxOpenGetStoreWxaAttrJsonResult {
     public bool is_exist;
-    public WechatWxOpenStoreWxaAttr store_wxa_attr;
-    public WechatWxOpenWeappCategory weapp_category;
-    public string Raw;
+    public WechatWxOpenStoreWxaAttr? store_wxa_attr;
+    public WechatWxOpenWeappCategory? weapp_category;
+    public string Raw = "";
 }

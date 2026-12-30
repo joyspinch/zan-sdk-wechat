@@ -5,7 +5,7 @@ namespace Zan.Sdk.Wechat.TenPay.Apply4Sub;
 
 public class WechatPayApply4SubjectApplicationResultJson {
     public long applyment_id;
-    public WechatPayTenPayApiResultCode ResultCode;
+    public WechatPayTenPayApiResultCode? ResultCode;
     public bool VerifySignSuccess;
-    public string Raw;
+    public string Raw = "";
 }

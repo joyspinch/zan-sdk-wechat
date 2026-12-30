@@ -4,8 +4,8 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Open.Component;
 
 public class WechatOpenAuthorizerOptionResult {
-    public string authorizer_appid;
-    public string option_name;
-    public string option_value;
-    public string Raw;
+    public string authorizer_appid = "";
+    public string option_name = "";
+    public string option_value = "";
+    public string Raw = "";
 }

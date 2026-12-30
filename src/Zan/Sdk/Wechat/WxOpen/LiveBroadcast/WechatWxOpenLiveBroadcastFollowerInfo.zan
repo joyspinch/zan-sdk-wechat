@@ -4,7 +4,7 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.WxOpen.LiveBroadcast;
 
 public class WechatWxOpenLiveBroadcastFollowerInfo {
-    public string openid;
+    public string openid = "";
     public long subscribe_time;
     public long room_id;
     public int room_status;

@@ -5,15 +5,15 @@ namespace Zan.Sdk.Wechat.Open.WxOpen;
 
 public class WechatOpenItem {
     public int status;
-    public string username;
-    public string appid;
-    public string source;
-    public string nickname;
+    public string username = "";
+    public string appid = "";
+    public string source = "";
+    public string nickname = "";
     public int selected;
     public int nearby_display_status;
     public int released;
-    public string headimg_url;
-    public List<WechatOpenFuncInfos> func_infos;
+    public string headimg_url = "";
+    public List<WechatOpenFuncInfos> func_infos = new List<WechatOpenFuncInfos>();
     public int copy_verify_status;
-    public string email;
+    public string email = "";
 }

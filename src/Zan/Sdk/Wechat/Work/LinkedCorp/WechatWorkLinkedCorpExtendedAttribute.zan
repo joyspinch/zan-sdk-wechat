@@ -5,8 +5,8 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.LinkedCorp;
 
 public class WechatWorkLinkedCorpExtendedAttribute {
-    public string name;
+    public string name = "";
     public int type;
-    public WechatWorkLinkedCorpTextAttribute text;
-    public WechatMpCell web;
+    public WechatWorkLinkedCorpTextAttribute? text;
+    public WechatMpCell? web;
 }

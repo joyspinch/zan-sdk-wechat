@@ -4,5 +4,5 @@ namespace Zan.Sdk.Wechat.WxOpen.SecOrder;
 
 public class WechatWxOpenTradeTypeMaterial {
     public int type;
-    public string media_id;
+    public string media_id = "";
 }

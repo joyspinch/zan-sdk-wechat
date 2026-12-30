@@ -4,8 +4,8 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.CustomService;
 
 public class WechatWxOpenGetKfWorkBoundJsonResult {
-    public string entityName;
-    public string corpid;
+    public string entityName = "";
+    public string corpid = "";
     public long bindTime;
-    public string Raw;
+    public string Raw = "";
 }

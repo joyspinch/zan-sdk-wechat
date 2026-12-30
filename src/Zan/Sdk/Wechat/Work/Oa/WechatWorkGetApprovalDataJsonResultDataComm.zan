@@ -4,5 +4,5 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkGetApprovalDataJsonResultDataComm {
-    public string apply_data;
+    public string apply_data = "";
 }

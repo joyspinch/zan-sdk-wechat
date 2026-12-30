@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.MailList;
 
 public class WechatWorkGetJoinQrcodeResult {
-    public string join_qrcode;
-    public string Raw;
+    public string join_qrcode = "";
+    public string Raw = "";
 }

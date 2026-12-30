@@ -5,15 +5,15 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.DataIntelligence;
 
 public class WechatWorkConversationContent {
-    public string text;
-    public string media_id;
-    public string filename;
+    public string text = "";
+    public string media_id = "";
+    public string filename = "";
     public long filesize;
-    public string title;
-    public string description;
-    public string url;
+    public string title = "";
+    public string description = "";
+    public string url = "";
     public double latitude;
     public double longitude;
-    public string location_name;
-    public string address;
+    public string location_name = "";
+    public string address = "";
 }

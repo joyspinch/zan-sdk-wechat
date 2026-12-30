@@ -4,7 +4,7 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.Corpgroup;
 
 public class WechatWorkGetResultResultResult {
-    public string chain_id;
+    public string chain_id = "";
     public int import_status;
-    public List<WechatWorkGetResultResultResultFailList> fail_list;
+    public List<WechatWorkGetResultResultResultFailList> fail_list = new List<WechatWorkGetResultResultResultFailList>();
 }

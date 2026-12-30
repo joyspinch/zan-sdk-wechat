@@ -6,6 +6,6 @@ namespace Zan.Sdk.Wechat.WxOpen.Tcb;
 public class WechatWxOpenWxDatabaseUpdateJsonResult {
     public int matched;
     public int modified;
-    public string id;
-    public string Raw;
+    public string id = "";
+    public string Raw = "";
 }

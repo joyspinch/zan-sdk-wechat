@@ -5,6 +5,6 @@ namespace Zan.Sdk.Wechat.Work.External;
 public class WechatWorkGetGroupChatListResult {
     public int total;
     public int next_offset;
-    public List<WechatWorkGetGroupChatItem> items;
-    public string Raw;
+    public List<WechatWorkGetGroupChatItem> items = new List<WechatWorkGetGroupChatItem>();
+    public string Raw = "";
 }

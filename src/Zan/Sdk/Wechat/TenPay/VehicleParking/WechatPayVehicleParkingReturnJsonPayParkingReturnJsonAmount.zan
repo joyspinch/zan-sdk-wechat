@@ -4,7 +4,7 @@ namespace Zan.Sdk.Wechat.TenPay.VehicleParking;
 
 public class WechatPayVehicleParkingReturnJsonPayParkingReturnJsonAmount {
     public int total;
-    public string currency;
+    public string currency = "";
     public int payer_total;
     public int discount_total;
 }

@@ -6,6 +6,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkApprovalTemplateRichTextSegmentContent {
-    public WechatWorkGetMomentListText plain_text;
-    public WechatMpCell link;
+    public WechatWorkGetMomentListText? plain_text;
+    public WechatMpCell? link;
 }

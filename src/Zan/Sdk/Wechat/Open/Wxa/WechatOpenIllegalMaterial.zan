@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Open.Wxa;
 
 public class WechatOpenIllegalMaterial {
-    public string content;
-    public string content_url;
+    public string content = "";
+    public string content_url = "";
 }

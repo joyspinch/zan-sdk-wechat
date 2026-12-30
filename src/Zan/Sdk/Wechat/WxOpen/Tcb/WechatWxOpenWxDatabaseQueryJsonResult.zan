@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.Tcb;
 
 public class WechatWxOpenWxDatabaseQueryJsonResult {
-    public WechatWxOpenPager pager;
-    public List<string> data;
-    public string Raw;
+    public WechatWxOpenPager? pager;
+    public List<string> data = new List<string>();
+    public string Raw = "";
 }

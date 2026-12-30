@@ -4,6 +4,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.Sso;
 
 public class WechatWorkLoginInfoAuthInfoDepartmentItem {
-    public string id;
-    public string writable;
+    public string id = "";
+    public string writable = "";
 }

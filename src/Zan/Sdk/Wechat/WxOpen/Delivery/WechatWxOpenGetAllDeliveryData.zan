@@ -4,10 +4,10 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.Delivery;
 
 public class WechatWxOpenGetAllDeliveryData {
-    public string delivery_id;
-    public string delivery_name;
+    public string delivery_id = "";
+    public string delivery_name = "";
     public int can_use_cash;
     public int can_get_quota;
-    public List<WechatWxOpenServiceType> service_type;
-    public string cash_biz_id;
+    public List<WechatWxOpenServiceType> service_type = new List<WechatWxOpenServiceType>();
+    public string cash_biz_id = "";
 }

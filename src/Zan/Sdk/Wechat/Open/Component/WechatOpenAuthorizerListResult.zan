@@ -5,6 +5,6 @@ namespace Zan.Sdk.Wechat.Open.Component;
 
 public class WechatOpenAuthorizerListResult {
     public int total_count;
-    public List<WechatOpenAuthorizerAccountInfo> list;
-    public string Raw;
+    public List<WechatOpenAuthorizerAccountInfo> list = new List<WechatOpenAuthorizerAccountInfo>();
+    public string Raw = "";
 }

@@ -5,7 +5,7 @@ namespace Zan.Sdk.Wechat.WxOpen.Delivery;
 
 public class WechatWxOpenGetPrinterJsonResult {
     public int count;
-    public List<string> openid;
-    public List<string> tagid_list;
-    public string Raw;
+    public List<string> openid = new List<string>();
+    public List<string> tagid_list = new List<string>();
+    public string Raw = "";
 }

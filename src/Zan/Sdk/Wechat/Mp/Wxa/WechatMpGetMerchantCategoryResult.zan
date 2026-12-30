@@ -4,6 +4,6 @@ using System;
 namespace Zan.Sdk.Wechat.Mp.Wxa;
 
 public class WechatMpGetMerchantCategoryResult {
-    public WechatMpData data;
-    public string Raw;
+    public WechatMpData? data;
+    public string Raw = "";
 }

@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.Delivery;
 
 public class WechatWxOpenBatchGetOrderJsonResult {
-    public List<WechatWxOpenDeliveryDeliveryJsonJsonResultGetOrderJsonResult> order_list;
-    public string Raw;
+    public List<WechatWxOpenDeliveryDeliveryJsonJsonResultGetOrderJsonResult> order_list = new List<WechatWxOpenDeliveryDeliveryJsonJsonResultGetOrderJsonResult>();
+    public string Raw = "";
 }

@@ -3,12 +3,12 @@ using System;
 namespace Zan.Sdk.Wechat.Work.External;
 
 public class WechatWorkGroupChat {
-    public string chat_id;
-    public string name;
-    public string owner;
+    public string chat_id = "";
+    public string name = "";
+    public string owner = "";
     public long create_time;
-    public string notice;
-    public string member_version;
-    public List<WechatWorkMemberList> member_list;
-    public List<WechatWorkInvitor> admin_list;
+    public string notice = "";
+    public string member_version = "";
+    public List<WechatWorkMemberList> member_list = new List<WechatWorkMemberList>();
+    public List<WechatWorkInvitor> admin_list = new List<WechatWorkInvitor>();
 }

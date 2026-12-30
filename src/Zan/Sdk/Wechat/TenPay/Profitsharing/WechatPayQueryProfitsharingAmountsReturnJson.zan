@@ -4,9 +4,9 @@ using Zan.Sdk.Wechat.Models.TenPay;
 namespace Zan.Sdk.Wechat.TenPay.Profitsharing;
 
 public class WechatPayQueryProfitsharingAmountsReturnJson {
-    public string transaction_id;
+    public string transaction_id = "";
     public int unsplit_amount;
-    public WechatPayTenPayApiResultCode ResultCode;
+    public WechatPayTenPayApiResultCode? ResultCode;
     public bool VerifySignSuccess;
-    public string Raw;
+    public string Raw = "";
 }

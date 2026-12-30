@@ -5,6 +5,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Mp.ShakeAround;
 
 public class WechatMpQueryLotteryJsonResult {
-    public WechatMpQueryLotteryResult result;
-    public string Raw;
+    public WechatMpQueryLotteryResult? result;
+    public string Raw = "";
 }

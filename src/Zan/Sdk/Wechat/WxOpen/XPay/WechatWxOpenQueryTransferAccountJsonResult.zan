@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.XPay;
 
 public class WechatWxOpenQueryTransferAccountJsonResult {
-    public List<WechatWxOpenQueryTransferAccountItem> acct_list;
-    public string Raw;
+    public List<WechatWxOpenQueryTransferAccountItem> acct_list = new List<WechatWxOpenQueryTransferAccountItem>();
+    public string Raw = "";
 }

@@ -4,5 +4,5 @@ namespace Zan.Sdk.Wechat.WxOpen.TransactionGuarantee;
 
 public class WechatWxOpenTransactionGuaranteeActionJsonResult {
     public bool success;
-    public string Raw;
+    public string Raw = "";
 }

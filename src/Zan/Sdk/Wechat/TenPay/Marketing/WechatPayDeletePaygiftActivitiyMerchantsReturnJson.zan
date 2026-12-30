@@ -4,9 +4,9 @@ using Zan.Sdk.Wechat.Models.TenPay;
 namespace Zan.Sdk.Wechat.TenPay.Marketing;
 
 public class WechatPayDeletePaygiftActivitiyMerchantsReturnJson {
-    public string activity_id;
-    public string delete_time;
-    public WechatPayTenPayApiResultCode ResultCode;
+    public string activity_id = "";
+    public string delete_time = "";
+    public WechatPayTenPayApiResultCode? ResultCode;
     public bool VerifySignSuccess;
-    public string Raw;
+    public string Raw = "";
 }

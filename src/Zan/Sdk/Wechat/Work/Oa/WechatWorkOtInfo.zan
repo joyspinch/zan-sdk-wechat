@@ -6,5 +6,5 @@ namespace Zan.Sdk.Wechat.Work.Oa;
 public class WechatWorkOtInfo {
     public int ot_status;
     public long ot_duration;
-    public List<long> exception_duration;
+    public List<long> exception_duration = new List<long>();
 }

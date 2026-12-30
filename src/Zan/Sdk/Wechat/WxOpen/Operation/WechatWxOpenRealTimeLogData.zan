@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.Operation;
 
 public class WechatWxOpenRealTimeLogData {
-    public List<WechatWxOpenRealTimeLogItem> list;
+    public List<WechatWxOpenRealTimeLogItem> list = new List<WechatWxOpenRealTimeLogItem>();
     public long total;
 }

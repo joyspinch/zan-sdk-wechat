@@ -5,16 +5,16 @@ using Zan.Sdk.Wechat.Models.TenPay;
 namespace Zan.Sdk.Wechat.TenPay.Apply4Sub;
 
 public class WechatPayQueryApply4SubApplymentReturnJson {
-    public string applyment_id;
-    public string out_request_no;
-    public string applyment_state;
-    public string applyment_state_msg;
-    public string sign_url;
-    public WechatPayAccountVerificationInfo account_validation;
-    public List<WechatPayAuditDetail> audit_detail;
-    public string legal_validation_url;
-    public string sub_mchid;
-    public WechatPayTenPayApiResultCode ResultCode;
+    public string applyment_id = "";
+    public string out_request_no = "";
+    public string applyment_state = "";
+    public string applyment_state_msg = "";
+    public string sign_url = "";
+    public WechatPayAccountVerificationInfo? account_validation;
+    public List<WechatPayAuditDetail> audit_detail = new List<WechatPayAuditDetail>();
+    public string legal_validation_url = "";
+    public string sub_mchid = "";
+    public WechatPayTenPayApiResultCode? ResultCode;
     public bool VerifySignSuccess;
-    public string Raw;
+    public string Raw = "";
 }

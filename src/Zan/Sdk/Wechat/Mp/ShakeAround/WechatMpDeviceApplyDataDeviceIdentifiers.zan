@@ -6,7 +6,7 @@ namespace Zan.Sdk.Wechat.Mp.ShakeAround;
 
 public class WechatMpDeviceApplyDataDeviceIdentifiers {
     public long device_id;
-    public string uuid;
+    public string uuid = "";
     public long major;
     public long minor;
 }

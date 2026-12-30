@@ -5,11 +5,11 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkGetTemplateDetailResultTemplateContentControlsConfig {
-    public WechatMpCustomInfo date;
-    public WechatWorkGetTemplateDetailResultTemplateContentControlsConfigSelector selector;
-    public WechatWorkApprovalTemplateContactConfig contact;
-    public WechatWorkApprovalTemplateTableConfig table;
-    public WechatWorkApprovalTemplateAttendanceConfig attendance;
-    public WechatWorkApprovalTemplateVacationList vacation_list;
-    public WechatWorkApprovalTemplateTipsConfig tips;
+    public WechatMpCustomInfo? date;
+    public WechatWorkGetTemplateDetailResultTemplateContentControlsConfigSelector? selector;
+    public WechatWorkApprovalTemplateContactConfig? contact;
+    public WechatWorkApprovalTemplateTableConfig? table;
+    public WechatWorkApprovalTemplateAttendanceConfig? attendance;
+    public WechatWorkApprovalTemplateVacationList? vacation_list;
+    public WechatWorkApprovalTemplateTipsConfig? tips;
 }

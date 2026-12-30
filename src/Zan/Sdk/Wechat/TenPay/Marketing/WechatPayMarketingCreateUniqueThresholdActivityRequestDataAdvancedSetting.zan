@@ -3,7 +3,7 @@ using System;
 namespace Zan.Sdk.Wechat.TenPay.Marketing;
 
 public class WechatPayMarketingCreateUniqueThresholdActivityRequestDataAdvancedSetting {
-    public string delivery_user_category;
-    public string merchant_member_appid;
-    public List<string> goods_tags;
+    public string delivery_user_category = "";
+    public string merchant_member_appid = "";
+    public List<string> goods_tags = new List<string>();
 }

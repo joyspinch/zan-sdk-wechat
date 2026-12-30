@@ -4,8 +4,8 @@ using Zan.Sdk.Wechat.Models.TenPay;
 namespace Zan.Sdk.Wechat.TenPay.PayScore;
 
 public class WechatPayRegisterGuideReturnJson {
-    public string guide_id;
-    public WechatPayTenPayApiResultCode ResultCode;
+    public string guide_id = "";
+    public WechatPayTenPayApiResultCode? ResultCode;
     public bool VerifySignSuccess;
-    public string Raw;
+    public string Raw = "";
 }

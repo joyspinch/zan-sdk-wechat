@@ -3,5 +3,5 @@ using System;
 namespace Zan.Sdk.Wechat.TenPay.Marketing;
 
 public class WechatPayMarketingReturnJsonQueryPaygiftActivityReturnJsonAwardSendRule {
-    public WechatPayMarketingReturnJsonQueryPaygiftActivityReturnJsonFullSendRule full_send_rule;
+    public WechatPayMarketingReturnJsonQueryPaygiftActivityReturnJsonFullSendRule? full_send_rule;
 }

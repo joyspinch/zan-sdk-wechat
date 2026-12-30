@@ -4,8 +4,8 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.WxApp;
 
 public class WechatWxOpenService {
-    public string icon_url;
+    public string icon_url = "";
     public int type;
     public int id;
-    public string name;
+    public string name = "";
 }

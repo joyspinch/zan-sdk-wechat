@@ -11,9 +11,9 @@ public class WechatWxOpenImmediateDeliveryPreAddOrderJsonResult {
     public double insurancefee;
     public double insurancfee;
     public int distance;
-    public string delivery_token;
+    public string delivery_token = "";
     public int dispatch_duration;
     public int resultcode;
-    public string resultmsg;
-    public string Raw;
+    public string resultmsg = "";
+    public string Raw = "";
 }

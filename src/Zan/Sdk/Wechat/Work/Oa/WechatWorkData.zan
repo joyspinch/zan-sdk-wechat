@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkData {
-    public string lang;
-    public string text;
+    public string lang = "";
+    public string text = "";
 }

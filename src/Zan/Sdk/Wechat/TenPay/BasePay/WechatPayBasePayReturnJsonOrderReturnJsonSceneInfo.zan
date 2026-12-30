@@ -4,5 +4,5 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.TenPay.BasePay;
 
 public class WechatPayBasePayReturnJsonOrderReturnJsonSceneInfo {
-    public string device_id;
+    public string device_id = "";
 }

@@ -4,9 +4,9 @@ using Zan.Sdk.Wechat.Models.TenPay;
 namespace Zan.Sdk.Wechat.TenPay.SmartGuide;
 
 public class WechatPayQuerySmartGuideReturnJson {
-    public List<WechatPaySmartGuideInfo> data;
+    public List<WechatPaySmartGuideInfo> data = new List<WechatPaySmartGuideInfo>();
     public int total_count;
-    public WechatPayTenPayApiResultCode ResultCode;
+    public WechatPayTenPayApiResultCode? ResultCode;
     public bool VerifySignSuccess;
-    public string Raw;
+    public string Raw = "";
 }

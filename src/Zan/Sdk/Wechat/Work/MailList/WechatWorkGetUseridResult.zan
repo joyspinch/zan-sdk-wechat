@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.MailList;
 
 public class WechatWorkGetUseridResult {
-    public string userid;
-    public string Raw;
+    public string userid = "";
+    public string Raw = "";
 }

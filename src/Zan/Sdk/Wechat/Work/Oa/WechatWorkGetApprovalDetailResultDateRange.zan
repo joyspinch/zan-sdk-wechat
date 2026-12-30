@@ -4,8 +4,8 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkGetApprovalDetailResultDateRange {
-    public string type;
-    public WechatWorkGetApprovalDetailResultDateRangeData new_begin;
-    public WechatWorkGetApprovalDetailResultDateRangeData new_end;
+    public string type = "";
+    public WechatWorkGetApprovalDetailResultDateRangeData? new_begin;
+    public WechatWorkGetApprovalDetailResultDateRangeData? new_end;
     public long new_duration;
 }

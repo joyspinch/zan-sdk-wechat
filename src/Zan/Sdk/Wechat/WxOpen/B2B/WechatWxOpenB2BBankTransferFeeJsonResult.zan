@@ -4,10 +4,10 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.WxOpen.B2B;
 
 public class WechatWxOpenB2BBankTransferFeeJsonResult {
-    public string merchant_name;
+    public string merchant_name = "";
     public int certified_charge_fee_numerator;
     public int uncertified_charge_fee_numerator;
-    public string effect_time;
-    public string expire_time;
-    public string Raw;
+    public string effect_time = "";
+    public string expire_time = "";
+    public string Raw = "";
 }

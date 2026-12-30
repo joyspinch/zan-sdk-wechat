@@ -4,6 +4,6 @@ namespace Zan.Sdk.Wechat.WxOpen.MiniDrama;
 
 public class WechatWxOpenMiniDramaPublishedDrama {
     public long publish_time;
-    public string src_appid;
-    public string drama_id;
+    public string src_appid = "";
+    public string drama_id = "";
 }

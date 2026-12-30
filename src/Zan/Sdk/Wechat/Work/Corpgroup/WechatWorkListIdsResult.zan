@@ -4,6 +4,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.Corpgroup;
 
 public class WechatWorkListIdsResult {
-    public List<int> rule_ids;
-    public string Raw;
+    public List<int> rule_ids = new List<int>();
+    public string Raw = "";
 }

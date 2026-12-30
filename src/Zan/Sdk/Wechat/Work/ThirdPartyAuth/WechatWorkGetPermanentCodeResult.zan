@@ -4,11 +4,11 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.ThirdPartyAuth;
 
 public class WechatWorkGetPermanentCodeResult {
-    public string access_token;
+    public string access_token = "";
     public int expires_in;
-    public string permanent_code;
-    public WechatWorkThirdPartyAuthCorpInfo auth_corp_info;
-    public WechatWorkThirdPartyAuthInfo auth_info;
-    public WechatWorkGetPermanentCodeResultAuthUserInfo auth_user_info;
-    public string Raw;
+    public string permanent_code = "";
+    public WechatWorkThirdPartyAuthCorpInfo? auth_corp_info;
+    public WechatWorkThirdPartyAuthInfo? auth_info;
+    public WechatWorkGetPermanentCodeResultAuthUserInfo? auth_user_info;
+    public string Raw = "";
 }

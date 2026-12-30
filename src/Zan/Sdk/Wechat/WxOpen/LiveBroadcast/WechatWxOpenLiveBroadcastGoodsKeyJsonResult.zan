@@ -4,6 +4,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.WxOpen.LiveBroadcast;
 
 public class WechatWxOpenLiveBroadcastGoodsKeyJsonResult {
-    public List<string> vendorGoodsKey;
-    public string Raw;
+    public List<string> vendorGoodsKey = new List<string>();
+    public string Raw = "";
 }

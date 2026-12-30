@@ -4,10 +4,10 @@ using System;
 namespace Zan.Sdk.Wechat.WxOpen.TransactionGuarantee;
 
 public class WechatWxOpenTransactionGuaranteeCommentReply {
-    public string commentId;
-    public string commentReplyId;
-    public string createTime;
-    public string updateTime;
-    public WechatWorkGetMomentListText commentReplyContent;
-    public WechatWxOpenTransactionGuaranteeReplyObject commentReplyObject;
+    public string commentId = "";
+    public string commentReplyId = "";
+    public string createTime = "";
+    public string updateTime = "";
+    public WechatWorkGetMomentListText? commentReplyContent;
+    public WechatWxOpenTransactionGuaranteeReplyObject? commentReplyObject;
 }

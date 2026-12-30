@@ -10,5 +10,5 @@ public class WechatWxOpenData {
     public int apply_status;
     public int left_apply_num;
     public int max_apply_num;
-    public string data;
+    public string data = "";
 }

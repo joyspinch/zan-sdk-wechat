@@ -3,5 +3,5 @@ using System;
 namespace Zan.Sdk.Wechat.WxOpen.SecOrder;
 
 public class WechatWxOpenFamousBrandStatusAuditInfo {
-    public string audit_reason;
+    public string audit_reason = "";
 }

@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.App;
 
 public class WechatWorkGetAppListResult {
-    public List<WechatWorkGetAppListAppInfo> agentlist;
-    public string Raw;
+    public List<WechatWorkGetAppListAppInfo> agentlist = new List<WechatWorkGetAppListAppInfo>();
+    public string Raw = "";
 }

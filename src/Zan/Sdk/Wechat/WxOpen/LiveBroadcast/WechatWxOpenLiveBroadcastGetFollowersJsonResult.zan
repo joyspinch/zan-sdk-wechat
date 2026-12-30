@@ -4,7 +4,7 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.WxOpen.LiveBroadcast;
 
 public class WechatWxOpenLiveBroadcastGetFollowersJsonResult {
-    public List<WechatWxOpenLiveBroadcastFollowerInfo> followers;
+    public List<WechatWxOpenLiveBroadcastFollowerInfo> followers = new List<WechatWxOpenLiveBroadcastFollowerInfo>();
     public long page_break;
-    public string Raw;
+    public string Raw = "";
 }

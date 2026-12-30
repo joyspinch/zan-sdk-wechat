@@ -4,9 +4,9 @@ namespace Zan.Sdk.Wechat.WxOpen.WeixinExpress;
 
 public class WechatWxOpenWeixinExpressIntracityQueryFlowJsonResult {
     public int total;
-    public List<WechatWxOpenWeixinExpressIntracityFlow> flow_list;
+    public List<WechatWxOpenWeixinExpressIntracityFlow> flow_list = new List<WechatWxOpenWeixinExpressIntracityFlow>();
     public long total_pay_amt;
     public long total_refund_amt;
     public long total_deduct_amt;
-    public string Raw;
+    public string Raw = "";
 }

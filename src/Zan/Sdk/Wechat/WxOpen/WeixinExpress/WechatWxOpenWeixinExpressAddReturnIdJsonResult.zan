@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.WxOpen.WeixinExpress;
 
 public class WechatWxOpenWeixinExpressAddReturnIdJsonResult {
-    public string return_id;
-    public string Raw;
+    public string return_id = "";
+    public string Raw = "";
 }

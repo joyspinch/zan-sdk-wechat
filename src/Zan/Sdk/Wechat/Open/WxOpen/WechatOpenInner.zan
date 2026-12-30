@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Open.WxOpen;
 
 public class WechatOpenInner {
-    public string name;
-    public string url;
+    public string name = "";
+    public string url = "";
 }

@@ -4,6 +4,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.LinkedCorp;
 
 public class WechatWorkLinkedCorpSimpleUserListResult {
-    public List<WechatWorkLinkedCorpSimpleUser> userlist;
-    public string Raw;
+    public List<WechatWorkLinkedCorpSimpleUser> userlist = new List<WechatWorkLinkedCorpSimpleUser>();
+    public string Raw = "";
 }

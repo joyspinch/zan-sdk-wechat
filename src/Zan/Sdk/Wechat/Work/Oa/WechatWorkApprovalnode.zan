@@ -7,5 +7,5 @@ public class WechatWorkApprovalnode {
     public int NodeStatus;
     public int NodeAttr;
     public int NodeType;
-    public WechatWorkItems Items;
+    public WechatWorkItems? Items;
 }

@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.MailList;
 
 public class WechatWorkGetMemberIdListResult {
-    public string next_cursor;
-    public List<WechatWorkDeptUser> dept_user;
-    public string Raw;
+    public string next_cursor = "";
+    public List<WechatWorkDeptUser> dept_user = new List<WechatWorkDeptUser>();
+    public string Raw = "";
 }

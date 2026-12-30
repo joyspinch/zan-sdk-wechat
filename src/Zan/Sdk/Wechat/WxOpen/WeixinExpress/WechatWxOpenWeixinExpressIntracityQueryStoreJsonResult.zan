@@ -3,8 +3,8 @@ using System;
 namespace Zan.Sdk.Wechat.WxOpen.WeixinExpress;
 
 public class WechatWxOpenWeixinExpressIntracityQueryStoreJsonResult {
-    public List<WechatWxOpenWeixinExpressIntracityStoreInfo> store_list;
+    public List<WechatWxOpenWeixinExpressIntracityStoreInfo> store_list = new List<WechatWxOpenWeixinExpressIntracityStoreInfo>();
     public int total;
-    public string appid;
-    public string Raw;
+    public string appid = "";
+    public string Raw = "";
 }

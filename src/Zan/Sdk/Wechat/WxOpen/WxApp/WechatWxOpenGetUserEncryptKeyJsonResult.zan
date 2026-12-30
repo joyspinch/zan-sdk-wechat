@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.WxApp;
 
 public class WechatWxOpenGetUserEncryptKeyJsonResult {
-    public List<WechatWxOpenUserEncryptKeyInfo> key_info_list;
-    public string Raw;
+    public List<WechatWxOpenUserEncryptKeyInfo> key_info_list = new List<WechatWxOpenUserEncryptKeyInfo>();
+    public string Raw = "";
 }

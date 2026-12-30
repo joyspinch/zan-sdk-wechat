@@ -3,8 +3,8 @@ using System;
 namespace Zan.Sdk.Wechat.WxOpen.TransactionGuarantee;
 
 public class WechatWxOpenTransactionGuaranteeComplaintDetailJsonResult {
-    public WechatWxOpenTransactionGuaranteeComplaintOrder complaintOrder;
-    public List<WechatWxOpenTransactionGuaranteeComplaintProgressItem> item;
-    public WechatWxOpenTransactionGuaranteeReturnBill returnBill;
-    public string Raw;
+    public WechatWxOpenTransactionGuaranteeComplaintOrder? complaintOrder;
+    public List<WechatWxOpenTransactionGuaranteeComplaintProgressItem> item = new List<WechatWxOpenTransactionGuaranteeComplaintProgressItem>();
+    public WechatWxOpenTransactionGuaranteeReturnBill? returnBill;
+    public string Raw = "";
 }

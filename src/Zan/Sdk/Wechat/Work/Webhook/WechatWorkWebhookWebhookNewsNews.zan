@@ -5,5 +5,5 @@ using Zan.Sdk.Wechat.Models.Work;
 namespace Zan.Sdk.Wechat.Work.Webhook;
 
 public class WechatWorkWebhookWebhookNewsNews {
-    public List<WechatWorkArticle> articles;
+    public List<WechatWorkArticle> articles = new List<WechatWorkArticle>();
 }

@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.Operation;
 
 public class WechatWxOpenGetFeedbackJsonResult {
-    public List<WechatWxOpenFeedbackItem> list;
+    public List<WechatWxOpenFeedbackItem> list = new List<WechatWxOpenFeedbackItem>();
     public long total_num;
-    public string Raw;
+    public string Raw = "";
 }

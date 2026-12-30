@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.XPay;
 
 public class WechatWxOpenQueryBizBalanceJsonResult {
-    public WechatWxOpenQueryBizBalanceAvailable balance_available;
-    public string Raw;
+    public WechatWxOpenQueryBizBalanceAvailable? balance_available;
+    public string Raw = "";
 }

@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.TenPay.Ecommerce;
 
 public class WechatPayAuditDetail {
-    public string field;
-    public string field_name;
-    public string reject_reason;
+    public string field = "";
+    public string field_name = "";
+    public string reject_reason = "";
 }

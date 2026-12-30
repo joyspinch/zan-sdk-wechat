@@ -4,9 +4,9 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Media;
 
 public class WechatWorkBatchGetMaterialResult {
-    public string type;
+    public string type = "";
     public int total_count;
     public int item_count;
-    public List<WechatWorkBatchGetMaterialItem> itemlist;
-    public string Raw;
+    public List<WechatWorkBatchGetMaterialItem> itemlist = new List<WechatWorkBatchGetMaterialItem>();
+    public string Raw = "";
 }

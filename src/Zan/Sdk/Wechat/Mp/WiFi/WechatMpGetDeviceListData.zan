@@ -6,5 +6,5 @@ public class WechatMpGetDeviceListData {
     public int recordcount;
     public int pageindex;
     public int pagecount;
-    public List<WechatMpGetDeviceListDataRecord> records;
+    public List<WechatMpGetDeviceListDataRecord> records = new List<WechatMpGetDeviceListDataRecord>();
 }

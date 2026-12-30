@@ -5,10 +5,10 @@ namespace Zan.Sdk.Wechat.Work.ThirdPartyAuth;
 
 public class WechatWorkThirdPartyAgentPrivilege {
     public int level;
-    public List<int> allow_party;
-    public List<string> allow_user;
-    public List<int> allow_tag;
-    public List<int> extra_party;
-    public List<string> extra_user;
-    public List<int> extra_tag;
+    public List<int> allow_party = new List<int>();
+    public List<string> allow_user = new List<string>();
+    public List<int> allow_tag = new List<int>();
+    public List<int> extra_party = new List<int>();
+    public List<string> extra_user = new List<string>();
+    public List<int> extra_tag = new List<int>();
 }

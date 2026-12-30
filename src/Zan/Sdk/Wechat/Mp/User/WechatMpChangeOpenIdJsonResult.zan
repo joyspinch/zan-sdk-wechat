@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.Mp.User;
 
 public class WechatMpChangeOpenIdJsonResult {
-    public List<WechatMpChangeOpenIdResultItem> result_list;
-    public string Raw;
+    public List<WechatMpChangeOpenIdResultItem> result_list = new List<WechatMpChangeOpenIdResultItem>();
+    public string Raw = "";
 }

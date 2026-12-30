@@ -5,7 +5,7 @@ namespace Zan.Sdk.Wechat.Open.Code;
 
 public class WechatOpenVersionList {
     public long commit_time;
-    public string user_version;
-    public string user_desc;
+    public string user_version = "";
+    public string user_desc = "";
     public int app_version;
 }

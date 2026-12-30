@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkApprovalTemplateContactConfig {
-    public string type;
-    public string mode;
+    public string type = "";
+    public string mode = "";
 }

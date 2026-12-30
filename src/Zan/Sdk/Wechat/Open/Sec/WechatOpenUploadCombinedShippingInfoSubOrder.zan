@@ -3,9 +3,9 @@ using System;
 namespace Zan.Sdk.Wechat.Open.Sec;
 
 public class WechatOpenUploadCombinedShippingInfoSubOrder {
-    public WechatOpenOrderKey order_key;
+    public WechatOpenOrderKey? order_key;
     public int logistics_type;
     public int delivery_mode;
     public bool is_all_delivered;
-    public List<WechatOpenShipping> shipping_list;
+    public List<WechatOpenShipping> shipping_list = new List<WechatOpenShipping>();
 }

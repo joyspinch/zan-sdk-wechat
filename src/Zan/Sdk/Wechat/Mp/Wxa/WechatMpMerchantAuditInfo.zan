@@ -5,5 +5,5 @@ namespace Zan.Sdk.Wechat.Mp.Wxa;
 public class WechatMpMerchantAuditInfo {
     public long audit_id;
     public int status;
-    public string reason;
+    public string reason = "";
 }

@@ -4,7 +4,7 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.WxOpen.B2B;
 
 public class WechatWxOpenB2BRefundChannelInfo {
-    public string channel;
-    public string user_received_account;
-    public string funds_account;
+    public string channel = "";
+    public string user_received_account = "";
+    public string funds_account = "";
 }

@@ -4,5 +4,5 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.WorkBench;
 
 public class WechatWorkWorkBenchKeyDataModel {
-    public List<WechatWorkWorkBenchKeyDataItemModel> items;
+    public List<WechatWorkWorkBenchKeyDataItemModel> items = new List<WechatWorkWorkBenchKeyDataItemModel>();
 }

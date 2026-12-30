@@ -4,6 +4,6 @@ namespace Zan.Sdk.Wechat.Open.Icp;
 
 public class WechatOpenDistrictCodeItem {
     public int type;
-    public string code;
-    public string name;
+    public string code = "";
+    public string name = "";
 }

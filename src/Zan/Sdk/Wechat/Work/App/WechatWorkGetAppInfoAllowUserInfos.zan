@@ -5,5 +5,5 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.App;
 
 public class WechatWorkGetAppInfoAllowUserInfos {
-    public List<WechatWorkThirdPartyUser> user;
+    public List<WechatWorkThirdPartyUser> user = new List<WechatWorkThirdPartyUser>();
 }

@@ -4,6 +4,6 @@ namespace Zan.Sdk.Wechat.Mp.WiFi;
 
 public class WechatMpGetDeviceListDataRecord {
     public long shop_id;
-    public string ssid;
-    public string bssid;
+    public string ssid = "";
+    public string bssid = "";
 }

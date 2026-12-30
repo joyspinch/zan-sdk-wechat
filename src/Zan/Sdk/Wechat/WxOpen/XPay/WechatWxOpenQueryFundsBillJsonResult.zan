@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.XPay;
 
 public class WechatWxOpenQueryFundsBillJsonResult {
-    public List<WechatWxOpenQueryFundsBillItem> bill_list;
+    public List<WechatWxOpenQueryFundsBillItem> bill_list = new List<WechatWxOpenQueryFundsBillItem>();
     public int total_page;
-    public string Raw;
+    public string Raw = "";
 }

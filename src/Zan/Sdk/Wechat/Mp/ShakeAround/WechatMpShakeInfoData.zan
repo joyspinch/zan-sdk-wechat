@@ -6,8 +6,8 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Mp.ShakeAround;
 
 public class WechatMpShakeInfoData {
-    public string page_id;
-    public WechatWorkBeaconInfo beacon_info;
-    public string openid;
+    public string page_id = "";
+    public WechatWorkBeaconInfo? beacon_info;
+    public string openid = "";
     public long poi_id;
 }

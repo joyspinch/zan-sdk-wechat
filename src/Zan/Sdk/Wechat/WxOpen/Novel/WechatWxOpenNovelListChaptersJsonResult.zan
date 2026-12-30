@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.Novel;
 
 public class WechatWxOpenNovelListChaptersJsonResult {
-    public List<WechatWxOpenNovelChapterInfo> chapter_list;
+    public List<WechatWxOpenNovelChapterInfo> chapter_list = new List<WechatWxOpenNovelChapterInfo>();
     public int total_cnt;
-    public string Raw;
+    public string Raw = "";
 }

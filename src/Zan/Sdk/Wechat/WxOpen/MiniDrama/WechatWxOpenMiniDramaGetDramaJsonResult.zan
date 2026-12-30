@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.WxOpen.MiniDrama;
 
 public class WechatWxOpenMiniDramaGetDramaJsonResult {
-    public WechatWxOpenMiniDramaDramaInfo drama_info;
-    public string Raw;
+    public WechatWxOpenMiniDramaDramaInfo? drama_info;
+    public string Raw = "";
 }

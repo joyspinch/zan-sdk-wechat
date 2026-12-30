@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Open.Wxa;
 
 public class WechatOpenGetAppealRecordsJsonResult {
-    public List<WechatOpenMaterialInfo> records;
-    public string Raw;
+    public List<WechatOpenMaterialInfo> records = new List<WechatOpenMaterialInfo>();
+    public string Raw = "";
 }

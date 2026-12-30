@@ -5,9 +5,9 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkGetApprovalDetailResultInfoComments {
-    public WechatWorkInvitor commentUserInfo;
+    public WechatWorkInvitor? commentUserInfo;
     public long commenttime;
-    public string commentcontent;
-    public string commentid;
-    public List<string> media_id;
+    public string commentcontent = "";
+    public string commentid = "";
+    public List<string> media_id = new List<string>();
 }

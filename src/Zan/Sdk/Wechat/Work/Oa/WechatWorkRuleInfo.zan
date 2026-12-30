@@ -5,8 +5,8 @@ namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkRuleInfo {
     public int groupid;
-    public string groupname;
+    public string groupname = "";
     public int scheduleid;
-    public string schedulename;
-    public List<WechatWorkOaDataOpenOaDataOpenJsonGetCheckinDayDataJsonResultCheckintime> checkintime;
+    public string schedulename = "";
+    public List<WechatWorkOaDataOpenOaDataOpenJsonGetCheckinDayDataJsonResultCheckintime> checkintime = new List<WechatWorkOaDataOpenOaDataOpenJsonGetCheckinDayDataJsonResultCheckintime>();
 }

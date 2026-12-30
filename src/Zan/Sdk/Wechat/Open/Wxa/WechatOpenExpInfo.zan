@@ -5,6 +5,6 @@ namespace Zan.Sdk.Wechat.Open.Wxa;
 
 public class WechatOpenExpInfo {
     public int exp_time;
-    public string exp_version;
-    public string exp_desc;
+    public string exp_version = "";
+    public string exp_desc = "";
 }

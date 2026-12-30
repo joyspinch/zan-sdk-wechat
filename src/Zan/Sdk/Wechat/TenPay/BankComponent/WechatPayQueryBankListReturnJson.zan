@@ -4,9 +4,9 @@ using Zan.Sdk.Wechat.Models.TenPay;
 namespace Zan.Sdk.Wechat.TenPay.BankComponent;
 
 public class WechatPayQueryBankListReturnJson {
-    public List<WechatPayBankInfo> data;
+    public List<WechatPayBankInfo> data = new List<WechatPayBankInfo>();
     public int total_count;
-    public WechatPayTenPayApiResultCode ResultCode;
+    public WechatPayTenPayApiResultCode? ResultCode;
     public bool VerifySignSuccess;
-    public string Raw;
+    public string Raw = "";
 }

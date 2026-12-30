@@ -5,8 +5,8 @@ using Zan.Sdk.Wechat.Models.TenPay;
 namespace Zan.Sdk.Wechat.TenPay.BasePay;
 
 public class WechatPayCertificatesResultJson {
-    public List<WechatPayDatum> data;
-    public WechatPayTenPayApiResultCode ResultCode;
+    public List<WechatPayDatum> data = new List<WechatPayDatum>();
+    public WechatPayTenPayApiResultCode? ResultCode;
     public bool VerifySignSuccess;
-    public string Raw;
+    public string Raw = "";
 }

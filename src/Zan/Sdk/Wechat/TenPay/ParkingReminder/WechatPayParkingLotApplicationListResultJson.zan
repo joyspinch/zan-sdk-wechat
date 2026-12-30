@@ -4,8 +4,8 @@ using Zan.Sdk.Wechat.Models.TenPay;
 namespace Zan.Sdk.Wechat.TenPay.ParkingReminder;
 
 public class WechatPayParkingLotApplicationListResultJson {
-    public List<WechatPayParkingLotApplication> application_list;
-    public WechatPayTenPayApiResultCode ResultCode;
+    public List<WechatPayParkingLotApplication> application_list = new List<WechatPayParkingLotApplication>();
+    public WechatPayTenPayApiResultCode? ResultCode;
     public bool VerifySignSuccess;
-    public string Raw;
+    public string Raw = "";
 }

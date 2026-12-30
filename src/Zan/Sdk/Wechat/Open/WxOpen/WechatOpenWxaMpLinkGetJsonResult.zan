@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Open.WxOpen;
 
 public class WechatOpenWxaMpLinkGetJsonResult {
-    public WechatOpenWxopens wxopens;
-    public string Raw;
+    public WechatOpenWxopens? wxopens;
+    public string Raw = "";
 }

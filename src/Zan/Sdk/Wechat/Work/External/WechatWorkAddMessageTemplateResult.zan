@@ -3,7 +3,7 @@ using System;
 namespace Zan.Sdk.Wechat.Work.External;
 
 public class WechatWorkAddMessageTemplateResult {
-    public List<string> fail_list;
-    public string msgid;
-    public string Raw;
+    public List<string> fail_list = new List<string>();
+    public string msgid = "";
+    public string Raw = "";
 }

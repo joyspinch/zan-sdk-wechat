@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.WorkBench;
 
 public class WechatWorkWorkBenchImageModel {
-    public string url;
-    public string jump_url;
-    public string pagepath;
+    public string url = "";
+    public string jump_url = "";
+    public string pagepath = "";
 }

@@ -4,6 +4,6 @@ namespace Zan.Sdk.Wechat.Open.Icp;
 
 public class WechatOpenNrlxDetailModel {
     public int type;
-    public string code;
-    public string media;
+    public string code = "";
+    public string media = "";
 }

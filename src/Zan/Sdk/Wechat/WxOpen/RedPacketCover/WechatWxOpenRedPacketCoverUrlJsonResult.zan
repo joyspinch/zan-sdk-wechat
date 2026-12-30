@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.RedPacketCover;
 
 public class WechatWxOpenRedPacketCoverUrlJsonResult {
-    public WechatWxOpenRedPacketCoverUrlData data;
-    public string Raw;
+    public WechatWxOpenRedPacketCoverUrlData? data;
+    public string Raw = "";
 }

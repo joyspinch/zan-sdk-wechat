@@ -5,13 +5,13 @@ namespace Zan.Sdk.Wechat.WxOpen.Operation;
 
 public class WechatWxOpenRealTimeLogItem {
     public int level;
-    public string libraryVersion;
-    public string clientVersion;
-    public string id;
+    public string libraryVersion = "";
+    public string clientVersion = "";
+    public string id = "";
     public long timestamp;
     public int platform;
-    public string url;
-    public List<WechatWxOpenRealTimeLogMessage> msg;
-    public string traceid;
-    public string filterMsg;
+    public string url = "";
+    public List<WechatWxOpenRealTimeLogMessage> msg = new List<WechatWxOpenRealTimeLogMessage>();
+    public string traceid = "";
+    public string filterMsg = "";
 }

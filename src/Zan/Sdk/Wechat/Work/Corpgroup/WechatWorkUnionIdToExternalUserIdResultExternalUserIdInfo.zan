@@ -4,6 +4,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.Corpgroup;
 
 public class WechatWorkUnionIdToExternalUserIdResultExternalUserIdInfo {
-    public string corpid;
-    public string external_userid;
+    public string corpid = "";
+    public string external_userid = "";
 }

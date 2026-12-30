@@ -5,7 +5,7 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Mp.ShakeAround;
 
 public class WechatMpPageListData {
-    public List<WechatMpPageListPages> pages;
+    public List<WechatMpPageListPages> pages = new List<WechatMpPageListPages>();
     public long date;
     public int total_count;
     public int page_index;

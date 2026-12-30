@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkApprovalTemplateOptionRelation {
-    public string key;
-    public List<WechatWorkApprovalTemplateRelatedControl> relation_list;
+    public string key = "";
+    public List<WechatWorkApprovalTemplateRelatedControl> relation_list = new List<WechatWorkApprovalTemplateRelatedControl>();
 }

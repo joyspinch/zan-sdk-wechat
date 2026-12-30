@@ -3,7 +3,7 @@ using System;
 namespace Zan.Sdk.Wechat.Mp.WiFi;
 
 public class WechatMpGetStatisticsData {
-    public string shop_id;
+    public string shop_id = "";
     public long statis_time;
     public int total_user;
     public int homepage_uv;

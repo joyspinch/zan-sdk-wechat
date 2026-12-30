@@ -4,6 +4,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.Corpgroup;
 
 public class WechatWorkAddRuleRequestRuleInfoMemberCorpRange {
-    public List<string> groupids;
-    public List<string> corpids;
+    public List<string> groupids = new List<string>();
+    public List<string> corpids = new List<string>();
 }

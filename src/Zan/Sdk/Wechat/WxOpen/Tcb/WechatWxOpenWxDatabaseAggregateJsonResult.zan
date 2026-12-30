@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.Tcb;
 
 public class WechatWxOpenWxDatabaseAggregateJsonResult {
-    public List<string> data;
-    public string Raw;
+    public List<string> data = new List<string>();
+    public string Raw = "";
 }

@@ -5,11 +5,11 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.DataIntelligence;
 
 public class WechatWorkConversationRecord {
-    public string msgid;
-    public string msgtype;
-    public string from;
-    public string to;
-    public string roomid;
+    public string msgid = "";
+    public string msgtype = "";
+    public string from = "";
+    public string to = "";
+    public string roomid = "";
     public long timestamp;
-    public WechatWorkConversationContent content;
+    public WechatWorkConversationContent? content;
 }

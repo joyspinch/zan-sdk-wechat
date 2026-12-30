@@ -10,5 +10,5 @@ public class WechatWxOpenQueryAdverFundsItem {
     public int remain_amount;
     public long expire_time;
     public int fund_type;
-    public string fund_id;
+    public string fund_id = "";
 }

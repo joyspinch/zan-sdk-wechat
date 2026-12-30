@@ -5,13 +5,13 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.Invoice;
 
 public class WechatWorkGetInvoiceInfoResultJson {
-    public string card_id;
+    public string card_id = "";
     public int begin_time;
     public int end_time;
-    public string openid;
-    public string type;
-    public string payee;
-    public string detail;
-    public WechatWorkInvoiceUserData user_info;
-    public string Raw;
+    public string openid = "";
+    public string type = "";
+    public string payee = "";
+    public string detail = "";
+    public WechatWorkInvoiceUserData? user_info;
+    public string Raw = "";
 }

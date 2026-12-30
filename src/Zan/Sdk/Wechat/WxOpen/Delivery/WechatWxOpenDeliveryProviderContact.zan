@@ -4,8 +4,8 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.Delivery;
 
 public class WechatWxOpenDeliveryProviderContact {
-    public string name;
-    public string tel;
-    public string mobile;
-    public string address;
+    public string name = "";
+    public string tel = "";
+    public string mobile = "";
+    public string address = "";
 }

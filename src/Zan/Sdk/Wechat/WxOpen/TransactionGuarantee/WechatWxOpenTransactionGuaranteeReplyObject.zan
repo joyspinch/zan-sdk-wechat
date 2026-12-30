@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.WxOpen.TransactionGuarantee;
 
 public class WechatWxOpenTransactionGuaranteeReplyObject {
-    public string nickname;
-    public string imgUrl;
+    public string nickname = "";
+    public string imgUrl = "";
 }

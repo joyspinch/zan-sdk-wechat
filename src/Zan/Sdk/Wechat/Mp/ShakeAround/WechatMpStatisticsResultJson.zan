@@ -5,6 +5,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Mp.ShakeAround;
 
 public class WechatMpStatisticsResultJson {
-    public List<WechatMpStatisticsDataItem> data;
-    public string Raw;
+    public List<WechatMpStatisticsDataItem> data = new List<WechatMpStatisticsDataItem>();
+    public string Raw = "";
 }

@@ -4,8 +4,8 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Open.P1;
 
 public class WechatOpenSubmitAuthAndIcpJsonResult {
-    public List<string> hints;
-    public string procedure_id;
-    public string pay_url;
-    public string Raw;
+    public List<string> hints = new List<string>();
+    public string procedure_id = "";
+    public string pay_url = "";
+    public string Raw = "";
 }

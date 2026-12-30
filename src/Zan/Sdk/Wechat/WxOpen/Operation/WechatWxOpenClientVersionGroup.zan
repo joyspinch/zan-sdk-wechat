@@ -5,5 +5,5 @@ namespace Zan.Sdk.Wechat.WxOpen.Operation;
 
 public class WechatWxOpenClientVersionGroup {
     public int type;
-    public List<string> client_version_list;
+    public List<string> client_version_list = new List<string>();
 }

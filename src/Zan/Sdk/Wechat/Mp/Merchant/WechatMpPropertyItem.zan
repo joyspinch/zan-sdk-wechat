@@ -3,7 +3,7 @@ using System;
 namespace Zan.Sdk.Wechat.Mp.Merchant;
 
 public class WechatMpPropertyItem {
-    public string id;
-    public string name;
-    public List<WechatMpValue> property_value;
+    public string id = "";
+    public string name = "";
+    public List<WechatMpValue> property_value = new List<WechatMpValue>();
 }

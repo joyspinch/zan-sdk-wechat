@@ -5,7 +5,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.WxApp;
 
 public class WechatWxOpenGetDistrictJsonResult {
-    public string data_version;
-    public List<List<WechatMpResult>> result;
-    public string Raw;
+    public string data_version = "";
+    public List<List<WechatMpResult>> result = new List<List<WechatMpResult>>();
+    public string Raw = "";
 }

@@ -5,6 +5,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.Living;
 
 public class WechatWorkCreateLivingResult {
-    public string livingid;
-    public string Raw;
+    public string livingid = "";
+    public string Raw = "";
 }

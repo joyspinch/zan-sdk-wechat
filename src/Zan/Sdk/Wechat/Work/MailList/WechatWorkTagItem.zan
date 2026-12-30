@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.MailList;
 
 public class WechatWorkTagItem {
-    public string tagid;
-    public string tagname;
+    public string tagid = "";
+    public string tagname = "";
 }

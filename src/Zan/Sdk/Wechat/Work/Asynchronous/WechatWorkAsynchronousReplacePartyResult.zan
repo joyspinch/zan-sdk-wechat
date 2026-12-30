@@ -4,11 +4,11 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Asynchronous;
 
 public class WechatWorkAsynchronousReplacePartyResult {
-    public List<WechatWorkAsynchronousReplacePartyItem> result;
+    public List<WechatWorkAsynchronousReplacePartyItem> result = new List<WechatWorkAsynchronousReplacePartyItem>();
     public int status;
-    public string type;
+    public string type = "";
     public int total;
     public int percentage;
     public int remaintime;
-    public string Raw;
+    public string Raw = "";
 }

@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.Open.Icp;
 
 public class WechatOpenQueryIcpCertificateTypesResultJson {
-    public List<WechatOpenQueryIcpCertificateTypesItemModel> items;
-    public string Raw;
+    public List<WechatOpenQueryIcpCertificateTypesItemModel> items = new List<WechatOpenQueryIcpCertificateTypesItemModel>();
+    public string Raw = "";
 }

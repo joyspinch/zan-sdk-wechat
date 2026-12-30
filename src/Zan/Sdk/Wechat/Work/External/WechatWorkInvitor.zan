@@ -3,5 +3,5 @@ using System;
 namespace Zan.Sdk.Wechat.Work.External;
 
 public class WechatWorkInvitor {
-    public string userid;
+    public string userid = "";
 }

@@ -3,5 +3,5 @@ using System;
 namespace Zan.Sdk.Wechat.WxOpen.MiniDrama;
 
 public class WechatWxOpenMiniDramaActorList {
-    public List<WechatWxOpenMiniDramaActor> actor;
+    public List<WechatWxOpenMiniDramaActor> actor = new List<WechatWxOpenMiniDramaActor>();
 }

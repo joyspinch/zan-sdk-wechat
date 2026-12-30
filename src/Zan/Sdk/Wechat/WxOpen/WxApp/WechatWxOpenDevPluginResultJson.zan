@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.WxApp;
 
 public class WechatWxOpenDevPluginResultJson {
-    public List<WechatWxOpenApplyItem> apply_list;
-    public string Raw;
+    public List<WechatWxOpenApplyItem> apply_list = new List<WechatWxOpenApplyItem>();
+    public string Raw = "";
 }

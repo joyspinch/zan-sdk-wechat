@@ -9,6 +9,6 @@ public class WechatWorkCheckinOvertimeCalculation {
     public int ot_nonworkingday_time_min;
     public int ot_nonworkingday_time_max;
     public int ot_nonworkingday_spanday_time;
-    public WechatWorkCheckinOvertimeRestInfo ot_workingday_restinfo;
-    public WechatWorkCheckinOvertimeRestInfo ot_nonworkingday_restinfo;
+    public WechatWorkCheckinOvertimeRestInfo? ot_workingday_restinfo;
+    public WechatWorkCheckinOvertimeRestInfo? ot_nonworkingday_restinfo;
 }

@@ -4,8 +4,8 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.WxApp;
 
 public class WechatWxOpenPhoneInfo {
-    public string phoneNumber;
-    public string purePhoneNumber;
+    public string phoneNumber = "";
+    public string purePhoneNumber = "";
     public int countryCode;
-    public WechatWxOpenWatermark watermark;
+    public WechatWxOpenWatermark? watermark;
 }

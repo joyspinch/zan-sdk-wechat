@@ -3,7 +3,7 @@ using System;
 namespace Zan.Sdk.Wechat.Open.Icp;
 
 public class WechatOpenGetOnlineIcpOrderResultJson {
-    public WechatOpenIcpSubjectModel icp_subject;
-    public List<WechatOpenIcpAppletsModel> icp_applets;
-    public string Raw;
+    public WechatOpenIcpSubjectModel? icp_subject;
+    public List<WechatOpenIcpAppletsModel> icp_applets = new List<WechatOpenIcpAppletsModel>();
+    public string Raw = "";
 }

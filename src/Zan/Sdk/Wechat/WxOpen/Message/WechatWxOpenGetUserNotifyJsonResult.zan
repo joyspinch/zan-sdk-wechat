@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.Message;
 
 public class WechatWxOpenGetUserNotifyJsonResult {
-    public WechatWxOpenUserNotifyInfo notify_info;
-    public string Raw;
+    public WechatWxOpenUserNotifyInfo? notify_info;
+    public string Raw = "";
 }

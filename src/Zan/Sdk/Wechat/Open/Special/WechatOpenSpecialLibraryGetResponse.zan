@@ -4,8 +4,8 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Open.Special;
 
 public class WechatOpenSpecialLibraryGetResponse {
-    public string Raw;
-    public string id;
-    public string title;
-    public JsonValue keyword_list;
+    public string Raw = "";
+    public string id = "";
+    public string title = "";
+    public JsonValue? keyword_list;
 }

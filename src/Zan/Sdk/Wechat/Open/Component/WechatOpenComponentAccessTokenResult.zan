@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Open.Component;
 
 public class WechatOpenComponentAccessTokenResult {
-    public string component_access_token;
+    public string component_access_token = "";
     public int expires_in;
-    public string Raw;
+    public string Raw = "";
 }

@@ -4,8 +4,8 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkNotifynode {
-    public string ItemName;
-    public string ItemParty;
-    public string ItemImage;
-    public string ItemUserId;
+    public string ItemName = "";
+    public string ItemParty = "";
+    public string ItemImage = "";
+    public string ItemUserId = "";
 }

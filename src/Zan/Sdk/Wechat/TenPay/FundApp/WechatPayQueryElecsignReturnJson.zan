@@ -4,13 +4,13 @@ using Zan.Sdk.Wechat.Models.TenPay;
 namespace Zan.Sdk.Wechat.TenPay.FundApp;
 
 public class WechatPayQueryElecsignReturnJson {
-    public string state;
-    public string create_time;
-    public string download_url;
-    public string hash_value;
-    public string hash_type;
-    public string fail_reason;
-    public WechatPayTenPayApiResultCode ResultCode;
+    public string state = "";
+    public string create_time = "";
+    public string download_url = "";
+    public string hash_value = "";
+    public string hash_type = "";
+    public string fail_reason = "";
+    public WechatPayTenPayApiResultCode? ResultCode;
     public bool VerifySignSuccess;
-    public string Raw;
+    public string Raw = "";
 }

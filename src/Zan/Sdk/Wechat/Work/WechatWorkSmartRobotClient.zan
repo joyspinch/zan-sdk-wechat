@@ -11,7 +11,7 @@ namespace Zan.Sdk.Wechat.Work;
 // body 序列化为 JSON null，与旧的原生 "null" 字面量完全一致。
 
 public class WechatWorkSmartRobotClient {
-    WssClient socket;
+    WssClient? socket;
     string host;
     int port;
     string path;
@@ -30,7 +30,7 @@ public class WechatWorkSmartRobotClient {
 
     public async void ConnectAndSubscribeAsync(string botId, string secret) {
         if (this.socket != null) {
-            await this.socket.Close();
+            await this.socket!.Close();
             this.socket = null;
         }
         WssClient ws = await WssClient.ConnectAsync(this.host, this.port, this.path);
@@ -52,7 +52,7 @@ public class WechatWorkSmartRobotClient {
     }
 
     public async string ReceiveAsync() {
-        WssClient ws = this.socket;
+        WssClient? ws = this.socket;
         if (ws == null) { return ""; }
         return await ws.RecvText();
     }
@@ -80,14 +80,14 @@ public class WechatWorkSmartRobotClient {
     }
 
     public async void SendCommandAsync(string command, string requestId, string bodyJson) {
-        WssClient ws = this.socket;
+        WssClient? ws = this.socket;
         if (ws == null || !ws.IsConnected()) {
             throw new InvalidOperationException("企业微信智能机器人长连接尚未建立");
         }
         WwCommandEnvelope envelope = new WwCommandEnvelope();
         envelope.cmd = command == null ? "" : command;
         envelope.headers = new WwCommandHeaders();
-        envelope.headers.req_id = requestId == null ? "" : requestId;
+        envelope.headers!.req_id = requestId == null ? "" : requestId;
         if (bodyJson != null && bodyJson.Length > 0) {
             envelope.body = JsonValue.ParseLenient(bodyJson);
         }
@@ -95,13 +95,13 @@ public class WechatWorkSmartRobotClient {
     }
 
     public async void CloseAsync() {
-        WssClient ws = this.socket;
+        WssClient? ws = this.socket;
         this.socket = null;
         if (ws != null) { await ws.Close(); }
     }
 
     public static string CreateRequestId() {
-        byte[] bytes = RandomNumberGenerator.GetBytes(16);
+        byte[]? bytes = RandomNumberGenerator.GetBytes(16);
         if (bytes == null || bytes.Length < 16) {
             throw new InvalidOperationException("企业微信机器人请求 ID 随机数生成失败");
         }

@@ -4,6 +4,6 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.Corpgroup;
 
 public class WechatWorkGetChainListResult {
-    public List<WechatWorkGetChainListResultChain> chains;
-    public string Raw;
+    public List<WechatWorkGetChainListResultChain> chains = new List<WechatWorkGetChainListResultChain>();
+    public string Raw = "";
 }

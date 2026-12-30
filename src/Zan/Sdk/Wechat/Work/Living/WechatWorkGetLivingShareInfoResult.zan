@@ -5,10 +5,10 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.Living;
 
 public class WechatWorkGetLivingShareInfoResult {
-    public string livingid;
-    public string viewer_userid;
-    public string viewer_external_userid;
-    public string invitor_userid;
-    public string invitor_external_userid;
-    public string Raw;
+    public string livingid = "";
+    public string viewer_userid = "";
+    public string viewer_external_userid = "";
+    public string invitor_userid = "";
+    public string invitor_external_userid = "";
+    public string Raw = "";
 }

@@ -4,10 +4,10 @@ using Zan.Sdk.Wechat.Models.TenPay;
 namespace Zan.Sdk.Wechat.TenPay.BankComponent;
 
 public class WechatPayQueryBankReturnJson {
-    public string bank_alias_code;
-    public string bank_alias;
-    public string account_type;
-    public WechatPayTenPayApiResultCode ResultCode;
+    public string bank_alias_code = "";
+    public string bank_alias = "";
+    public string account_type = "";
+    public WechatPayTenPayApiResultCode? ResultCode;
     public bool VerifySignSuccess;
-    public string Raw;
+    public string Raw = "";
 }

@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.MailList;
 
 public class WechatWorkAttr {
-    public string name;
-    public string value_;
+    public string name = "";
+    public string value_ = "";
 }

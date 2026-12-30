@@ -4,8 +4,8 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.Sso;
 
 public class WechatWorkLoginInfoUserInfo {
-    public string email;
-    public string userid;
-    public string name;
-    public string avatar;
+    public string email = "";
+    public string userid = "";
+    public string name = "";
+    public string avatar = "";
 }

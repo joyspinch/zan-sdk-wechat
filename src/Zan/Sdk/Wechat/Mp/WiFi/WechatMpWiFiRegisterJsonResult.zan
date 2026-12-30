@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.Mp.WiFi;
 
 public class WechatMpWiFiRegisterJsonResult {
-    public WechatMpRegisterData data;
-    public string Raw;
+    public WechatMpRegisterData? data;
+    public string Raw = "";
 }

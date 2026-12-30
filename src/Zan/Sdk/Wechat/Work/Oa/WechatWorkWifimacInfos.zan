@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkWifimacInfos {
-    public string wifiname;
-    public string wifimac;
+    public string wifiname = "";
+    public string wifimac = "";
 }

@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.WxOpen.TransactionGuarantee;
 
 public class WechatWxOpenTransactionGuaranteeCommentProcessInfo {
-    public List<WechatWxOpenTransactionGuaranteeCommentProcessAction> actionList;
-    public string commentId;
+    public List<WechatWxOpenTransactionGuaranteeCommentProcessAction> actionList = new List<WechatWxOpenTransactionGuaranteeCommentProcessAction>();
+    public string commentId = "";
 }

@@ -8,6 +8,6 @@ public class WechatWorkVacationGetUserVacationQuotaResultLists {
     public int assignduration;
     public int usedduration;
     public int leftduration;
-    public string vacationname;
+    public string vacationname = "";
     public int real_assignduration;
 }

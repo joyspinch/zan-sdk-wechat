@@ -3,7 +3,7 @@ using System;
 namespace Zan.Sdk.Wechat.WxOpen.DataCube;
 
 public class WechatWxOpenGetWeAnalysisAppidDailyVisitTrendResultJsonList {
-    public string ref_date;
+    public string ref_date = "";
     public int session_cnt;
     public int visit_pv;
     public int visit_uv;

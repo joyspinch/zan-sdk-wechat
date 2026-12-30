@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.XPay;
 
 public class WechatWxOpenComplaintServiceOrderInfoItem {
-    public string order_id;
-    public string out_order_no;
-    public string state;
+    public string order_id = "";
+    public string out_order_no = "";
+    public string state = "";
 }

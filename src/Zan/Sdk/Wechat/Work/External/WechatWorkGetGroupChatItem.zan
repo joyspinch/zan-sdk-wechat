@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.Work.External;
 
 public class WechatWorkGetGroupChatItem {
-    public string owner;
-    public WechatWorkGetGroupChatItemData data;
+    public string owner = "";
+    public WechatWorkGetGroupChatItemData? data;
 }

@@ -3,7 +3,7 @@ using System;
 namespace Zan.Sdk.Wechat.Mp.User;
 
 public class WechatMpChangeOpenIdResultItem {
-    public string ori_openid;
-    public string new_openid;
-    public string err_msg;
+    public string ori_openid = "";
+    public string new_openid = "";
+    public string err_msg = "";
 }

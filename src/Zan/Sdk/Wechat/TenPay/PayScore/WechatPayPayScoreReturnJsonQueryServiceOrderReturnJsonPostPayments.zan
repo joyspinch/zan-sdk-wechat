@@ -3,8 +3,8 @@ using System;
 namespace Zan.Sdk.Wechat.TenPay.PayScore;
 
 public class WechatPayPayScoreReturnJsonQueryServiceOrderReturnJsonPostPayments {
-    public string name;
+    public string name = "";
     public long amount;
-    public string description;
+    public string description = "";
     public long count;
 }

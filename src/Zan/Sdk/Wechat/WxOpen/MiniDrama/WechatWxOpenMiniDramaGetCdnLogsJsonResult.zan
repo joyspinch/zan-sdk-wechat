@@ -4,6 +4,6 @@ namespace Zan.Sdk.Wechat.WxOpen.MiniDrama;
 
 public class WechatWxOpenMiniDramaGetCdnLogsJsonResult {
     public int total_count;
-    public List<WechatWxOpenMiniDramaCdnLog> domestic_cdn_logs;
-    public string Raw;
+    public List<WechatWxOpenMiniDramaCdnLog> domestic_cdn_logs = new List<WechatWxOpenMiniDramaCdnLog>();
+    public string Raw = "";
 }

@@ -6,5 +6,5 @@ public class WechatMpShopListData {
     public int totalcount;
     public int pageindex;
     public int pagecount;
-    public List<WechatMpShopListRecords> records;
+    public List<WechatMpShopListRecords> records = new List<WechatMpShopListRecords>();
 }

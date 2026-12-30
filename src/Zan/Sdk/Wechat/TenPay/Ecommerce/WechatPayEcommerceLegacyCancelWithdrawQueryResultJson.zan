@@ -5,8 +5,8 @@ using Zan.Sdk.Wechat.Models.TenPay;
 namespace Zan.Sdk.Wechat.TenPay.Ecommerce;
 
 public class WechatPayEcommerceLegacyCancelWithdrawQueryResultJson {
-    public WechatPayEcommerceLegacyCancelWithdrawStatus withdrawl_apply;
-    public WechatPayTenPayApiResultCode ResultCode;
+    public WechatPayEcommerceLegacyCancelWithdrawStatus? withdrawl_apply;
+    public WechatPayTenPayApiResultCode? ResultCode;
     public bool VerifySignSuccess;
-    public string Raw;
+    public string Raw = "";
 }

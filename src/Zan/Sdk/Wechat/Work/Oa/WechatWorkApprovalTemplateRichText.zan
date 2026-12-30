@@ -4,5 +4,5 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkApprovalTemplateRichText {
-    public List<WechatWorkApprovalTemplateRichTextSegment> sub_text;
+    public List<WechatWorkApprovalTemplateRichTextSegment> sub_text = new List<WechatWorkApprovalTemplateRichTextSegment>();
 }

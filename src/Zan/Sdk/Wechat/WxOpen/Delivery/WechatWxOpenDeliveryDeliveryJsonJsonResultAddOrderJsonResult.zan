@@ -5,10 +5,10 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.Delivery;
 
 public class WechatWxOpenDeliveryDeliveryJsonJsonResultAddOrderJsonResult {
-    public string order_id;
-    public string waybill_id;
+    public string order_id = "";
+    public string waybill_id = "";
     public int delivery_sesultcode;
-    public string delivery_resultmsg;
-    public List<WechatMpCustomFieldItem> waybill_data;
-    public string Raw;
+    public string delivery_resultmsg = "";
+    public List<WechatMpCustomFieldItem> waybill_data = new List<WechatMpCustomFieldItem>();
+    public string Raw = "";
 }

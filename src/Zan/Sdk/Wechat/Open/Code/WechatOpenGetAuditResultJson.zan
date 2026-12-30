@@ -4,9 +4,9 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Open.Code;
 
 public class WechatOpenGetAuditResultJson {
-    public string auditid;
+    public string auditid = "";
     public int status;
-    public string reason;
-    public string screenshot;
-    public string Raw;
+    public string reason = "";
+    public string screenshot = "";
+    public string Raw = "";
 }

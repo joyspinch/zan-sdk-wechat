@@ -4,8 +4,8 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.XPay;
 
 public class WechatWxOpenCurrencyPayJsonResult {
-    public string order_id;
+    public string order_id = "";
     public int balance;
     public int used_present_amount;
-    public string Raw;
+    public string Raw = "";
 }

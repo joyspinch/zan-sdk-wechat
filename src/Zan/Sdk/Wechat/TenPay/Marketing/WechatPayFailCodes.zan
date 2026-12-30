@@ -3,7 +3,7 @@ using System;
 namespace Zan.Sdk.Wechat.TenPay.Marketing;
 
 public class WechatPayFailCodes {
-    public string coupon_code;
-    public string code;
-    public string message;
+    public string coupon_code = "";
+    public string code = "";
+    public string message = "";
 }

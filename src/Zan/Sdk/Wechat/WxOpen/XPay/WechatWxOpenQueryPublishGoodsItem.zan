@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.XPay;
 
 public class WechatWxOpenQueryPublishGoodsItem {
-    public string id;
+    public string id = "";
     public int publish_status;
-    public string errmsg;
+    public string errmsg = "";
 }

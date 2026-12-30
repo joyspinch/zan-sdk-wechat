@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.WxOpen.MiniDrama;
 
 public class WechatWxOpenMiniDramaGetLatestAuditInfoJsonResult {
-    public WechatWxOpenMiniDramaAuditDetail audit_detail;
-    public string Raw;
+    public WechatWxOpenMiniDramaAuditDetail? audit_detail;
+    public string Raw = "";
 }

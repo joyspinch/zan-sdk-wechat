@@ -5,6 +5,6 @@ namespace Zan.Sdk.Wechat.WxOpen.B2B;
 
 public class WechatWxOpenB2BGetRetailMessageListJsonResult {
     public int total_num;
-    public List<WechatWxOpenB2BRetailMessageData> data_line;
-    public string Raw;
+    public List<WechatWxOpenB2BRetailMessageData> data_line = new List<WechatWxOpenB2BRetailMessageData>();
+    public string Raw = "";
 }

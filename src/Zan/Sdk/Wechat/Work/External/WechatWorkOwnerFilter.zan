@@ -3,6 +3,6 @@ using System;
 namespace Zan.Sdk.Wechat.Work.External;
 
 public class WechatWorkOwnerFilter {
-    public List<string> userid_list;
-    public List<int> partyid_list;
+    public List<string> userid_list = new List<string>();
+    public List<int> partyid_list = new List<int>();
 }

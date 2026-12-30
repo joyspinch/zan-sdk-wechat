@@ -4,8 +4,8 @@ namespace Zan.Sdk.Wechat.TenPay.Marketing;
 
 public class WechatPayMarketingReturnJsonQueryPaygiftActivityReturnJsonFullSendRule {
     public int transaction_amount_minimum;
-    public string send_content;
-    public string award_type;
-    public List<WechatPayMarketingCreateUniqueThresholdActivityRequestDataAwardList> award_list;
-    public string merchant_option;
+    public string send_content = "";
+    public string award_type = "";
+    public List<WechatPayMarketingCreateUniqueThresholdActivityRequestDataAwardList> award_list = new List<WechatPayMarketingCreateUniqueThresholdActivityRequestDataAwardList>();
+    public string merchant_option = "";
 }

@@ -4,5 +4,5 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.WxApp;
 
 public class WechatWxOpenServiceInfos {
-    public List<WechatWxOpenService> srvice_infos;
+    public List<WechatWxOpenService> srvice_infos = new List<WechatWxOpenService>();
 }

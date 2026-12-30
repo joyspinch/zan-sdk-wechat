@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.Chat;
 
 public class WechatWorkCreateChatResult {
-    public string chatid;
-    public string Raw;
+    public string chatid = "";
+    public string Raw = "";
 }

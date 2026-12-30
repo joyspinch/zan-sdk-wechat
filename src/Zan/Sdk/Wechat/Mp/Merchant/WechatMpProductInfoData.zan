@@ -3,9 +3,9 @@ using System;
 namespace Zan.Sdk.Wechat.Mp.Merchant;
 
 public class WechatMpProductInfoData {
-    public string product_id;
-    public WechatMpProductBase product_base;
-    public List<WechatMpSkuList> sku_list;
-    public WechatMpAttrext attrext;
-    public WechatMpDeliveryInfo delivery_info;
+    public string product_id = "";
+    public WechatMpProductBase? product_base;
+    public List<WechatMpSkuList> sku_list = new List<WechatMpSkuList>();
+    public WechatMpAttrext? attrext;
+    public WechatMpDeliveryInfo? delivery_info;
 }

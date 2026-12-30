@@ -4,6 +4,6 @@ namespace Zan.Sdk.Wechat.Mp.Merchant;
 
 public class WechatMpTopFeeItem {
     public long Type;
-    public WechatMpNormal Normal;
-    public List<WechatMpCustomItem> Custom;
+    public WechatMpNormal? Normal;
+    public List<WechatMpCustomItem> Custom = new List<WechatMpCustomItem>();
 }

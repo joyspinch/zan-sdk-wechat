@@ -3,7 +3,7 @@ using System;
 namespace Zan.Sdk.Wechat.Work.Oa;
 
 public class WechatWorkCheckinRange {
-    public List<long> party_id;
-    public List<string> userid;
-    public List<long> tagid;
+    public List<long> party_id = new List<long>();
+    public List<string> userid = new List<string>();
+    public List<long> tagid = new List<long>();
 }

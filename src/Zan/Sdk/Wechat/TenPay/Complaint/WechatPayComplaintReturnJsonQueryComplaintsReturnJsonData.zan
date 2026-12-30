@@ -5,15 +5,15 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.TenPay.Complaint;
 
 public class WechatPayComplaintReturnJsonQueryComplaintsReturnJsonData {
-    public string complaint_id;
-    public string complaint_time;
-    public string complaint_detail;
-    public string complaint_state;
-    public string payer_phone;
-    public List<WechatWxOpenComplaintMediaItem> complaint_media_list;
-    public List<WechatPayComplaintReturnJsonQueryComplaintReturnJsonComplaintOrderInfo> complaint_order_info;
+    public string complaint_id = "";
+    public string complaint_time = "";
+    public string complaint_detail = "";
+    public string complaint_state = "";
+    public string payer_phone = "";
+    public List<WechatWxOpenComplaintMediaItem> complaint_media_list = new List<WechatWxOpenComplaintMediaItem>();
+    public List<WechatPayComplaintReturnJsonQueryComplaintReturnJsonComplaintOrderInfo> complaint_order_info = new List<WechatPayComplaintReturnJsonQueryComplaintReturnJsonComplaintOrderInfo>();
     public bool complaint_full_refunded;
-    public string problem_description;
+    public string problem_description = "";
     public bool incoming_user_response;
     public int user_complaint_times;
 }

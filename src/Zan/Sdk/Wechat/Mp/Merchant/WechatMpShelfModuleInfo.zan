@@ -3,7 +3,7 @@ using System;
 namespace Zan.Sdk.Wechat.Mp.Merchant;
 
 public class WechatMpShelfModuleInfo {
-    public WechatMpShelfGroupInfo group_infos;
-    public WechatMpShelfGroup group_info;
+    public WechatMpShelfGroupInfo? group_infos;
+    public WechatMpShelfGroup? group_info;
     public int eid;
 }

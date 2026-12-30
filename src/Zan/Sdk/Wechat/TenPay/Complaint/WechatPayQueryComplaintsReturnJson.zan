@@ -5,11 +5,11 @@ using Zan.Sdk.Wechat.Models.TenPay;
 namespace Zan.Sdk.Wechat.TenPay.Complaint;
 
 public class WechatPayQueryComplaintsReturnJson {
-    public List<WechatPayComplaintReturnJsonQueryComplaintsReturnJsonData> data;
+    public List<WechatPayComplaintReturnJsonQueryComplaintsReturnJsonData> data = new List<WechatPayComplaintReturnJsonQueryComplaintsReturnJsonData>();
     public int limit;
     public int offset;
     public int total_count;
-    public WechatPayTenPayApiResultCode ResultCode;
+    public WechatPayTenPayApiResultCode? ResultCode;
     public bool VerifySignSuccess;
-    public string Raw;
+    public string Raw = "";
 }

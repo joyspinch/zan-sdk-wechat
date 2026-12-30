@@ -4,7 +4,7 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.WxOpen.LiveBroadcast;
 
 public class WechatWxOpenLiveBroadcastGoodsListJsonResult {
-    public List<WechatWxOpenLiveBroadcastGoodsInfo> goods;
+    public List<WechatWxOpenLiveBroadcastGoodsInfo> goods = new List<WechatWxOpenLiveBroadcastGoodsInfo>();
     public int total;
-    public string Raw;
+    public string Raw = "";
 }

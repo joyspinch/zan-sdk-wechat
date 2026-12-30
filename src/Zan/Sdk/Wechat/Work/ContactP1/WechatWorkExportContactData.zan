@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.ContactP1;
 
 public class WechatWorkExportContactData {
-    public string url;
+    public string url = "";
     public long size;
-    public string md5;
+    public string md5 = "";
 }

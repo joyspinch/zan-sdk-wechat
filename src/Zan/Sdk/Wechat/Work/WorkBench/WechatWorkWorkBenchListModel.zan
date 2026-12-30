@@ -4,5 +4,5 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Work.WorkBench;
 
 public class WechatWorkWorkBenchListModel {
-    public JsonValue Value;
+    public JsonValue? Value;
 }

@@ -4,11 +4,11 @@ using Zan.Sdk.Wechat.Models.TenPay;
 namespace Zan.Sdk.Wechat.TenPay.MerchantGovernance;
 
 public class WechatPayMerchantLimitationResultJson {
-    public string mchid;
-    public List<string> limited_functions;
-    public string other_limited_functions;
-    public List<WechatPayMerchantRecoverySpecification> recovery_specifications;
-    public WechatPayTenPayApiResultCode ResultCode;
+    public string mchid = "";
+    public List<string> limited_functions = new List<string>();
+    public string other_limited_functions = "";
+    public List<WechatPayMerchantRecoverySpecification> recovery_specifications = new List<WechatPayMerchantRecoverySpecification>();
+    public WechatPayTenPayApiResultCode? ResultCode;
     public bool VerifySignSuccess;
-    public string Raw;
+    public string Raw = "";
 }

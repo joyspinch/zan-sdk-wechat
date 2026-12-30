@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Open.Wxa;
 
 public class WechatOpenGetListJsonResult {
-    public List<WechatOpenWxaEmbeddedInfo> wxa_embedded_list;
+    public List<WechatOpenWxaEmbeddedInfo> wxa_embedded_list = new List<WechatOpenWxaEmbeddedInfo>();
     public int embedded_flag;
-    public string Raw;
+    public string Raw = "";
 }

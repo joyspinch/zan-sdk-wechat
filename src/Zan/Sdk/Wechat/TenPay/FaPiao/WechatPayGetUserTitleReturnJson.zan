@@ -4,14 +4,14 @@ using Zan.Sdk.Wechat.Models.TenPay;
 namespace Zan.Sdk.Wechat.TenPay.FaPiao;
 
 public class WechatPayGetUserTitleReturnJson {
-    public string title_type;
-    public string title_name;
-    public string taxpayer_id;
-    public string address;
-    public string phone;
-    public string bank_name;
-    public string bank_account;
-    public WechatPayTenPayApiResultCode ResultCode;
+    public string title_type = "";
+    public string title_name = "";
+    public string taxpayer_id = "";
+    public string address = "";
+    public string phone = "";
+    public string bank_name = "";
+    public string bank_account = "";
+    public WechatPayTenPayApiResultCode? ResultCode;
     public bool VerifySignSuccess;
-    public string Raw;
+    public string Raw = "";
 }

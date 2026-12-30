@@ -3,8 +3,8 @@ using System;
 namespace Zan.Sdk.Wechat.WxOpen.SecOrder;
 
 public class WechatWxOpenGetOrderListJsonResult {
-    public string last_index;
+    public string last_index = "";
     public bool has_more;
-    public List<WechatWxOpenOrderModel> order_list;
-    public string Raw;
+    public List<WechatWxOpenOrderModel> order_list = new List<WechatWxOpenOrderModel>();
+    public string Raw = "";
 }

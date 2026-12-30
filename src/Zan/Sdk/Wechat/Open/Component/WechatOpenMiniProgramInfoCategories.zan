@@ -4,6 +4,6 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.Open.Component;
 
 public class WechatOpenMiniProgramInfoCategories {
-    public string first;
-    public string second;
+    public string first = "";
+    public string second = "";
 }

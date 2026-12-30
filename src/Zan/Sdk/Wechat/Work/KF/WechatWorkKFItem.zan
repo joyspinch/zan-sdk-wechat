@@ -3,7 +3,7 @@ using System;
 namespace Zan.Sdk.Wechat.Work.KF;
 
 public class WechatWorkKFItem {
-    public List<string> user;
-    public List<int> party;
-    public List<int> tag;
+    public List<string> user = new List<string>();
+    public List<int> party = new List<int>();
+    public List<int> tag = new List<int>();
 }

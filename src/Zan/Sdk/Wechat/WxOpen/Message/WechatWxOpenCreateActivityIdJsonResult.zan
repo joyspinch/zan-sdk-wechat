@@ -4,7 +4,7 @@ using Zan.Json;
 namespace Zan.Sdk.Wechat.WxOpen.Message;
 
 public class WechatWxOpenCreateActivityIdJsonResult {
-    public string activity_id;
+    public string activity_id = "";
     public long expiration_time;
-    public string Raw;
+    public string Raw = "";
 }

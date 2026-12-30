@@ -4,5 +4,5 @@ namespace Zan.Sdk.Wechat.WxOpen.WeixinExpress;
 
 public class WechatWxOpenWeixinExpressIntracityCity {
     public int city_code;
-    public string city_name;
+    public string city_name = "";
 }

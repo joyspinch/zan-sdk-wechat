@@ -4,9 +4,9 @@ using Zan.Security.Cryptography;
 namespace Zan.Sdk.Wechat.Work.Corpgroup;
 
 public class WechatWorkGetResultResultResultFailList {
-    public string custom_id;
-    public string corp_name;
-    public string errmsg;
+    public string custom_id = "";
+    public string corp_name = "";
+    public string errmsg = "";
     public int errcode;
-    public List<WechatWorkGetResultResultResultFailListContactInfoList> contact_info_list;
+    public List<WechatWorkGetResultResultResultFailListContactInfoList> contact_info_list = new List<WechatWorkGetResultResultResultFailListContactInfoList>();
 }
