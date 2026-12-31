@@ -59,28 +59,10 @@ class Program {
         WechatPayReturnJsonBase emptyRes = emptyRaw.Bind<WechatPayReturnJsonBase>();
         Check(emptyRes != null && emptyRes.Raw == "", "WechatRawResponse.Bind handles HTTP 204 empty body");
 
-        // 5. CheckSignature + WechatPayV2Request Sign/Verify (MD5 + HMAC-SHA256 + 防算法降级)
+        // 5. CheckSignature 校验
         string sig = CheckSignature.GetSignature("1700000000", "nonce123", "tokenABC");
         Check(CheckSignature.Check(sig, "1700000000", "nonce123", "tokenABC"), "CheckSignature valid");
         Check(!CheckSignature.Check(sig, "1700000001", "nonce123", "tokenABC"), "CheckSignature invalid rejected");
-
-        WechatPayV2Request payReq = new WechatPayV2Request()
-            .Set("appid", "wx8888888888888888")
-            .Set("mch_id", "1900000109")
-            .Set("nonce_str", "5K8264ILTKCH16CQ2502SI8ZNMTM67VS")
-            .Set("total_fee", "100");
-        string md5Sign = payReq.Sign("192006250b4c09247ec02edce69f6a2d", "MD5");
-        payReq.Set("sign", md5Sign);
-        Check(payReq.Verify("192006250b4c09247ec02edce69f6a2d"), "WechatPayV2 MD5 verify");
-        payReq.Set("sign_type", "MD5");
-        Check(!payReq.VerifyWithDefaultSignType("192006250b4c09247ec02edce69f6a2d", "HMAC-SHA256"),
-            "WechatPayV2 blocks MD5 downgrade when HMAC-SHA256 configured");
-
-        string hmacSign = payReq.Set("sign_type", "HMAC-SHA256")
-            .Sign("192006250b4c09247ec02edce69f6a2d", "HMAC-SHA256");
-        payReq.Set("sign", hmacSign);
-        Check(payReq.VerifyWithDefaultSignType("192006250b4c09247ec02edce69f6a2d", "HMAC-SHA256"),
-            "WechatPayV2 HMAC-SHA256 verify");
 
         if (failures > 0) {
             Environment.Exit(1);

@@ -20,7 +20,6 @@ using Zan.Sdk.Wechat.TenPay.DeliveryPlan;
 using Zan.Sdk.Wechat.TenPay.Ecommerce;
 using Zan.Sdk.Wechat.TenPay.FaPiao;
 using Zan.Sdk.Wechat.TenPay.FundApp;
-using Zan.Sdk.Wechat.TenPay.Legacy;
 using Zan.Sdk.Wechat.TenPay.Marketing;
 using Zan.Sdk.Wechat.TenPay.MedicalInsurance;
 using Zan.Sdk.Wechat.TenPay.MerchantGovernance;
@@ -68,34 +67,6 @@ class Program {
             "-----END CERTIFICATE-----" + "\n";
     }
 
-    static async void CompileWechatPayLegacyTenPayApi(WechatPayLegacyMpClient legacy) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        WechatPayLegacyTenPayApi api0 = new WechatPayLegacyTenPayApi(legacy);
-        WechatResponse r0 = await api0.DelivernotifyAsync(req);
-        WechatPayOrderqueryResult r1 = await api0.OrderqueryAsync(req);
-        WechatPayLegacyTenPayRightsApi api1 = new WechatPayLegacyTenPayRightsApi(legacy);
-        WechatResponse r2 = await api1.UpDateFeedBackAsync(req);
-        WechatResponse r3 = await api1.UpDateFeedBackAsync("", "");
-    }
-    static async void CompileWechatPayLegacyTenPayV3Api(WechatPayV2Client v2) {
-        WechatTypedRequest req = new WechatTypedRequest();
-        WechatPayLegacyTenPayV3Api api0 = new WechatPayLegacyTenPayV3Api(v2);
-        WechatPayLegacyTenPayV3ApiGetSignKeyResponse r0 = await api0.GetSignKeyAsync(new WechatPayV2Request());
-        WechatRawResponse r1 = await api0.UnifiedorderAsync(new WechatPayV2Request());
-        WechatPayLegacyTenPayV3ApiHtml5OrderResponse r2 = await api0.Html5OrderAsync(new WechatPayV2Request());
-        WechatPayLegacyTenPayV3ApiRefundResponse r3 = await api0.RefundAsync(new WechatPayV2Request());
-        WechatRawResponse r4 = await api0.OrderQueryAsync(new WechatPayV2Request());
-        WechatRawResponse r5 = await api0.CloseOrderAsync(new WechatPayV2Request());
-        WechatRawResponse r6 = await api0.ReverseAsync(new WechatPayV2Request());
-        WechatRawResponse r7 = await api0.RefundQueryAsync(new WechatPayV2Request());
-        WechatRawResponse r8 = await api0.DownloadBillAsync(new WechatPayV2Request());
-        WechatRawResponse r9 = await api0.ShortUrlAsync(new WechatPayV2Request());
-        WechatRawResponse r10 = await api0.MicroPayAsync(new WechatPayV2Request());
-        WechatRawResponse r11 = await api0.TransfersAsync(new WechatPayV2Request());
-        WechatPayLegacyTenPayV3ApiPayToWorkerResponse r12 = await api0.PayToWorkerAsync(new WechatPayV2Request());
-        WechatRawResponse r13 = await api0.GetTransferInfoAsync(new WechatPayV2Request());
-        WechatPayLegacyTenPayV3ApiQueryPayLogResponse r14 = await api0.QueryPayLogAsync(new WechatPayV2Request());
-    }
     static async void CompileWechatPayV3Modules(WechatPayV3Client v3) {
         WechatTypedRequest req = new WechatTypedRequest();
         WechatPayV3Apply4SubApi api0 = new WechatPayV3Apply4SubApi(v3);
@@ -661,25 +632,6 @@ class Program {
         WechatPayQueryParkingReturnJson r519 = await api40.QueryParkingAsync(req);
         WechatPayQueryParkingReturnJson r520 = await api40.QueryParkingAsync("");
     }
-    static async void CompileManual(WechatPayV2Client v2) {
-        WechatPayLegacyRedPackApi red = new WechatPayLegacyRedPackApi(v2);
-        WechatPayLegacyProfitSharingApi profit = new WechatPayLegacyProfitSharingApi(v2);
-        WechatPayV2Request request = new WechatPayV2Request();
-        WechatRawResponse a = await red.SendNormalRedPackAsync(request);
-        WechatRawResponse b = await red.SendGroupRedPackAsync(request);
-        WechatRawResponse c = await red.SearchRedPackAsync(request);
-        WechatRawResponse d = await red.SendMiniAppRedPackAsync(request);
-        WechatRawResponse e = await red.SendNormalRedPackViaProviderAsync(request);
-        WechatRawResponse f = await red.HbPreOrderAsync(request);
-        WechatRawResponse g = await red.SendWorkRedPackAsync(request);
-        WechatRawResponse h = await red.QueryWorkRedPackAsync(request);
-        WechatRawResponse i = await profit.ProfitSharingAsync(request);
-        WechatRawResponse j = await profit.MultiProfitSharingAsync(request);
-        WechatRawResponse k = await profit.ProfitSharingFinishAsync(request);
-        WechatRawResponse l = await profit.ProfitSharingAddReceiverAsync(request);
-        WechatRawResponse n = await profit.ProfitSharingRemoveReceiverAsync(request);
-        WechatRawResponse o = await profit.ProfitSharingQueryAsync(request);
-    }
 
     static void CompileSharedModels() {
         WechatPayBasePayTransactionsRequestDataSceneInfo scene =
@@ -694,15 +646,6 @@ class Program {
 
     static void Main() {
         CompileSharedModels();
-        WechatPayV2Config v2cfg = new WechatPayV2Config("wx", "mch", "key");
-        v2cfg.SetAppSecret("secret").SetNotifyUrls("pay", "mini")
-             .SetServiceProviderCredentials("sub-app", "sub-secret", "sub-mch");
-        WechatPayV2Request request = new WechatPayV2Request();
-        request.Set("appid", "wx").Set("body", "test")
-               .Set("mch_id", "mch").Set("nonce_str", "abc");
-        Console.WriteLine("v2-md5=" + request.Sign("key", "MD5"));
-        Console.WriteLine("v2-hmac=" + request.Sign("key", "HMAC-SHA256"));
-
         WechatPayV3Config v3cfg = new WechatPayV3Config("wx", "mch", "serial",
             PrivatePem(), "0123456789abcdef0123456789abcdef");
         v3cfg.SetAppSecret("secret").SetLegacyMerchantKey("legacy-key")
@@ -722,12 +665,6 @@ class Program {
             + "\"nonce\":\"\",\"associated_data\":\"\"}}");
         Console.WriteLine("notice=" + notice.Id + "/" + notice.EventType);
 
-        string nativeUrl = WechatPayLegacyUtilities.NativePay("wx", "1", "mch",
-            "n", "p", "s");
-        Console.WriteLine("native=" + Convert.ToString(nativeUrl.StartsWith("weixin://wxpay/")));
-        string jsSign = WechatPayLegacyUtilities.GetJsPaySign("wx", "1", "n",
-            "prepay_id=x", "key", "MD5");
-        Console.WriteLine("js-sign=" + Convert.ToString(jsSign.Length == 32));
         string repayment = WechatPaySpecialBuilders.CreateVehicleParkingRepaymentPath(
             "wx", "mch", "openid", "nonce");
         Console.WriteLine("parking=" + Convert.ToString(repayment.StartsWith("pages/invest_list/")));
@@ -736,7 +673,7 @@ class Program {
         Console.WriteLine("medical=" + Convert.ToString(medical.Length > 40));
 
         WechatPayConfigRegistry registry = new WechatPayConfigRegistry();
-        registry.AddV2("v2", v2cfg).AddV3("v3", v3cfg);
+        registry.AddV3("v3", v3cfg);
         Console.WriteLine("registry=" + Convert.ToString(registry.GetV3("v3") != null));
 
         // 1. SetPlatformPublicKey 不篡改传入 config
@@ -778,14 +715,6 @@ class Program {
             Console.WriteLine("v3BadSig=" + e.Code);
         }
 
-        // 4. V2 HMAC-SHA256 无 sign_type 回传时的验签 + VerifyNotification
-        WechatPayV2Config hmacCfg = new WechatPayV2Config("wx", "mch", "key").UseHmacSha256();
-        WechatPayV2Client v2Hmac = new WechatPayV2Client(hmacCfg);
-        WechatPayV2Request v2Resp = new WechatPayV2Request();
-        v2Resp.Set("return_code", "SUCCESS").Set("result_code", "SUCCESS").Set("nonce_str", "n1");
-        v2Resp.Set("sign", v2Resp.Sign("key", "HMAC-SHA256"));
-        WechatPayV2Request verifiedV2 = v2Hmac.VerifyNotification(v2Resp.ToXml());
-        Console.WriteLine("v2HmacVerify=" + Convert.ToString(verifiedV2.Get("nonce_str", "") == "n1"));
 
         Console.WriteLine("generated=45");
     }

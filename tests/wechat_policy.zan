@@ -27,20 +27,6 @@ class Program {
         Check("work-policy", work.CallPolicy().MaxBodyBytes() == 4096
             && work.CallPolicy().LocalHttpOnly());
 
-        WechatPayV2Config v2cfg = new WechatPayV2Config("app", "mch", "key");
-        WechatPayV2Client v2 = new WechatPayV2Client(v2cfg);
-        v2.SetCallPolicy(bounded);
-        Check("v2-policy", v2.CallPolicy().MaxBodyBytes() == 4096
-            && v2.CallPolicy().LocalHttpOnly());
-
-        WechatPayLegacyMpConfig legacyCfg =
-            new WechatPayLegacyMpConfig("app", "secret");
-        WechatPayLegacyMpClient legacy =
-            new WechatPayLegacyMpClient(legacyCfg);
-        legacy.SetCallPolicy(bounded);
-        Check("legacy-policy", legacy.CallPolicy().MaxBodyBytes() == 4096
-            && legacy.CallPolicy().LocalHttpOnly());
-
         Check("remote-http-deny", !ExternalTargetPolicy.IsClientAllowed(
             "example.com", 80, false, bounded.AllowsLoopback(),
             bounded.AllowsHttp(), bounded.LocalHttpOnly()));

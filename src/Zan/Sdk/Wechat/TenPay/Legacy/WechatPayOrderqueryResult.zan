@@ -1,9 +1,0 @@
-
-namespace Zan.Sdk.Wechat.TenPay.Legacy;
-
-public class WechatPayOrderqueryResult {
-    public int errcode;
-    public string errmsg = "";
-    public WechatPayOrderInfo? orderInfo;
-    public string Raw = "";
-}
