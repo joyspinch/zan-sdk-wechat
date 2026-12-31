@@ -203,13 +203,13 @@ public class WechatTypedRequest {
         while (i < templatePath.Length) {
             int open = templatePath.IndexOf("{", i);
             if (open < 0) {
-                sb.Append(templatePath.Substring(i));
+                sb.Append(new StringView((nint)templatePath + (nint)i, templatePath.Length - i));
                 break;
             }
-            sb.Append(templatePath.Substring(i, open - i));
+            sb.Append(new StringView((nint)templatePath + (nint)i, open - i));
             int close = templatePath.IndexOf("}", open + 1);
             if (close < 0) {
-                sb.Append(templatePath.Substring(open));
+                sb.Append(new StringView((nint)templatePath + (nint)open, templatePath.Length - open));
                 break;
             }
             string key = templatePath.Substring(open + 1, close - open - 1);

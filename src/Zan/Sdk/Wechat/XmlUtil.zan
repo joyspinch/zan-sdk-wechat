@@ -128,13 +128,13 @@ public class XmlUtil {
                 }
                 // 支持拆分 CDATA 拼回（如 "]]]]><![CDATA[>" 编码含 "]]>" 的文本）。
                 StringBuilder sb = new StringBuilder(len);
-                sb.Append(s.Substring(a + 9, close - (a + 9)));
+                sb.Append(new StringView((nint)s + (nint)(a + 9), close - (a + 9)));
                 int cur = close + 3;
                 while (cur < b) {
                     if (XmlUtil.StartsWithCdataOpen(s, cur, b)) {
                         int nxt = XmlUtil.FindCdataEnd(s, cur + 9, b);
                         if (nxt < 0) { break; }
-                        sb.Append(s.Substring(cur + 9, nxt - (cur + 9)));
+                        sb.Append(new StringView((nint)s + (nint)(cur + 9), nxt - (cur + 9)));
                         cur = nxt + 3;
                     } else {
                         break;
